@@ -1,0 +1,128 @@
+{
+  "concepts": {
+    "fold": {
+      "name": "Fold",
+      "description": "A folded sheet forms the crossbar of an A. The open corner gives the letter a sense of movement.",
+      "paper": "#f2b298",
+      "ink": "#752820",
+      "word": "Apolojee",
+      "font": "Georgia,serif",
+      "slant": "normal",
+      "weight": 700
+    },
+    "in-good-company": {
+      "name": "In good company",
+      "description": "Two quotation marks face each other. Each voice gets the same weight, with space between them.",
+      "paper": "#cfdda2",
+      "ink": "#283827",
+      "word": "apolojee",
+      "font": "Georgia,serif",
+      "slant": "italic",
+      "weight": 400
+    },
+    "mend": {
+      "name": "Mend",
+      "description": "Three stitches draw two torn edges together. The visible seam makes repair part of the mark.",
+      "paper": "#d7caf0",
+      "ink": "#45295e",
+      "word": "Apolojee",
+      "font": "system-ui,sans-serif",
+      "slant": "normal",
+      "weight": 400
+    },
+    "return-line": {
+      "name": "Return line",
+      "description": "A single line winds back into a reply arrow. The compact lettering gives this direction the feel of a message in transit.",
+      "paper": "#263eab",
+      "ink": "#faf2d1",
+      "word": "apolojee",
+      "font": "ui-monospace,monospace",
+      "slant": "normal",
+      "weight": 700
+    },
+    "earshot": {
+      "name": "Earshot",
+      "description": "Three nested curves trace an ear, with a small opening where the voice comes in. A warm cream wordmark sits against deep mulberry.",
+      "paper": "#55243e",
+      "ink": "#ffe3bd",
+      "word": "apolojee",
+      "font": "Georgia,serif",
+      "slant": "italic",
+      "weight": 400
+    },
+    "common-table": {
+      "name": "Common table",
+      "description": "An overhead view of a table with one chair on either side. Both people have an equal place, even when they arrive with different things to say.",
+      "paper": "#bde3de",
+      "ink": "#143f43",
+      "word": "Apolojee",
+      "font": "system-ui,sans-serif",
+      "slant": "normal",
+      "weight": 650
+    },
+    "postscript": {
+      "name": "Postscript",
+      "description": "A drawn lowercase a shares its exit stroke with a descending j. Together they sign the message with two letters from Apolojee’s name.",
+      "paper": "#f1d39c",
+      "ink": "#56321b",
+      "word": "apolojee",
+      "font": "Georgia,serif",
+      "slant": "normal",
+      "weight": 700
+    },
+    "second-bloom": {
+      "name": "Second bloom",
+      "description": "A stem rises through the gap between two cut-paper leaves. The upright bud gives the mark a small sense of possibility.",
+      "paper": "#edd0d3",
+      "ink": "#552738",
+      "word": "Apolojee",
+      "font": "system-ui,sans-serif",
+      "slant": "normal",
+      "weight": 500
+    },
+    "running-apj": {
+      "name": "Running apj",
+      "description": "A low, handwritten a leads into a looped p. The j takes the last stroke below the baseline, with the same round dot as the original.",
+      "paper": "#f1d39c",
+      "ink": "#56321b",
+      "word": "apolojee",
+      "font": "Georgia,serif",
+      "slant": "normal",
+      "weight": 700
+    },
+    "capital-apj": {
+      "name": "Capital APJ",
+      "description": "An open A leads into a tall P. Its crossbar also starts the bowl of the P, while the J hooks back under the signature.",
+      "paper": "#f1d39c",
+      "ink": "#56321b",
+      "word": "apolojee",
+      "font": "Georgia,serif",
+      "slant": "normal",
+      "weight": 700
+    },
+    "ap-period": {
+      "name": "Ap. sign-off",
+      "description": "The opening letters of Apolojee become a short sign-off. A high slanted A, a descending p, and a full stop give it the rhythm of a handwritten initial.",
+      "paper": "#f1d39c",
+      "ink": "#56321b",
+      "word": "apolojee",
+      "font": "Georgia,serif",
+      "slant": "normal",
+      "weight": 700
+    }
+  },
+  "screens": [
+    [
+      "<header>\n  <small>Viewing as Sam</small>\n  <h1>Alex</h1>\n</header>\n<div role=\"log\" aria-label=\"Conversation\">\n  <article class=\"message mine\">\n  <small>You · Apology request</small>\n  <div class=\"bubble\">\n    I felt left out when the plans changed. Can we talk about it?\n  </div>\n</article>\n  \n</div>\n<details open>\n  <summary>Your private links</summary>\n  <label>Share with Alex<input disabled id=\"invite\" readonly></label><button disabled data-copy=\"invite\">Copy invitation</button>\n  <label>Keep for yourself<input disabled id=\"return\" readonly></label><button disabled data-copy=\"return\">Copy my return link</button>\n</details>\n\n<p>\n  Waiting for Alex to respond.\n</p>\n<footer>Links expire after 90 days.</footer>",
+      "<header>\n  <small>Viewing as Alex</small>\n  <h1>Sam</h1>\n</header>\n<div role=\"log\" aria-label=\"Conversation\">\n  <article class=\"message \">\n  <small>Sam · Apology request</small>\n  <div class=\"bubble\">\n    I felt left out when the plans changed. Can we talk about it?\n  </div>\n</article>\n  \n</div>\n\n<form id=\"respond\">\n  <label>\n    Your response<select disabled name=\"choice\"><option value=\"reply\">Write an apology</option><option value=\"conditional\">Offer a conditional apology</option><option value=\"decline\">Decline</option></select>\n  </label>\n  <label>\n    <span id=\"prompt\">Your message</span><textarea disabled name=\"note\" maxlength=\"2000\"></textarea>\n  </label>\n  <label id=\"condition\" hidden>\n    What I need in return<textarea disabled name=\"condition\" maxlength=\"2000\"></textarea>\n  </label>\n  <button disabled type=\"submit\">Send to Sam</button>\n</form>\n\n<footer>Links expire after 90 days.</footer>"
+    ],
+    [
+      "<header>\n  <small>Viewing as Sam</small>\n  <h1>Alex</h1>\n</header>\n<div role=\"log\" aria-label=\"Conversation\">\n  <article class=\"message mine\">\n  <small>You · Apology request</small>\n  <div class=\"bubble\">\n    I felt left out when the plans changed. Can we talk about it?\n  </div>\n</article>\n  <article class=\"message \">\n  <small>Alex · Conditional apology</small>\n  <div class=\"bubble\">\n    <strong>What I acknowledge</strong>I’m sorry I changed our plans without asking.<div class=\"condition\"><strong>What I need in return</strong>Could we talk it through, just the two of us?</div>\n  </div>\n</article>\n</div>\n<details>\n  <summary>Your private links</summary>\n  <label>Share with Alex<input disabled id=\"invite\" readonly></label><button disabled data-copy=\"invite\">Copy invitation</button>\n  <label>Keep for yourself<input disabled id=\"return\" readonly></label><button disabled data-copy=\"return\">Copy my return link</button>\n</details>\n<form id=\"respond\">\n  <label>\n    Your response<select disabled name=\"choice\"><option value=\"agree\">Accept the conditional apology</option><option value=\"disagree\">Decline the conditional apology</option><option value=\"own\">Reply in my own words</option></select>\n  </label>\n  <label>\n    <span id=\"prompt\">Your message</span><textarea disabled name=\"note\" maxlength=\"2000\"></textarea>\n  </label>\n  <label id=\"condition\" hidden>\n    What I need in return<textarea disabled name=\"condition\" maxlength=\"2000\"></textarea>\n  </label>\n  <button disabled type=\"submit\">Send to Alex</button>\n</form>\n\n<footer>Links expire after 90 days.</footer>",
+      "<header>\n  <small>Viewing as Alex</small>\n  <h1>Sam</h1>\n</header>\n<div role=\"log\" aria-label=\"Conversation\">\n  <article class=\"message \">\n  <small>Sam · Apology request</small>\n  <div class=\"bubble\">\n    I felt left out when the plans changed. Can we talk about it?\n  </div>\n</article>\n  <article class=\"message mine\">\n  <small>You · Conditional apology</small>\n  <div class=\"bubble\">\n    <strong>What I acknowledge</strong>I’m sorry I changed our plans without asking.<div class=\"condition\"><strong>What I need in return</strong>Could we talk it through, just the two of us?</div>\n  </div>\n</article>\n</div>\n\n\n<p>\n  Waiting for Sam to respond.\n</p>\n<footer>Links expire after 90 days.</footer>"
+    ],
+    [
+      "<header>\n  <small>Viewing as Sam</small>\n  <h1>Alex</h1>\n</header>\n<div role=\"log\" aria-label=\"Conversation\">\n  <article class=\"message mine\">\n  <small>You · Apology request</small>\n  <div class=\"bubble\">\n    I felt left out when the plans changed. Can we talk about it?\n  </div>\n</article>\n  <article class=\"message \">\n  <small>Alex · Conditional apology</small>\n  <div class=\"bubble\">\n    <strong>What I acknowledge</strong>I’m sorry I changed our plans without asking.<div class=\"condition\"><strong>What I need in return</strong>Could we talk it through, just the two of us?</div>\n  </div>\n</article><article class=\"message mine\">\n  <small>You · Reply</small>\n  <div class=\"bubble\">\n    Yes. Thanks for hearing me. Let’s talk tonight.\n  </div>\n</article>\n</div>\n<details>\n  <summary>Your private links</summary>\n  <label>Share with Alex<input disabled id=\"invite\" readonly></label><button disabled data-copy=\"invite\">Copy invitation</button>\n  <label>Keep for yourself<input disabled id=\"return\" readonly></label><button disabled data-copy=\"return\">Copy my return link</button>\n</details>\n\n<p>\n  This exchange is complete.\n</p>\n<footer>Links expire after 90 days.</footer>",
+      "<header>\n  <small>Viewing as Alex</small>\n  <h1>Sam</h1>\n</header>\n<div role=\"log\" aria-label=\"Conversation\">\n  <article class=\"message \">\n  <small>Sam · Apology request</small>\n  <div class=\"bubble\">\n    I felt left out when the plans changed. Can we talk about it?\n  </div>\n</article>\n  <article class=\"message mine\">\n  <small>You · Conditional apology</small>\n  <div class=\"bubble\">\n    <strong>What I acknowledge</strong>I’m sorry I changed our plans without asking.<div class=\"condition\"><strong>What I need in return</strong>Could we talk it through, just the two of us?</div>\n  </div>\n</article><article class=\"message \">\n  <small>Sam · Reply</small>\n  <div class=\"bubble\">\n    Yes. Thanks for hearing me. Let’s talk tonight.\n  </div>\n</article>\n</div>\n\n\n<p>\n  This exchange is complete.\n</p>\n<footer>Links expire after 90 days.</footer>"
+    ]
+  ]
+}

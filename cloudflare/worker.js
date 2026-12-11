@@ -1,0 +1,59 @@
+const headers = {'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'};
+const json = (v,status=200)=>Response.json(v,{status,headers});
+const error=(msg,status)=>json({error:msg},status);
+const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+const hash=async s=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const valid=(s,max=2000)=>typeof s==='string' && s.trim().length>0 && s.length<=max;
+export default {
+ async scheduled(_,env){await env.DB.prepare('DELETE FROM exchanges WHERE expires <= ?').bind(Date.now()).run()},
+ async fetch(req,env){
+  const u=new URL(req.url);
+  const path = u.pathname.replace(/\/$/, '');
+  const oldBrandPages = {"/branding": "/brand/logo", "/branding/logo-studies.html": "/brand/logo", "/branding/thread.html": "/brand/flows/thread"};
+  if (Object.hasOwn(oldBrandPages, path)) {
+    u.pathname = oldBrandPages[path];
+    return Response.redirect(u.href, 301);
+  }
+  const brandPages = {"/brand/studies/storyboards": "apology-brand.html", "/brand/studies/airmail": "airmail.html", "/brand/studies/interval": "interval.html", "/brand/studies/signal": "signal.html", "/brand": "brand-hub.html", "/brand/logo": "brand-logo.html", "/brand/logo/postscript": "brand-postscript.html", "/brand/flows/thread": "brand-thread.html"};
+  if (Object.hasOwn(brandPages, path)) {
+    u.pathname = '/branding/' + brandPages[path];
+    return env.ASSETS.fetch(new Request(u, req));
+  }
+  if (/^\/thread\/?$/.test(u.pathname) || u.pathname.startsWith('/thread-assets/') || u.pathname.startsWith('/api/thread/')) {
+    return env.PHOENIX.fetch(req);
+  }
+  if(!u.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
+  if(req.headers.get('Origin') && req.headers.get('Origin')!==u.origin)return error('Access denied.',403);
+  const match=/^\/api\/exchange\/([a-f0-9]{32})$/.exec(u.pathname);
+  const token=(req.headers.get('Authorization')||'').replace(/^Bearer /,'');
+  if(!match||!(/^[a-f0-9]{64}$/.test(token)))return error('This private link is invalid or expired.',404);
+  const id=match[1],digest=await hash(token);
+  let b;
+  if(req.method!=='GET'){
+   if(!req.headers.get('Content-Type')?.startsWith('application/json'))return error('Use JSON.',415);
+   const raw=await req.text();if(raw.length>16000)return error('Message too long.',413);
+   try{b=JSON.parse(raw)}catch{return error('Invalid request.',400)}
+   if(!b||typeof b!=='object')return error('Invalid request.',400)
+  }
+  if(req.method==='PUT'){
+   if(!['offer','request'].includes(b.kind)||![b.from,b.to].every(s=>valid(s,60))||!valid(b.message))return error('Enter both names and a message of up to 2,000 characters.',400);
+   if(!(await env.CREATES.limit({key:req.headers.get('CF-Connecting-IP')||'unknown'})).success)return error('Please wait a minute before starting another exchange.',429);
+   const recipient=await hash('apolojee-invite-v1/'+token);
+   const data={kind:b.kind,from:b.from.trim(),to:b.to.trim(),message:b.message.trim()};
+   await env.DB.prepare('INSERT OR IGNORE INTO exchanges VALUES (?,?,?,?,0,?)').bind(id,digest,await hash(recipient),Date.now()+90*86400000,JSON.stringify(data)).run()
+  }
+  const row=await env.DB.prepare('SELECT * FROM exchanges WHERE id=? AND expires>?').bind(id,Date.now()).first();
+  const role=row?.sender_hash===digest?'sender':row?.recipient_hash===digest?'recipient':null;
+  if(!role)return error('This private link is invalid or expired.',404);
+  const data=JSON.parse(row.payload);
+  if(req.method==='GET'||(req.method==='PUT'&&role==='sender'))return json({role,data,revision:row.revision,expires:row.expires,...(role==='sender'?{invite:await hash('apolojee-invite-v1/'+token)}:{})});
+  if(req.method!=='POST')return error('Method unavailable.',405);
+  const recipient=role==='recipient';
+  const choices=recipient?(data.kind==='offer'?['accept','decline','reciprocal']:['reply','conditional','decline']):['agree','disagree','own'];
+  if(recipient?row.revision!==0:row.revision!==1||data.response?.choice!=='conditional')return error('This exchange has already moved on. Refresh to see the latest reply.',409);
+  if(!choices.includes(b.choice)||typeof b.note!=='string'||b.note.length>2000||(!['accept','decline','agree','disagree'].includes(b.choice)&&!valid(b.note))||(b.choice==='conditional'&&!valid(b.condition)))return error('Complete the response before sending.',400);
+  data[recipient?'response':'answer']={choice:b.choice,note:b.note.trim(),...(b.choice==='conditional'?{condition:b.condition.trim()}:{})};
+  const result=await env.DB.prepare('UPDATE exchanges SET payload=?,revision=revision+1 WHERE id=? AND revision=? AND expires>?').bind(JSON.stringify(data),id,row.revision,Date.now()).run();
+  return result.meta.changes?json({ok:true}):error('A response was already received. Refresh to see it.',409)
+ }
+}

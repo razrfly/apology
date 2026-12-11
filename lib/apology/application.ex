@@ -10,6 +10,7 @@ defmodule Apology.Application do
     children = [
       ApologyWeb.Telemetry,
       Apology.Repo,
+      Apology.Private.Expiry,
       {DNSCluster, query: Application.get_env(:apology, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Apology.PubSub},
       # Start a worker by calling: Apology.Worker.start_link(arg)

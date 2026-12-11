@@ -1,0 +1,63 @@
+{
+  "name": "apolojee-exchange-preview",
+  "compatibility_date": "2026-01-25",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "apolojee.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.apolojee.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "html_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/thread",
+      "/thread/*",
+      "/thread-assets/*",
+      "/api/thread/*",
+      "/brand",
+      "/brand/*",
+      "/branding",
+      "/branding/logo-studies.html",
+      "/branding/thread.html"
+    ]
+  },
+  "main": "worker.js",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "apolojee-private-exchanges",
+      "database_id": "fda75ced-4612-4ca8-b9b8-8e9fc91dfc25"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "17 3 * * *"
+    ]
+  },
+  "ratelimits": [
+    {
+      "name": "CREATES",
+      "namespace_id": "71429081",
+      "simple": {
+        "limit": 8,
+        "period": 60
+      }
+    }
+  ],
+  "build": {
+    "command": "mkdir -p public/branding && cp ../priv/static/apology-brand.html ../priv/static/signal.html ../priv/static/airmail.html ../priv/static/interval.html ../priv/static/thread.html ../priv/static/logo-studies.html public/branding/ && cp ../priv/static/brand-*.html public/branding/ && mkdir -p public/brand-assets && cp -R ../priv/static/brand-assets/. public/brand-assets/"
+  },
+  "services": [
+    {
+      "binding": "PHOENIX",
+      "service": "apolojee-production-ingress"
+    }
+  ]
+}

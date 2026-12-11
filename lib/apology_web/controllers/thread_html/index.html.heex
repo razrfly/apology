@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1d39c" />
+    <link rel="icon" type="image/svg+xml" href="/brand-assets/postscript.svg" />
+    <title>Thread · Apolojee</title>
+    <link rel="stylesheet" href="/thread-assets/thread.css" />
+    <script type="module" src="/thread-assets/thread.js">
+    </script>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Apolojee Thread">
+        <span class="signature">
+          <img src="/brand-assets/postscript.svg" width="36" height="36" alt="" />apolojee
+        </span>
+        <b>Thread</b>
+      </nav>
+      <section>
+        <div id="view">
+          <small>Private exchange</small>
+          <h1>Reach out.</h1>
+          <form id="create">
+            <label>Your name<input name="sender_name" maxlength="60" required /></label><label>Their name<input
+              name="recipient_name"
+              maxlength="60"
+              required
+            /></label>
+            <label>
+              I want to<select name="kind"><option value="request">Request an apology</option><option value="offer">Make an apology</option></select>
+            </label>
+            <label>
+              Your message<textarea name="message" maxlength="2000" required></textarea>
+            </label>
+            <p>
+              Share their invitation and keep your own return link. Anyone with a link can act as its owner. Links expire after 90 days.
+            </p>
+            <button type="submit">Create private links</button>
+          </form>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>
