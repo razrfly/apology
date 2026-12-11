@@ -20,9 +20,11 @@ defmodule ApologyWeb.Router do
     get "/", PageController, :home
     get "/brand", PageController, :brand_hub
     get "/brand/logo/postscript", PageController, :brand_postscript
-    get "/brand/studies/:study", PageController, :mockup
+    get "/brand/studies/:study", PageController, :old_mockup
+    get "/brand/mockups/:study", PageController, :mockup
+    get "/brand/logo/studies", PageController, :brand_explorations
     get "/brand/logo", PageController, :brand_logo
-    get "/brand/flows/thread", PageController, :brand_thread
+    get "/brand/flows/thread", PageController, :old_thread
     get "/branding", PageController, :branding
     get "/branding/:edition", PageController, :edition
     get "/about", PageController, :about
