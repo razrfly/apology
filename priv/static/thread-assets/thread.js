@@ -47,3 +47,6 @@ if(location.hash){
   else status.textContent="This link is incomplete.";
 }
 setInterval(()=>{if(revision!==undefined&&!pending&&!document.hidden)request("GET").catch(e=>status.textContent=e.message);},10000);
+
+// A second participant link can open in the same tab with only the fragment changed.
+window.addEventListener("hashchange", () => location.reload());
