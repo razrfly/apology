@@ -24,8 +24,7 @@
       "/brand",
       "/brand/*",
       "/branding",
-      "/branding/logo-studies.html",
-      "/branding/thread.html"
+      "/branding/*"
     ]
   },
   "main": "worker.js",

@@ -9,12 +9,40 @@ export default {
  async fetch(req,env){
   const u=new URL(req.url);
   const path = u.pathname.replace(/\/$/, '');
-  const oldBrandPages = {"/branding": "/brand/logo", "/branding/logo-studies.html": "/brand/logo", "/branding/thread.html": "/brand/flows/thread"};
+  const oldBrandPages = {
+  "/branding": "/brand",
+  "/branding/logo-studies.html": "/brand/logo/studies",
+  "/branding/thread.html": "/brand/mockups/thread",
+  "/brand/flows/thread": "/brand/mockups/thread",
+  "/branding/brand-thread.html": "/brand/mockups/thread",
+  "/brand/studies/signal": "/brand/mockups/signal",
+  "/branding/signal.html": "/brand/mockups/signal",
+  "/brand/studies/airmail": "/brand/mockups/airmail",
+  "/branding/airmail.html": "/brand/mockups/airmail",
+  "/brand/studies/interval": "/brand/mockups/interval",
+  "/branding/interval.html": "/brand/mockups/interval",
+  "/brand/studies/storyboards": "/brand/mockups/storyboards",
+  "/branding/apology-brand.html": "/brand/mockups/storyboards",
+  "/branding/brand-hub.html": "/brand",
+  "/branding/brand-logo.html": "/brand/logo",
+  "/branding/brand-explorations.html": "/brand/logo/studies",
+  "/branding/brand-postscript.html": "/brand/logo/postscript"
+};
   if (Object.hasOwn(oldBrandPages, path)) {
     u.pathname = oldBrandPages[path];
     return Response.redirect(u.href, 301);
   }
-  const brandPages = {"/brand/studies/storyboards": "apology-brand.html", "/brand/studies/airmail": "airmail.html", "/brand/studies/interval": "interval.html", "/brand/studies/signal": "signal.html", "/brand": "brand-hub.html", "/brand/logo": "brand-logo.html", "/brand/logo/postscript": "brand-postscript.html", "/brand/flows/thread": "brand-thread.html"};
+  const brandPages = {
+  "/brand": "brand-hub.html",
+  "/brand/logo": "brand-logo.html",
+  "/brand/logo/studies": "brand-explorations.html",
+  "/brand/logo/postscript": "brand-postscript.html",
+  "/brand/mockups/thread": "brand-thread.html",
+  "/brand/mockups/signal": "signal.html",
+  "/brand/mockups/airmail": "airmail.html",
+  "/brand/mockups/interval": "interval.html",
+  "/brand/mockups/storyboards": "apology-brand.html"
+};
   if (Object.hasOwn(brandPages, path)) {
     u.pathname = '/branding/' + brandPages[path];
     return env.ASSETS.fetch(new Request(u, req));

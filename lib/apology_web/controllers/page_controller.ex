@@ -14,6 +14,14 @@ defmodule ApologyWeb.PageController do
     |> render(:home)
   end
 
+  def old_thread(conn, _), do: redirect(conn, to: "/brand/mockups/thread")
+
+  def old_mockup(conn, %{"study" => study}) when study in ~w(storyboards signal airmail interval),
+    do: redirect(conn, to: "/brand/mockups/" <> study)
+
+  def old_mockup(conn, _), do: send_resp(conn, 404, "Design not found")
+  def brand_explorations(conn, _), do: brand_page(conn, "brand-explorations.html")
+  def mockup(conn, %{"study" => "thread"}), do: brand_page(conn, "brand-thread.html")
   def mockup(conn, %{"study" => "storyboards"}), do: brand_page(conn, "apology-brand.html")
 
   def mockup(conn, %{"study" => study}) when study in ~w(airmail interval signal),
@@ -25,7 +33,7 @@ defmodule ApologyWeb.PageController do
   def brand_postscript(conn, _params), do: brand_page(conn, "brand-postscript.html")
   def brand_logo(conn, _params), do: brand_page(conn, "brand-logo.html")
   def brand_thread(conn, _params), do: brand_page(conn, "brand-thread.html")
-  def branding(conn, _params), do: redirect(conn, to: "/brand/logo")
+  def branding(conn, _params), do: redirect(conn, to: "/brand")
 
   defp brand_page(conn, filename) do
     conn
@@ -33,15 +41,18 @@ defmodule ApologyWeb.PageController do
     |> send_file(200, Application.app_dir(:apology, "priv/static/#{filename}"))
   end
 
-  def edition(conn, %{"edition" => "logo-studies.html"}), do: redirect(conn, to: "/brand/logo")
-  def edition(conn, %{"edition" => "thread.html"}), do: redirect(conn, to: "/brand/flows/thread")
+  def edition(conn, %{"edition" => "logo-studies.html"}),
+    do: redirect(conn, to: "/brand/logo/studies")
+
+  def edition(conn, %{"edition" => "thread.html"}),
+    do: redirect(conn, to: "/brand/mockups/thread")
+
+  def edition(conn, %{"edition" => "apology-brand.html"}),
+    do: redirect(conn, to: "/brand/mockups/storyboards")
 
   def edition(conn, %{"edition" => filename})
-      when filename in ~w(signal.html airmail.html interval.html) do
-    conn
-    |> put_resp_content_type("text/html")
-    |> send_file(200, Application.app_dir(:apology, "priv/static/#{filename}"))
-  end
+      when filename in ~w(signal.html interval.html airmail.html),
+      do: redirect(conn, to: "/brand/mockups/" <> Path.rootname(filename))
 
   def edition(conn, _params), do: send_resp(conn, 404, "Design not found")
 
