@@ -1,0 +1,41 @@
+@import url("./edition-tokens.css");
+html.direct-site{color-scheme:light dark;--fg:var(--ink);--highlight:var(--hi);--panel:var(--surface);--rule:var(--line);--paper:var(--bg);--head:system-ui,sans-serif;--olive:var(--hi);--clay:var(--ink);background:var(--bg);color:var(--ink)}
+html.direct-site[data-mode=light]{color-scheme:light}html.direct-site[data-mode=dark]{color-scheme:dark}
+html.direct-site body{background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+.direct-site appearance-switch{display:inline-flex;align-items:center;margin-left:auto}
+.direct-site appearance-switch button{font:600 13px/1 system-ui,sans-serif;width:auto;min-height:40px;padding:8px 11px;margin:0;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:5px;white-space:nowrap;cursor:pointer}
+.direct-site :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.direct-site .brandbook :is(h1,h2,h3),.direct-site .official-guide h1,.direct-site .official-guide h2,.direct-site .official-guide h3,.direct-site #studio h1{font-family:system-ui,sans-serif;font-weight:720;letter-spacing:-.07em}
+.direct-site .brandbook p,.direct-site .brandbook .inks code,.direct-site .official-guide :is(.info p,.preview-head p,header p,.palette),.direct-site .brandbook aside p{color:var(--quiet)}
+.direct-site .brandbook .paper,.direct-site .brandbook .iconset{background:var(--hi);color:var(--on)}
+.direct-site .brandbook .darkink{background:var(--ink);color:var(--bg)}
+.direct-site .brandbook :is(.inks,.usage,aside){border-color:var(--line)}
+.direct-site .inks i{background:var(--ink)}.direct-site .inks span:nth-child(2) i{background:var(--hi);border:1px solid var(--line)}
+.direct-site .brandbook a,.direct-site .official-guide a{color:inherit}
+.direct-site .aj-sign img,.direct-site .signature img{filter:brightness(.2)}
+.direct-site .official-guide .signature-hero{background:var(--hi);color:var(--on)}.direct-site .official-guide .signature-hero p{color:var(--on)}
+.direct-site .official-guide .candidate{color:#262620}.direct-site .official-guide .sample{color:#262620}.direct-site .official-guide #sizes{color:#262620}.direct-site .official-guide .phones figcaption{color:#262620}
+.direct-site .official-guide select{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.direct-site .direct-private main{padding-block:clamp(16px,4vw,36px)}
+.direct-site .direct-private :is(nav,.legacy-head){display:flex;align-items:center;gap:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:11px 15px;border-radius:8px}
+.direct-site .direct-private .signature{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font:bold 26px/1 Georgia,serif;letter-spacing:-.065em}
+.direct-site .direct-private .signature img{width:34px;height:34px;background:#d3ff44;border-radius:6px;padding:3px;filter:none}
+.direct-site .direct-private nav b,.direct-site .direct-private .legacy-head a{color:var(--quiet);font:500 13px system-ui}
+.direct-site .direct-private section{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.direct-site .direct-private h1{font-size:clamp(38px,7vw,58px);letter-spacing:-.075em;line-height:1;font-weight:750}
+.direct-site .direct-private :is(label,small,footer,summary,.hint,#status){color:var(--quiet)}
+.direct-site .direct-private :is(input,textarea,select,button){border-color:var(--line);background:var(--bg);color:var(--ink)}
+.direct-site .direct-private :is(.bubble,.letter){background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.direct-site .direct-private :is(.mine .bubble,.bubble.mine,button[type=submit]){background:var(--hi);color:var(--on);border-color:var(--hi)}
+.direct-site .direct-private header,.direct-site .direct-private .condition{border-color:var(--line)}
+.direct-site .direct-private #create>p{font-size:14px;color:var(--quiet)}
+.direct-site .demo-legacy :is(.lab,.rail,.phone,.handset,.screen,.tile,.frame,.shot,.glass,.hero-art,.letter,.card,.swatch,.demo,.review){background:var(--surface);color:var(--ink);border-color:var(--line)}
+.direct-site .demo-legacy :is(input,textarea,select,button){color:var(--ink);background:var(--surface);border-color:var(--line)}
+.direct-site .demo-legacy :is(.frame .field,.msg,.bubble,.mockbtn,.kind,.home-art){background:var(--bg);color:var(--ink);border-color:var(--line)}
+.direct-site .demo-legacy :is(.primary,.cta,.send,.aj-sign,.brandline .aj-sign,.word .aj-sign,.frame-sign .aj-sign){background:var(--hi);color:var(--on)}
+.direct-site .demo-legacy :is(.hero h1,.screen h3,.section h2,.studiohead h1){font-family:system-ui,sans-serif;letter-spacing:-.065em}
+.direct-site .demo-legacy :is(.hero p,.path,.intro,.annotation,.phase){color:var(--quiet)}
+.direct-site .demo-legacy .swatch code{color:var(--ink)}.direct-site .demo-legacy .aj-sign img{filter:brightness(.2)}
+.direct-site .brandbook .inks img,.direct-site .brandbook .iconset img{background:#d3ff44;border-radius:3px}
+.direct-site .hub-resources{display:flex;gap:16px;flex-wrap:wrap;padding-top:20px;font-size:14px}
+@media(max-width:520px){.direct-site .direct-private nav{gap:7px}.direct-site .direct-private .signature{font-size:23px}.direct-site .wrap nav div{flex-wrap:wrap;justify-content:flex-end;gap:6px 12px}.direct-site .wrap nav{gap:10px}}

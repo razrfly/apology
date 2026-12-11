@@ -1,7 +1,7 @@
 import { directions, settings, previewLink } from './edition-settings.js';
 const params=new URLSearchParams(location.search);
 const originalSignal = location.pathname.replace(/\/$/,'') === '/brand/mockups/signal';
-if(originalSignal || Object.hasOwn(directions,params.get('edition'))) {
+if(originalSignal || location.pathname.includes('/mockups/thread') || Object.hasOwn(directions,params.get('edition'))) {
   const {edition,mode}=settings(), root=document.documentElement;
   root.dataset.edition=edition;root.dataset.mode=mode;
   if (!params.has("edition")) root.classList.add("standalone-signal");
@@ -21,7 +21,9 @@ if(originalSignal || Object.hasOwn(directions,params.get('edition'))) {
   }
   appearance(mode);button.onclick=()=>{
     const next=root.dataset.mode==='dark'?'light':'dark';
+    window.apolojeeAppearance.set(next);
     window.history.replaceState(null,'',previewLink(location.href,edition,next));appearance(next);
   };
-  document.body.prepend(rail);
+  if (params.has("edition")) document.body.prepend(rail);
+  window.addEventListener("apolojee:appearance", () => appearance(root.dataset.mode));
 }

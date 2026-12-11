@@ -11,8 +11,9 @@ function renderPhones() {
   const brand = concepts[key];
   const markURL = new URL('/brand-assets/'+key+'.svg', location.origin);
   const cssURL = new URL('/thread-assets/thread.css', location.origin);
+  const tokensURL = new URL('/brand-assets/edition-tokens.css', location.origin);
   phones.forEach((frame, role) => {
-    frame.srcdoc = '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="'+cssURL+'"><style>body{background:#f3f2ed}main{padding:10px}nav{background:'+brand.paper+';color:'+brand.ink+';padding:10px 12px;border-radius:12px}nav span{display:flex;align-items:center;gap:6px;font-family:'+brand.font+';font-style:'+brand.slant+';font-weight:'+brand.weight+'}nav img{width:26px;height:26px}nav b{color:inherit}section{padding:14px}.message.mine .bubble{background:'+brand.ink+';color:'+brand.paper+'}button:disabled,select:disabled{opacity:1}</style><main><nav><span><img src="'+markURL+'" alt="">'+brand.word+'</span><b>Thread</b></nav><section>'+screens[stage.selectedIndex][role]+'</section></main>';
+    frame.srcdoc = '<!doctype html><html lang="en" data-mode="'+document.documentElement.dataset.mode+'"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="'+cssURL+'"><link rel="stylesheet" href="'+tokensURL+'"><style>body{background:var(--bg);color:var(--ink)}section,button,select,input,textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}.bubble{background:var(--bg);color:var(--ink)}label,small,summary,footer{color:var(--quiet)}main{padding:10px}nav{background:'+brand.paper+';color:'+brand.ink+';padding:10px 12px;border-radius:12px}nav span{display:flex;align-items:center;gap:6px;font-family:'+brand.font+';font-style:'+brand.slant+';font-weight:'+brand.weight+'}nav img{width:26px;height:26px}nav b{color:inherit}section{padding:14px}.message.mine .bubble{background:'+brand.ink+';color:'+brand.paper+'}button:disabled,select:disabled{opacity:1}</style><main><nav><span><img src="'+markURL+'" alt="">'+brand.word+'</span><b>Thread</b></nav><section>'+screens[stage.selectedIndex][role]+'</section></main>';
   });
 }
 function apply(key) {
@@ -41,3 +42,5 @@ selected.onchange=()=>{history.pushState(null,'','#'+selected.value);apply(selec
 stage.onchange=renderPhones;
 window.addEventListener('hashchange',()=>apply(location.hash.slice(1)));
 apply(location.hash.slice(1));
+
+window.addEventListener("apolojee:appearance",renderPhones);

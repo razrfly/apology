@@ -6,7 +6,9 @@ const conversation = [
   {from:'Alex',text:'I’m sorry I left you out. Could we talk privately?'},
   {from:'Sam',text:'Yes. Thanks for hearing me. Let’s talk tonight.'}
 ];
+const isHub = Boolean(document.querySelector('.direct-hub'));
 let {edition,mode} = settings();
+if (isHub) { edition='direct'; mode=document.documentElement.dataset.mode; }
 let person = 'Sam', stage = 1;
 const id = name => document.getElementById(name);
 function exchange() {
@@ -26,17 +28,18 @@ function render() {
   id('headline').innerHTML=first+'<br><em>'+second+'</em>';
   for(const b of document.querySelectorAll('[data-ed]')) b.setAttribute('aria-pressed',String(b.dataset.ed===edition));
   for(const b of document.querySelectorAll('[data-theme]')) b.setAttribute('aria-pressed',String(b.dataset.theme===mode));
-  for(const a of document.querySelectorAll('.demo')) a.href=previewLink('/brand/mockups/thread?intent='+a.dataset.intent,edition,mode);
+  for(const a of document.querySelectorAll('.demo')) a.href=isHub?'/brand/mockups/thread?intent='+a.dataset.intent:previewLink('/brand/mockups/thread?intent='+a.dataset.intent,edition,mode);
   const css=getComputedStyle(root);
   id('tokens').innerHTML=[['Ground','--bg'],['Ink','--ink'],['Accent','--hi']].map(([label,token])=>'<span><i style="background:var('+token+')"></i>'+label+'<small>'+css.getPropertyValue(token).trim().toUpperCase()+'</small></span>').join('');
   id('gallery').innerHTML=mockups.map(m=>{
-    const route=['thread','signal'].includes(m.slug)?previewLink(m.url,edition,mode):m.url;
+    const route=!isHub&&['thread','signal'].includes(m.slug)?previewLink(m.url,edition,mode):m.url;
     return '<a href="'+route+'"><img loading="lazy" src="/brand-assets/'+m.slug+'-preview.jpg" alt=""><strong>'+m.title+' ↗</strong></a>';
   }).join('');
   exchange();
 }
 function choose(nextEdition,nextMode) {
   edition=nextEdition;mode=nextMode;
+  window.apolojeeAppearance.set(nextMode);
   history.replaceState(null,'',previewLink(location.pathname+location.hash,edition,mode));render();
 }
 for(const b of document.querySelectorAll('[data-ed]')) b.onclick=()=>choose(b.dataset.ed,mode);
@@ -45,3 +48,5 @@ for(const b of document.querySelectorAll('[data-person]')) b.onclick=()=>{person
 id('prev').onclick=()=>{stage=Math.max(0,stage-1);exchange()};
 id('next').onclick=()=>{stage=Math.min(2,stage+1);exchange()};
 render();
+
+window.addEventListener("apolojee:appearance",()=>{mode=document.documentElement.dataset.mode;render()});
