@@ -10,7 +10,7 @@ export function settings() {
   const mode = params.get('mode');
   return {
     edition: Object.hasOwn(directions, edition) ? edition : 'direct',
-    mode: ['dark','light'].includes(mode) ? mode : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    mode: ['dark','light'].includes(mode) ? mode : document.documentElement.dataset.mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
   };
 }
 

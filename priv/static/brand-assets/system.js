@@ -12,13 +12,13 @@ class BrandBar extends HTMLElement {
     const links = [['Brand','/brand'],['Logo','/brand/logo'],['Mockups','/brand#mockups']];
     this.attachShadow({mode:'open'}).innerHTML = `
       <style>
-        :host{display:block;background:#fcfaf5;color:#422b1b;border-bottom:1px solid #dcd3c4}
+        :host{display:block;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
         nav{box-sizing:border-box;max-width:1320px;padding:13px clamp(14px,4vw,48px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
         a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #854813;outline-offset:3px}
-        .lock{display:flex;align-items:center;gap:5px;font:bold 24px/1 Georgia,serif;letter-spacing:-.07em}.lock img{width:32px;height:32px}
-        .links{display:flex;align-items:center;gap:clamp(10px,2.4vw,30px);font:500 14px/1.3 system-ui,sans-serif}
+        .lock{display:flex;align-items:center;gap:5px;font:bold 24px/1 Georgia,serif;letter-spacing:-.07em}.lock img{width:32px;height:32px;background:#d3ff44;border-radius:4px;padding:2px;box-sizing:border-box}
+        appearance-switch button{cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px;font:inherit}@media(max-width:500px){.links{flex-wrap:wrap;justify-content:flex-end}.lock{font-size:20px}}.links{display:flex;align-items:center;gap:clamp(10px,2.4vw,30px);font:500 14px/1.3 system-ui,sans-serif}
         .links a{padding:9px 0}.links [aria-current]{text-decoration:underline;text-underline-offset:5px}
-      </style><nav aria-label="Apolojee brand"><a class="lock" href="/brand"><img alt="" src="/brand-assets/postscript.svg">apolojee</a><div class="links">${links.map(([name,url])=>`<a href="${url}" ${name===active?'aria-current="location"':''}>${name}</a>`).join('')}</div></nav>`;
+      </style><nav aria-label="Apolojee brand"><a class="lock" href="/brand"><img alt="" src="/brand-assets/postscript.svg">apolojee</a><div class="links">${links.map(([name,url])=>`<a href="${url}" ${name===active?'aria-current="location"':''}>${name}</a>`).join('')}<appearance-switch></appearance-switch></div></nav>`;
   }
 }
 class BrandGallery extends HTMLElement {
