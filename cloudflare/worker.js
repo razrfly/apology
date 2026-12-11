@@ -33,6 +33,7 @@ export default {
     return Response.redirect(u.href, 301);
   }
   const brandPages = {
+  "/brand/signal": "brand-signal-editions.html",
   "/brand": "brand-hub.html",
   "/brand/logo": "brand-logo.html",
   "/brand/logo/studies": "brand-explorations.html",
