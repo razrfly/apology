@@ -18,11 +18,29 @@ defmodule ApologyWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    get "/brand", PageController, :brand_hub
+    get "/brand/logo/postscript", PageController, :brand_postscript
+    get "/brand/studies/:study", PageController, :mockup
+    get "/brand/logo", PageController, :brand_logo
+    get "/brand/flows/thread", PageController, :brand_thread
+    get "/branding", PageController, :branding
+    get "/branding/:edition", PageController, :edition
     get "/about", PageController, :about
     get "/story", PageController, :story
 
     # Initiative routes
     live "/i/:slug", InitiativeLive.Show, :show
+  end
+
+  scope "/", ApologyWeb do
+    get "/thread", ThreadController, :index, log: false
+  end
+
+  scope "/api/thread", ApologyWeb do
+    pipe_through :api
+    put "/:id", ThreadController, :create, log: false
+    get "/:id", ThreadController, :show, log: false
+    post "/:id", ThreadController, :respond, log: false
   end
 
   # Other scopes may use custom stacks.

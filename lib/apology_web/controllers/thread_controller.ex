@@ -1,0 +1,100 @@
+defmodule ApologyWeb.ThreadController do
+  use ApologyWeb, :controller
+  alias Apology.Private
+  alias ApologyWeb.ThreadHTML
+
+  plug :private_headers
+  plug :authenticate when action in [:create, :show, :respond]
+
+  def index(conn, _params),
+    do: conn |> put_layout(false) |> put_root_layout(false) |> render("index.html")
+
+  def create(conn, params),
+    do:
+      result(
+        conn,
+        Private.create(conn.assigns.thread_id, conn.assigns.secret, params, conn.remote_ip)
+      )
+
+  def show(conn, _params),
+    do: result(conn, Private.fetch(conn.assigns.thread_id, conn.assigns.secret))
+
+  def respond(conn, params),
+    do: result(conn, Private.respond(conn.assigns.thread_id, conn.assigns.secret, params))
+
+  defp result(conn, {:ok, {exchange, role}}) do
+    revision =
+      cond do
+        exchange.answer -> 2
+        exchange.response -> 1
+        true -> 0
+      end
+
+    fragment =
+      Phoenix.Template.render_to_string(ThreadHTML, "conversation", "html", %{
+        exchange: exchange,
+        role: role,
+        choices: Private.choices(exchange, role)
+      })
+
+    payload = %{
+      revision: revision,
+      role: role,
+      choices: Private.choices(exchange, role),
+      exchange:
+        Map.take(exchange, [
+          :id,
+          :kind,
+          :sender_name,
+          :recipient_name,
+          :message,
+          :response,
+          :answer,
+          :expires_at
+        ]),
+      html: fragment
+    }
+
+    json(
+      conn,
+      if(role == :sender,
+        do: Map.put(payload, :invite, Private.invite(conn.assigns.secret)),
+        else: payload
+      )
+    )
+  end
+
+  defp result(conn, {:error, reason}) do
+    {status, message} =
+      case reason do
+        :missing -> {404, "This link is invalid or expired."}
+        :conflict -> {409, "The conversation has moved on. Refresh to see the latest reply."}
+        :invalid -> {422, "Check the names and required message fields (up to 2,000 characters)."}
+        :limited -> {429, "Please wait a minute before starting another exchange."}
+      end
+
+    conn |> put_status(status) |> json(%{error: message})
+  end
+
+  defp authenticate(conn, _) do
+    with {:ok, id} <- Ecto.UUID.cast(conn.path_params["id"]),
+         ["Bearer " <> key] <- get_req_header(conn, "authorization"),
+         true <- byte_size(key) == 43 and Regex.match?(~r/\A[A-Za-z0-9_-]+\z/, key) do
+      conn |> assign(:thread_id, id) |> assign(:secret, key)
+    else
+      _ -> conn |> result({:error, :missing}) |> halt()
+    end
+  end
+
+  defp private_headers(conn, _),
+    do:
+      conn
+      |> put_resp_header("cache-control", "no-store")
+      |> put_resp_header("referrer-policy", "no-referrer")
+      |> put_resp_header("x-robots-tag", "noindex, nofollow")
+      |> put_resp_header(
+        "content-security-policy",
+        "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+      )
+      |> put_resp_header("x-content-type-options", "nosniff")
+end
