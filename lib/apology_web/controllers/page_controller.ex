@@ -29,6 +29,7 @@ defmodule ApologyWeb.PageController do
 
   def mockup(conn, _params), do: send_resp(conn, 404, "Design not found")
 
+  def signal_editions(conn, _), do: brand_page(conn, "brand-signal-editions.html")
   def brand_hub(conn, _params), do: brand_page(conn, "brand-hub.html")
   def brand_postscript(conn, _params), do: brand_page(conn, "brand-postscript.html")
   def brand_logo(conn, _params), do: brand_page(conn, "brand-logo.html")
