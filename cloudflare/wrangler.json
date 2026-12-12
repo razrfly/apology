@@ -31,7 +31,7 @@
       "/psychology-of-apology",
       "/how-it-works",
       "/write",
-      "/write/",
+      "/write/*",
       "/thread",
       "/thread/*",
       "/thread-assets/*",

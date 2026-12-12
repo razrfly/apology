@@ -117,3 +117,48 @@ if config_env() == :prod do
   #
   # See https://hexdocs.pm/swoosh/Swoosh.html#module-installation for details.
 end
+
+# The production composer is opt-in. Static exports never include runtime keys.
+if config_env() == :prod and System.get_env("CLERK_ENABLED") == "true" do
+  public = System.fetch_env!("CLERK_PUBLISHABLE_KEY")
+  secret = System.fetch_env!("CLERK_SECRET_KEY")
+  expected = "pk_live_" <> Base.encode64("clerk.apolojee.com$", padding: false)
+
+  unless String.trim_trailing(public, "=") == expected and String.starts_with?(secret, "sk_live_") do
+    raise "Expected Apolojee production Clerk keys"
+  end
+
+  config :apology, :clerk,
+    public: public,
+    secret: secret,
+    issuer: "https://clerk.apolojee.com",
+    origin: "https://apolojee.com",
+    static_writer: true
+end
+
+if config_env() == :dev do
+  public = System.get_env("CLERK_PUBLISHABLE_KEY")
+  secret = System.get_env("CLERK_SECRET_KEY")
+
+  if match?("pk_test_" <> _, public) and match?("sk_test_" <> _, secret) do
+    domain =
+      public
+      |> String.replace_prefix("pk_test_", "")
+      |> Base.decode64!(padding: false)
+      |> String.trim_trailing("$")
+
+    unless Regex.match?(~r/^[a-z0-9-]+\.clerk\.accounts\.dev$/, domain),
+      do: raise("Invalid Clerk development domain")
+
+    config :apology, :clerk,
+      public: public,
+      secret: secret,
+      issuer: "https://" <> domain,
+      origin: "http://localhost:" <> System.get_env("PORT", "4005")
+
+    config :apology, ApologyWeb.Endpoint,
+      secret_key_base: Base.encode64(:crypto.strong_rand_bytes(64))
+
+    config :apology, Apology.Repo, log: false
+  end
+end

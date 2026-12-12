@@ -216,3 +216,11 @@ html.composer {
 @media(max-width:370px) {
   #composer nav {font-size:13px;padding-inline:12px}
 }
+
+#writer-auth {max-width: 460px;margin: clamp(24px,6vh,80px) auto;padding:0 12px;display:grid;justify-items:center;gap:16px;text-align:center}
+#writer-auth a {justify-self:start;min-height:44px}
+#writer-auth h1 {font-size:clamp(28px,6vw,36px);line-height:1.1;letter-spacing:-.045em;font-weight:650}
+#writer-auth :is(a,#auth-retry) {font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#clerk-signin {max-width:100%;min-width:0}
+#composer #saved-preview {white-space:normal;overflow-wrap:anywhere}
+#composer #delivery-next {background:var(--bg);color:var(--quiet);padding:12px}

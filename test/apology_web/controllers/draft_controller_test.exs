@@ -1,0 +1,208 @@
+defmodule ApologyWeb.DraftControllerTest do
+  use ApologyWeb.ConnCase
+  alias Apology.{Repo, Draft, Accounts}
+
+  @letter %{
+    intent: "offer",
+    sender: "Sam",
+    recipient: "Alex",
+    message: "Sorry",
+    channel: "link",
+    email: "discard@example.com"
+  }
+  setup do
+    previous = Application.get_env(:apology, :clerk)
+
+    on_exit(fn ->
+      if previous,
+        do: Application.put_env(:apology, :clerk, previous),
+        else: Application.delete_env(:apology, :clerk)
+    end)
+
+    Application.put_env(:apology, :clerk,
+      public: "test",
+      static_writer: true,
+      secret: "test",
+      issuer: "https://example.test",
+      origin: "http://localhost",
+      options: [plug: {Req.Test, __MODULE__}]
+    )
+
+    Req.Test.stub(__MODULE__, fn conn ->
+      case conn.request_path do
+        "/v1/sessions/sess_test" ->
+          Req.Test.json(conn, %{id: "sess_test", user_id: "user_test", status: "active"})
+
+        "/v1/sessions/sess_test/revoke" ->
+          Req.Test.json(conn, %{})
+
+        _ ->
+          send_resp(conn, 404, "")
+      end
+    end)
+
+    {:ok, user} = Accounts.create_user(%{clerk_id: "user_test", email: "writer@example.com"})
+
+    %{
+      writer: %{id: user.id, sid: "sess_test", sub: "user_test"},
+      path: "/write/drafts/" <> Ecto.UUID.generate()
+    }
+  end
+
+  test "rejects unsigned login and guest reads and writes", %{path: path} do
+    assert response(post(build_conn(), "/write/session"), 401)
+    assert response(get(build_conn(), path), 401)
+    assert response(put(build_conn(), path, %{draft: @letter}), 401)
+
+    assert response(
+             get(
+               init_test_session(build_conn(),
+                 writer: %{sid: "sess_bad", sub: "user_test", id: 1}
+               ),
+               path
+             ),
+             401
+           )
+  end
+
+  test "saves once, restores, edits and signs out", %{writer: writer, path: path} do
+    conn = init_test_session(build_conn(), writer: writer)
+
+    for message <- ["Sorry", "Revised"] do
+      assert response(
+               put(conn, path, %{draft: Map.merge(@letter, %{message: message, user_id: 999})}),
+               200
+             )
+    end
+
+    assert [%{user_id: owner}] = Repo.all(Draft)
+    assert owner == writer.id
+    assert %{"message" => "Revised", "email" => nil} = json_response(get(conn, path), 200)
+    signed_out = delete(conn, "/write/session")
+    assert response(signed_out, 204)
+    assert response(get(recycle(signed_out), path), 401)
+  end
+
+  test "another owner cannot read or overwrite", %{writer: writer, path: path} do
+    {:ok, other} = Accounts.create_user(%{clerk_id: "user_other", email: "other@example.com"})
+    id = Path.basename(path)
+    assert {:ok, ^id} = Draft.save(other.id, id, @letter)
+    conn = init_test_session(build_conn(), writer: writer)
+    assert response(get(conn, path), 404)
+    assert response(put(conn, path, %{draft: %{@letter | message: "changed"}}), 404)
+    assert {:ok, %{message: "Sorry"}} = Draft.fetch(other.id, id)
+  end
+
+  test "validates request destination and content", %{writer: writer, path: path} do
+    conn = init_test_session(build_conn(), writer: writer)
+    request = %{@letter | intent: "request", channel: "email"}
+
+    for invalid <- [
+          %{email: nil},
+          %{message: " "},
+          %{recipient: ""},
+          %{channel: "postal"},
+          %{message: String.duplicate("x", 2001)}
+        ] do
+      assert response(put(conn, path, %{draft: Map.merge(request, invalid)}), 422)
+    end
+
+    assert response(put(conn, path, %{draft: request}), 200)
+
+    assert %{"intent" => "request", "email" => "discard@example.com"} =
+             json_response(get(conn, path), 200)
+  end
+
+  test "a verified Clerk identity creates one local account and restores a session", %{path: path} do
+    key = :public_key.generate_key({:rsa, 2048, 65537})
+    encode = fn value -> Base.url_encode64(value, padding: false) end
+
+    jwk = %{
+      kty: "RSA",
+      kid: "local",
+      n: encode.(:binary.encode_unsigned(elem(key, 2))),
+      e: "AQAB"
+    }
+
+    Req.Test.stub(__MODULE__, fn conn ->
+      case conn.request_path do
+        "/v1/jwks" ->
+          Req.Test.json(conn, %{keys: [jwk]})
+
+        "/v1/sessions/sess_local" ->
+          Req.Test.json(conn, %{id: "sess_local", user_id: "user_local", status: "active"})
+
+        "/v1/users/user_local" ->
+          Req.Test.json(conn, %{
+            id: "user_local",
+            primary_email_address_id: "primary",
+            email_addresses: [
+              %{
+                id: "primary",
+                email_address: "local@example.com",
+                verification: %{status: "verified"}
+              }
+            ]
+          })
+      end
+    end)
+
+    now = System.system_time(:second)
+
+    claims = %{
+      sid: "sess_local",
+      sub: "user_local",
+      iss: "https://example.test",
+      azp: "http://localhost",
+      nbf: now - 1,
+      exp: now + 60
+    }
+
+    login = fn payload ->
+      input =
+        encode.(Jason.encode!(%{alg: "RS256", kid: "local"})) <>
+          "." <> encode.(Jason.encode!(payload))
+
+      token = input <> "." <> encode.(:public_key.sign(input, :sha256, key))
+
+      build_conn()
+      |> put_req_header("authorization", "Bearer " <> token)
+      |> post("/write/session")
+    end
+
+    assert response(login.(%{claims | exp: now - 1}), 401)
+    assert response(login.(%{claims | azp: "https://other.example"}), 401)
+
+    for _ <- 1..2 do
+      conn = login.(claims)
+      assert response(conn, 204)
+      assert response(put(recycle(conn), path, %{draft: @letter}), 200)
+    end
+
+    assert Accounts.get_user_by_clerk_id("user_local").email == "local@example.com"
+  end
+
+  test "production writer assets and the cancellation URL are independent" do
+    for intent <- ~w(offer request) do
+      for path <- ["/write", "/write/auth"] do
+        conn = get(build_conn(), path <> "?intent=" <> intent)
+        page = conn |> html_response(200) |> LazyHTML.from_document()
+
+        for selector <- [
+              "script[src='/writer/app.js']",
+              "link[href='/writer/app.css']",
+              "meta[name='csrf-token']"
+            ] do
+          assert [_] = page |> LazyHTML.query(selector) |> Enum.to_list()
+        end
+
+        if path == "/write/auth" do
+          assert [_] =
+                   page
+                   |> LazyHTML.query("a[href='/write?intent=#{intent}&cancel=1']")
+                   |> Enum.to_list()
+        end
+      end
+    end
+  end
+end

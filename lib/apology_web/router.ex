@@ -18,6 +18,11 @@ defmodule ApologyWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    get "/write/auth", ComposerController, :auth, log: false
+    post "/write/session", DraftController, :login, log: false
+    delete "/write/session", DraftController, :logout, log: false
+    put "/write/drafts/:id", DraftController, :save, log: false
+    get "/write/drafts/:id", DraftController, :show, log: false
     get "/privacy", PageController, :privacy
     get "/data-deletion", PageController, :data_deletion
     get "/write", ComposerController, :index, log: false
