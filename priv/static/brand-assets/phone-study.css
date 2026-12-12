@@ -89,5 +89,5 @@ body:has(#phone-study dialog[open]) {overflow:hidden}
 .imagined-ending .reunion-title {top:52%;font-size:14.4cqw}
 .imagined-ending .reunion-names {top:70%;font-size:7cqw;line-height:1.08;overflow-wrap:anywhere;padding-inline:4%}
 .imagined-ending .reunion-mark {display:none}
-.imagined-ending .reunion-art i {animation:none;width:1.65%;height:2.5%}
+.imagined-ending .reunion-art i {width:1.65%;height:2.5%}
 .imagined-ending .reunion-art i:nth-child(3n+1) {height:1%}

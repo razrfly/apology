@@ -38,6 +38,92 @@ defmodule ApologyWeb.ThreadHTML do
       |> assign(:me, if(sender, do: e.sender_name, else: e.recipient_name))
       |> assign(:other, if(sender, do: e.recipient_name, else: e.sender_name))
 
+    if sender || assigns[:inbox], do: standard_participant(assigns), else: recipient(assigns)
+  end
+
+  defp recipient(assigns) do
+    ~H"""
+    <div id="reader" tabindex="-1">
+      <header>
+        <strong>
+          {if @exchange.kind == "offer", do: "An apology", else: "A request"} from {@other}
+        </strong>
+        <div id="save-slot"></div>
+      </header>
+      <div role="log" aria-label={"Viewing as #{@me}"}>
+        <article>
+          <p>{@me},</p>
+          <p>{@exchange.message}</p>
+          <p>{@other}</p>
+        </article>
+        <.message
+          :for={
+            {entry, name, mine} <- [
+              {@exchange.response, @me, true},
+              {@exchange.answer, @other, false}
+            ]
+          }
+          :if={entry}
+          mine={mine}
+          name={name}
+          title={outcome(entry["choice"])}
+          note={entry["note"]}
+          condition={entry["condition"]}
+        />
+      </div>
+      <button :if={@choices != []} id="reply-start" class="primary" data-panel="choices">
+        Reply to {@other} →
+      </button>
+      <button id="close-letter" class="quiet">Close letter</button>
+      <footer>
+        Anyone with this link can read and reply. It expires on {Date.to_iso8601(
+          DateTime.to_date(@exchange.expires_at)
+        )}.
+      </footer>
+    </div>
+    <div :if={@choices != []} id="choices" tabindex="-1" hidden>
+      <button class="quiet" data-panel="reader">← Back to letter</button>
+      <h1>How would you like to respond?</h1>
+      <p>You can come back later. Nothing is sent when you choose an option.</p>
+      <button :for={choice <- @choices} type="button" class="choice" data-choice={choice}>
+        <strong>{label(choice)}</strong>
+        <small>{description(choice)}</small>
+      </button>
+    </div>
+    <form :if={@choices != []} id="respond" method="post" autocomplete="off">
+      <input type="hidden" name="choice" />
+      <div id="compose" tabindex="-1" hidden>
+        <button type="button" class="quiet" data-panel="choices">← Back to options</button>
+        <h1 id="reply-title"></h1>
+        <label><span id="prompt"></span><textarea name="note" maxlength="2000"></textarea></label>
+        <label id="condition" hidden>
+          What I need in return<textarea name="condition" maxlength="2000"></textarea>
+        </label>
+        <button type="button" class="primary" id="review-reply">Review reply →</button>
+      </div>
+      <div id="review" tabindex="-1" hidden>
+        <button type="button" class="quiet" data-panel="compose">← Edit reply</button>
+        <h1>Review your reply</h1>
+        <h2 id="decision"></h2>
+        <article id="review-note"></article>
+        <div id="review-condition" hidden>
+          <strong>What I need in return</strong>
+          <article></article>
+        </div>
+        <button type="submit" class="primary">Send to {@other}</button>
+        <button type="button" class="quiet" data-panel="reader">Decide later</button>
+      </div>
+    </form>
+    """
+  end
+
+  defp description("accept"), do: "Accept with or without a note."
+  defp description("reciprocal"), do: "Accept and share what you’re sorry for."
+  defp description("reply"), do: "Say what you’re sorry for in your own words."
+  defp description("conditional"), do: "Explain what you acknowledge and what you need in return."
+  defp description("decline"), do: "Say no, with or without a note."
+
+  defp standard_participant(assigns) do
     ~H"""
     <header>
       <small>Viewing as {@me}</small>
