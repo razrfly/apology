@@ -40,6 +40,21 @@
             Enable JavaScript to read your letter or <a href="/write?intent=offer">start an apology</a>.
           </noscript>
         </div>
+        <div id="save-invitation" hidden>
+          <button type="button" id="save-start">Save to My letters</button>
+          <p id="save-info" role="status"></p>
+          <a
+            hidden
+            id="save-login"
+            href="/write/auth?intent=letters"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Sign in in a new tab
+          </a>
+          <button type="button" id="save-confirm" hidden>Confirm save</button>
+          <a id="saved-letter" hidden>Open in My letters →</a>
+        </div>
         <p id="status" role="status"></p>
       </section>
     </main>

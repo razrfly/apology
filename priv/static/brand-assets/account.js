@@ -106,6 +106,7 @@
       if (response.status === 404) return
       if (!response.ok) throw new Error()
       const {account, csrf} = await response.json()
+      if (from === "letters" && document.body.dataset.owner !== String(account?.id)) return goBack()
       if (writer && (writer.dataset.owner || "") !== String(account?.id ?? "")) return goBack()
       if (account) member(account, csrf)
       else if (from === "letters") goBack()

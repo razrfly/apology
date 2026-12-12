@@ -10,3 +10,6 @@ section { background: #fffdf8; }
 .mine .bubble, button[type=submit] { background: #56321b; color: #fff6e6; }
 button, select, summary { min-height: 44px; }
 :focus-visible { outline: 3px solid #825018; outline-offset: 3px; }
+#save-invitation{padding-top:16px;border-top:1px solid var(--line);margin-top:20px;overflow-wrap:anywhere}
+#save-invitation a{color:inherit;text-decoration:underline}
+#save-info:empty{display:none}

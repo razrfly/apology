@@ -123,6 +123,16 @@ defmodule Apology.Private do
 
   defp authorize(nil, _), do: {:error, :missing}
 
+  defp authorize(e, {:account, owner, "received"})
+       when is_integer(owner) and e.saved_by_id == owner,
+       do: {:ok, {e, :recipient}}
+
+  defp authorize(e, {:account, owner, "sent"}) do
+    if Apology.Letters.sent?(owner, e.id), do: {:ok, {e, :sender}}, else: {:error, :missing}
+  end
+
+  defp authorize(_, {:account, _, _}), do: {:error, :missing}
+
   defp authorize(e, secret) do
     h = digest(secret)
 

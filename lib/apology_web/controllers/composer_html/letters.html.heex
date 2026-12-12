@@ -4,26 +4,134 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <meta name="csrf-token" content={get_csrf_token()} />
     <title>My letters · Apolojee</title>
+    <link rel="icon" href="/brand-assets/postscript.svg" />
     <link rel="stylesheet" href="/brand-assets/direct-site.css" />
     <link rel="stylesheet" href="/brand-assets/account.css" />
+    <link rel="stylesheet" href="/brand-assets/letters.css" />
     <script src="/brand-assets/appearance.js">
     </script>
     <script defer src="/brand-assets/account.js">
     </script>
+    <script defer src="/brand-assets/letters.js">
+    </script>
   </head>
-  <body id="letters-page">
+  <body id="letters-page" data-owner={@owner} data-box={@box}>
     <nav>
-      <a href="/">apolojee</a>
+      <a href="/">
+        <img src="/brand-assets/postscript.svg" width="36" height="36" alt="" />apolojee
+      </a>
       <appearance-switch></appearance-switch>
       <div id="account" data-from="letters"></div>
     </nav>
-    <main>
-      <h1>My letters</h1>
-      <p>
-        Letter history is coming soon. For now, use your private return links to check for replies.
-      </p>
-      <a href="/">Start a letter →</a>
+    <main id="mailbox" class={[@detail && "reading"]}>
+      <div class="heading">
+        <h1>My letters</h1>
+        <details id="new-letter">
+          <summary>＋ New letter</summary>
+          <div>
+            <a href="/write?intent=offer">Make an apology →</a>
+            <a href="/write?intent=request">Request an apology →</a>
+          </div>
+        </details>
+      </div>
+      <div class="tools">
+        <a
+          :for={
+            {box, label, count} <- [
+              {"received", "Received", @received_count},
+              {"sent", "Sent", @sent_count}
+            ]
+          }
+          id={"tab-"<>box}
+          aria-current={if @box == box, do: "page"}
+          href={~p"/write?view=letters&box=#{box}"}
+        >
+          {label} <b>{count}</b>
+        </a>
+        <div :if={!@detail && @rows != []} class="switch" role="group" aria-label="Letter layout">
+          <button
+            :for={{key, label} <- [{"cards", "Cards"}, {"list", "List"}]}
+            type="button"
+            id={"show-"<>key}
+            data-layout={key}
+            aria-pressed={to_string(key == "cards")}
+          >
+            {label}
+          </button>
+        </div>
+      </div>
+      <p :if={@selected && !@detail} role="status">This letter is unavailable.</p>
+      <div :if={@rows == []} class="blank">
+        <i class="env"><img src="/brand-assets/postscript.svg" alt="" /></i>
+        <h2>{if @box == "sent", do: "No sent letters yet", else: "No saved letters yet"}</h2>
+        <p :if={@box == "received"}>
+          Open an invitation and choose “Save to My letters” to keep it here. You can still reply without saving.
+        </p>
+        <p :if={@box == "sent"}>
+          When you send an email or create a private link, your letter will appear here.
+        </p>
+      </div>
+      <div class="work">
+        <div class="items">
+          <a
+            :for={row <- @rows}
+            class={["item", @detail && @selected == row.id && "selected"]}
+            href={unless row.expired, do: ~p"/write?view=letters&box=#{@box}&letter=#{row.id}"}
+            aria-disabled={if row.expired, do: "true"}
+            aria-current={if @selected == row.id, do: "page"}
+          >
+            <i class={["env", row.kind == "request" && "ask"]}>
+              <img src="/brand-assets/postscript.svg" alt="" />
+            </i>
+            <time datetime={Date.to_iso8601(row.date)}>
+              {Calendar.strftime(row.date, "%b %-d")}
+            </time>
+            <span class="who">
+              <small>
+                {if row.kind == "request", do: "Apology request", else: "Apology"} {if @box ==
+                                                                                         "sent",
+                                                                                       do: "to",
+                                                                                       else:
+                                                                                         "from"}
+              </small>
+              <strong>{row.name}</strong>
+            </span>
+            <span class="bottom">
+              <span class={["state", row.tone]}>{row.status}</span><span
+                :if={!row.expired}
+                aria-hidden="true"
+              >→</span>
+            </span>
+          </a>
+        </div>
+        <section :if={@detail} id="reader" data-letter={@detail.exchange.id}>
+          <div class="reader-head">
+            <a href={~p"/write?view=letters&box=#{@box}"}>← All letters</a>
+            <time>
+              {Calendar.strftime(
+                Date.add(DateTime.to_date(@detail.exchange.expires_at), -90),
+                "%b %-d, %Y"
+              )}
+            </time>
+          </div>
+          <ApologyWeb.ThreadHTML.participant
+            exchange={@detail.exchange}
+            role={@detail.role}
+            choices={@detail.choices}
+            inbox={true}
+          />
+          <p role="status" id="reply-status"></p>
+          <a
+            :if={@detail.receipt}
+            id="open-receipt"
+            href={~p"/write?intent=#{@detail.exchange.kind}&draft=#{@detail.receipt}"}
+          >
+            View delivery details →
+          </a>
+        </section>
+      </div>
     </main>
   </body>
 </html>
