@@ -10,7 +10,7 @@ set +a
 PORT=4077 mix phx.server
 ```
 
-Open [Make an apology](http://localhost:4077/write?intent=offer) or [Request an apology](http://localhost:4077/write?intent=request). Use localhost consistently. The Development instance must allow verified email codes and must not require a username. Production and static exports retain the guest-only flow.
+Open [Make an apology](http://localhost:4077/write?intent=offer) or [Request an apology](http://localhost:4077/write?intent=request). Use localhost consistently. The Development instance must allow verified email codes and must not require a username. Static exports retain the guest-only flow.
 
 1. Write, preview and select private link or email. Try Back to delivery during sign-in. Check the recipient, message, signature and delivery choice.
 2. Continue with email. For a first registration, complete any human verification prompt, then enter the code. Repeat with an existing user and test each social provider manually.
@@ -29,3 +29,9 @@ NODE_PATH="$PWD/tmp/check/node_modules" node scripts/check_writer.cjs
 ```
 
 This creates or reuses a synthetic Clerk Development user and writes two sample drafts per run. It exercises returning-user email verification, cancellation, refresh, editing and logout in phone and desktop viewports. First registration and social consent require a separate manual walkthrough.
+
+## Production
+
+Run the letter_drafts migration on the Phoenix origin before enabling sign-in. Set CLERK_ENABLED=true with the live CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY in the Phoenix environment only. Set PHX_HOST=apolojee.com. Never put secrets in Worker assets. Deploy the production ingress and public Worker from the same commit.
+
+Verify both /write intents on the apex domain, cancel and retry, then sign in and check the same saved URL after refresh. The homepage retains /thread until delivery ships. Disabling CLERK_ENABLED on Phoenix restores guest-only writing.

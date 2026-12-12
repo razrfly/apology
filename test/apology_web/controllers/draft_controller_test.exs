@@ -21,6 +21,7 @@ defmodule ApologyWeb.DraftControllerTest do
 
     Application.put_env(:apology, :clerk,
       public: "test",
+      static_writer: true,
       secret: "test",
       issuer: "https://example.test",
       origin: "http://localhost",
@@ -179,5 +180,29 @@ defmodule ApologyWeb.DraftControllerTest do
     end
 
     assert Accounts.get_user_by_clerk_id("user_local").email == "local@example.com"
+  end
+
+  test "production writer assets and the cancellation URL are independent" do
+    for intent <- ~w(offer request) do
+      for path <- ["/write", "/write/auth"] do
+        conn = get(build_conn(), path <> "?intent=" <> intent)
+        page = conn |> html_response(200) |> LazyHTML.from_document()
+
+        for selector <- [
+              "script[src='/writer/app.js']",
+              "link[href='/writer/app.css']",
+              "meta[name='csrf-token']"
+            ] do
+          assert [_] = page |> LazyHTML.query(selector) |> Enum.to_list()
+        end
+
+        if path == "/write/auth" do
+          assert [_] =
+                   page
+                   |> LazyHTML.query("a[href='/write?intent=#{intent}&cancel=1']")
+                   |> Enum.to_list()
+        end
+      end
+    end
   end
 end

@@ -8,6 +8,7 @@ defmodule ApologyWeb.Endpoint do
     store: :cookie,
     key: "_apology_key",
     signing_salt: "VhwxxgvN",
+    secure: Mix.env() == :prod,
     same_site: "Lax"
   ]
 

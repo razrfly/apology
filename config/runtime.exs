@@ -118,7 +118,24 @@ if config_env() == :prod do
   # See https://hexdocs.pm/swoosh/Swoosh.html#module-installation for details.
 end
 
-# Slice 2 is opt-in and local only. Static exports never include runtime keys.
+# The production composer is opt-in. Static exports never include runtime keys.
+if config_env() == :prod and System.get_env("CLERK_ENABLED") == "true" do
+  public = System.fetch_env!("CLERK_PUBLISHABLE_KEY")
+  secret = System.fetch_env!("CLERK_SECRET_KEY")
+  expected = "pk_live_" <> Base.encode64("clerk.apolojee.com$", padding: false)
+
+  unless String.trim_trailing(public, "=") == expected and String.starts_with?(secret, "sk_live_") do
+    raise "Expected Apolojee production Clerk keys"
+  end
+
+  config :apology, :clerk,
+    public: public,
+    secret: secret,
+    issuer: "https://clerk.apolojee.com",
+    origin: "https://apolojee.com",
+    static_writer: true
+end
+
 if config_env() == :dev do
   public = System.get_env("CLERK_PUBLISHABLE_KEY")
   secret = System.get_env("CLERK_SECRET_KEY")
