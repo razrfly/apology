@@ -67,7 +67,7 @@ const cards = stories.map(story => {
   }
 
   const topics = tags.map(tag => categories.get(tag)).join(" ")
-  return {card, tags, era, quoted, recorded, language, text: normalize(story.textContent + " " + topics)}
+  return {card, story, title, year, tags, era, quoted, recorded, language, text: normalize(story.textContent + " " + topics)}
 })
 
 const search = catalog.querySelector("#story-search")
@@ -78,6 +78,7 @@ const videos = catalog.querySelector("#recorded")
 const clear = catalog.querySelector("#clear")
 const results = catalog.querySelector("#result-count")
 const buttons = catalog.querySelector("#categories")
+let comparison
 let category = ""
 
 for (const [key, label] of categories) {
@@ -106,6 +107,7 @@ function filter() {
   let count = 0
   for (const item of cards) {
     item.card.hidden = Boolean(
+      (comparison && !comparison.matches(item)) ||
       (category && !item.tags.includes(category)) ||
       (period.value && item.era !== period.value) ||
       (languageFilter.value && item.language !== languageFilter.value) ||
@@ -117,13 +119,14 @@ function filter() {
   }
   results.textContent = count + (count === 1 ? " story" : " stories")
   catalog.querySelector("#empty").hidden = count !== 0
-  const active = Boolean(category || languageFilter.value || period.value || words.checked || videos.checked || query)
+  const active = Boolean(comparison?.active() || category || languageFilter.value || period.value || words.checked || videos.checked || query)
   clear.hidden = !active
-  featured.hidden = active
+  featured.hidden = active || Boolean(comparison?.list())
+  comparison?.render(count)
 
   const url = new URL(location.href)
   const params = {
-    category, lang: languageFilter.value, era: period.value, words: words.checked ? "1" : "",
+    ...comparison?.params(), category, lang: languageFilter.value, era: period.value, words: words.checked ? "1" : "",
     video: videos.checked ? "1" : "", q: query
   }
   for (const [name, value] of Object.entries(params)) {
@@ -135,6 +138,7 @@ function filter() {
 
 function restore() {
   const params = new URLSearchParams(location.search)
+  comparison?.restore(params)
   category = categories.has(params.get("category")) ? params.get("category") : ""
   languageFilter.value = params.get("lang") || ""
   if (!languageFilter.value) languageFilter.selectedIndex = 0
@@ -153,6 +157,7 @@ words.onchange = filter
 videos.onchange = filter
 clear.onclick = () => {
   category = ""
+  comparison?.clear()
   period.value = ""
   languageFilter.value = ""
   words.checked = false
@@ -173,3 +178,8 @@ window.addEventListener("hashchange", followLegacyLink)
 followLegacyLink()
 
 import("./portraits/bylines.js")
+
+import("./archive-list.js").then(({setup}) => {
+  comparison = setup(catalog, cards, filter)
+  restore()
+})
