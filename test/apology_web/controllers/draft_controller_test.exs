@@ -49,6 +49,55 @@ defmodule ApologyWeb.DraftControllerTest do
     }
   end
 
+  test "account navigation returns only the active writer and protects My letters", %{
+    writer: writer
+  } do
+    for session <- [nil, %{writer | sid: "sess_expired"}] do
+      conn = init_test_session(build_conn(), writer: session)
+      assert json_response(get(conn, "/write/session"), 200) == %{"account" => nil}
+      assert redirected_to(get(conn, "/write?view=letters")) == "/write/auth?intent=letters"
+    end
+
+    conn = init_test_session(build_conn(), writer: writer)
+    info = get(conn, "/write/session")
+    assert ["private, no-store"] = get_resp_header(info, "cache-control")
+
+    assert %{"account" => %{"email" => "writer@example.com"}, "csrf" => token} =
+             json_response(info, 200)
+
+    assert is_binary(token)
+
+    for {path, from} <- [
+          {"/", "home"},
+          {"/thread", "thread"},
+          {"/write?view=letters", "letters"},
+          {"/write?intent=request", "writer"}
+        ] do
+      page = conn |> get(path) |> html_response(200) |> LazyHTML.from_document()
+      assert [_] = page |> LazyHTML.query("#account[data-from='#{from}']") |> Enum.to_list()
+    end
+  end
+
+  test "header sign-in has fixed destinations independent of the delivery callback" do
+    for {query, target} <- [
+          {"intent=home", "/"},
+          {"intent=letters", "/write?view=letters"},
+          {"intent=request&from=writer", "/write?intent=request"},
+          {"intent=offer&from=thread", "/thread?intent=offer"}
+        ] do
+      page =
+        build_conn()
+        |> get("/write/auth?" <> query)
+        |> html_response(200)
+        |> LazyHTML.from_document()
+
+      assert [_] =
+               page
+               |> LazyHTML.query("#writer-auth[data-destination='#{target}']")
+               |> Enum.to_list()
+    end
+  end
+
   test "rejects unsigned login and guest reads and writes", %{path: path} do
     assert response(post(build_conn(), "/write/session"), 401)
     assert response(get(build_conn(), path), 401)

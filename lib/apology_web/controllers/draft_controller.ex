@@ -19,6 +19,19 @@ defmodule ApologyWeb.DraftController do
     end
   end
 
+  def session(conn, _) do
+    case Clerk.current(get_session(conn, :writer)) do
+      nil ->
+        json(conn, %{account: nil})
+
+      user ->
+        json(conn, %{
+          account: %{id: user.id, name: user.display_name, email: user.email},
+          csrf: get_csrf_token()
+        })
+    end
+  end
+
   def login(conn, _) do
     with ["Bearer " <> token] <- get_req_header(conn, "authorization"),
          {:ok, writer} <- Clerk.login(token) do

@@ -52,7 +52,7 @@ function startComposer(root) {
       byId("extend").hidden = true
     }
     schedule(Date.now() + lifetime)
-    const draft = {step, draftId, deadline, share_name: form.elements.share_name.checked, email_style: form.elements.email_style.value, channel: form.elements.channel.value}
+    const draft = {owner: root.dataset.owner, step, draftId, deadline, share_name: form.elements.share_name.checked, email_style: form.elements.email_style.value, channel: form.elements.channel.value}
     for (const field of fields) draft[field.id] = field.value
     try {
       sessionStorage.setItem(key, JSON.stringify(draft))
@@ -366,19 +366,12 @@ function startComposer(root) {
     byId("delivery-next").onclick = confirmDelivery
     byId("save-letter").onclick = submitDraft
 
-    if (signed) byId("logout").onclick = async () => {
-      lock(true)
-      try {
-        const response = await fetch("/write/session",{method:"DELETE", headers:{"x-csrf-token":csrf}})
-        if (!response.ok) throw new Error()
-        sessionStorage.removeItem(key)
-        location.replace(base)
-      } catch {
-        notice("Couldn’t confirm sign-out. Please retry.")
-        lock(false)
+    window.addEventListener("account-signin", event => {
+      if (!save()) {
+        event.preventDefault()
+        notice("Allow tab storage to keep your draft while signing in.")
       }
-    }
-    window.addEventListener("pageshow", event => { if (event.persisted) location.reload() })
+    })
   }
 
 
@@ -388,6 +381,10 @@ function startComposer(root) {
   }
   let saved
   try { saved = JSON.parse(sessionStorage.getItem(key)) } catch { storageError() }
+  if (saved?.owner && saved.owner !== root.dataset.owner) {
+    saved = null
+    try { sessionStorage.removeItem(key) } catch { storageError() }
+  }
   if (saved && saved.deadline > Date.now() && steps.includes(saved.step)) {
     for (const field of fields) {
       field.value = String(saved[field.id] ?? "").slice(0, field.maxLength)

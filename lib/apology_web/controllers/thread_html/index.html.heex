@@ -23,6 +23,9 @@
     <link rel="stylesheet" href="/brand-assets/direct-site.css" />
     <script src="/brand-assets/appearance.js">
     </script>
+    <link rel="stylesheet" href="/brand-assets/account.css" />
+    <script defer src="/brand-assets/account.js">
+    </script>
   </head>
   <body class="direct-private">
     <main>
@@ -32,12 +35,13 @@
         </span>
         <b>Thread</b>
         <appearance-switch></appearance-switch>
+        <div id="account" data-from="thread"></div>
       </nav>
       <section>
         <div id="view">
           <small>Private exchange</small>
           <h1>Say it directly.</h1>
-          <form id="create">
+          <form id="create" autocomplete="off">
             <label>Your name<input name="sender_name" maxlength="60" required /></label><label>Their name<input
               name="recipient_name"
               maxlength="60"

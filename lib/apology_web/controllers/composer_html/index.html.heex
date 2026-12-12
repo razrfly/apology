@@ -11,6 +11,11 @@
     <link rel="stylesheet" href={assigns[:css_path] || ~p"/assets/css/app.css"} />
     <script defer src={assigns[:js_path] || ~p"/assets/js/app.js"}>
     </script>
+    <%= if assigns[:auth_enabled] do %>
+      <link rel="stylesheet" href="/brand-assets/account.css" />
+      <script defer src="/brand-assets/account.js">
+      </script>
+    <% end %>
   </head>
   <body>
     <header id="writer-bar">
@@ -20,11 +25,13 @@
       <span class="flex items-center gap-2">
         <.icon name="hero-lock-closed" class="size-4" /> Private letter
       </span>
+      <div :if={assigns[:auth_enabled]} id="account" data-from="writer"></div>
     </header>
     <main
       id="composer"
       data-delivery={if assigns[:auth_enabled] && Apology.Delivery.enabled?(), do: "enabled"}
       data-auth={if assigns[:auth_enabled], do: "enabled"}
+      data-owner={assigns[:owner]}
       data-signed={if assigns[:signed_in], do: "yes"}
       data-intent={@intent}
     >
@@ -258,7 +265,7 @@
       </.form>
       <footer class="flex items-center justify-between gap-3">
         <span id="retention">This tab only · 30 min idle limit</span>
-        <button :if={assigns[:signed_in]} type="button" id="logout">Sign out</button>
+
         <button type="button" id="discard">Clear draft</button>
       </footer>
       <dialog id="clear-dialog" aria-labelledby="clear-title">
