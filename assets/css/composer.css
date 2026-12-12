@@ -199,3 +199,20 @@ html.composer {
   #composer #delivery h1 {font-size:30px}
   #composer #ready {margin-top:0}
 }
+#composer .letterhead {display:flex;align-items:center;gap:12px;min-width:0}
+#composer .letterhead img {width:40px;height:40px;flex:none;background:var(--accent);border-radius:11px;padding:4px}
+#composer .letterhead strong {font:620 23px/1.15 system-ui;letter-spacing:-.04em}
+#composer .letterhead small {font:550 13px/1.4 system-ui;margin-top:4px}
+#composer .delivery-letter .letterhead {margin-right:12px}
+#composer #delivery-edit {flex:none}
+#composer #preview .paper {border-top:none;padding-top:0}
+#composer #preview .letterhead {padding-bottom:18px;border-bottom:1px solid var(--line)}
+#composer #delivery h1 {font-size:clamp(28px,5vw,32px)}
+@media(min-width:1024px) {
+  #composer[data-current=delivery] {margin-block:20px}
+  #composer[data-current=delivery] ol {margin-bottom:14px}
+  #composer .delivery-letter,#composer .delivery-options {padding-block:28px}
+}
+@media(max-width:370px) {
+  #composer nav {font-size:13px;padding-inline:12px}
+}

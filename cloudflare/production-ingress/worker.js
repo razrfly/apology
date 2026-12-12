@@ -2,7 +2,7 @@ export class Origin {}
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (!/^\/(write\/?|assets\/(js|css)\/app(-[a-f0-9]+)?\.(js|css)|thread\/?|thread-assets\/thread\.(js|css)|api\/thread\/[a-f0-9-]{36})$/.test(url.pathname)) {
+    if (!/^\/(thread\/?|thread-assets\/thread\.(js|css)|api\/thread\/[a-f0-9-]{36})$/.test(url.pathname)) {
       return new Response(null, {status: 404});
     }
     url.protocol = "http:";

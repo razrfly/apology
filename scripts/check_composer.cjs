@@ -52,6 +52,8 @@ async function exercise(browser, intent, width) {
   await screen("name")
   await click("continue")
   await click("preview-letter")
+  const type = intent === "request" ? "Apology request" : "Apology"
+  assert.equal(await page.textContent("#preview .letterhead strong"),type)
   await click("edit")
   await screen("write")
   await click("preview-letter")
@@ -70,6 +72,10 @@ async function exercise(browser, intent, width) {
   }
   assert.equal(await page.isDisabled("#postal-method"),true)
   assert.equal(await page.isDisabled("#handwritten-method"),true)
+  const heading = page.locator("#delivery .letterhead:visible")
+  assert.equal(await heading.count(),1)
+  assert.equal(await heading.locator("strong").textContent(),type)
+  assert.equal(await heading.locator("small").textContent(),"From Sam to Robin")
   await click("email-method")
   await fill("email","invalid")
   await click("ready")

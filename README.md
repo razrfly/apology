@@ -51,8 +51,11 @@ to your local Phoenix origin and run `node scripts/check_composer.cjs`. Set
 CHROME_CHANNEL=chrome to use installed Chrome.
 
 The public Cloudflare Worker keeps homepage visitors on /thread by default.
-Deploy the Phoenix build with its digested JS and CSS and the updated ingress
-before the public Worker. Check /write and both asset responses on staging.
+The Worker build runs `MIX_ENV=test mix composer.export` from the repository
+root with Mix dependencies installed. This renders the same two Phoenix
+templates and minified app bundles into ignored static assets without starting
+Postgres or exporting session data. The existing Thread origin is unchanged.
+Check /write and both /writer asset responses on staging.
 Set GUEST_COMPOSER=enabled on the Worker only for a review environment while
 sign-in and sending are unfinished. Removing that variable restores the old entry
 points. Existing /thread links and legacy D1 routes stay on their original backends.

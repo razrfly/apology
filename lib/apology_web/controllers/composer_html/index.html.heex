@@ -3,19 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="csrf-token" content={get_csrf_token()} />
     <title>
       {if @intent == "request", do: "Request an apology", else: "Make an apology"} · Apolojee
     </title>
-    <link rel="icon" href={~p"/brand-assets/postscript.svg"} />
-    <link rel="stylesheet" href={~p"/assets/css/app.css"} />
-    <script defer src={~p"/assets/js/app.js"}>
+    <link rel="icon" href="/brand-assets/postscript.svg" />
+    <link rel="stylesheet" href={assigns[:css_path] || ~p"/assets/css/app.css"} />
+    <script defer src={assigns[:js_path] || ~p"/assets/js/app.js"}>
     </script>
   </head>
   <body>
     <header id="writer-bar">
-      <a href={~p"/"} aria-label="Apolojee home" class="writer-logo">
-        <img src={~p"/brand-assets/postscript.svg"} width="36" height="36" alt="" /> apolojee
+      <a href="/" aria-label="Apolojee home" class="writer-logo">
+        <img src="/brand-assets/postscript.svg" width="36" height="36" alt="" /> apolojee
       </a>
       <span class="flex items-center gap-2">
         <.icon name="hero-lock-closed" class="size-4" /> Private letter
@@ -23,10 +22,10 @@
     </header>
     <main id="composer" data-intent={@intent}>
       <nav aria-label="Letter progress" class="flex items-center justify-between">
-        <a id="back" href={~p"/"} class="inline-flex items-center gap-1">
+        <a id="back" href="/" class="inline-flex items-center gap-1">
           <.icon name="hero-arrow-left" class="size-4" /> Back
         </a>
-        <strong>{if @intent == "request", do: "Apology request", else: "Apology"}</strong>
+        <strong>{@type}</strong>
         <span id="progress" aria-live="polite">1 / 5</span>
       </nav>
       <aside id="journey" aria-label="Writing steps">
@@ -114,20 +113,21 @@
               class="entry"
             />
             <button type="submit" class="advance" id="preview-letter">
-              Preview letter <.icon name="hero-arrow-right" />
+              Preview {@noun} <.icon name="hero-arrow-right" />
             </button>
           </div>
         </fieldset>
         <fieldset id="preview" hidden disabled>
-          <h1 tabindex="-1">Your letter</h1>
+          <h1 tabindex="-1">Letter preview</h1>
           <p>Here’s what <span data-recipient></span> will see.</p>
           <article class="paper">
+            <.letterhead type={@type} />
             <div><span data-recipient></span>,</div>
             <div id="body-preview" data-body class="whitespace-pre-wrap"></div>
             <div id="signature" data-sender></div>
           </article>
           <div class="flex justify-between gap-2">
-            <button type="button" id="edit" data-step="write">Edit letter</button>
+            <button type="button" id="edit" data-step="write">Edit {@noun}</button>
             <button type="button" id="change-recipient" data-step="name">Change recipient</button>
           </div>
           <button type="submit" class="advance" id="choose-delivery">
@@ -138,8 +138,8 @@
           <div class="delivery-layout">
             <section class="delivery-letter" aria-label="Letter preview">
               <div class="flex items-center justify-between">
-                <h2>Your letter</h2>
-                <button type="button" id="delivery-edit" data-step="write">Edit letter</button>
+                <.letterhead type={@type} />
+                <button type="button" id="delivery-edit" data-step="write">Edit {@noun}</button>
               </div>
               <article class="paper">
                 <div><span data-recipient></span>,</div>
@@ -148,8 +148,16 @@
               </article>
             </section>
             <div class="delivery-options">
-              <h1 tabindex="-1">How will you share it?</h1>
-              <p>Choose how <span data-recipient></span> gets the invitation.</p>
+              <div class="lg:hidden"><.letterhead type={@type} /></div>
+              <h1 tabindex="-1">Choose delivery</h1>
+              <p>
+                <%= if @intent == "request" do %>
+                  You’re asking <span data-recipient></span> for an apology.
+                <% else %>
+                  You’re apologizing to <span data-recipient></span>.
+                <% end %>
+                Choose how they’ll receive it.
+              </p>
               <label class="method">
                 <input id="link-method" type="radio" name="channel" value="link" checked />
                 <span>
@@ -188,7 +196,7 @@
                 </label>
               </div>
               <button type="submit" class="advance" id="ready">
-                Ready to send <.icon name="hero-arrow-right" />
+                Continue to sign in <.icon name="hero-arrow-right" />
               </button>
             </div>
           </div>
@@ -212,7 +220,7 @@
               Continue with {provider}
             </button>
           </div>
-          <button type="button" id="review" data-step="preview">Review letter</button>
+          <button type="button" id="review" data-step="preview">Review {@noun}</button>
         </fieldset>
       </.form>
       <footer class="flex items-center justify-between gap-3">

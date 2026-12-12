@@ -91,8 +91,12 @@ export default {
     }
     return page;
   }
-  if (path === '/write' || /^\/assets\/(js|css)\/app(-[a-f0-9]+)?\.(js|css)$/.test(path)) {
-    return env.PHOENIX.fetch(req);
+  if (path === '/write') {
+    const intent = u.searchParams.get('intent');
+    if (!['offer', 'request'].includes(intent)) return Response.redirect(u.origin + '/', 302);
+    u.pathname = '/writer/' + intent + '.html';
+    u.search = '';
+    return env.ASSETS.fetch(new Request(u, req));
   }
   if (/^\/thread\/?$/.test(u.pathname) || u.pathname.startsWith('/thread-assets/') || u.pathname.startsWith('/api/thread/')) {
     const response = await env.PHOENIX.fetch(req);

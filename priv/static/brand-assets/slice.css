@@ -41,3 +41,9 @@
 
 .slice-page .method.postal{gap:8px;font-size:15px;padding-inline:10px}
 .slice-page form:has(.postal){gap:12px;padding-top:22px}
+.slice-page .letterhead{display:flex;gap:10px;align-items:center;font:600 21px/1.15 system-ui}
+.slice-page .letterhead small{display:block;font:500 13px/1.4 system-ui;color:var(--quiet)}
+.slice-page .letterhead img{background:var(--hi);padding:4px;border-radius:9px}
+.slice-page .paper .letterhead{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.slice-page form:has(.postal){gap:10px}
+.slice-page form:has(.postal) h1{font-size:30px}

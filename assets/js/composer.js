@@ -104,7 +104,8 @@ function startComposer(root) {
       byId(id).disabled = id !== step
       byId(id).hidden = id !== step
     }
-    byId("progress").textContent = (steps.indexOf(step) + 1) + " / " + steps.length
+    const section = step === "preview" ? "Preview · " : step === "delivery" ? "Delivery · " : ""
+    byId("progress").textContent = section + (steps.indexOf(step) + 1) + "/" + steps.length
     root.querySelectorAll("[data-recipient]").forEach(node => node.textContent = recipient.value.trim())
     root.dataset.current = step
     root.querySelectorAll("[data-body]").forEach(node => node.textContent = message.value.trim())

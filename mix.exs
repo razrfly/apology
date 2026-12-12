@@ -87,6 +87,12 @@ defmodule Apology.MixProject do
       test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"],
       "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
       "assets.build": ["compile", "tailwind apology", "esbuild apology"],
+      "composer.export": [
+        "compile",
+        "tailwind apology --minify",
+        "esbuild apology --minify",
+        "run --no-start scripts/export_composer.exs"
+      ],
       "assets.deploy": [
         "tailwind apology --minify",
         "esbuild apology --minify",
