@@ -45,6 +45,7 @@ export default {
   "/brand/logo/studies": "brand-explorations.html",
   "/brand/logo/postscript": "brand-postscript.html",
   "/brand/mockups/recipient-previews": "brand-entry-recipient-previews.html",
+  "/brand/mockups/history": "brand-entry-history.html",
   "/brand/mockups/archive": "brand-entry-archive.html",
   "/brand/mockups/reasons": "brand-entry-reasons.html",
   "/brand/mockups/handsets": "brand-entry-handsets.html",
