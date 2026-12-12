@@ -1,0 +1,31 @@
+.study-nav,.phone-brand,.statusbar{display:flex;align-items:center;gap:12px}
+.study-nav{flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.study-nav a:first-child{margin-right:auto}.study-nav [aria-current]{font-weight:750;text-decoration-thickness:3px}
+.entry .hero:has(.showcase){gap:clamp(16px,3vw,52px);grid-template-columns:0.9fr 1.1fr}
+.showcase{position:relative;min-width:0;padding:38px 12px 50px}
+.phones{display:flex;align-items:center;justify-content:center;position:relative}
+.handset{container-type:inline-size;box-sizing:border-box;width:min(280px,86%);padding:3px;border-radius:48px;background:linear-gradient(#767769,#515047,#272721);box-shadow:0 40px 80px -20px rgb(0 0 0 / 45%);position:relative}
+.side-keys,.side-keys::before,.side-keys::after{position:absolute;width:3px;border-radius:2px;background:#615f53}
+.side-keys{left:-2px;top:20%;height:28px}.side-keys::before{content:"";left:0;top:185%;height:48px}.side-keys::after{content:"";left:calc(100cqw + 7px);top:120%;height:64px}
+.bezel{border-radius:16.3cqw;background:black;padding:2.86cqw;overflow:hidden}
+.phone-face{position:relative;aspect-ratio:9/19.5;border-radius:13.7cqw;background:#34332e;color:#fafaf7;--ink:#fafaf7;--quiet:#c6c6bd;--surface:#43433d;--bg:#34332e;--line:#55564e;display:flex;flex-direction:column;overflow:hidden}
+.statusbar{position:relative;height:19cqw;justify-content:space-between;padding:0 8cqw 2cqw;gap:0;font:650 clamp(8px,4cqw,11px) system-ui;flex:none}
+.statusbar i{position:absolute;left:50%;top:4.3cqw;transform:translateX(-50%);width:34.3cqw;height:10cqw;border-radius:99px;background:black}
+.battery{display:inline-block;width:8cqw;height:4cqw;vertical-align:middle;border:1px solid #fff9;border-radius:3px;padding:1px}
+.battery::before{content:"";display:block;width:68%;height:100%;background:white;border-radius:1px}
+.phone-brand{margin:0 12px;padding:6px 0 9px;border-bottom:1px solid var(--line);justify-content:space-between}.phone-brand .word{font-size:21px}.phone-brand small,.phone-content small{color:var(--quiet);font-size:10px}
+.phone-content{position:relative;min-height:0;flex:1}.screen-layer,.companion .phone-content{padding:14px;overflow:auto}.screen-layer{position:absolute;inset:0;opacity:0;transform:scale(.93);transition:opacity .55s ease,transform .55s ease;pointer-events:none}.screen-layer.is-active{opacity:1;transform:scale(1);pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.screen-layer{transition:none}}.phone-content h3{line-height:1.04;font-size:28px;letter-spacing:-.06em;margin:8px 0 14px}
+.phone-content p,.phone-content label{font-size:13px;line-height:1.4}.phone-content .message{padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-wrap}
+.phone-content textarea{display:block;width:100%;height:90px;padding:8px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;resize:none}
+.phone-content button{display:block;margin:8px 0 0;width:100%;border-radius:6px;padding:8px;background:var(--hi);color:var(--on);font-weight:650;font-size:13px}
+.gesture{margin:8px auto 10px;width:40cqw;height:4px;border-radius:5px;background:#fff6}
+.guide-steps button{padding:7px 10px;border:1px solid var(--line);border-radius:5px;color:var(--ink)}
+[data-study=tilt] #primary-phone{transform:rotate(-6deg)}
+.companion,.guide-steps{display:none}
+[data-study=pair] .phones{justify-content:flex-end;padding-right:4%}
+[data-study=pair] #primary-phone{z-index:1;transform:rotate(4deg);width:min(280px,58%)}
+[data-study=pair] .companion{display:block;position:absolute;left:2%;top:0;width:min(270px,54%);transform:rotate(-7deg) scale(.91);transform-origin:left center}
+[data-study=guide] .guide-steps{display:grid;gap:6px;margin-top:24px}
+.guide-steps button{text-align:left}.guide-steps [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.entry .hero:has(.showcase){grid-template-columns:1fr}.study-nav a:first-child{width:100%}.showcase{padding-top:20px}.entry .lead h1{font-size:clamp(54px,14vw,80px)}}
