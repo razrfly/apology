@@ -27,7 +27,7 @@ defmodule ApologyWeb.PageController do
   def mockup(conn, %{"study" => study}) when study in ~w(airmail interval signal),
     do: brand_page(conn, study <> ".html")
 
-  def mockup(conn, %{"study" => study}) when study in ~w(home why how),
+  def mockup(conn, %{"study" => study}) when study in ~w(home why how flows),
     do: brand_page(conn, "brand-entry-" <> study <> ".html")
 
   def mockup(conn, _params), do: send_resp(conn, 404, "Design not found")

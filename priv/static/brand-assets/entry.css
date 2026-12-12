@@ -19,3 +19,8 @@
 .entry .privacy {padding:20px;border-left:3px solid var(--hi);background:var(--surface);margin:24px 0}
 .entry footer {margin-top:40px}
 @media(max-width:700px){.entry nav,.entry nav div{display:flex;flex-wrap:wrap;gap:10px 16px}.entry nav div{width:100%;font-size:13px}.entry nav div a{display:inline-flex!important}.entry .hero{grid-template-columns:1fr}.entry .letter-preview{min-height:200px}.entry .lead h1{font-size:clamp(58px,16vw,86px)}}
+.flow-row {border-top:1px solid var(--line);padding:24px 0}
+.flow-row h2 {margin:0}
+.flow-row .action {display:inline-block;margin:4px 0 12px}
+.state-links {display:flex;flex-wrap:wrap;gap:8px 22px}
+.state-links a {padding-block:8px}
