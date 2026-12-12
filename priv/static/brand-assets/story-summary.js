@@ -48,3 +48,5 @@ if (recording) {
 if (document.querySelector(".story-document blockquote")) {
   import("./phone-study.js")
 }
+
+if (document.querySelector(".story-document")) import("./reading-panel.js")

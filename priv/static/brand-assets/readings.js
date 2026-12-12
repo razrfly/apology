@@ -1,0 +1,78 @@
+const criteria = ["Action","Regret","Ownership","Impact","Repair","Prevention"]
+const explanations = [
+  "Names what happened.", "Expresses regret or asks for pardon.", "Accepts a role in what happened.",
+  "Names an effect on others.", "Offers to put things right.", "Promises to prevent a repeat."
+]
+const examples = {
+  "gordon-ramsay-from-a-spokesperson-to-a-phone-call":["Direct","Ramsay names the hurt and accepts responsibility. The specific comment appears in the background to this excerpt.",{1:"deeply, deeply sorry",2:"I accept full responsibility",3:"the hurt that's been caused"}],
+  "franz-liszt-bar-lines-in-the-wrong-places":["Conditional","Liszt is uncertain about the placement of the bars. He still asks for pardon.",{0:"put the bars in the wrong places",1:"Pardon me"}],
+  "elon-musk-a-satellite-internet-outage":["Direct","Musk identifies the interruption and promises to address its cause. The excerpt gives no details about how.",{0:"the outage",1:"Sorry",4:"SpaceX will remedy root cause",5:"to ensure it doesn’t happen again"}],
+  "lincoln-to-grant":["Acknowledgment","Lincoln gives Grant credit and accepts his own error in the same sentence.",{2:"I was wrong"}],
+  "robert-lewandowski-a-captain-takes-responsibility-for-the-bonus-dispute":["Direct","The captain addresses supporters and identifies his own failure to intervene. The notes follow the Polish wording.",{0:"aferę premiową",1:"Przepraszam kibiców",2:"jako kapitan w odpowiednim momencie tego nie powstrzymałem"}],
+  "james-corden-a-rude-remark-at-breakfast":["Acknowledgment","Corden identifies the comment and judges his own conduct.",{0:"I made a rude comment",2:"it was wrong"}],
+  "charles-darwin-an-unfair-reading-of-a-paper":["Direct","The phrase “if you can” leaves forgiveness up to Wallace. It does not make Darwin’s request conditional.",{1:"Forgive me",0:"a touch of illiberality about your paper"}],
+  "smith-to-rock":["Direct","Smith addresses Chris Rock directly and takes responsibility.",{1:"publicly apologize to you",2:"I was wrong"}],
+  "lionel-messi-a-missed-training-session":["Direct","Messi asks his teammates and club for forgiveness. The Spanish excerpt is shorter than the English translation.",{1:"pido obviamente perdón"}],
+  "iga-swiatek-trading-a-polish-winter-for-sunshine":["Playful","The warm-weather training post gives this short apology its playful meaning.",{1:"Przepraszam"}],
+  "elon-musk-a-second-chance-on-teslas-earnings-call":["Direct","Musk names his behavior on the earlier call.",{1:"apologize",0:"being impolite on the prior call"}],
+  "marquis-de-lafayette-a-possible-offense":["Conditional","Lafayette asks for pardon while leaving open whether the other person felt offended.",{1:"I ask your pardon",3:"If I have offended you"}]
+}
+
+export {criteria, explanations}
+export const types = {
+  Direct: "The speaker explicitly apologizes or says sorry.",
+  Conditional: "The wording leaves the action or its effect open with “if”.",
+  Pardon: "The speaker asks to be excused or forgiven.",
+  Acknowledgment: "The speaker recognizes an error.",
+  Playful: "The context suggests a joke.",
+  "Apology mentioned": "The wording refers to an apology. It may describe an earlier statement or give an explanation.",
+  Unclassified: "This excerpt needs a closer reading.",
+  "Summary only": "There are no quoted words to mark."
+}
+
+// Match specific qualifications, avoiding requests such as “if you can forgive me”.
+const condition = /\bif (?:I (?:offended|have (?:ever erred|mistaken|written|put|offended)|do not write|talk to|vexed|write little|don’t sit)|an impulse|today I bring|they come too late|my expressions|you ever resented|this is not lengthy)\b/i
+const pardon = /\b(?:je vous demande pardon|(?:beg |ask )?your pardon|pardon me|forgive me|excuse me|forgive|excuse|pardons?)\b/i
+const regret = /\b(?:I(?:’m|'m| am) (?:so |very )?sorry|sorry|I apologi[sz]e|apologi[sz]e|my apologies|I regret|I am so regretful|I offer 1000 apologies|I owe you the most humble of apologies|this is an apology|przepraszam|je suis désolé|pido (?:disculpas|perdón)|pedi perdão|lo siento)(?!\p{L})/iu
+const cues = [
+  /\b(?:for (?:my |having |not )|(?:excuse|forgive|pardon) (?:my |this ))([^,.;:!?…—]{3,56})(?=[,.;:!?…—]|$)/i,
+  null,
+  /\b(?:I was wrong|I messed up|we really messed this one up|we simply did a bad job|my (?:fault|mistake)|I (?:take|accept) (?:full )?responsibility|przeze mnie|meus erros)\b/i,
+  /\b(?:offended anyone|hurt (?:you|anyone)|caused you (?:pain|trouble))\b/i,
+  /I will spend the rest of my life trying to make this better/i
+]
+
+export function read(slug, text) {
+  const example = Object.hasOwn(examples, slug) && examples[slug]
+  if (example && Object.values(example[2]).every(phrase => text.includes(phrase))) {
+    const [type, note, marks] = example
+    return {type, note, marks, reviewed:true}
+  }
+  const mention = /\bapolog(?:y|ies|i[sz](?:ed|ing))\b/i.test(text) || /\bwill apologi[sz]e\b/i.test(text)
+  const sorry = /\bwill apologi[sz]e\b/i.test(text) ? null : text.match(regret)?.[0]
+  const request = text.match(pardon)?.[0]
+  const marks = {}
+  for (const i of [1,2,3,4,0]) {
+    const match = cues[i] && text.match(cues[i])
+    const phrase = i === 1 ? sorry || request : match?.[1] || match?.[0]
+    if (phrase && !Object.values(marks).some(other => phrase.includes(other) || other.includes(phrase))) marks[i] = phrase
+  }
+  const type = !text ? "Summary only" : (marks[1] || mention) && condition.test(text) ? "Conditional" :
+    sorry ? "Direct" : request ? "Pardon" : marks[2] ? "Acknowledgment" :
+    mention ? "Apology mentioned" : "Unclassified"
+  return {type, note:types[type], marks, reviewed:false}
+}
+
+export function element(tag, label, style) {
+  const node = document.createElement(tag)
+  node.textContent = label
+  if (style) node.className = style
+  return node
+}
+
+export function badge(reading) {
+  const node = element("b", reading.type, "word-type")
+  node.dataset.type = reading.type
+  node.title = reading.note
+  return node
+}
