@@ -9,16 +9,19 @@ defmodule Apology.Clerk do
     with {:ok, sid, sub} <- verify(token),
          true <- active?(sid, sub),
          {:ok,
-          %{"id" => ^sub, "primary_email_address_id" => primary, "email_addresses" => addresses}}
+          %{"id" => ^sub, "primary_email_address_id" => primary, "email_addresses" => addresses} =
+            profile}
          when is_binary(primary) <- get("/users/" <> sub),
          %{"email_address" => email, "verification" => %{"status" => "verified"}} <-
            Enum.find(addresses, &(&1["id"] == primary)),
+         name =
+           Enum.map_join(["first_name", "last_name"], " ", &(profile[&1] || "")) |> String.trim(),
          {:ok, user} <-
            %User{}
-           |> User.changeset(%{clerk_id: sub, email: email})
+           |> User.changeset(%{clerk_id: sub, email: email, display_name: name})
            |> Repo.insert(
              conflict_target: :clerk_id,
-             on_conflict: {:replace, [:email, :updated_at]},
+             on_conflict: {:replace, [:email, :display_name, :updated_at]},
              returning: true
            ) do
       {:ok, %{id: user.id, sid: sid, sub: sub}}
@@ -26,6 +29,12 @@ defmodule Apology.Clerk do
       _ -> :error
     end
   end
+
+  def current(%{id: id, sid: sid, sub: sub}) do
+    if active?(sid, sub), do: Repo.get_by(User, id: id, clerk_id: sub)
+  end
+
+  def current(_), do: nil
 
   def active?(sid, sub) do
     match?(

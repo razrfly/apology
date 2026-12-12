@@ -1,0 +1,40 @@
+#public-links>appearance-switch{display:none}
+#account[hidden],#account:empty,#account [hidden]{display:none!important}
+#account{position:relative;order:4;z-index:20;color:var(--ink);font:550 14px/1.35 system-ui;letter-spacing:normal;text-align:left}
+#account :is(button,a){display:flex;align-items:center;gap:8px;min-height:44px;width:auto;margin:0;padding:0 12px;border:0;border-radius:6px;cursor:pointer;background:transparent;color:inherit;font:inherit;text-decoration:none;white-space:nowrap;transition:background .15s}
+#account #account-login{background:var(--ink);color:var(--bg);padding-inline:16px}
+#account #account-login:hover{background:#d3ff44;color:#151617}
+#account #account-toggle{padding:0 5px}
+#account-toggle span{display:grid;place-items:center;width:34px;height:34px;background:#d3ff44;color:#151617;border-radius:50%;font:650 13px system-ui}
+#account-toggle strong{max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#account-toggle:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 3px 4px 1px}
+#account-toggle[aria-expanded=true]:after{transform:rotate(225deg);margin-block:4px 0}
+#account-panel,#account [role=alert]{position:absolute;top:calc(100% + 8px);right:0;width:min(244px,82vw);padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #0002;overflow-wrap:anywhere;white-space:normal}
+#account-panel>div{border-bottom:1px solid var(--line);padding:10px 12px;margin-bottom:4px}
+#account-panel small{display:block;color:var(--quiet);font:400 13px/1.6 system-ui}
+#account #account-panel :is(button,a){width:100%;box-sizing:border-box}
+#account :is(button,a):hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#account [role=alert]{top:100%;padding:12px}
+#writer-bar:has(#account){display:flex;align-items:center;justify-content:space-between;width:min(1120px,91vw);margin:auto;min-height:60px}
+#writer-bar:has(#account) .writer-logo,#letters-page nav a{display:flex;align-items:center;gap:6px;font:700 22px Georgia;letter-spacing:-.06em;color:inherit;text-decoration:none}
+#letters-page{width:min(1120px,91vw);margin:auto}
+#letters-page nav{display:flex;align-items:center;gap:14px;padding-block:16px;border-bottom:1px solid var(--line)}
+#letters-page main{max-width:500px;margin:12vh auto;line-height:1.55}
+#letters-page h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.07em;margin:0}
+#letters-page main a{color:inherit;font-weight:650}
+@media(max-width:1200px){#account-toggle strong{display:none}}
+@media(max-width:660px){
+ #writer-bar:has(#account)>span,.direct-private nav:has(#account:not(:empty))>b{display:none}
+ #account #account-login{padding-inline:10px}
+ .entry nav.learn-nav:has(#account:not(:empty))>appearance-switch{display:none}
+ .entry nav.learn-nav:has(#account:not(:empty)) #public-links>appearance-switch{display:flex;position:static;margin:10px}
+ .direct-private nav:has(#account:not(:empty)) appearance-switch button{width:38px;min-height:40px;padding:0;overflow:hidden;font-size:0}
+ .direct-private nav:has(#account:not(:empty)) appearance-switch button::before{content:"☾";font-size:19px}
+ [data-mode=dark] .direct-private nav:has(#account:not(:empty)) appearance-switch button::before{content:"☼"}
+ .direct-private nav:has(#account:not(:empty)) .signature{font-size:20px}
+ .entry nav.learn-nav #public-toggle{margin-left:auto}
+ .direct-private #account{margin-left:auto}
+}
+.entry nav #account,.entry nav #account-panel,.entry nav #account-panel>div{display:block;width:auto;margin:0;font:550 14px/1.35 system-ui}
+.entry nav #account-panel{width:min(244px,82vw)}
+.entry nav #account-panel>div{margin-bottom:4px}

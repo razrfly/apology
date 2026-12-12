@@ -5,7 +5,9 @@ if (page) {
   const status = document.getElementById("auth-status")
   const retry = document.getElementById("auth-retry")
   const target = "/write?intent=" + intent
-  const callback = location.origin + "/write/auth?intent=" + intent
+  const callback = location.origin + "/write/auth?intent=" + intent +
+    (page.dataset.destination?.startsWith("/thread?") ? "&from=thread" :
+      page.dataset.destination?.startsWith("/write?intent=") ? "&from=writer" : "")
 
   function load(path, publishableKey) {
     return new Promise((resolve, reject) => {
@@ -41,13 +43,14 @@ if (page) {
       authorization: "Bearer " + token,
     }})
     if (!response.ok) throw new Error()
-    location.replace(target + "&resume=1")
+    try { localStorage.setItem("apolojee.account-change", crypto.randomUUID()) } catch {}
+    location.replace(page.dataset.destination || target + "&resume=1")
   }
 
   retry.onclick = () => location.replace(callback)
   authenticate().catch(() => {
     status.hidden = false
-    status.textContent = "We couldn’t verify your account. Try again or return to delivery."
+    status.textContent = "We couldn’t verify your account. Try again or go back."
     retry.hidden = false
   })
 }

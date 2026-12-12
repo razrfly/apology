@@ -37,7 +37,10 @@ view.addEventListener("submit",async e=>{
   try{
     if(creating&&!id){id=crypto.randomUUID();key=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");}
     await request(creating?"PUT":"POST",Object.fromEntries(new FormData(form)));
-    if(creating)history.replaceState(null,"",link(key));
+    if(creating){
+      history.replaceState(null,"",link(key));
+      document.getElementById("account")?.setAttribute("hidden", "");
+    }
     status.textContent=creating?"Save your return link before sharing the invitation.":"Response sent.";
   }catch(err){status.textContent=err.message;}finally{pending=false;button.disabled=false;}
 });
