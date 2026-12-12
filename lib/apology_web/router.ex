@@ -56,6 +56,8 @@ defmodule ApologyWeb.Router do
   end
 
   scope "/", ApologyWeb do
+    get "/thread/card/:id/image.png", ThreadController, :image, log: false
+    get "/thread/card/:id", ThreadController, :card, log: false
     get "/thread", ThreadController, :index, log: false
   end
 

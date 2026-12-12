@@ -1,3 +1,4 @@
+@import "../../priv/static/brand-assets/share-picker.css";
 html.composer {
   --accent: #d3ff44;
   color-scheme: light dark;
@@ -228,4 +229,3 @@ html.composer {
 #composer #link-actions {display:grid;gap:14px}
 #composer #private-url {font-size:14px;padding:12px;border:1px solid var(--line);border-radius:8px}
 #composer #share-invite {min-height:44px;text-decoration:underline}
-#composer #email-styles label:has(:checked) {outline:2px solid var(--ink);outline-offset:2px}

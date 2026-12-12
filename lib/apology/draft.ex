@@ -9,6 +9,7 @@ defmodule Apology.Draft do
   schema "letter_drafts" do
     belongs_to :user, Apology.Accounts.User
     for field <- @fields, do: field(field, :string, redact: true)
+    field :share_name, :boolean, default: false
     field :email_style, :string, default: "lime"
     field :revision, :integer, default: 1
     field :exchange_id, :binary_id
@@ -27,7 +28,7 @@ defmodule Apology.Draft do
          %__MODULE__{} = draft <- Repo.get_by(__MODULE__, id: uuid, user_id: user_id) do
       {:ok,
        Map.merge(
-         Map.take(draft, [:id, :revision, :email_style | @fields]),
+         Map.take(draft, [:id, :revision, :email_style, :share_name | @fields]),
          Apology.Delivery.receipt(draft)
        )}
     else
@@ -39,7 +40,7 @@ defmodule Apology.Draft do
     with {:ok, uuid} <- Ecto.UUID.cast(id) do
       changes =
         %__MODULE__{id: uuid, user_id: user_id}
-        |> cast(attrs, [:email_style | @fields])
+        |> cast(attrs, [:email_style, :share_name | @fields])
         |> validate_required(:email_style)
         |> validate_inclusion(:email_style, ~w(lime dark))
         |> validate_required(@fields -- [:email])
@@ -51,7 +52,7 @@ defmodule Apology.Draft do
         |> destination()
 
       if changes.valid? do
-        data = changes |> apply_changes() |> Map.take([:email_style | @fields])
+        data = changes |> apply_changes() |> Map.take([:email_style, :share_name | @fields])
 
         update =
           from d in __MODULE__,

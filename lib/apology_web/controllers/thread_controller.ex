@@ -13,6 +13,29 @@ defmodule ApologyWeb.ThreadController do
       |> put_root_layout(false)
       |> render("index.html", offer?: params["intent"] == "offer")
 
+  def card(conn, %{"id" => id}) do
+    case Apology.ShareCard.fetch(id, false) do
+      nil ->
+        send_resp(conn, 404, "This invitation is unavailable.")
+
+      title ->
+        url = ApologyWeb.Endpoint.url() <> "/thread/card/" <> id
+        conn |> assign(:card_title, title) |> assign(:card_url, url) |> index(%{})
+    end
+  end
+
+  def image(conn, %{"id" => id}) do
+    case Apology.ShareCard.fetch(id, true) do
+      nil ->
+        send_resp(conn, 404, "")
+
+      {theme, png} ->
+        conn
+        |> put_resp_content_type("image/png", nil)
+        |> send_resp(200, png || Apology.ShareCard.fallback(theme))
+    end
+  end
+
   def create(conn, params),
     do:
       result(
@@ -62,7 +85,11 @@ defmodule ApologyWeb.ThreadController do
     json(
       conn,
       if(role == :sender,
-        do: Map.put(payload, :invite, Private.invite(conn.assigns.secret)),
+        do:
+          Map.merge(payload, %{
+            invite: Private.invite(conn.assigns.secret),
+            card_id: exchange.card_id
+          }),
         else: payload
       )
     )

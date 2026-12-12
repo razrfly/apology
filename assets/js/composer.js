@@ -1,3 +1,4 @@
+import { updateShareSample } from "../../priv/static/brand-assets/share-sample.js"
 // Keep guest content in tab storage until the writer signs in and saves.
 const composer = document.getElementById("composer")
 if (composer) startComposer(composer)
@@ -51,7 +52,7 @@ function startComposer(root) {
       byId("extend").hidden = true
     }
     schedule(Date.now() + lifetime)
-    const draft = {step, draftId, deadline, email_style: form.elements.email_style.value, channel: form.elements.channel.value}
+    const draft = {step, draftId, deadline, share_name: form.elements.share_name.checked, email_style: form.elements.email_style.value, channel: form.elements.channel.value}
     for (const field of fields) draft[field.id] = field.value
     try {
       sessionStorage.setItem(key, JSON.stringify(draft))
@@ -78,6 +79,9 @@ function startComposer(root) {
   function delivery() {
     const link = byId("link-method").checked
     byId("address").hidden = link
+    byId("link-preview-options").hidden = !link
+    byId("share-picker").toggleAttribute("data-email", !link)
+    updateShareSample(sender.value, link && form.elements.share_name.checked, root.dataset.intent)
     email.disabled = link
     byId("destination").textContent = link
       ? "You’ll confirm before a link is created."
@@ -153,7 +157,7 @@ function startComposer(root) {
   form.addEventListener("input", event => {
     if (checkExpiry()) return
     validate(event.target)
-    if (event.target.name === "channel") delivery()
+    if (["channel","share_name"].includes(event.target.name)) delivery()
     byId("count").textContent = message.value.length + " / 2,000"
     notice("")
     save()
@@ -225,7 +229,10 @@ function startComposer(root) {
     if (persisted) byId("destination").textContent = email.disabled ? "Delivery by private link." : "Delivery by email to " + email.value + "."
     byId("delivery-next").disabled = !canSend
     byId("delivery-next").textContent = (email.disabled ? "Create private link" : "Send by email") + (canSend ? "" : " · Coming soon")
-    if (persisted && !email.disabled) byId("destination").textContent += " Style: " + form.elements.email_style.value + "."
+    if (persisted) {
+      const theme = form.elements.email_style.value === "dark" ? "Dark" : "Light"
+      byId("destination").textContent += " " + theme + " theme." + (email.disabled ? " Preview: " + byId("share-caption").textContent : "")
+    }
     byId("save-letter").hidden = persisted
     byId("save-letter").textContent = signed ? "Save privately" : "Sign in to save"
     byId("retention").textContent = persisted ? "Saved to your account" : "This tab only · 30 min idle limit"
@@ -256,7 +263,7 @@ function startComposer(root) {
     lock(true)
     byId("save-status").textContent = "Saving privately…"
     try {
-      const draft = {intent, email_style: form.elements.email_style.value, channel: form.elements.channel.value, recipient: recipient.value,
+      const draft = {intent, share_name: form.elements.share_name.checked, email_style: form.elements.email_style.value, channel: form.elements.channel.value, recipient: recipient.value,
         sender: sender.value, message: message.value, email: email.disabled ? null : email.value}
       const response = await fetch("/write/drafts/" + draftId, {
         method:"PUT", headers:{"content-type":"application/json","x-csrf-token":csrf},
@@ -286,6 +293,7 @@ function startComposer(root) {
       if (draft.intent !== intent) throw new Error()
       draftId = draft.id
       revision = draft.revision
+      form.elements.share_name.checked = draft.share_name === true
       form.elements.email_style.value = draft.email_style || "lime"
       for (const field of fields) field.value = draft[field.id.slice(7)] || ""
       byId("email-method").checked = draft.channel === "email"
@@ -385,6 +393,7 @@ function startComposer(root) {
       field.value = String(saved[field.id] ?? "").slice(0, field.maxLength)
       validate(field)
     }
+    form.elements.share_name.checked = saved.share_name === true
     form.elements.email_style.value = saved.email_style || "lime"
     byId("email-method").checked = saved.channel === "email"
     byId("link-method").checked = saved.channel !== "email"

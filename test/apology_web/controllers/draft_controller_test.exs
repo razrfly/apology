@@ -213,6 +213,25 @@ defmodule ApologyWeb.DraftControllerTest do
       :ok
     end
 
+    test "a saved link keeps its theme and consent through confirmation", %{
+      writer: writer,
+      path: path
+    } do
+      conn = init_test_session(build_conn(), writer: writer)
+      letter = Map.merge(@letter, %{email_style: "dark", share_name: true})
+      assert response(put(conn, path, %{draft: letter}), 200)
+
+      assert %{"email_style" => "dark", "share_name" => true} =
+               json_response(get(conn, path), 200)
+
+      %{"link" => url} = json_response(post(conn, path, %{revision: 1}), 200)
+      assert %URI{path: "/thread/card/" <> id, fragment: fragment} = URI.parse(url)
+      refute String.contains?(fragment, id)
+      assert %{"link" => ^url} = json_response(get(conn, path), 200)
+      assert {"dark", _} = Apology.ShareCard.fetch(id, true)
+      assert Apology.ShareCard.fetch(id, false) == "Sam sent you an apology."
+    end
+
     test "confirmation requires a current session and reviewed revision and is idempotent", %{
       writer: writer,
       path: path
