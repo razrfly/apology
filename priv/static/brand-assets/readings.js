@@ -4,6 +4,16 @@ const explanations = [
   "Names an effect on others.", "Offers a specific remedy.", "Names a specific change for next time."
 ]
 const examples = {
+  "conor-mcgregor-absolutely-nobody":["Refusal", "The last two words cancel the opening. The crowd hears an apology set up and then refused.", {}],
+  "united-airlines-re-accommodate":["Direct", "Munoz apologizes for rearranging travel. The phrase leaves the physical removal and its effect on the passenger unstated.", {"1": "I apologize", "0": "having to re-accommodate these customers"}],
+  "united-airlines-full-responsibility":["Acknowledgment", "The company accepts responsibility. The promise to make things right leaves the remedy open in this sentence.", {"2": "we take full responsibility"}],
+  "pepsi-pulling-the-kendall-jenner-ad":["Direct", "Pepsi describes a withdrawal already underway. The last sentence switches to a named recipient.", {"4": "removing the content and halting any further rollout", "1": "apologize", "0": "putting Kendall Jenner in this position"}],
+  "lizzo-a-new-version-of-grrrls":["Repair", "The revised song is already available. This line reports a correction without explicitly asking for pardon.", {"4": "a new version of 'Grrrls' with a lyric change"}],
+  "elon-musk-a-misunderstanding-about-halli":["Direct", "Musk identifies his own misunderstanding. The wording leaves the rest of the public exchange outside the apology’s stated scope.", {"1": "apologize to Halli", "0": "my misunderstanding of his situation"}],
+  "maciej-skorza-after-the-polish-cup-final":["Conditional", "Jeżeli means “if.” Skorża names his remarks and apologizes while leaving open whether anyone took offense.", {"0": "moimi wypowiedziami", "1": "przepraszam"}],
+  "ariana-grande-a-second-doughnut-apology":["Direct", "The word “again” connects the video to an earlier statement. This time Grande addresses the incident more broadly.", {"1": "apologize again", "0": "the whole doughnut fiasco"}],
+  "apple-samsung-a-court-ordered-notice":["Correction", "These are the judge’s words, quoted by Apple. The court required a factual notice. This line expresses no apology.", {}],
+
   "gordon-ramsay-from-a-spokesperson-to-a-phone-call":["Direct","Ramsay names the hurt and accepts responsibility. The specific comment appears in the background to this excerpt.",{1:"deeply, deeply sorry",2:"I accept full responsibility",3:"the hurt that's been caused"}],
   "franz-liszt-bar-lines-in-the-wrong-places":["Conditional","Liszt is uncertain about the placement of the bars. He still asks for pardon.",{0:"put the bars in the wrong places",1:"Pardon me"}],
   "elon-musk-a-satellite-internet-outage":["Direct","Musk identifies the interruption and promises to address its cause. The excerpt gives no details about how.",{0:"the outage",1:"Sorry",4:"SpaceX will remedy root cause"}],
@@ -20,6 +30,9 @@ const examples = {
 
 export {criteria, explanations}
 export const types = {
+  Refusal: "The speaker explicitly declines to apologize.",
+  Correction: "The statement clarifies a fact without apologizing.",
+  Repair: "The speaker reports a concrete correction.",
   Contingent: "An apology depends on someone else acting first.",
   Courtesy: "This appears to be a courtesy or expression of sympathy.",
   Direct: "The speaker explicitly apologizes or says sorry.",

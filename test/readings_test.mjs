@@ -64,3 +64,20 @@ test("draft examples from issue 35 preserve the scope of conditions", () => {
   assert.equal(assess("Forgive me for not having replied.").marks[0], "not having replied")
   assert.equal(assess("I will spend my life trying to make this better.").marks[4], undefined)
 })
+
+test("every research passage appears in a sourced and reviewed edge case", () => {
+  const cases = JSON.parse(readFileSync(new URL("./reading_edge_cases.json", import.meta.url), "utf8"))
+  const html = readFileSync(new URL("../priv/static/brand-entry-archive.html", import.meta.url), "utf8")
+  const entries = [...html.matchAll(/<article hidden data-story="[^"]+" data-slug="([^"]+)" data-categories="edge [^"]+">(.*?)<\/article>/gs)]
+  for (const {text, source, name} of cases) {
+    const matches = entries.filter(([, , body]) => excerpt(body).includes(text) && body.includes(source))
+    assert.equal(matches.length, 1, name)
+    const [,slug,body] = matches[0]
+    const reading = read(slug, excerpt(body))
+    assert.ok(reading.reviewed, slug)
+    if (slug.startsWith("conor-")) assert.equal(reading.type, "Refusal")
+    if (slug.startsWith("apple-")) assert.equal(reading.type, "Correction")
+    if (slug.startsWith("maciej-")) assert.equal(reading.type, "Conditional")
+    if (slug.startsWith("lizzo-")) assert.ok(reading.marks[4])
+  }
+})

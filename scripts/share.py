@@ -124,6 +124,8 @@ for slug, content in stories.items():
         return unescape(re.search(f'class="{name}">(.*?)</span>', content)[1])
     sender, recipient = field("sender"), field("recipient")
     title = f"{sender}’s Apology to {recipient}"
+    if slug in {"conor-mcgregor-absolutely-nobody", "apple-samsung-a-court-ordered-notice", "lizzo-a-new-version-of-grrrls"}:
+        title = sender + " · " + unescape(re.search(r'<h1.*?>(.*?)</h1>', content)[1])
     attribution = f"{sender} · {field('year')}"
     if slug == "lincoln-to-grant":
         attribution = "Abraham Lincoln to Ulysses S. Grant · 13 July 1863"
@@ -133,7 +135,7 @@ for slug, content in stories.items():
     if len(description) > 165:
         description = description[:160].rsplit(" ", 1)[0].rstrip(".,") + "…"
     excerpt = re.search(r'<span class="excerpt">([^<]+)</span>|<blockquote(?: lang="[a-z-]+")?>([^<]+)</blockquote>', content)
-    if excerpt:
+    if excerpt and slug != "apple-samsung-a-court-ordered-notice":
         quote = unescape(excerpt[1] or excerpt[2])
         description = f"“{quote}”"
         if len(description) <= 140:
