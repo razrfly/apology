@@ -22,6 +22,7 @@ defmodule ApologyWeb.ComposerControllerTest do
             "#write #letter_sender[required][maxlength='60']",
             "#preview #edit",
             "#delivery #link-method[checked]",
+            "#delivery #postal-method[disabled]:not([name])",
             "#delivery #letter_email[disabled][type=email]",
             "#signin #review",
             "#clear-dialog #confirm-clear"

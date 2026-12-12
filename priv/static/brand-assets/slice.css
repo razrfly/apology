@@ -35,3 +35,6 @@
 .slice-page .method input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink);flex:none}
 .slice-page .method small{display:block;color:var(--quiet);font:400 15px/1.4 system-ui;margin-top:5px}
 @media(max-width:500px){.slice-shell{padding:0}.slice-shell .slice-page{border-radius:0}.slice-review{padding:10px;font-size:13px}}
+
+.slice-page .method.postal{align-items:center;color:var(--quiet);cursor:not-allowed;border-style:dashed;padding-block:10px}
+.slice-page .postal small{margin:0 0 0 auto;font-size:13px}

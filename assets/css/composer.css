@@ -175,3 +175,17 @@ html.composer {
   #composer #delivery {padding:0}
   #composer #summary {margin-top:12px;padding-top:4px}
 }
+
+#composer .postal-option {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 16px;
+  border:1px dashed var(--line);
+  border-radius:14px;
+  color:var(--quiet);
+  cursor:not-allowed;
+}
+#composer .postal-option input {width:20px;height:20px;flex:none}
+#composer .postal-option small {margin-left:auto;font-size:13px;text-align:right}
+#composer .delivery-options:has(#address:not([hidden])) {gap:14px}
