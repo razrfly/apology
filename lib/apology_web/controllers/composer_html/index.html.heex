@@ -13,6 +13,14 @@
     </script>
   </head>
   <body>
+    <header id="writer-bar">
+      <a href={~p"/"} aria-label="Apolojee home" class="writer-logo">
+        <img src={~p"/brand-assets/postscript.svg"} width="36" height="36" alt="" /> apolojee
+      </a>
+      <span class="flex items-center gap-2">
+        <.icon name="hero-lock-closed" class="size-4" /> Private letter
+      </span>
+    </header>
     <main id="composer" data-intent={@intent}>
       <nav aria-label="Letter progress" class="flex items-center justify-between">
         <a id="back" href={~p"/"} class="inline-flex items-center gap-1">
@@ -21,6 +29,30 @@
         <strong>{if @intent == "request", do: "Apology request", else: "Apology"}</strong>
         <span id="progress" aria-live="polite">1 / 5</span>
       </nav>
+      <aside id="journey" aria-label="Writing steps">
+        <h2>{if @intent == "request", do: "Request an apology", else: "Make an apology"}</h2>
+        <ol>
+          <li :for={
+            {key, title} <- [
+              {"name", "Recipient"},
+              {"write", "Write"},
+              {"preview", "Preview"},
+              {"delivery", "Delivery"},
+              {"signin", "Sign in"}
+            ]
+          }>
+            <button type="button" data-jump={key} disabled>
+              <span class="marker"><.icon name="hero-check" class="size-4" /></span>
+              {title}
+            </button>
+          </li>
+        </ol>
+        <div id="summary" hidden>
+          <small>To</small><strong data-recipient></strong>
+          <small>From</small><strong data-sender></strong>
+          <small>Delivery</small><strong id="summary-channel"></strong>
+        </div>
+      </aside>
       <noscript>Enable JavaScript to write a letter in this tab.</noscript>
       <p id="draft-notice" role="status" hidden></p>
       <button id="extend" type="button" hidden>Continue editing</button>
@@ -72,25 +104,27 @@
             />
             <small id="count" class="self-end">0 / 2,000</small>
           </div>
-          <.input
-            field={@form[:sender]}
-            label="Sign your name"
-            placeholder="Sam"
-            required
-            maxlength="60"
-            class="entry"
-          />
-          <button type="submit" class="advance" id="preview-letter">
-            Preview letter <.icon name="hero-arrow-right" />
-          </button>
+          <div class="sign-letter">
+            <.input
+              field={@form[:sender]}
+              label="Sign your name"
+              placeholder="Sam"
+              required
+              maxlength="60"
+              class="entry"
+            />
+            <button type="submit" class="advance" id="preview-letter">
+              Preview letter <.icon name="hero-arrow-right" />
+            </button>
+          </div>
         </fieldset>
         <fieldset id="preview" hidden disabled>
           <h1 tabindex="-1">Your letter</h1>
           <p>Here’s what <span data-recipient></span> will see.</p>
           <article class="paper">
             <div><span data-recipient></span>,</div>
-            <div id="body-preview" class="whitespace-pre-wrap"></div>
-            <div id="signature"></div>
+            <div id="body-preview" data-body class="whitespace-pre-wrap"></div>
+            <div id="signature" data-sender></div>
           </article>
           <div class="flex justify-between gap-2">
             <button type="button" id="edit" data-step="write">Edit letter</button>
@@ -101,33 +135,48 @@
           </button>
         </fieldset>
         <fieldset id="delivery" hidden disabled>
-          <h1 tabindex="-1">How will you share it?</h1>
-          <p>Choose how <span data-recipient></span> gets the invitation.</p>
-          <label class="method">
-            <input id="link-method" type="radio" name="channel" value="link" checked />
-            <span>
-              Private link<small>Copy or share it yourself. Anyone with the link can open it.</small>
-            </span>
-          </label>
-          <label class="method">
-            <input id="email-method" type="radio" name="channel" value="email" />
-            <span>Email<small>Send an invitation to one address.</small></span>
-          </label>
-          <div id="address" hidden>
-            <.input
-              field={@form[:email]}
-              label="Recipient email"
-              type="email"
-              maxlength="254"
-              required
-              disabled
-              class="entry"
-              placeholder="alex@example.com"
-            />
+          <div class="delivery-layout">
+            <section class="delivery-letter" aria-label="Letter preview">
+              <div class="flex items-center justify-between">
+                <h2>Your letter</h2>
+                <button type="button" id="delivery-edit" data-step="write">Edit letter</button>
+              </div>
+              <article class="paper">
+                <div><span data-recipient></span>,</div>
+                <div data-body class="whitespace-pre-wrap"></div>
+                <div data-sender></div>
+              </article>
+            </section>
+            <div class="delivery-options">
+              <h1 tabindex="-1">How will you share it?</h1>
+              <p>Choose how <span data-recipient></span> gets the invitation.</p>
+              <label class="method">
+                <input id="link-method" type="radio" name="channel" value="link" checked />
+                <span>
+                  Private link<small>Copy or share it yourself. Anyone with the link can open it.</small>
+                </span>
+              </label>
+              <label class="method">
+                <input id="email-method" type="radio" name="channel" value="email" />
+                <span>Email<small>Send an invitation to one address.</small></span>
+              </label>
+              <div id="address" hidden>
+                <.input
+                  field={@form[:email]}
+                  label="Recipient email"
+                  type="email"
+                  maxlength="254"
+                  required
+                  disabled
+                  class="entry"
+                  placeholder="alex@example.com"
+                />
+              </div>
+              <button type="submit" class="advance" id="ready">
+                Ready to send <.icon name="hero-arrow-right" />
+              </button>
+            </div>
           </div>
-          <button type="submit" class="advance" id="ready">
-            Ready to send <.icon name="hero-arrow-right" />
-          </button>
         </fieldset>
         <fieldset id="signin" hidden disabled>
           <h1 tabindex="-1">Sign in to send</h1>

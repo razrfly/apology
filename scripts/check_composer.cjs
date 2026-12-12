@@ -21,7 +21,9 @@ async function exercise(browser, intent, width) {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
   }
   await page.goto("/")
-  await page.click('.hero a[href="/write?intent='+intent+'"]')
+  const choice = page.locator('.hero a[href="/write?intent='+intent+'"]')
+  assert.ok((await choice.boundingBox()).height >= 44)
+  await choice.click()
   await screen("name")
   await fill("recipient", "   ")
   await click("continue")
@@ -29,6 +31,8 @@ async function exercise(browser, intent, width) {
   await fill("recipient", "Alex")
   await click("continue")
   await screen("write")
+  assert.equal(await page.isVisible("#journey"), width >= 1024)
+  assert.equal(await page.isVisible("#writer-bar"), width >= 1024)
   await fill("sender","Sam")
   await fill("message","  ")
   await click("preview-letter")
@@ -42,6 +46,12 @@ async function exercise(browser, intent, width) {
   await screen("preview")
   assert.equal(await page.textContent("#body-preview"),letter)
   assert.equal(await page.locator("#body-preview em").count(),0)
+  await click("back")
+  await screen("write")
+  await page.goBack()
+  await screen("name")
+  await click("continue")
+  await click("preview-letter")
   await click("edit")
   await screen("write")
   await click("preview-letter")
@@ -51,6 +61,13 @@ async function exercise(browser, intent, width) {
   await click("preview-letter")
   assert.equal(await page.textContent("#preview article [data-recipient]"),"Robin")
   await click("choose-delivery")
+  assert.equal(await page.isVisible(".delivery-letter"), width >= 1024)
+  if (width >= 1024) {
+    assert.equal(await page.textContent(".delivery-letter [data-body]"),letter)
+    await page.click('[data-jump="preview"]')
+    await screen("preview")
+    await click("choose-delivery")
+  }
   await click("email-method")
   await fill("email","invalid")
   await click("ready")
@@ -67,7 +84,9 @@ async function exercise(browser, intent, width) {
   await screen("signin")
   assert.equal((await page.textContent("#destination")).includes("private-example"), intent==="request")
   assert.equal(await page.locator("#signin button:disabled").count(),4)
+  assert.equal(await page.isVisible("#summary"), width >= 1024)
   await click("review")
+  await screen("preview")
   await page.goBack()
   await screen("signin")
   await click("back")
@@ -118,7 +137,7 @@ async function main(){
   const browser = await chromium.launch(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {})
   try {
     await recovery(browser)
-    for(const width of [390,1280]) {
+    for(const width of [375,390,768,1024,1280]) {
       for(const intent of ["offer","request"]) await exercise(browser,intent,width)
     }
   } finally { await browser.close() }

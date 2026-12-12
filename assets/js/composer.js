@@ -12,6 +12,7 @@ function startComposer(root) {
   const key = "apolojee.guest." + root.dataset.intent
   const lifetime = 30 * 60 * 1000
   let step = "name"
+  let trail = history.state?.trail || []
   let deadline
   let warning
   let expiry
@@ -67,7 +68,8 @@ function startComposer(root) {
     form.reset()
     for (const field of fields) field.setCustomValidity("")
     show("name")
-    history.replaceState({step}, "")
+    trail = []
+    history.replaceState({step, trail}, "")
     notice(reason)
   }
 
@@ -104,8 +106,17 @@ function startComposer(root) {
     }
     byId("progress").textContent = (steps.indexOf(step) + 1) + " / " + steps.length
     root.querySelectorAll("[data-recipient]").forEach(node => node.textContent = recipient.value.trim())
-    byId("body-preview").textContent = message.value.trim()
-    byId("signature").textContent = sender.value.trim()
+    root.dataset.current = step
+    root.querySelectorAll("[data-body]").forEach(node => node.textContent = message.value.trim())
+    root.querySelectorAll("[data-sender]").forEach(node => node.textContent = sender.value.trim())
+    root.querySelectorAll("[data-jump]").forEach(button => {
+      const current = button.dataset.jump === step
+      const completed = steps.indexOf(button.dataset.jump) < steps.indexOf(step)
+      button.disabled = !completed
+      button.setAttribute("aria-current", current ? "step" : "false")
+    })
+    byId("summary").hidden = step !== "signin"
+    byId("summary-channel").textContent = email.disabled ? "Private link" : "Email"
     byId("count").textContent = message.value.length + " / 2,000"
     if (focus) {
       byId(step).querySelector("h1").focus({preventScroll:true})
@@ -115,8 +126,12 @@ function startComposer(root) {
 
   function go(target) {
     if (checkExpiry()) return
+    const previous = step
     show(target)
-    history.pushState({step}, "")
+    if (previous !== step) {
+      trail = [...trail, previous]
+      history.pushState({step, trail}, "")
+    }
     save()
   }
 
@@ -135,10 +150,26 @@ function startComposer(root) {
   root.querySelectorAll("[data-step]").forEach(button => {
     button.addEventListener("click", () => go(button.dataset.step))
   })
+  // Back and the desktop progress rail revisit earlier entries instead of
+  // creating a second copy of the previous screen in the browser history.
+  function revisit(target) {
+    if (checkExpiry()) return
+    const index = trail.lastIndexOf(target)
+    if (index >= 0) {
+      history.go(index - trail.length)
+    } else {
+      show(target)
+      history.replaceState({step, trail}, "")
+      save()
+    }
+  }
+  root.querySelectorAll("[data-jump]").forEach(button => {
+    button.addEventListener("click", () => revisit(button.dataset.jump))
+  })
   byId("back").addEventListener("click", event => {
     if (step === "name") return
     event.preventDefault()
-    go(steps[steps.indexOf(step) - 1])
+    revisit(steps[steps.indexOf(step) - 1])
   })
   byId("discard").onclick = () => byId("clear-dialog").showModal()
   byId("keep").onclick = () => byId("clear-dialog").close()
@@ -146,6 +177,7 @@ function startComposer(root) {
   byId("extend").onclick = () => { if (!checkExpiry()) save() }
   window.addEventListener("popstate", event => {
     if (!checkExpiry()) {
+      trail = event.state?.trail || []
       show(event.state?.step)
       if (deadline) save()
     }
@@ -169,5 +201,5 @@ function startComposer(root) {
   } else {
     show("name", false)
   }
-  history.replaceState({step}, "")
+  history.replaceState({step, trail}, "")
 }

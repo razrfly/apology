@@ -63,3 +63,115 @@ html.composer {
 @media(max-width:520px) {
   #composer {margin:0;max-width:none;min-height:100dvh;border-radius:0}
 }
+
+#writer-bar, #journey, #composer .delivery-letter {display:none}
+.delivery-layout, .delivery-options {display:flex;flex-direction:column;gap:inherit;flex:1;min-width:0}
+#composer :is(input,textarea) {scroll-margin-block:24px}
+#composer .entry {font-size:max(1rem, 17px)}
+#composer .sign-letter {display:contents}
+#composer .message {font-size:1.25rem}
+#composer :focus-visible:not(h1) {outline:2px solid currentColor;outline-offset:2px}
+#composer .advance:focus-visible {outline-color:var(--ink)}
+
+@media(max-width:767px) {
+  #composer {margin:0;max-width:none;min-height:100dvh;border-radius:0}
+  #composer .message {min-height:7rem}
+}
+@media(max-width:767px) and (max-height:740px) {
+  #composer fieldset {gap:12px;padding:18px 18px 6px}
+  #composer h1 {font-size:30px}
+  #composer .paper {gap:8px;padding-block:12px}
+  #composer .message {height:7.5rem}
+  #composer .entry {padding:10px}
+  #composer footer {padding-inline:18px}
+}
+@media(min-width:768px) and (max-width:1023px) {
+  #composer {max-width:640px;margin:32px auto;min-height:min(850px,calc(100dvh - 64px))}
+  #composer fieldset {padding-inline:40px}
+  #composer nav,#composer footer {padding-inline:40px}
+}
+@media(min-width:1024px) {
+  #writer-bar,#composer {width:min(1120px,91vw);max-width:none;margin-inline:auto}
+  #writer-bar {display:flex;align-items:center;justify-content:space-between;height:84px;border-bottom:1px solid var(--line);font-size:14px;color:var(--quiet)}
+  .writer-logo {display:flex;align-items:center;gap:8px;font:700 32px Georgia,serif;letter-spacing:-.06em;color:var(--ink)}
+  .writer-logo img {background:var(--accent);border-radius:8px;padding:4px}
+  #composer {
+    display:grid;
+    grid-template-columns:clamp(210px,21vw,270px) minmax(0,680px);
+    grid-template-areas:"nav form" "steps form" "footer form" ". form" "notice form" "extend form";
+    grid-template-rows:auto auto auto 1fr auto auto;
+    justify-content:center;
+    column-gap:clamp(50px,7vw,100px);
+    align-items:start;
+    margin-block:clamp(24px,5vh,60px);
+    min-height:0;
+    border-radius:0;
+    overflow:visible;
+    background:transparent;
+  }
+  #composer nav {grid-area:nav;color:var(--quiet);background:none;padding:0}
+  #composer nav strong,#progress {display:none}
+  #composer #letter {grid-area:form;align-self:start}
+  #composer #draft-notice {grid-area:notice;padding:14px 0}
+  #composer #extend {grid-area:extend;justify-self:start}
+  #journey {display:block;grid-area:steps}
+  #journey h2 {margin:18px 0 24px;font:620 32px/1.1 system-ui;letter-spacing:-.05em;text-wrap:balance}
+  #journey ol {counter-reset:stage}
+  #journey li {counter-increment:stage;position:relative}
+  #journey li:not(:last-child)::after {content:"";position:absolute;left:16px;bottom:-10px;height:20px;border-left:1px solid var(--line)}
+  #journey button {display:flex;align-items:center;gap:14px;min-height:54px;color:var(--quiet);font-size:16px}
+  #journey .marker {display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-size:14px}
+  #journey button:disabled .marker::before {content:counter(stage)}
+  #journey button:disabled .marker span {display:none}
+  #composer #journey button:disabled {text-decoration:none}
+  #journey button:enabled .marker {background:var(--ink);color:var(--bg);border-color:transparent}
+  #journey button[aria-current=step] {color:var(--ink);font-weight:650}
+  #journey button[aria-current=step] .marker {background:var(--accent);color:#182200;border-color:transparent}
+  #composer footer {grid-area:footer;flex-direction:column;align-items:start;gap:0;border-top:1px solid var(--line);margin-top:24px;padding:20px 0 0}
+  #composer #discard {text-decoration:underline;text-underline-offset:4px}
+  #summary {display:grid;gap:4px;margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
+  #summary small {margin-top:8px}
+  #composer fieldset,.delivery-letter,#composer .delivery-options {
+    background:var(--surface);
+    border:1px solid color-mix(in srgb,var(--line) 65%,transparent);
+    border-radius:20px;
+    padding:clamp(32px,3vw,48px);
+    gap:22px;
+  }
+  #composer h1 {font-size:clamp(38px,3.3vw,48px)}
+  #composer #name,#composer #signin {max-width:600px}
+  #composer .advance {align-self:flex-end;margin-top:8px;padding-inline:24px}
+  #composer .paper {padding-block:24px;font-size:22px;gap:16px}
+  #composer .message {height:clamp(170px,24vh,360px);font-size:22px}
+  #composer #preview .paper {min-height:260px}
+  #composer .sign-letter {display:flex;align-items:flex-end;gap:24px}
+  #composer .sign-letter .fieldset {flex:1;min-width:0}
+  #composer .sign-letter button {flex:none}
+
+  #composer[data-current=delivery] {
+    grid-template-columns:1fr;
+    grid-template-areas:"nav" "steps" "notice" "extend" "form" "footer";
+    grid-template-rows:auto;
+  }
+  #composer[data-current=delivery] #journey h2 {display:none}
+  #composer[data-current=delivery] ol {display:flex;justify-content:space-between;margin:0 0 24px}
+  #composer[data-current=delivery] li::after {display:none}
+  #composer[data-current=delivery] footer {flex-direction:row;align-items:center;padding-top:8px;margin-top:18px}
+  #composer #delivery {border:0;background:none;padding:0}
+  #composer .delivery-layout {display:grid;grid-template-columns:1.24fr 1fr;gap:28px;align-items:start}
+  #composer .delivery-letter {display:block;min-width:0}
+  #composer .delivery-letter h2 {font:620 26px system-ui;letter-spacing:-.04em}
+  #composer .delivery-letter .paper {display:flex;margin-top:20px;border-bottom:none;min-height:225px}
+  #composer .delivery-options {position:sticky;top:24px}
+  #composer #delivery h1 {font-size:36px}
+  #composer #ready {align-self:stretch}
+}
+@media(min-width:1024px) and (max-height:850px) {
+  #writer-bar {height:68px}
+  #composer {margin-block:20px}
+  #composer fieldset,#composer .delivery-options,#composer .delivery-letter {padding:28px 32px;gap:16px}
+  #composer .paper {padding-block:16px;gap:12px}
+  #composer[data-current=delivery] ol {margin-bottom:12px}
+  #composer #delivery {padding:0}
+  #composer #summary {margin-top:12px;padding-top:4px}
+}
