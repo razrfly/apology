@@ -14,6 +14,7 @@ defmodule Apology.Draft do
     field :revision, :integer, default: 1
     field :exchange_id, :binary_id
     field :status, :string
+    field :email_version, :integer, default: 0
     field :provider_id, :string
     field :attempts, :integer, default: 0
     field :queued_at, :utc_datetime

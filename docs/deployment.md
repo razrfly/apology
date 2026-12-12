@@ -47,3 +47,7 @@ Run migration 20261212000002 before upgrading the writer and Thread. Both servic
 Pass /thread/card/<uuid> and its /image.png subpath through the origin proxy to the upgraded Thread service. Keep the existing /thread, /thread-assets and /api/thread routes. Deploy both Workers, including new brand assets. Check that the neutral and personalized previews return the right title, image and expiry status and that the full link opens in a signed-out browser. Never log the full invitation. See the [invitation library](design/invitations/README.md).
 
 The Phase 1 release runs the writer and Thread from one Phoenix image behind the existing proxy. Check both upstreams and keep them on the same release when changing shared exchange behavior. The previous separate services are retained for rollback. See the private operator guide for the current recipe.
+
+### Private invitations
+
+Deploy the Worker route for /invite/* before enabling the new writer. It forwards only the opaque value in a private header to /thread. Exclude invitation paths and that header from logs, tracing and analytics. Never cache preview HTML or open responses. Verify the initial GET and deliberate POST on a fictional exchange before sending mail. Keep both reader formats and the current delivery worker running on writer rollback. Older workers cannot dispatch pending mail. Do not downgrade the schema or remove the Worker route while invitations are active.

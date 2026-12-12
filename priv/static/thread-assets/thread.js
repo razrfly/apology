@@ -1,16 +1,19 @@
 const view = document.querySelector("#view");
 const status = document.querySelector("#status");
 let id, key, revision, pending = false;
-function link(secret,card) {return location.origin + "/thread" + (card ? "/card/"+card : "") + "#" + id + "." + secret;}
 async function request(method, body) {
   const response = await fetch("/api/thread/" + id, {method,cache:"no-store",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:body && JSON.stringify(body)});
+  await display(response);
+}
+async function display(response){
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || "Unable to open the exchange.");
   if (revision === undefined || data.revision > revision) {
+    id=data.exchange.id;
     revision=data.revision;
     view.innerHTML=data.html;
     if(data.role==="recipient") document.getElementById("save-invitation")?.removeAttribute("hidden");
-    if(data.invite){document.querySelector("#invite").value=link(data.invite,data.card_id);document.querySelector("#return").value=link(key);}
+    if(data.invite){document.querySelector("#invite").value=data.invitation_url;document.querySelector("#return").value=location.href;}
     updateFields();
   }
 }
@@ -43,11 +46,19 @@ view.addEventListener("submit",async e=>{
 if(!location.hash && /^\/thread\/?$/.test(location.pathname)){
   location.replace("/write?intent=offer");
 }
-if(!location.hash && location.pathname.startsWith("/thread/card/")){
-  view.replaceChildren();
-  status.textContent="Open the full invitation link to read this letter.";
-}
-if(location.hash){
+if(location.pathname.startsWith("/invite/")){
+  const open=document.querySelector("#open-letter");
+  if(open)open.onclick=async()=>{
+    open.disabled=true;
+    key=location.pathname.split("/")[2];
+    try{
+      await display(await fetch(location.pathname,{method:"POST",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"}));
+      status.textContent="";
+    }catch{status.textContent="Couldn’t open this invitation. Try again or ask the sender for a fresh link.";open.disabled=false;}
+  };
+}else if(!location.hash && location.pathname.startsWith("/thread/card/")){
+  view.innerHTML='<h1>Part of the link is missing</h1><p>Ask the sender to open Sent in My letters and copy the invitation again.</p><a href="/write?view=letters&box=sent">Go to Sent →</a>';
+}else if(location.hash){
   view.replaceChildren();
   const match=/^#([0-9a-f-]{36})\.([A-Za-z0-9_-]{43})$/.exec(location.hash);
   if(match){[,id,key]=match;request("GET").catch(e=>status.textContent=e.message);}

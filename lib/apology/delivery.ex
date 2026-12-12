@@ -25,29 +25,107 @@ defmodule Apology.Delivery do
     )
   end
 
+  def invitation_url(key) do
+    Application.get_env(:apology, :letter_origin, ApologyWeb.Endpoint.url()) <> "/invite/" <> key
+  end
+
+  defp link(draft), do: draft.exchange_id |> secret() |> Private.invite() |> invitation_url()
+
   def receipt(%{exchange_id: nil}), do: %{}
 
   def receipt(draft) do
     origin = Application.get_env(:apology, :letter_origin, ApologyWeb.Endpoint.url())
     id = draft.exchange_id
-    result = %{status: draft.status, return_link: origin <> "/thread#" <> id <> "." <> secret(id)}
-    if draft.channel == "link", do: Map.put(result, :link, link(draft)), else: result
+
+    if active?(id) do
+      %{
+        status: if(draft.status == "pending", do: "queued", else: draft.status),
+        link: link(draft),
+        email: draft.email,
+        email_version: draft.email_version,
+        return_link: origin <> "/write?view=letters&box=sent&letter=" <> id
+      }
+    else
+      %{status: "expired"}
+    end
   end
 
-  defp link(draft) do
-    card_id =
-      if draft.channel == "link",
-        do:
+  defp active?(id),
+    do:
+      Repo.exists?(
+        from e in Private.Exchange, where: e.id == ^id and e.expires_at > ^DateTime.utc_now()
+      )
+
+  # The version is the sender's last reviewed delivery. A replay cannot enqueue a second email.
+  def email(owner, id, address, version) do
+    with true <- enabled?(),
+         {:ok, uuid} <- Ecto.UUID.cast(id),
+         true <- is_integer(version) and version >= 0,
+         true <- is_binary(address) and byte_size(address) <= 254,
+         address = String.trim(address),
+         true <- Regex.match?(~r/\A[^@\s,;<>]+@[^@\s,;<>]+\z/, address) do
+      Repo.transaction(fn ->
+        draft =
           Repo.one(
-            from e in Apology.Private.Exchange,
-              where: e.id == ^draft.exchange_id,
-              select: e.card_id
+            from(d in Draft, where: d.id == ^uuid and d.user_id == ^owner, lock: "FOR UPDATE"),
+            log: false
           )
 
-    path = if card_id, do: "/thread/card/" <> card_id, else: "/thread"
+        cond do
+          !draft || !draft.exchange_id || !active?(draft.exchange_id) ->
+            Repo.rollback(:missing)
 
-    Application.get_env(:apology, :letter_origin, ApologyWeb.Endpoint.url()) <>
-      path <> "#" <> draft.exchange_id <> "." <> Private.invite(secret(draft.exchange_id))
+          draft.email && draft.email != address ->
+            Repo.rollback(:blocked)
+
+          version < draft.email_version ->
+            receipt(draft)
+
+          version != draft.email_version ->
+            Repo.rollback(:changed)
+
+          draft.status in ~w(queued pending) ->
+            Repo.rollback(:changed)
+
+          blocked?(address) ->
+            Repo.rollback(:blocked)
+
+          draft.email && DateTime.diff(now(), draft.queued_at) < 60 ->
+            Repo.rollback(:limited)
+
+          draft.email_version >= 5 ->
+            Repo.rollback(:limited)
+
+          true ->
+            if draft.email do
+              fields =
+                Map.take(draft, [:provider_id, :status, :attempts, :queued_at, :opened, :clicked])
+
+              struct!(
+                Apology.PreviousMailing,
+                Map.merge(fields, %{draft_id: draft.id, version: version})
+              )
+              |> Repo.insert!(log: false)
+            end
+
+            draft
+            |> persist(
+              email: address,
+              email_version: version + 1,
+              status: "pending",
+              attempts: 0,
+              queued_at: now(),
+              next_attempt: now(),
+              provider_id: nil,
+              opened: false,
+              clicked: false
+            )
+            |> receipt()
+        end
+      end)
+    else
+      _ -> {:error, :blocked}
+    end
   end
 
   def confirm(owner, id, revision) do
@@ -77,10 +155,7 @@ defmodule Apology.Delivery do
 
     attrs = %{
       kind: draft.intent,
-      card_theme:
-        if(draft.channel == "link",
-          do: if(draft.email_style == "dark", do: "dark", else: "light")
-        ),
+      card_theme: if(draft.email_style == "dark", do: "dark", else: "light"),
       share_name: draft.share_name,
       sender_name: draft.sender,
       recipient_name: draft.recipient,
@@ -94,7 +169,7 @@ defmodule Apology.Delivery do
         draft
         |> Ecto.Changeset.change(
           exchange_id: id,
-          status: if(email, do: "queued", else: "ready"),
+          status: if(email, do: "pending", else: "ready"),
           queued_at: now(),
           next_attempt: if(email, do: now())
         )
@@ -114,7 +189,7 @@ defmodule Apology.Delivery do
       Repo.transaction(fn ->
         query =
           from d in Draft,
-            where: d.status == "queued" and d.next_attempt <= ^time,
+            where: d.status in ~w(queued pending) and d.next_attempt <= ^time,
             order_by: d.next_attempt,
             limit: 1,
             lock: "FOR UPDATE SKIP LOCKED"
@@ -125,6 +200,10 @@ defmodule Apology.Delivery do
 
           d ->
             cond do
+              !active?(d.exchange_id) ->
+                persist(d, status: "expired")
+                nil
+
               blocked?(d.email) ->
                 persist(d, status: "suppressed")
                 nil
@@ -148,9 +227,12 @@ defmodule Apology.Delivery do
     kind = if d.intent == "offer", do: :apology, else: :request
     style = if d.email_style == "dark", do: :dark, else: :lime
 
+    provider_key =
+      "letter-" <> d.exchange_id <> if(d.email_version == 0, do: "", else: "-#{d.email_version}")
+
     mail =
       Apology.LetterEmail.build(kind, d.email, d.sender, link(d), style)
-      |> Swoosh.Email.put_provider_option(:idempotency_key, "letter-" <> d.exchange_id)
+      |> Swoosh.Email.put_provider_option(:idempotency_key, provider_key)
 
     fields =
       case Apology.Mailer.deliver(mail) do
@@ -162,7 +244,9 @@ defmodule Apology.Delivery do
 
     Repo.update_all(
       from(x in Draft,
-        where: x.id == ^d.id and x.status == "queued" and x.attempts == ^d.attempts
+        where:
+          x.id == ^d.id and x.status == ^d.status and x.attempts == ^d.attempts and
+            x.email_version == ^d.email_version
       ),
       [set: fields],
       log: false
@@ -171,16 +255,27 @@ defmodule Apology.Delivery do
 
   def event(id, type) when is_binary(id) do
     Repo.transaction(fn ->
-      d = Repo.one(from(x in Draft, where: x.provider_id == ^id, lock: "FOR UPDATE"), log: false)
+      d =
+        Repo.one(from(x in Draft, where: x.provider_id == ^id, lock: "FOR UPDATE"), log: false) ||
+          Repo.one(
+            from(x in Apology.PreviousMailing, where: x.provider_id == ^id, lock: "FOR UPDATE"),
+            log: false
+          )
 
       cond do
         !d ->
           :unknown
 
         type in @terminal ->
+          address =
+            case d do
+              %Draft{} -> d.email
+              %Apology.PreviousMailing{} -> Repo.get!(Draft, d.draft_id, log: false).email
+            end
+
           Repo.query!(
             "INSERT INTO letter_suppressions (digest) VALUES ($1) ON CONFLICT DO NOTHING",
-            [digest(d.email)],
+            [digest(address)],
             log: false
           )
 

@@ -20,7 +20,9 @@ async function check(browser, width) {
   assert.equal(response.status(),200)
   const {invite} = await response.json()
   const guest = await context.newPage()
-  await guest.goto("/thread#"+id+"."+invite)
+  await guest.goto("/invite/"+invite)
+  assert.equal(await guest.isVisible("[role=log]"),false)
+  await guest.click("#open-letter")
   await guest.click("#save-start")
   await guest.waitForSelector("#save-login")
   await page.goto("/write/auth?intent=letters")
@@ -28,6 +30,31 @@ async function check(browser, width) {
   await page.getByRole("button",{name:/^Continue$/i}).first().click()
   await page.locator('input[autocomplete=one-time-code],input[data-index="0"]').first().pressSequentially("424242")
   await page.waitForSelector("#account-toggle")
+  // Test receipt interactions without sending mail or enabling the development queue.
+  const receiptPage = await context.newPage()
+  const draft = {id:randomUUID(),intent:"offer",revision:1,channel:"link",sender:"Sam",recipient:"Alex",message:"Sorry",status:"ready",email_version:0,link:"https://example.invalid/invite/"+"A".repeat(43)}
+  let sends = 0
+  await receiptPage.route("**/write/drafts/*",route=>{
+    if(route.request().method()==="POST"){
+      const data = route.request().postDataJSON()
+      assert.equal(data.email_version,sends++)
+      Object.assign(draft,{email:data.address,email_version:sends,status:"delivered"})
+    }
+    return route.fulfill({json:draft})
+  })
+  await receiptPage.goto("/write?intent=offer&draft="+draft.id)
+  await receiptPage.fill("#mail-address","test@example.invalid")
+  for(const count of [1,2]){
+    await receiptPage.click("#email-review")
+    await receiptPage.click("#email-cancel")
+    assert.equal(sends,count-1)
+    await receiptPage.click("#email-review")
+    await receiptPage.click("#email-confirm")
+    await receiptPage.waitForSelector("#email-review")
+    assert.equal(sends,count)
+    assert.equal(await receiptPage.textContent("#private-url"),draft.link)
+  }
+  await receiptPage.close()
   await guest.bringToFront()
   await guest.waitForSelector("#save-confirm")
   await guest.click("#save-confirm")

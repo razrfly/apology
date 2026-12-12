@@ -1,4 +1,5 @@
 import Config
+config :apology, :invitation_test_routes, true
 
 # Configure your database
 #

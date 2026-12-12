@@ -65,6 +65,23 @@ defmodule Apology.Private do
     end)
   end
 
+  # Public previews only need artwork. Never fetch letter content for an unfurl.
+  def preview(key) do
+    Repo.one(from(e in invitation(key), select: {e.card_id, e.card_title}), log: false)
+  end
+
+  def open_invitation(key) do
+    case Repo.one(invitation(key), log: false) do
+      nil -> {:error, :missing}
+      e -> {:ok, {e, :recipient}}
+    end
+  end
+
+  defp invitation(key) do
+    from e in Exchange,
+      where: e.recipient_hash == ^digest(key) and e.expires_at > ^DateTime.utc_now()
+  end
+
   def fetch(id, secret) do
     e = Repo.one(active(id), log: false)
     authorize(e, secret)
