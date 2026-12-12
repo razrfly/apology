@@ -65,6 +65,29 @@ body:has(#phone-study dialog[open]) {overflow:hidden}
   background:transparent;color:#34342e;font-size:14px;padding:4px
 }
 #phone-study .phone-back:hover {text-decoration:underline}
-.ending-caption {text-align:center;font:500 13px system-ui;margin-bottom:10px}
-.imagined-ending .reunion {width:71%;margin-bottom:12px}
-.imagined-ending .reunion-names {font-size:6.4cqw}
+
+/* Only the imagined ending takes over the phone, in both the inline and dialog previews. */
+#phone-study .story-device[data-step="celebrate"] {
+  position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#ffffd3,#def78d 59%,#ccf469);
+  color:#20371f;
+}
+#phone-study [data-step="celebrate"] .story-brand {
+  justify-content:center;margin:14px 0 8px;font-size:19px;
+}
+#phone-study [data-step="celebrate"] .story-brand .aj {width:23px;height:23px}
+#phone-study [data-step="celebrate"] .phone-action {
+  background:#20371f;color:#faffed;padding:12px;border-radius:12px;
+}
+#phone-study [data-step="celebrate"] .phone-action:hover {background:#354f2e}
+.imagined-ending .ending-caption {text-align:center;font:500 13px system-ui}
+.imagined-ending .reunion {position:absolute;inset:0;z-index:-1;pointer-events:none}
+.imagined-ending .reunion-art {height:100%;aspect-ratio:auto;background:none;border-radius:0}
+.imagined-ending .reunion-pair {top:24%}
+.imagined-ending .reunion-pair img {width:44%;border-width:1.35cqw}
+.imagined-ending .reunion-pair img+img {margin-left:-6%}
+.imagined-ending .reunion-title {top:52%;font-size:14.4cqw}
+.imagined-ending .reunion-names {top:70%;font-size:7cqw;line-height:1.08;overflow-wrap:anywhere;padding-inline:4%}
+.imagined-ending .reunion-mark {display:none}
+.imagined-ending .reunion-art i {animation:none;width:1.65%;height:2.5%}
+.imagined-ending .reunion-art i:nth-child(3n+1) {height:1%}

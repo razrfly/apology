@@ -63,7 +63,10 @@ async function prepareCelebration() {
   const card = document.createElement("div")
   card.className = "imagined-ending"
   const photos = [sender, recipient].map(name => new URL(people[name].file, base).href)
-  card.innerHTML = '<div class="ending-caption">An imagined ending</div>' + artwork(photos)
+  card.innerHTML = '<div class="ending-caption">An imagined ending</div>' + artwork(photos, [
+    [9,14],[83,15],[15,19],[92,25],[5,30],[87,20],[91,48],[10,46],[20,47],[86,46],
+    [6,55],[93,54],[9,72],[90,69],[15,78],[87,78],[62,77],[39,81],[74,10],[3,64]
+  ])
   const names = [sender, recipient]
   const label = names.map(name => name.split(" ").pop())
   const short = label[0] === label[1] ? names.map(name => name.split(" ")[0]) : label
