@@ -88,7 +88,8 @@ defmodule Apology.ShareCard do
     logo =
       File.read!(Path.join(dir, "postscript.svg"))
       |> String.replace("#56321b", ink)
-      |> Base.encode64()
+      # Older librsvg runtimes omit nested SVG image data URLs.
+      |> String.replace("<svg ", ~s(<svg x="56" y="34" width="88" height="88" ), global: false)
 
     size =
       if subject == "for you.",
@@ -100,7 +101,7 @@ defmodule Apology.ShareCard do
     """
     <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630">
       <rect width="1200" height="630" fill="#{paper}"/>
-      <image x="56" y="34" width="88" height="88" xlink:href="data:image/svg+xml;base64,#{logo}"/>
+      #{logo}
       <image x="780" y="158" width="380" height="257" xlink:href="data:image/png;base64,#{envelope}"/>
       <g fill="#{ink}" font-family="Arial, Liberation Sans, sans-serif" font-weight="bold">
         <text x="150" y="95" font-size="54" letter-spacing="-2">apolojee</text>
