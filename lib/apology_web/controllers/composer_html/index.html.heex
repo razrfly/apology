@@ -23,6 +23,7 @@
     </header>
     <main
       id="composer"
+      data-delivery={if assigns[:auth_enabled] && Apology.Delivery.enabled?(), do: "enabled"}
       data-auth={if assigns[:auth_enabled], do: "enabled"}
       data-signed={if assigns[:signed_in], do: "yes"}
       data-intent={@intent}
@@ -185,6 +186,34 @@
                   class="entry"
                   placeholder="alex@example.com"
                 />
+                <fieldset id="email-styles" class="mt-4 grid grid-cols-2 gap-3">
+                  <legend class="mb-2">Email style</legend>
+                  <label
+                    :for={{style, label} <- [{"lime", "Lime"}, {"dark", "Dark"}]}
+                    class={[
+                      "cursor-pointer rounded-xl border p-3 text-center has-checked:outline-2 has-checked:outline-offset-2",
+                      if(style == "lime",
+                        do: "bg-white text-black",
+                        else: "bg-[#151617] text-white"
+                      )
+                    ]}
+                  >
+                    <img
+                      class="mx-auto"
+                      src={"/brand-assets/envelope-#{style}.png"}
+                      alt=""
+                      width="90"
+                      height="61"
+                    />
+                    <input
+                      type="radio"
+                      name="email_style"
+                      id={"style-#{style}"}
+                      value={style}
+                      checked={style == "lime"}
+                    /> {label}
+                  </label>
+                </fieldset>
               </div>
               <div class="postal-options">
                 <label
@@ -224,6 +253,18 @@
               <div data-body class="whitespace-pre-wrap"></div>
               <div data-sender></div>
             </article>
+            <div id="receipt" hidden>
+              <p id="receipt-status" role="status"></p>
+              <div id="link-actions" hidden>
+                <p>
+                  Anyone with this link can read and reply. Share it privately. It expires 90 days after creation.
+                </p>
+                <code class="block break-all select-all" id="private-url"></code>
+                <button type="button" class="advance" id="copy-invite">Copy private link</button>
+                <button type="button" id="share-invite">Share…</button>
+              </div>
+              <a class="underline" href={~p"/write?intent=#{@intent}"}>Start another letter</a>
+            </div>
             <button type="button" id="delivery-next" class="advance" disabled hidden></button>
           <% else %>
             <p id="availability">Sign-in isn’t available yet. Nothing has been sent.</p>

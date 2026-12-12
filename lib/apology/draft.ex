@@ -9,13 +9,27 @@ defmodule Apology.Draft do
   schema "letter_drafts" do
     belongs_to :user, Apology.Accounts.User
     for field <- @fields, do: field(field, :string, redact: true)
+    field :email_style, :string, default: "lime"
+    field :revision, :integer, default: 1
+    field :exchange_id, :binary_id
+    field :status, :string
+    field :provider_id, :string
+    field :attempts, :integer, default: 0
+    field :queued_at, :utc_datetime
+    field :next_attempt, :utc_datetime
+    field :opened, :boolean, default: false
+    field :clicked, :boolean, default: false
     timestamps(type: :utc_datetime)
   end
 
   def fetch(user_id, id) do
     with {:ok, uuid} <- Ecto.UUID.cast(id),
          %__MODULE__{} = draft <- Repo.get_by(__MODULE__, id: uuid, user_id: user_id) do
-      {:ok, Map.take(draft, [:id | @fields])}
+      {:ok,
+       Map.merge(
+         Map.take(draft, [:id, :revision, :email_style | @fields]),
+         Apology.Delivery.receipt(draft)
+       )}
     else
       _ -> :missing
     end
@@ -25,7 +39,9 @@ defmodule Apology.Draft do
     with {:ok, uuid} <- Ecto.UUID.cast(id) do
       changes =
         %__MODULE__{id: uuid, user_id: user_id}
-        |> cast(attrs, @fields)
+        |> cast(attrs, [:email_style | @fields])
+        |> validate_required(:email_style)
+        |> validate_inclusion(:email_style, ~w(lime dark))
         |> validate_required(@fields -- [:email])
         |> validate_inclusion(:intent, ~w(offer request))
         |> validate_inclusion(:channel, ~w(link email))
@@ -35,12 +51,16 @@ defmodule Apology.Draft do
         |> destination()
 
       if changes.valid? do
-        data = changes |> apply_changes() |> Map.take(@fields)
+        data = changes |> apply_changes() |> Map.take([:email_style | @fields])
 
         update =
           from d in __MODULE__,
-            where: d.user_id == ^user_id and d.intent == ^data.intent,
-            update: [set: ^Map.to_list(data), set: [updated_at: fragment("now()")]]
+            where: is_nil(d.exchange_id) and d.user_id == ^user_id and d.intent == ^data.intent,
+            update: [
+              inc: [revision: 1],
+              set: ^Map.to_list(data),
+              set: [updated_at: fragment("now()")]
+            ]
 
         case Repo.insert(changes,
                on_conflict: update,
@@ -65,7 +85,7 @@ defmodule Apology.Draft do
       changes
       |> validate_required(:email)
       |> validate_length(:email, max: 254)
-      |> validate_format(:email, ~r/^[^\s@]+@[^\s@]+$/)
+      |> validate_format(:email, ~r/\A[^\s@,;<>]+@[^\s@,;<>]+\z/)
     else
       put_change(changes, :email, nil)
     end

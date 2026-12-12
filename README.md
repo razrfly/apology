@@ -59,3 +59,5 @@ Check /write and both /writer asset responses on staging.
 Set GUEST_COMPOSER=enabled on the Worker only for a review environment while
 sign-in and sending are unfinished. Removing that variable restores the old entry
 points. Existing /thread links and legacy D1 routes stay on their original backends.
+
+Production runs on the Mac mini. The Mac Studio builds Phoenix releases. See [private delivery](docs/slice-three.md) and [writer authentication](docs/slice-two.md).

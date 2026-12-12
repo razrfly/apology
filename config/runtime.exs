@@ -162,3 +162,37 @@ if config_env() == :dev do
     config :apology, Apology.Repo, log: false
   end
 end
+
+# Development stays on the local mailbox unless explicitly opted in.
+if config_env() == :prod or (config_env() == :dev and System.get_env("RESEND_LIVE") == "true") do
+  local =
+    if config_env() == :dev and File.exists?(".env"),
+      do: Dotenv.parse_contents(File.read!(".env")),
+      else: %{}
+
+  key = System.get_env("RESEND_API_KEY") || local["RESEND_API_KEY"]
+  sender = System.get_env("RESEND_FROM") || local["RESEND_FROM"]
+
+  if key || sender || config_env() == :dev do
+    sender = sender || "letters@apolojee.com"
+
+    unless is_binary(key) and String.trim(key) != "" and is_binary(sender) and
+             Regex.match?(~r/^[^@\s]+@[^@\s]+$/, sender) do
+      raise "Check RESEND_API_KEY and the optional RESEND_FROM address"
+    end
+
+    config :swoosh, api_client: Swoosh.ApiClient.Req
+    config :apology, Apology.Mailer, adapter: Swoosh.Adapters.Resend, api_key: key
+    config :apology, :letter_sender, sender
+  end
+end
+
+config :apology,
+  delivery_enabled: System.get_env("LETTER_DELIVERY") == "enabled" and config_env() != :test,
+  resend_webhook_secret: System.get_env("RESEND_WEBHOOK_SECRET")
+
+if config_env() == :prod and System.get_env("LETTER_DELIVERY") == "enabled" do
+  for name <- ~w(RESEND_API_KEY RESEND_WEBHOOK_SECRET PHX_HOST) do
+    if String.trim(System.fetch_env!(name)) == "", do: raise("Missing #{name}")
+  end
+end

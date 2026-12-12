@@ -13,6 +13,8 @@ Start with the private operator guide at `~/.config/apolojee/deployment.md` on t
 
 A GitHub merge alone does not deploy. The live writer depends on both the public Worker and a running Phoenix release. A 200 from `/write` alone can be the static fallback.
 
+For delivery changes, also follow [Slice 3](slice-three.md). Preserve the current delivery configuration and secret key base. Check queue and webhook readiness before enabling delivery.
+
 ## Release checklist
 
 1. Confirm release authorization and use a clean checkout of the intended merged commit. Run `mix precommit`. Compare the deployed versions and record rollback targets before changing them.

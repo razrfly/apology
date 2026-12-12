@@ -205,4 +205,71 @@ defmodule ApologyWeb.DraftControllerTest do
       end
     end
   end
+
+  describe "final delivery" do
+    setup do
+      Application.put_env(:apology, :delivery_enabled, true)
+      on_exit(fn -> Application.put_env(:apology, :delivery_enabled, false) end)
+      :ok
+    end
+
+    test "confirmation requires a current session and reviewed revision and is idempotent", %{
+      writer: writer,
+      path: path
+    } do
+      conn = init_test_session(build_conn(), writer: writer)
+      assert response(put(conn, path, %{draft: @letter}), 200)
+      assert response(post(build_conn(), path, %{revision: 1}), 401)
+
+      assert response(
+               post(init_test_session(build_conn(), writer: %{writer | sid: "sess_bad"}), path, %{
+                 revision: 1
+               }),
+               401
+             )
+
+      assert response(put(conn, path, %{draft: @letter}), 200)
+      assert response(post(conn, path, %{revision: 1}), 409)
+      assert Repo.aggregate(Apology.Private.Exchange, :count) == 0
+      result = json_response(post(conn, path, %{revision: 2}), 200)
+      assert %{"link" => url, "status" => "ready"} = result
+      [id, secret] = String.split(URI.parse(url).fragment, ".")
+      assert {:ok, {%{message: "Sorry"}, :recipient}} = Apology.Private.fetch(id, secret)
+      assert result == json_response(post(conn, path, %{revision: 2}), 200)
+      assert response(put(conn, path, %{draft: @letter}), 404)
+      assert Repo.aggregate(Apology.Private.Exchange, :count) == 1
+    end
+
+    test "queue, send once, record events and suppress bounced addresses", %{
+      writer: writer,
+      path: path
+    } do
+      import Swoosh.TestAssertions
+      conn = init_test_session(build_conn(), writer: writer)
+      email = Map.merge(@letter, %{channel: "email", email_style: "dark", intent: "request"})
+      assert response(put(conn, path, %{draft: email}), 200)
+      assert %{"email_style" => "dark"} = json_response(get(conn, path), 200)
+      assert %{"status" => "queued"} = json_response(post(conn, path, %{revision: 1}), 200)
+      assert_no_email_sent()
+      Apology.Delivery.dispatch()
+      assert_received {:email, mail}
+      assert hd(mail.attachments).filename == "envelope-dark.png"
+      assert mail.text_body =~ "https://example.invalid/thread#"
+      assert mail.provider_options.idempotency_key
+      Apology.Delivery.dispatch()
+      assert_no_email_sent()
+      draft = Repo.get!(Draft, Path.basename(path))
+      assert draft.status == "sent"
+      Repo.update!(Ecto.Changeset.change(draft, provider_id: "mail-id"))
+
+      for event <- ~w(delivered clicked opened bounced delivered) do
+        assert {:ok, _} = Apology.Delivery.event("mail-id", event)
+      end
+
+      assert %{status: "bounced", opened: true, clicked: true} = Repo.get!(Draft, draft.id)
+      other = "/write/drafts/" <> Ecto.UUID.generate()
+      assert response(put(conn, other, %{draft: email}), 200)
+      assert response(post(conn, other, %{revision: 1}), 422)
+    end
+  end
 end
