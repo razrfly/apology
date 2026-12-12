@@ -41,6 +41,10 @@ defmodule Apology.Delivery do
       %{
         status: if(draft.status == "pending", do: "queued", else: draft.status),
         link: link(draft),
+        anonymous: draft.anonymous,
+        revision: draft.revision,
+        email_style: draft.email_style,
+        share_name: draft.share_name,
         email: draft.email,
         email_version: draft.email_version,
         return_link: origin <> "/write?view=letters&box=sent&letter=" <> id
@@ -127,6 +131,64 @@ defmodule Apology.Delivery do
       _ -> {:error, :blocked}
     end
   end
+
+  def appearance(owner, id, %{
+        "email_style" => style,
+        "share_name" => share,
+        "revision" => revision
+      })
+      when style in ["lime", "dark"] and is_boolean(share) and is_integer(revision) do
+    with {:ok, uuid} <- Ecto.UUID.cast(id) do
+      Repo.transaction(fn ->
+        draft =
+          Repo.one(
+            from(d in Draft, where: d.user_id == ^owner and d.id == ^uuid, lock: "FOR UPDATE"),
+            log: false
+          )
+
+        if !draft || !draft.exchange_id, do: Repo.rollback(:missing)
+
+        if draft.revision != revision or draft.status in ["queued", "pending"],
+          do: Repo.rollback(:changed)
+
+        if draft.anonymous and share, do: Repo.rollback(:blocked)
+
+        exchange =
+          Repo.one(
+            from(e in Private.Exchange,
+              where: e.id == ^draft.exchange_id and e.expires_at > ^DateTime.utc_now(),
+              select_merge: %{card_png: e.card_png},
+              lock: "FOR UPDATE"
+            ),
+            log: false
+          )
+
+        if !exchange, do: Repo.rollback(:missing)
+
+        if draft.email_style == style and draft.share_name == share do
+          receipt(draft)
+        else
+          # Keep old fragment links valid. Load the previous PNG so Ecto clears it when consent is withdrawn.
+          exchange
+          |> Ecto.Changeset.change()
+          |> Apology.ShareCard.attach(%{
+            card_theme: if(style == "dark", do: "dark", else: "light"),
+            share_name: share
+          })
+          |> Ecto.Changeset.put_change(:card_id, exchange.card_id || Ecto.UUID.generate())
+          |> Repo.update!(log: false)
+
+          draft
+          |> persist(email_style: style, share_name: share, revision: revision + 1)
+          |> receipt()
+        end
+      end)
+    else
+      _ -> {:error, :missing}
+    end
+  end
+
+  def appearance(_, _, _), do: {:error, :blocked}
 
   def confirm(owner, id, revision) do
     with true <- enabled?(), {:ok, uuid} <- Ecto.UUID.cast(id) do

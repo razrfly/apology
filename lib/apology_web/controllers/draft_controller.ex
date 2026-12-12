@@ -64,6 +64,9 @@ defmodule ApologyWeb.DraftController do
   def confirm(conn, %{"id" => id}) do
     result =
       case conn.body_params do
+        %{"action" => "appearance"} = attrs ->
+          Apology.Delivery.appearance(conn.assigns.writer_id, id, attrs)
+
         %{"action" => "email", "address" => address, "email_version" => version} ->
           Apology.Delivery.email(conn.assigns.writer_id, id, address, version)
 

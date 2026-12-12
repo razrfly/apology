@@ -66,6 +66,19 @@
           <small>Delivery</small><strong id="summary-channel"></strong>
         </div>
       </aside>
+      <aside :if={assigns[:auth_enabled]} id="sent-menu" hidden aria-label="Manage invitation">
+        <small>{@type} for <span data-recipient></span></small>
+        <button type="button" data-panel="share">
+          <.icon name="hero-share" class="size-5" />Share
+        </button>
+        <button type="button" data-panel="appearance">
+          <.icon name="hero-paint-brush" class="size-5" />Appearance
+        </button>
+        <a id="sent-letter"><.icon name="hero-envelope" class="size-5" />Letter</a>
+        <a href="/write?view=letters&box=sent">
+          <.icon name="hero-arrow-left" class="size-5" />My letters
+        </a>
+      </aside>
       <noscript>Enable JavaScript to write a letter in this tab.</noscript>
       <p id="draft-notice" role="status" hidden></p>
       <button id="extend" type="button" hidden>Continue editing</button>
@@ -117,15 +130,31 @@
             />
             <small id="count" class="self-end">0 / 2,000</small>
           </div>
+          <div id="identity">
+            <strong>Who is it from?</strong>
+            <div class="identity-options">
+              <label>
+                <input type="radio" name="identity" value="personal" id="personal" checked />Personal
+              </label>
+              <label>
+                <input type="radio" name="identity" value="anonymous" id="anonymous" disabled />Anonymous
+              </label>
+            </div>
+            <p hidden id="anonymous-note">
+              Your name stays off the letter, email and preview. Apolojee still knows your account. Your words or messaging app could identify you.
+            </p>
+          </div>
           <div class="sign-letter">
-            <.input
-              field={@form[:sender]}
-              label="Sign your name"
-              placeholder="Sam"
-              required
-              maxlength="60"
-              class="entry"
-            />
+            <div id="signature-entry">
+              <.input
+                field={@form[:sender]}
+                label="Sign your name"
+                placeholder="Sam"
+                required
+                maxlength="60"
+                class="entry"
+              />
+            </div>
             <button type="submit" class="advance" id="preview-letter">
               Preview {@noun} <.icon name="hero-arrow-right" />
             </button>
@@ -218,11 +247,15 @@
           </div>
         </fieldset>
         <fieldset id="signin" hidden disabled>
+          <small id="sent-state" hidden>
+            <.icon name="hero-check-circle" class="size-5" /> Saved to My letters · Sent
+          </small>
           <h1 tabindex="-1">Sign in to send</h1>
           <p>
             Your {if @intent == "request", do: "request", else: "apology"} for
             <span data-recipient></span>
             is ready. <span id="destination"></span>
+            Once confirmed, your words, recipient and signature are final.
           </p>
           <%= if assigns[:auth_enabled] do %>
             <p id="save-status" role="status">Your letter is private. Nothing has been sent.</p>
@@ -234,26 +267,67 @@
               <div data-sender></div>
             </article>
             <div id="receipt" hidden>
-              <p id="receipt-status" role="status"></p>
+              <div id="card-heading">
+                <h2>Link preview</h2>
+                <button type="button" data-panel="appearance">
+                  <.icon name="hero-pencil-square" class="size-4" /> Edit appearance
+                </button>
+              </div>
+              <div id="sent-card" role="img"></div>
+              <div id="appearance-panel" hidden>
+                <h2>Invitation theme</h2>
+                <div class="identity-options">
+                  <label>
+                    <input type="radio" name="new_style" value="lime" id="new-light" />Light
+                  </label>
+                  <label>
+                    <input type="radio" name="new_style" value="dark" id="new-dark" />Dark
+                  </label>
+                </div>
+                <label id="name-option">
+                  <input id="new-name" type="checkbox" />Show my name and letter type in chat previews
+                </label>
+                <p id="signature-note"></p>
+                <small>
+                  Changes apply to new previews and future emails. Delivered emails and cached previews may keep their previous appearance.
+                </small>
+                <div class="sent-actions">
+                  <button type="button" data-panel="share">Cancel</button>
+                  <button type="button" id="save-appearance" class="advance">
+                    Save appearance
+                  </button>
+                </div>
+              </div>
               <div id="link-actions" hidden>
-                <p>
-                  Anyone with this link can read and reply. Share it privately. It expires 90 days after creation.
-                </p>
-                <code class="block break-all select-all" id="private-url"></code>
-                <button type="button" class="advance" id="copy-invite">Copy private link</button>
-                <button type="button" id="share-invite">Share…</button>
+                <div class="sent-actions">
+                  <button type="button" class="advance" id="copy-invite">
+                    <.icon name="hero-document-duplicate" class="size-5" />Copy private link
+                  </button>
+                  <button type="button" id="share-invite">
+                    <.icon name="hero-share" class="size-5" />Share
+                  </button>
+                </div>
+                <code class="block break-all select-all" id="private-url" hidden></code>
+                <small>
+                  Anyone with this link can read and reply. It expires 90 days after creation.
+                </small>
               </div>
               <p id="copy-status" role="status"></p>
               <div id="mail-again" class="grid gap-3 border-t pt-4" hidden>
-                <.input
-                  type="email"
-                  name="mail_address"
-                  id="mail-address"
-                  label="Recipient email"
-                  value=""
-                  class="entry"
-                  maxlength="254"
-                />
+                <div id="mail-summary">
+                  <strong id="receipt-status" role="status"></strong><small id="delivered-to"></small>
+                </div>
+                <div id="address-entry">
+                  <.input
+                    type="email"
+                    name="mail_address"
+                    id="mail-address"
+                    label="Recipient email"
+                    value=""
+                    class="entry"
+                    maxlength="254"
+                  />
+                </div>
                 <p id="mail-note" role="status" class="break-words"></p>
                 <button type="button" class="advance" id="email-review">
                   Add email delivery
@@ -265,14 +339,12 @@
               </div>
               <div id="sender-access" class="border-t pt-4" hidden>
                 <a id="return-link" class="font-semibold underline" rel="noreferrer">
-                  Check for replies →
+                  View {@noun} and replies →
                 </a>
-                <p>
-                  Sign in to My letters to check replies or share this invitation again.
-                </p>
               </div>
-              <a class="underline" href="/write?view=letters&box=sent">View sent letters →</a>
-              <a class="underline" href={~p"/write?intent=#{@intent}"}>Start another letter</a>
+              <a class="underline" id="sent-list" href="/write?view=letters&box=sent">
+                View sent letters →
+              </a>
             </div>
             <button type="button" id="delivery-next" class="advance" disabled hidden></button>
           <% else %>
