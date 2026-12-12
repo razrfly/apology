@@ -1,0 +1,34 @@
+.comparison :is(h1,h2,h3,p) {text-wrap:pretty;margin:0}
+.comparison a {font-weight:600;transition:text-decoration-thickness .15s}
+.comparison a:hover {text-decoration-thickness:3px}
+.opening,.closing {display:grid;grid-template-columns:1.55fr 1fr;gap:6%;align-items:center;padding-block:clamp(48px,7vw,100px)}
+.comparison .lead h1 {font-size:clamp(48px,8vw,102px);letter-spacing:-.065em;line-height:.96}
+.comparison .lead p,.closing p {font:450 clamp(18px,1.55vw,22px)/1.5 system-ui;max-width:45ch;margin:26px 0;color:var(--quiet)}
+.receipt,.proposal {background:var(--hi);color:var(--on)}
+.receipt {padding:36px 9%;transform:rotate(2deg);mask:conic-gradient(from 135deg at top,#000 90deg,transparent 0) top/16px 9px repeat-x,linear-gradient(#000 0 0) center/100% calc(100% - 16px) no-repeat,conic-gradient(from -45deg at bottom,#000 90deg,transparent 0) bottom/16px 9px repeat-x}
+.comparison small,.receipt dl,.receipt strong {font:600 14px/1.5 ui-monospace,monospace}
+.comparison small {display:block;margin-top:12px}
+.receipt h2 {margin:20px 0 12px}
+.receipt dl {border-block:1px dashed;padding:14px 0;margin:20px 0}
+.receipt dl div {display:flex;justify-content:space-between;padding:3px 0}
+.receipt dd {margin:0}
+.receipt strong {display:block;width:fit-content;margin:0 auto;border:3px double;padding:2px 14px;font-size:20px;text-transform:uppercase;transform:rotate(-6deg)}
+#compare {padding-top:28px;border-top:1px solid var(--line)}
+#compare h2 {margin-bottom:36px}
+.comparison article {display:grid;grid-template-columns:1fr 1.3fr 1.45fr;gap:4%;padding:32px 0;border-top:1px solid var(--line)}
+.comparison h3 {font:650 clamp(24px,2.4vw,36px)/1.1 system-ui;letter-spacing:-.05em}
+.comparison h3 small {letter-spacing:normal}
+.comparison article p {margin-top:8px;line-height:1.6}
+.comparison article:not(.proposal) p {color:var(--quiet)}
+.comparison article a {display:inline-block;font-size:14px;margin:12px 14px 0 0}
+.comparison .proposal {margin-inline:-2%;padding-inline:2%;border:0;border-radius:8px}
+.closing {grid-template-columns:1fr 1fr}
+.comparison .closing h2 {font-size:clamp(42px,5.4vw,76px);line-height:1}
+@media(max-width:850px){
+  .opening,.closing,.comparison article {grid-template-columns:1fr;gap:20px}
+  .opening {gap:44px}
+  .comparison .lead h1 {font-size:clamp(42px,14vw,92px)}
+  .receipt {width:min(96%,430px);justify-self:center}
+  .comparison .closing p:first-child {margin-top:0}
+  .comparison .proposal {padding:24px 18px}
+}
