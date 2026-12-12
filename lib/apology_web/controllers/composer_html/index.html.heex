@@ -27,7 +27,21 @@
       </span>
       <div :if={assigns[:auth_enabled]} id="account" data-from="writer"></div>
     </header>
+    <section
+      :if={assigns[:restoring]}
+      id="opening-letter"
+      class="mx-auto max-w-lg px-6 py-16 text-center"
+    >
+      <p role="status">
+        {if assigns[:auth_enabled],
+          do: "Opening your letter…",
+          else: "Sign-in is unavailable. Try again later."}
+      </p>
+      <a href="/write?view=letters" class="mt-4 inline-block underline">My letters</a>
+      <noscript>Enable JavaScript to open saved letters.</noscript>
+    </section>
     <main
+      hidden={assigns[:restoring]}
       id="composer"
       data-delivery={if assigns[:auth_enabled] && Apology.Delivery.enabled?(), do: "enabled"}
       data-auth={if assigns[:auth_enabled], do: "enabled"}
@@ -65,19 +79,6 @@
           <small>From</small><strong data-sender></strong>
           <small>Delivery</small><strong id="summary-channel"></strong>
         </div>
-      </aside>
-      <aside :if={assigns[:auth_enabled]} id="sent-menu" hidden aria-label="Manage invitation">
-        <small>{@type} for <span data-recipient></span></small>
-        <button type="button" data-panel="share">
-          <.icon name="hero-share" class="size-5" />Share
-        </button>
-        <button type="button" data-panel="appearance">
-          <.icon name="hero-paint-brush" class="size-5" />Appearance
-        </button>
-        <a id="sent-letter"><.icon name="hero-envelope" class="size-5" />Letter</a>
-        <a href="/write?view=letters&box=sent">
-          <.icon name="hero-arrow-left" class="size-5" />My letters
-        </a>
       </aside>
       <noscript>Enable JavaScript to write a letter in this tab.</noscript>
       <p id="draft-notice" role="status" hidden></p>
@@ -267,13 +268,7 @@
               <div data-sender></div>
             </article>
             <div id="receipt" hidden>
-              <div id="card-heading">
-                <h2>Link preview</h2>
-                <button type="button" data-panel="appearance">
-                  <.icon name="hero-pencil-square" class="size-4" /> Edit appearance
-                </button>
-              </div>
-              <div id="sent-card" role="img"></div>
+              <div id="sent-card" role="img" hidden></div>
               <div id="appearance-panel" hidden>
                 <h2>Invitation theme</h2>
                 <div class="identity-options">
@@ -299,6 +294,10 @@
                 </div>
               </div>
               <div id="link-actions" hidden>
+                <p>
+                  Share this private link with <span data-recipient></span>. Anyone with it can read your {@noun} and reply.
+                </p>
+                <code class="block break-all select-all" id="private-url"></code>
                 <div class="sent-actions">
                   <button type="button" class="advance" id="copy-invite">
                     <.icon name="hero-document-duplicate" class="size-5" />Copy private link
@@ -307,10 +306,6 @@
                     <.icon name="hero-share" class="size-5" />Share
                   </button>
                 </div>
-                <code class="block break-all select-all" id="private-url" hidden></code>
-                <small>
-                  Anyone with this link can read and reply. It expires 90 days after creation.
-                </small>
               </div>
               <p id="copy-status" role="status"></p>
               <div id="mail-again" class="grid gap-3 border-t pt-4" hidden>
@@ -338,13 +333,22 @@
                 <button type="button" id="email-cancel" hidden>Cancel</button>
               </div>
               <div id="sender-access" class="border-t pt-4" hidden>
-                <a id="return-link" class="font-semibold underline" rel="noreferrer">
-                  View {@noun} and replies →
+                <a id="return-link" rel="noreferrer">
+                  <.icon name="hero-envelope" class="size-5" /> View {@noun} and replies
+                  <.icon name="hero-arrow-right" class="size-5 ml-auto" />
                 </a>
+                <button type="button" id="edit-appearance" data-panel="appearance">
+                  <.icon name="hero-paint-brush" class="size-5" /> Edit appearance
+                  <small id="appearance-summary"></small>
+                  <.icon name="hero-chevron-right" class="size-4" />
+                </button>
               </div>
-              <a class="underline" id="sent-list" href="/write?view=letters&box=sent">
-                View sent letters →
-              </a>
+              <div id="sent-links">
+                <a id="sent-list" href="/write?view=letters&box=sent">
+                  <.icon name="hero-arrow-left" class="size-4" /> My letters
+                </a>
+                <small id="expiry-note">Expires 90 days after creation</small>
+              </div>
             </div>
             <button type="button" id="delivery-next" class="advance" disabled hidden></button>
           <% else %>

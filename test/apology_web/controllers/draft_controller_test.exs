@@ -77,6 +77,22 @@ defmodule ApologyWeb.DraftControllerTest do
     end
   end
 
+  test "saved links hide the wizard from first paint while new letters start immediately" do
+    for intent <- ~w(offer request) do
+      path = "/write?intent=" <> intent
+
+      saved =
+        get(build_conn(), path <> "&draft=" <> Ecto.UUID.generate())
+        |> html_response(200)
+        |> LazyHTML.from_document()
+
+      assert [_] = LazyHTML.query(saved, "#composer[hidden] #journey") |> Enum.to_list()
+      assert [_] = LazyHTML.query(saved, "#opening-letter [role=status]") |> Enum.to_list()
+      new = get(build_conn(), path) |> html_response(200) |> LazyHTML.from_document()
+      assert [_] = LazyHTML.query(new, "#composer:not([hidden])") |> Enum.to_list()
+    end
+  end
+
   test "header sign-in has fixed destinations independent of the delivery callback" do
     for {query, target} <- [
           {"intent=home", "/"},

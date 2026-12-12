@@ -299,7 +299,8 @@ function startComposer(root) {
 
   async function restoreDraft(id) {
     lock(true)
-    notice("Opening your letter…")
+    const opening = byId("opening-letter")
+    if (!opening) notice("Opening your letter…")
     try {
       if (!signed || !/^[0-9a-f-]{36}$/.test(id)) throw new Error()
       const response = await fetch("/write/drafts/" + id)
@@ -320,11 +321,15 @@ function startComposer(root) {
       history.replaceState({step,trail},"")
       notice("")
       if (draft.status) receipt(draft)
+      root.hidden = false
+      if (opening) opening.hidden = true
       try {
         if (JSON.parse(sessionStorage.getItem(key))?.draftId === id) sessionStorage.removeItem(key)
       } catch {}
     } catch {
-      notice("This saved letter is unavailable. Check your account and try again.")
+      const error = "This saved letter is unavailable. Check your account and try again."
+      if (opening) opening.querySelector("p").textContent = error
+      else notice(error)
     } finally { lock(false) }
   }
 
@@ -346,16 +351,17 @@ function startComposer(root) {
     function panel(edit) {
       title.textContent = edit ? "Edit appearance" : heading
       byId("appearance-panel").hidden = !edit
-      for (const id of ["link-actions","mail-again","card-heading","sender-access"]) byId(id).hidden = edit
-      root.querySelectorAll("#sent-menu button").forEach(button => button.setAttribute("aria-current",
-        button.dataset.panel === (edit ? "appearance" : "share") ? "page" : "false"))
+      card.hidden = !edit
+      for (const id of ["link-actions","mail-again","sender-access"]) byId(id).hidden = edit
       status.textContent = ""
       theme.value = result.email_style || form.elements.email_style.value || "lime"
       name.checked = !anonymous() && (result.share_name ?? form.elements.share_name.checked)
       byId("name-option").hidden = anonymous()
       byId("signature-note").textContent = anonymous() ? "Your letter stays anonymous. Your message is locked." :
         "Your letter stays signed by " + sender.value.trim() + ". Your message is locked."
-      draw()
+      byId("appearance-summary").textContent = (theme.value === "dark" ? "Dark" : "Light") +
+        (name.checked ? " · Name shown" : " · Name hidden")
+      if (edit) draw()
     }
     for (const input of [...theme, name]) input.onchange = draw
     root.querySelectorAll("[data-panel]").forEach(button => button.onclick = () => {
@@ -386,22 +392,19 @@ function startComposer(root) {
 
   function receipt(result) {
     completed = true
-    if (byId("sent-menu")) {
+    if (byId("sent-state")) {
       root.querySelector("footer").hidden = true
       root.querySelector("nav").hidden = true
       byId("sent-state").hidden = false
-      byId("sent-menu").hidden = !result.link
-      byId("sent-letter").href = result.return_link || "/write?view=letters&box=sent"
       byId("address-entry").hidden = !!result.email
       byId("delivered-to").textContent = result.email || ""
       byId("mail-again").classList.toggle("has-email", !!result.email)
-      byId("card-heading").hidden = byId("sent-card").hidden = !result.link
-      byId("sent-list").hidden = !!result.link
+      byId("expiry-note").hidden = !result.link
     }
     for (const id of ["delivery-next","review","back","journey","save-status","summary","saved-preview","destination"]) byId(id).hidden = true
     byId("destination").parentElement.hidden = true
     byId("receipt").hidden = false
-    byId("signin").querySelector("h1").textContent = result.link ? (intent === "request" ? "Share your request" : "Share your apology") : "This invitation has expired"
+    byId("signin").querySelector("h1").textContent = result.link ? "Your invitation is ready" : "This invitation has expired"
     const messages = {
       queued:"Your invitation is queued. Refresh this page to check delivery.",
       sent:"Your invitation was sent. Delivery hasn’t been confirmed yet.",
@@ -458,7 +461,7 @@ function startComposer(root) {
       byId("sender-access").hidden = false
     }
     if (!result.link) return
-    if (byId("sent-menu")) manageAppearance(result)
+    manageAppearance(result)
     byId("link-actions").hidden = false
     byId("private-url").textContent = result.link
     byId("copy-invite").onclick = async () => {
@@ -496,7 +499,7 @@ function startComposer(root) {
     byId("save-letter").onclick = submitDraft
 
     window.addEventListener("account-signin", event => {
-      if (!save()) {
+      if (!root.hidden && !completed && !save()) {
         event.preventDefault()
         notice("Allow tab storage to keep your draft while signing in.")
       }

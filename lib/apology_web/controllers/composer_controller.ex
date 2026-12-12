@@ -94,6 +94,7 @@ defmodule ApologyWeb.ComposerController do
     |> put_resp_header("referrer-policy", "no-referrer")
     |> put_resp_header("x-robots-tag", "noindex, nofollow")
     |> put_resp_header("content-security-policy", "form-action 'none'; frame-ancestors 'none'")
+    |> assign(:restoring, Map.has_key?(conn.query_params, "draft"))
     |> assign(:auth_enabled, !!Apology.Clerk.public())
     |> assign(:signed_in, !!user)
     |> assign(:owner, user && user.id)
