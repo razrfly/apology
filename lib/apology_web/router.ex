@@ -25,6 +25,7 @@ defmodule ApologyWeb.Router do
     put "/write/drafts/:id", DraftController, :save, log: false
     get "/write/drafts/:id", DraftController, :show, log: false
     get "/privacy", PageController, :privacy
+    get "/encryption", PageController, :encryption
     get "/data-deletion", PageController, :data_deletion
     get "/write", ComposerController, :index, log: false
     get "/accountability/change-org", PageController, :change_org

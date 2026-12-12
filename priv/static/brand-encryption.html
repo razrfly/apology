@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-edition="direct">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letter encryption · Apolojee</title>
+  <link rel="icon" href="/brand-assets/postscript.svg">
+  <link rel="stylesheet" href="/brand-assets/privacy.css">
+  <link rel="stylesheet" href="/brand-assets/letter-protection.css">
+  <script src="/brand-assets/appearance.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="/"><img src="/brand-assets/apolojee-icon.png" alt="">apolojee</a>
+  <a href="/privacy">Privacy policy</a>
+</header>
+<main>
+  <h1>How we protect your letter</h1>
+  <p class="lead">Anyone with a valid private link can read the letter. Apolojee can read it too. We don’t currently encrypt the letter text before saving it in our database.</p>
+  <section class="letter-protection">
+    <div>
+      <small>Planned protection</small>
+      <h2>Encryption at rest</h2>
+      <p>We plan to encrypt letters and replies before saving them. Someone with a copy of the database would need a separate key to read your words.</p>
+      <a href="#key">Who holds the key? ↓</a>
+    </div>
+    <img src="/brand-assets/envelope-lime.png" alt="">
+  </section>
+  <div class="steps">
+    <section><small>01</small><h2>When you send</h2><p>We store your letter and create two links. Keep your return link private and share only the invitation.</p></section>
+    <section><small>02</small><h2>When they open it</h2><p>Our server checks the link and displays the letter. Forwarding the invitation gives someone else the same access.</p></section>
+    <section><small>03</small><h2>After 90 days</h2><p>Both links expire. Copies and screenshots can still exist after the original expires.</p></section>
+  </div>
+  <section class="questions" id="key">
+    <h2>About the key</h2>
+    <details open><summary>Is this end-to-end encryption?</summary><p>No. With end-to-end encryption, only the participants’ devices hold the keys. Under our plan, Apolojee would hold the key and our server would decrypt the letter after checking the link.</p></details>
+    <details><summary>How would the technology work?</summary><p>We plan to use Cloak.Ecto in our Elixir application with AES-256-GCM. This encrypts the text and adds a check that detects changes to the encrypted data. We would store the key separately from the database.</p></details>
+    <details><summary>Which details would stay readable?</summary><p>Details used to deliver and manage letters, such as names, letter type and expiry dates, would remain readable to the service.</p></details>
+    <details><summary>What about writing feedback?</summary><p>We’re exploring optional feedback that runs on your device before you send. If you chose to save a critique, we would encrypt it separately and keep it out of the recipient’s view.</p></details>
+    <details><summary>What goes into an email?</summary><p>When you share just the invitation link, the letter stays on Apolojee. Anyone who can access that email can follow the link while it’s valid.</p></details>
+  </section>
+</main>
+<footer><a href="/">Apolojee home</a><a href="/privacy">Read the privacy policy →</a></footer>
+</body>
+</html>
