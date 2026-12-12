@@ -94,7 +94,7 @@ export default {
     return page;
   }
   // The account session and CSRF token belong on the canonical origin only.
-  if (/^\/write(?:\/(?:auth|session|drafts\/[a-f0-9-]{36}))?$/.test(path)) {
+  if (/^\/write(?:\/(?:auth|session|resend|drafts\/[a-f0-9-]{36}))?$/.test(path)) {
     if (u.hostname !== 'apolojee.com') {
       if (req.method !== 'GET') return new Response(null, {status: 404});
       return Response.redirect('https://apolojee.com' + u.pathname + u.search, 302);

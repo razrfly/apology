@@ -51,7 +51,7 @@ function startComposer(root) {
       byId("extend").hidden = true
     }
     schedule(Date.now() + lifetime)
-    const draft = {step, draftId, deadline, channel: form.elements.channel.value}
+    const draft = {step, draftId, deadline, email_style: form.elements.email_style.value, channel: form.elements.channel.value}
     for (const field of fields) draft[field.id] = field.value
     try {
       sessionStorage.setItem(key, JSON.stringify(draft))
@@ -188,6 +188,7 @@ function startComposer(root) {
   byId("confirm-clear").onclick = () => clear("Draft cleared.")
   byId("extend").onclick = () => { if (!checkExpiry()) save() }
   window.addEventListener("popstate", event => {
+    if (completed || busy) return location.reload()
     if (!checkExpiry()) {
       trail = event.state?.trail || []
       show(event.state?.step)
@@ -206,6 +207,9 @@ function startComposer(root) {
   let draftId
   let busy = false
   let persisted = false
+  let revision
+  let completed = false
+  const canSend = root.dataset.delivery === "enabled"
 
   function renderSave() {
     if (!enabled) return
@@ -219,7 +223,9 @@ function startComposer(root) {
     byId("review").textContent = persisted ? "Edit " + noun : "Review " + noun
     byId("review").dataset.step = persisted ? "write" : "preview"
     if (persisted) byId("destination").textContent = email.disabled ? "Delivery by private link." : "Delivery by email to " + email.value + "."
-    byId("delivery-next").textContent = (email.disabled ? "Create private link" : "Send by email") + " · Coming soon"
+    byId("delivery-next").disabled = !canSend
+    byId("delivery-next").textContent = (email.disabled ? "Create private link" : "Send by email") + (canSend ? "" : " · Coming soon")
+    if (persisted && !email.disabled) byId("destination").textContent += " Style: " + form.elements.email_style.value + "."
     byId("save-letter").hidden = persisted
     byId("save-letter").textContent = signed ? "Save privately" : "Sign in to save"
     byId("retention").textContent = persisted ? "Saved to your account" : "This tab only · 30 min idle limit"
@@ -250,7 +256,7 @@ function startComposer(root) {
     lock(true)
     byId("save-status").textContent = "Saving privately…"
     try {
-      const draft = {intent, channel: form.elements.channel.value, recipient: recipient.value,
+      const draft = {intent, email_style: form.elements.email_style.value, channel: form.elements.channel.value, recipient: recipient.value,
         sender: sender.value, message: message.value, email: email.disabled ? null : email.value}
       const response = await fetch("/write/drafts/" + draftId, {
         method:"PUT", headers:{"content-type":"application/json","x-csrf-token":csrf},
@@ -279,6 +285,8 @@ function startComposer(root) {
       const draft = await response.json()
       if (draft.intent !== intent) throw new Error()
       draftId = draft.id
+      revision = draft.revision
+      form.elements.email_style.value = draft.email_style || "lime"
       for (const field of fields) field.value = draft[field.id.slice(7)] || ""
       byId("email-method").checked = draft.channel === "email"
       byId("link-method").checked = draft.channel === "link"
@@ -287,6 +295,7 @@ function startComposer(root) {
       show("signin", false)
       history.replaceState({step,trail},"")
       notice("")
+      if (draft.status) receipt(draft)
       try {
         if (JSON.parse(sessionStorage.getItem(key))?.draftId === id) sessionStorage.removeItem(key)
       } catch {}
@@ -295,7 +304,58 @@ function startComposer(root) {
     } finally { lock(false) }
   }
 
+  function receipt(result) {
+    completed = true
+    for (const id of ["delivery-next","review","back","journey","save-status","summary","saved-preview","destination"]) byId(id).hidden = true
+    byId("destination").parentElement.hidden = true
+    byId("receipt").hidden = false
+    byId("signin").querySelector("h1").textContent = result.link ? "Your link is ready" : "Email status"
+    const messages = {
+      queued:"Your invitation is queued. Refresh this page to check delivery.",
+      sent:"Your invitation was sent. Delivery hasn’t been confirmed yet.",
+      delivered:"The receiving mail server accepted your invitation.",
+      bounced:"The invitation bounced. Check the address before starting again.",
+      failed:"We couldn’t confirm delivery. Check with the recipient before starting again.",
+      complained:"Further invitations to this address are blocked.",
+      suppressed:"We can’t deliver to this address."
+    }
+    const status = byId("receipt-status")
+    status.textContent = messages[result.status] || ""
+    if (!result.link) return
+    byId("link-actions").hidden = false
+    byId("private-url").textContent = result.link
+    byId("copy-invite").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(result.link)
+        status.textContent = "Link copied."
+      } catch { status.textContent = "Select the link above and copy it manually." }
+    }
+    byId("share-invite").hidden = !navigator.share
+    byId("share-invite").onclick = async () => {
+      try { await navigator.share({url: result.link}) }
+      catch (error) { status.textContent = error.name === "AbortError" ? "Sharing cancelled." : "Copy the link to share it." }
+    }
+  }
+
+  async function confirmDelivery() {
+    if (!persisted || !canSend || busy || completed) return
+    lock(true)
+    const status = byId("save-status")
+    status.textContent = "Confirming…"
+    try {
+      const response = await fetch("/write/drafts/" + draftId, {
+        method:"POST", headers:{"content-type":"application/json","x-csrf-token":csrf},
+        body: JSON.stringify({revision})
+      })
+      if (response.ok) return receipt(await response.json())
+      const errors = {401:"Sign in again before sending.",409:"This draft changed. Refresh and review it again.",422:"We can’t deliver to this address.",429:"Please wait a minute and try again."}
+      status.textContent = errors[response.status] || "Refresh this page to check delivery before retrying."
+    } catch { status.textContent = "Connection lost. Refresh this page to check delivery before retrying." }
+    finally { lock(false) }
+  }
+
   if (enabled) {
+    byId("delivery-next").onclick = confirmDelivery
     byId("save-letter").onclick = submitDraft
 
     if (signed) byId("logout").onclick = async () => {
@@ -325,6 +385,7 @@ function startComposer(root) {
       field.value = String(saved[field.id] ?? "").slice(0, field.maxLength)
       validate(field)
     }
+    form.elements.email_style.value = saved.email_style || "lime"
     byId("email-method").checked = saved.channel === "email"
     byId("link-method").checked = saved.channel !== "email"
     draftId = saved.draftId

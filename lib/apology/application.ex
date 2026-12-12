@@ -11,6 +11,7 @@ defmodule Apology.Application do
       ApologyWeb.Telemetry,
       Apology.Repo,
       Apology.Private.Expiry,
+      Apology.DispatchWorker,
       {DNSCluster, query: Application.get_env(:apology, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Apology.PubSub},
       # Start a worker by calling: Apology.Worker.start_link(arg)
