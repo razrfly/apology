@@ -1,0 +1,501 @@
+slug,scope,method,previous type,type,previous marks,marks,Action,Regret,Ownership,Impact,Repair,Prevention,review reason
+elon-musk-a-second-chance-on-teslas-earnings-call,quotation,editorial,Direct,Direct,2,2,being impolite on the prior call,apologize,,,,,unchanged
+wilson-to-lewis,quotation,rules,Direct,Direct,1,1,,I'm so sorry,,,,,unchanged
+asa-gray-a-change-of-subject,quotation,rules,Pardon,Pardon,1,2,troubling you on another subject,excuse me,,,,,evidence changed
+voltaire-speaking-too-freely,quotation,rules,Pardon,Pardon,1,1,,Je vous demande pardon,,,,,unchanged
+felix-mendelssohn-a-lazy-correspondent,quotation,rules,Pardon,Pardon,2,2,indolence about letter-writing,excuse,,,,,unchanged
+gerard-malanga-a-painting-offered-under-the-wrong-name,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+edward-fitzgerald-an-apology-taken-as-intended,quotation,rules,Apology mentioned,Apology mentioned,0,0,,,,,,,no evidence matched
+austen-to-cassandra,quotation,rules,Pardon,Pardon,1,1,,ask your pardon,,,,,unchanged
+thomas-jefferson-one-more-demand-on-a-general,quotation,rules,Direct,Direct,1,1,,apologize,,,,,unchanged
+claude-monet-a-late-reply-in-purple-ink,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+anton-chekhov-a-long-answer-to-a-mentor,quotation,rules,Pardon,Pardon,2,2,long letter,Forgive,,,,,evidence changed
+jacqueline-roque-a-late-letter-signed-with-pablo-picasso,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+george-sand-joking-while-a-friend-worked,quotation,rules,Pardon,Pardon,1,1,,forgive,,,,,unchanged
+beethoven-to-breuning,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+gustave-flaubert-an-admission-of-weakness,quotation,rules,Pardon,Pardon,2,1,,Pardon,,,,,evidence changed
+vincent-van-gogh-sketches-with-a-late-reply,quotation,rules,Pardon,Pardon,2,2,not having replied to your letter straightaway,forgive me,,,,,evidence changed
+lafcadio-hearn-a-newspapers-limitations,quotation,rules,Apology mentioned,Apology mentioned,0,0,,,,,,,no evidence matched
+napoleon-bonaparte-blaming-her-for-staying-in-paris,quotation,rules,Pardon,Pardon,1,2,,Forgive me,I have done you so much wrong,,,,evidence changed
+honore-de-balzac-back-in-paris,quotation,rules,Pardon,Pardon,1,2,delay,Pardon me,,,,,evidence changed
+dickens-to-alfred,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+henry-david-thoreau-the-small-things-in-a-letter,quotation,rules,Pardon,Pardon,1,2,letter,pardon,,,,,evidence changed
+robert-lewandowski-a-captain-takes-responsibility-for-the-bonus-dispute,quotation,editorial,Direct,Direct,3,3,aferę premiową,Przepraszam kibiców,jako kapitan w odpowiednim momencie tego nie powstrzymałem,,,,unchanged
+pokimane-the-price-of-a-cookie,quotation,rules,Direct,Direct,1,1,,i apologize,,,,,unchanged
+madame-de-sevigne-opening-someone-elses-letter,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+michael-jordan-an-autograph-after-a-fender-bender,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+helen-keller-a-young-correspondents-request,quotation,rules,Pardon,Pardon,1,2,troubling you so much,forgive me,,,,,evidence changed
+lincoln-to-grant,full letter,editorial,Acknowledgment,Acknowledgment,1,2,I thought you should go down the river and join Gen. Banks,,I was wrong,,,,evidence changed
+franz-liszt-a-translation-of-the-lohengrin-essay,quotation,rules,Pardon,Pardon,1,2,I did not sooner thank you,Forgive me,,,,,evidence changed
+mary-wollstonecraft-a-sharp-tone-in-earlier-letters,quotation,rules,Pardon,Pardon,2,1,,beg your pardon,,,,,evidence changed
+richard-wagner-five-gold-coins-too-many,quotation,rules,Pardon,Pardon,1,1,,Pardon me,,,,,unchanged
+adele-a-video-call-instead-of-opening-night,quotation,rules,Direct,Direct,1,1,,I’m so sorry,,,,,unchanged
+mark-twain-a-short-letter-from-philadelphia,quotation,rules,Conditional,Conditional,1,1,,excuse me,,,,,unchanged
+twain-whittier-dinner,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+queen-victoria-a-scrawl-after-the-royal-signature,quotation,rules,Pardon,Pardon,2,2,short scrawl,Forgive,,,,,unchanged
+john-keats-a-joke-that-sounded-like-an-accusation,quotation,rules,Pardon,Pardon,1,1,,beg your pardon,,,,,unchanged
+abraham-lincoln-a-presidents-overdue-theater-mail,quotation,rules,Pardon,Pardon,2,2,,beg your pardon,I should have acknowledged,,,,evidence changed
+takashi-murakami-when-the-market-for-flowers-stalled,quotation,rules,Direct,Direct,1,1,,I am very sorry,,,,,unchanged
+charles-darwin-a-long-reply-to-an-encouraging-note,quotation,rules,Pardon,Pardon,1,2,scribbling at such length,Forgive me,,,,,evidence changed
+gandhi-to-his-father,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+a-r-wallace-an-omitted-name-in-a-memoir,quotation,rules,Direct,Direct,1,1,,apologise,,,,,unchanged
+dorothy-osborne-the-letter-she-could-not-burn,quotation,rules,Direct,Direct,2,1,,sorry,,,,,evidence changed
+marquis-de-lafayette-a-general-too-modest,quotation,rules,Pardon,Pardon,2,1,,pardon,,,,,evidence changed
+jeff-bezos-when-books-disappeared-from-kindles,quotation,rules,Direct,Direct,1,1,,This is an apology,,,,,unchanged
+steve-jobs-a-price-cut-just-after-launch,quotation,rules,Direct,Direct,1,2,,apologize,,disappointing some of you,,,evidence changed
+elizabeth-barrett-browning-a-shy-beginning,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+letterman-to-palin,quotation,rules,Direct,Direct,1,1,,apologize,,,,,unchanged
+robert-browning-a-promise-to-be-more-considerate,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+lionel-messi-a-missed-training-session,quotation,editorial,Direct,Direct,1,1,,pido obviamente perdón,,,,,unchanged
+asa-gray-a-sheet-from-the-printer,quotation,rules,Pardon,Pardon,1,2,troubling you,Excuse me,,,,,evidence changed
+elizabeth-barrett-browning-too-much-teasing,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+felix-mendelssohn-boasting-about-publishers,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+west-to-swift,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+edward-fitzgerald-complaints-that-invited-pity,quotation,rules,Direct,Direct,1,1,,I am sorry,,,,,unchanged
+jaclyn-hill-a-lipstick-launch-gone-wrong,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+thomas-jefferson-a-generals-inquiries,quotation,rules,Apology mentioned,Apology mentioned,0,0,,,,,,,no evidence matched
+charles-darwin-a-shamefully-untidy-letter,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+anton-chekhov-an-easter-deadline-in-doubt,quotation,rules,Conditional,Conditional,1,1,,forgive me,,,,,unchanged
+woods-to-nordegren,quotation,rules,Direct,Direct,2,3,irresponsible and selfish behavior,sorry,I engaged in,,,,evidence changed
+gustave-flaubert-measuring-himself-against-sand,quotation,rules,Pardon,Pardon,1,1,,Forgive,,,,,unchanged
+wolfgang-amadeus-mozart-a-badly-written-letter,quotation,rules,Pardon,Pardon,2,2,writing so badly,Excuse,,,,,unchanged
+lafcadio-hearn-an-accidental-literary-pun,quotation,rules,Pardon,Pardon,1,1,,excuse,,,,,unchanged
+robert-louis-stevenson-a-long-wait-for-a-letter,quotation,rules,Pardon,Pardon,2,2,writing,pardon me,,,,,evidence changed
+honore-de-balzac-pride-in-suffering,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+kylian-mbappe-the-last-penalty-against-switzerland,quotation,rules,Direct,Direct,1,2,penalty,Je suis désolé,,,,,evidence changed
+armstrong-to-andreu,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+henry-david-thoreau-written-over-the-embers,quotation,rules,Pardon,Pardon,2,2,scrawl,Excuse,,,,,unchanged
+robert-burns-missing-a-visitor,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+helen-keller-a-typewritten-vacation-letter,quotation,rules,Pardon,Pardon,1,2,sending you a typewritten letter across the ocean,pardon me,,,,,evidence changed
+lord-byron-a-harsh-word-on-paper,quotation,rules,Pardon,Pardon,1,1,,pardon me,,,,,unchanged
+franz-liszt-bar-lines-in-the-wrong-places,quotation,editorial,Conditional,Conditional,2,2,put the bars in the wrong places,Pardon me,,,,,unchanged
+obama-to-harris,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+richard-wagner-bringing-sorrow-instead-of-cheer,quotation,rules,Conditional,Conditional,1,1,,Pardon me,,,,,unchanged
+thomas-carlyle-a-little-too-much-preaching,quotation,rules,Pardon,Pardon,1,1,,beg your pardon,,,,,unchanged
+mark-twain-taking-the-liberty-of-writing,quotation,rules,Pardon,Pardon,1,1,,pardon,,,,,unchanged
+ralph-waldo-emerson-repeated-questions-about-summer,quotation,rules,Direct,Direct,1,1,,I am sorry,,,,,unchanged
+queen-victoria-an-anxious-account-of-events,quotation,rules,Pardon,Pardon,2,2,long letter,excuse,,,,,unchanged
+suarez-to-chiellini,quotation,rules,Direct,Direct,1,1,,I apologise,,,,,unchanged
+charles-darwin-a-second-thought-the-next-morning,quotation,rules,Direct,Direct,1,1,,I am sorry,,,,,unchanged
+franz-liszt-holding-on-to-them-too-long,quotation,rules,Pardon,Pardon,2,2,having kept them so long,Forgive me,,,,,evidence changed
+marquis-de-lafayette-a-decision-to-stay-away,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+horace-walpole-a-lapse-in-correspondence,quotation,rules,Pardon,Pardon,2,2,not having written to you,excuse,,,,,unchanged
+elizabeth-barrett-browning-taking-a-simple-matter-too-seriously,quotation,rules,Direct,Direct,2,1,,I owe you the most humble of apologies,,,,,evidence changed
+swift-to-minaj,quotation,rules,Direct,Direct,1,2,,I’m sorry,I misunderstood,,,,evidence changed
+robert-browning-who-gets-to-judge-worth,quotation,rules,Pardon,Pardon,1,1,,pardon me,,,,,unchanged
+donald-tusk-when-politics-came-home-again,quotation,rules,Direct,Direct,2,2,,przepraszam,przeze mnie,,,,unchanged
+samuel-taylor-coleridge-wandering-prose-and-illegible-handwriting,quotation,rules,Pardon,Pardon,2,2,desultory style and illegible scrawl,Excuse,,,,,unchanged
+asa-gray-a-hurried-dispatch,quotation,rules,Pardon,Pardon,2,2,hurried epistle,Excuse,,,,,unchanged
+george-eliot-late-news,quotation,rules,Pardon,Pardon,2,2,not sending you word before,forgive me,,,,,evidence changed
+felix-mendelssohn-a-sudden-flood-of-ideas,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+harvey-miss-universe,quotation,rules,Direct,Direct,1,1,,I am so regretful,,,,,unchanged
+thomas-jefferson-advice-on-revenue,quotation,rules,Apology mentioned,Apology mentioned,0,1,remarks,,,,,,evidence changed
+charles-lamb-a-wordy-letter,quotation,rules,Pardon,Pardon,2,2,prolixity,Forgive,,,,,unchanged
+anton-chekhov-a-blunt-verdict-on-his-brother,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+franklin-k-lane-a-troublesome-matter,quotation,rules,Direct,Direct,1,2,troubling you with this matter,apologize,,,,,evidence changed
+gustave-flaubert-a-late-letter-to-his-master,quotation,rules,Pardon,Pardon,2,2,long delay,forgive,,,,,unchanged
+williams-to-osaka,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+lafcadio-hearn-an-unsolicited-approach,quotation,rules,Pardon,Pardon,2,2,intrusion,pardon,,,,,unchanged
+charles-dickens-an-imposition,quotation,rules,Pardon,Pardon,2,2,troubling you for this reason,Forgive,,,,,unchanged
+honore-de-balzac-a-pen-slower-than-his-heart,quotation,rules,Pardon,Pardon,2,2,scribbling,Forgive,,,,,unchanged
+thomas-henry-huxley-a-delayed-reply,quotation,rules,Pardon,Pardon,2,2,delay,excuse,,,,,evidence changed
+henry-david-thoreau-taking-a-toll-in-questions,quotation,rules,Pardon,Pardon,1,1,,excuse me,,,,,unchanged
+timberlake-to-spears-and-jackson,quotation,rules,Direct,Direct,1,1,,apologize,,,,,unchanged
+franz-liszt-returning-a-letter-to-the-king,quotation,rules,Pardon,Pardon,2,2,delay,excuse,,,,,unchanged
+ludwig-van-beethoven-causing-so-much-trouble,quotation,rules,Pardon,Pardon,1,2,,forgive me,,giving you so much trouble,,,evidence changed
+richard-wagner-a-muddled-answer-to-a-cheerful-letter,quotation,rules,Pardon,Pardon,1,1,,Pardon me,,,,,unchanged
+iga-swiatek-trading-a-polish-winter-for-sunshine,quotation,editorial,Playful,Playful,1,1,,Przepraszam,,,,,unchanged
+abigail-adams-a-subject-painful-to-john,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+mark-twain-silence-mistaken-for-discourtesy,quotation,rules,Apology mentioned,Apology mentioned,0,0,,,,,,,no evidence matched
+smith-to-rock,quotation,editorial,Direct,Direct,2,2,,publicly apologize to you,I was wrong,,,,unchanged
+queen-victoria-a-dispatch-box-at-dinner,quotation,rules,Pardon,Pardon,2,2,mistake,excuse,,,,,evidence changed
+john-adams-too-busy-in-congress-to-write,quotation,rules,Direct,Direct,2,2,not writing,apologize,,,,,evidence changed
+charles-darwin-reading-the-first-volume,quotation,rules,Pardon,Pardon,1,2,writing at such length,Forgive me,,,,,evidence changed
+nathaniel-hawthorne-disappointing-his-dove,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+marquis-de-lafayette-speaking-as-a-friend,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+ardern-to-seymour,quotation,rules,Direct,Direct,1,2,,I apologise,it’s not something I should have said,,,,evidence changed
+elizabeth-barrett-browning-who-should-choose-the-visiting-days,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+robert-browning-a-moment-of-panic,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+robert-browning-a-postscript-after-the-signature,quotation,rules,Pardon,Pardon,1,1,,pardon me,,,,,unchanged
+tana-mongeau-hours-in-line-at-tanacon,quotation,rules,Direct,Direct,2,1,,I’m sorry,,,,,evidence changed
+asa-gray-racing-the-steamer,quotation,rules,Pardon,Pardon,2,2,hasty letter,excuse,,,,,unchanged
+elton-john-to-madonna,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+felix-mendelssohn-a-harebrained-letter,quotation,rules,Pardon,Pardon,2,2,harebrained letter,Forgive,,,,,unchanged
+james-corden-a-rude-remark-at-breakfast,quotation,editorial,Acknowledgment,Acknowledgment,2,2,I made a rude comment,,it was wrong,,,,unchanged
+thomas-jefferson-an-introduction-through-barclay,quotation,rules,Direct,Direct,1,1,,apologize,,,,,unchanged
+justin-bieber-an-april-fools-announcement,quotation,rules,Unclassified,Unclassified,0,0,,,,,,,no evidence matched
+anton-chekhov-a-letter-longer-than-intended,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+neymar-a-private-apology-made-public,quotation,rules,Direct,Direct,2,2,,pedi perdão,meus erros,,,,unchanged
+jennifer-lawrence-a-story-about-sacred-rocks,quotation,rules,Conditional,Conditional,2,1,,I apologize,,,,,evidence changed
+lafcadio-hearn-a-ramble-from-new-orleans,quotation,rules,Pardon,Pardon,2,2,rambling letter,excuse,,,,,unchanged
+ariana-grande-words-caught-on-a-doughnut-shop-camera,quotation,rules,Direct,Direct,2,2,not using more discretion with my choice of words,I am sorry,,,,,evidence changed
+honore-de-balzac-keeping-their-secret,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+gordon-ramsay-from-a-spokesperson-to-a-phone-call,quotation,editorial,Direct,Direct,3,3,,"deeply, deeply sorry",I accept full responsibility,the hurt that's been caused,,,unchanged
+henry-david-thoreau-an-indirect-letter-to-england,quotation,rules,Conditional,Conditional,1,1,,excuse me,,,,,unchanged
+elton-john-leaving-the-stage-early,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+franz-liszt-troubles-over-a-mass,quotation,rules,Pardon,Pardon,2,2,not having written to you so long,Forgive me,,,,,evidence changed
+catherine-princess-of-wales-an-edited-family-photograph,quotation,rules,Direct,Direct,1,1,,my apologies,,,,,unchanged
+richard-wagner-a-misunderstanding-about-sacrifice,quotation,rules,Pardon,Pardon,2,1,,Excuse me,,,,,evidence changed
+novak-djokovic-a-ball-struck-in-frustration,quotation,rules,Direct,Direct,2,2,behavior,I apologize,,,,,unchanged
+mark-twain-an-apology-standing-up,quotation,rules,Direct,Direct,1,1,,I apologize,,,,,unchanged
+john-lennon-the-beatles-and-a-comparison-with-jesus,quotation,rules,Direct,Direct,1,1,,I'm sorry,,,,,unchanged
+queen-victoria-a-puzzling-reply,quotation,rules,Pardon,Pardon,1,1,,forgive,,,,,unchanged
+larry-bird-caught-up-in-a-victory-rally,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
+marquis-de-lafayette-a-troubling-report-from-rhode-island,quotation,rules,Pardon,Pardon,1,1,,pardon me,,,,,unchanged
+tim-cook-directions-that-led-people-astray,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+elizabeth-barrett-browning-yesterdays-querulous-questions,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+reed-hastings-a-surprise-on-the-netflix-bill,quotation,rules,Acknowledgment,Acknowledgment,1,1,,,I messed up,,,,unchanged
+robert-browning-love-on-strips-of-paper,quotation,rules,Pardon,Pardon,1,1,,forgive,,,,,unchanged
+elon-musk-a-satellite-internet-outage,quotation,editorial,Direct,Direct,4,3,the outage,Sorry,,,SpaceX will remedy root cause,,evidence changed
+mark-zuckerberg-a-surprise-in-the-news-feed,quotation,rules,Acknowledgment,Acknowledgment,1,1,,,We really messed this one up,,,,unchanged
+asa-gray-long-neglect,quotation,rules,Direct,Direct,2,2,long neglect,my apologies,,,,,unchanged
+mark-zuckerberg-beacon,quotation,rules,Direct,Direct,2,2,,I apologize,We simply did a bad job,,,,unchanged
+felix-mendelssohn-a-song-that-lasts-forever,quotation,rules,Pardon,Pardon,2,2,dreadful joke,Forgive,,,,,unchanged
+mark-zuckerberg-cambridge-analytica,quotation,rules,Direct,Direct,2,2,,I am sorry,my mistake,,,,unchanged
+thomas-jefferson-a-dispatch-too-long-to-cut,quotation,rules,Apology mentioned,Apology mentioned,0,0,,,,,,,no evidence matched
+mark-zuckerberg-families,quotation,rules,Direct,Direct,1,1,,I’m sorry,,,,,unchanged
+anton-chekhov-a-dozen-sheets-of-enthusiasm,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+fernando-alonso-a-heated-radio-message-at-spa,quotation,rules,Direct,Direct,1,1,,I apologize,,,,,unchanged
+lafcadio-hearn-writing-to-a-professor,quotation,rules,Pardon,Pardon,2,1,,excuse,,,,,evidence changed
+richard-wagner-another-request-so-soon,quotation,rules,Pardon,Pardon,1,1,,Excuse me,,,,,unchanged
+honore-de-balzac-business-in-a-love-letter,quotation,rules,Conditional,Conditional,1,1,,Forgive me,,,,,unchanged
+voltaire-forgetting-to-mention-her-son,quotation,rules,Pardon,Pardon,1,1,,Je vous demande pardon,,,,,unchanged
+henry-david-thoreau-a-preachers-postscript,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+vincent-van-gogh-leaving-out-the-details,quotation,rules,Pardon,Pardon,2,1,,Forgive me,,,,,evidence changed
+franz-liszt-a-friend-left-worrying,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+mary-wollstonecraft-asking-again-for-justice,quotation,rules,Pardon,Pardon,1,1,,Excuse me,,,,,unchanged
+richard-wagner-a-few-lines-to-ask-a-favor,quotation,rules,Pardon,Pardon,1,2,writing a few lines to ask you a favour,Pardon me,,,,,evidence changed
+john-keats-scraps-of-paper,quotation,rules,Pardon,Pardon,1,1,,Excuse,,,,,unchanged
+mark-twain-an-engagement-made-too-soon,quotation,rules,Direct,Direct,2,2,heedless breach of good manners,apologize,,,,,unchanged
+cristiano-ronaldo-an-outburst-at-goodison-park,quotation,rules,Direct,Direct,2,2,outburst,apologise,,,,,unchanged
+dorothy-osborne-a-secretarys-worth-of-letters,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+queen-victoria-eager-for-news-in-her-own-name,quotation,rules,Pardon,Pardon,1,1,,excuse,,,,,unchanged
+elizabeth-barrett-browning-the-letter-she-wished-she-could-unsend,quotation,rules,Direct,Direct,1,1,,I am sorry,,,,,unchanged
+marquis-de-lafayette-good-intentions-and-illusions,quotation,rules,Conditional,Conditional,1,1,,forgive,,,,,unchanged
+charles-darwin-too-much-geology,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+elizabeth-barrett-browning-a-letter-almost-left-unsent,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+wolfgang-amadeus-mozart-bad-ink-and-too-little-sleep,quotation,rules,Pardon,Pardon,2,2,horrid writing,excuse,,,,,unchanged
+robert-browning-a-remark-best-kept-private,quotation,rules,Direct,Direct,2,1,,I am sorry,,,,,evidence changed
+robert-louis-stevenson-bringing-it-up-again,quotation,rules,Pardon,Pardon,1,1,,beg your pardon,,,,,unchanged
+asa-gray-an-elementary-lesson,quotation,rules,Pardon,Pardon,1,2,writing horn-books,Forgive me,,,,,evidence changed
+robert-burns-a-letter-in-print,quotation,rules,Pardon,Pardon,1,2,epistle,beg your pardon,,,,,evidence changed
+felix-mendelssohn-criticizing-the-composers-own-song,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+lord-byron-making-light-of-it,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+thomas-jefferson-a-thousand-apologies,quotation,rules,Apology mentioned,Apology mentioned,0,0,,,,,,,no evidence matched
+thomas-carlyle-a-fierce-turn-of-phrase,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+anton-chekhov-a-forgotten-name-day,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+franz-liszt-horrible-handwriting,quotation,rules,Pardon,Pardon,2,2,horrible writing,Excuse,,,,,unchanged
+elizabeth-barrett-browning-ink-on-a-borrowed-book,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+horace-walpole-a-short-letter,quotation,rules,Pardon,Pardon,2,2,being short to-day,excuse,,,,,unchanged
+honore-de-balzac-a-native-son-of-touraine,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+adele-starting-the-george-michael-tribute-again,quotation,rules,Direct,Direct,1,1,,I’m sorry,,,,,unchanged
+samuel-taylor-coleridge-a-spell-of-silence,quotation,rules,Pardon,Pardon,2,2,silence,excuse,,,,,unchanged
+henry-david-thoreau-the-last-feather,quotation,rules,Pardon,Pardon,2,2,writing,excuse,,,,,unchanged
+george-eliot-letting-a-correspondence-lapse,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+franz-liszt-business-leaves-little-time,quotation,rules,Pardon,Pardon,1,2,writing you so little,Excuse me,,,,,evidence changed
+charles-lamb-a-petulant-tone,quotation,rules,Pardon,Pardon,2,1,,Forgive,,,,,evidence changed
+richard-wagner-a-trifle-before-the-sixth-concert,quotation,rules,Pardon,Pardon,1,2,troubling you with this trifle,forgive me,,,,,evidence changed
+franklin-k-lane-ungracious-moments,quotation,rules,Pardon,Pardon,2,1,,Forgive me,,,,,evidence changed
+mark-twain-dictating-from-bed,quotation,rules,Pardon,Pardon,1,2,letter,pardon me,,,,,evidence changed
+charles-dickens-trouble-caused,quotation,rules,Pardon,Pardon,1,2,letter,Forgive me,,,,,evidence changed
+queen-victoria-a-letter-all-about-herself,quotation,rules,Pardon,Pardon,2,2,writing such a letter so full of myself,Forgive,,,,,unchanged
+thomas-henry-huxley-an-unanswered-letter,quotation,rules,Direct,Direct,2,2,not having answered the first,apologise,,,,,evidence changed
+marquis-de-lafayette-impatient-with-delays,quotation,rules,Pardon,Pardon,1,1,,pardon,,,,,unchanged
+ludwig-van-beethoven-failing-to-visit,quotation,rules,Pardon,Pardon,2,2,not having come to you,forgive me,,,,,evidence changed
+elizabeth-barrett-browning-a-little-too-pleased-about-forster,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+abigail-adams-writing-in-fits-and-starts,quotation,rules,Pardon,Pardon,2,2,very incorrect letter,excuse,,,,,unchanged
+robert-browning-a-letter-written-too-warmly,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+nathaniel-hawthorne-no-homecoming-on-monday,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+asa-gray-a-rambling-farewell,quotation,rules,Pardon,Pardon,2,1,,Forgive,,,,,evidence changed
+robert-browning-second-guessing-himself,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+felix-mendelssohn-sounding-like-a-preacher,quotation,rules,Pardon,Pardon,2,2,preaching tone,pardon,,,,,unchanged
+ed-sheeran-a-thunderstorm-and-a-long-wait,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+richard-wagner-last-minute-directions-for-lohengrin,quotation,rules,Conditional,Conditional,1,1,,Pardon me,,,,,unchanged
+thomas-jefferson-using-the-same-channel,quotation,rules,Apology mentioned,Apology mentioned,0,0,,,,,,,no evidence matched
+voltaire-letting-a-fellow-philosopher-down,quotation,rules,Pardon,Pardon,1,1,,Je vous demande pardon,,,,,unchanged
+anton-chekhov-nothing-but-food,quotation,rules,Pardon,Pardon,1,2,writing about nothing but food,Excuse me,,,,,evidence changed
+vincent-van-gogh-troubling-theo-about-a-falling-out,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+lafcadio-hearn-a-scrawl-from-kumamoto,quotation,rules,Pardon,Pardon,2,2,scrawl,excuse,,,,,unchanged
+john-keats-a-shabby-note-for-fanny,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+honore-de-balzac-surprise-before-gratitude,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+elizabeth-barrett-browning-yesterdays-rash-letter,quotation,rules,Direct,Direct,1,1,,I am sorry,,,,,unchanged
+henry-david-thoreau-a-december-note,quotation,rules,Pardon,Pardon,2,2,short note,Excuse,,,,,unchanged
+charles-darwin-talking-about-himself,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+richard-wagner-a-plea-to-end-the-silence,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+wolfgang-amadeus-mozart-putting-it-off-until-tomorrow,quotation,rules,Pardon,Pardon,2,2,deferring this till to-morrow,excuse,,,,,unchanged
+queen-victoria-a-long-story-before-the-wedding,quotation,rules,Pardon,Pardon,2,1,,pardon,,,,,evidence changed
+robert-louis-stevenson-a-delayed-reply,quotation,rules,Pardon,Pardon,1,2,delay,forgive me,,,,,evidence changed
+marquis-de-lafayette-a-warning-to-take-care,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+robert-burns-the-vanity-of-sending-a-trifle,quotation,rules,Pardon,Pardon,1,1,,pardon,,,,,unchanged
+elizabeth-barrett-browning-pleasure-that-caused-pain,quotation,rules,Pardon,Pardon,2,1,,Forgive,,,,,evidence changed
+lord-byron-cut-short-by-the-bell,quotation,rules,Pardon,Pardon,2,2,sending so short a letter,excuse,,,,,unchanged
+robert-browning-the-way-he-said-it,quotation,rules,Pardon,Pardon,1,1,,beg your pardon,,,,,unchanged
+justin-bieber-flags-swept-off-the-stage,quotation,rules,Direct,Direct,2,2,mistake,sorry,,,,,unchanged
+franz-liszt-a-long-letter,quotation,rules,Pardon,Pardon,2,2,long letter,excuse,,,,,unchanged
+asa-gray-septembers-unanswered-letter,quotation,rules,Pardon,Pardon,2,2,for having so long neglected it,ask your pardon,,,,,evidence changed
+horace-walpole-writing-in-haste,quotation,rules,Pardon,Pardon,2,2,haste,excuse,,,,,unchanged
+felix-mendelssohn-an-uneven-bargain,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+samuel-taylor-coleridge-late-correspondence,quotation,rules,Direct,Direct,1,2,delay,apologise,,,,,evidence changed
+thomas-jefferson-a-backlog-in-paris,quotation,rules,Direct,Direct,1,2,delay,apologize,,,,,evidence changed
+charles-lamb-a-troublesome-request,quotation,rules,Pardon,Pardon,2,2,troubling you,Excuse,,,,,unchanged
+anton-chekhov-a-hotchpotch-of-news,quotation,rules,Pardon,Pardon,2,2,letter,Excuse,,,,,evidence changed
+charles-dickens-putting-a-friend-to-trouble,quotation,rules,Pardon,Pardon,2,2,,forgive,,causing you so much trouble,,,evidence changed
+lafcadio-hearn-a-question-too-personal,quotation,rules,Pardon,Pardon,1,1,,excuse,,,,,unchanged
+thomas-henry-huxley-a-long-wait-for-news,quotation,rules,Pardon,Pardon,2,2,not having written to you before,forgive me,,,,,evidence changed
+honore-de-balzac-sharing-yesterdays-troubles,quotation,rules,Pardon,Pardon,2,1,,Pardon me,,,,,evidence changed
+ludwig-van-beethoven-asking-for-two-sonatas,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+henry-david-thoreau-two-different-writing-habits,quotation,rules,Pardon,Pardon,1,1,,excuse,,,,,unchanged
+abigail-adams-nearly-a-month-without-writing,quotation,rules,Apology mentioned,Apology mentioned,1,1,not writing,,,,,,evidence changed
+richard-wagner-an-objection-to-confidantes,quotation,rules,Pardon,Pardon,2,2,absurd remark,Pardon,,,,,unchanged
+richard-wagner-turning-down-a-meeting-in-strasbourg,quotation,rules,Pardon,Pardon,1,1,,pardon me,,,,,unchanged
+queen-victoria-a-royal-letter-in-haste,quotation,rules,Pardon,Pardon,2,2,dreadful scrawl,excuse,,,,,unchanged
+voltaire-a-letter-in-someone-elses-hand,quotation,rules,Pardon,Pardon,1,1,,Je vous demande pardon,,,,,unchanged
+marquis-de-lafayette-three-pardons-in-a-row,quotation,rules,Pardon,Pardon,2,2,scrawl,Pardon,,,,,unchanged
+reese-witherspoon-words-during-a-traffic-stop,quotation,rules,Direct,Direct,2,2,behaviour,I'm very sorry,,,,,unchanged
+john-keats-all-business,quotation,rules,Pardon,Pardon,1,1,,Excuse,,,,,unchanged
+elizabeth-barrett-browning-a-thought-that-came-between-them,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+elizabeth-barrett-browning-getting-too-worked-up,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+robert-browning-writing-what-need-not-be-said,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+charles-darwin-when-the-pen-runs-away,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+felix-mendelssohn-a-debt-to-a-musician-in-paris,quotation,rules,Pardon,Pardon,1,1,,forgive,,,,,unchanged
+wolfgang-amadeus-mozart-a-short-message,quotation,rules,Pardon,Pardon,2,2,not writing,forgive,,,,,evidence changed
+thomas-jefferson-a-repayment-held-up-in-the-mail,quotation,rules,Apology mentioned,Apology mentioned,0,0,,,,,,,no evidence matched
+robert-louis-stevenson-a-long-discourse,quotation,rules,Pardon,Pardon,1,1,,beg your pardon,,,,,unchanged
+anton-chekhov-an-uncomfortable-stay,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+robert-burns-a-fragment-for-clarinda,quotation,rules,Pardon,Pardon,1,1,,beg your pardon,,,,,unchanged
+lafcadio-hearn-a-warning-before-a-blunt-opinion,quotation,rules,Pardon,Pardon,1,1,,pardon me,,,,,unchanged
+lord-byron-a-plea-to-forget-his-impertinence,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+honore-de-balzac-a-joke-from-the-studio,quotation,rules,Pardon,Pardon,2,2,studio jest,Excuse,,,,,unchanged
+franz-liszt-a-mix-up,quotation,rules,Pardon,Pardon,2,1,,excuse,,,,,evidence changed
+henry-david-thoreau-a-decision-delayed,quotation,rules,Pardon,Pardon,2,2,not writing,Excuse,,,,,evidence changed
+horace-walpole-a-ridiculous-detail,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+richard-wagner-a-serious-letter-from-venice,quotation,rules,Pardon,Pardon,1,1,,Pardon,,,,,unchanged
+samuel-taylor-coleridge-a-moment-of-egotism,quotation,rules,Pardon,Pardon,2,1,,Forgive,,,,,evidence changed
+queen-victoria-business-crowds-out-family-news,quotation,rules,Pardon,Pardon,2,2,writing a very short letter to-day,forgive,,,,,unchanged
+lewis-hamilton-a-missed-corner-in-baku,quotation,rules,Direct,Direct,1,1,,I am sorry,,,,,unchanged
+charles-lamb-remarks-made-in-hurt,quotation,rules,Pardon,Pardon,2,2,remarks,excuse,,,,,unchanged
+marquis-de-lafayette-a-possible-offense,quotation,editorial,Conditional,Conditional,2,1,,I ask your pardon,,,,,evidence changed
+thomas-henry-huxley-a-slow-reply,quotation,rules,Pardon,Pardon,2,2,delay,forgive,,,,,evidence changed
+elizabeth-barrett-browning-a-page-of-corrections,quotation,rules,Pardon,Pardon,1,1,,Forgive,,,,,unchanged
+ludwig-van-beethoven-carls-late-return-home,quotation,rules,Direct,Direct,1,1,,apologize,,,,,unchanged
+robert-browning-patience-until-tomorrow,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+abigail-adams-when-the-pen-ran-away,quotation,rules,Pardon,Pardon,1,1,,Excuse me,,,,,unchanged
+felix-mendelssohn-a-liberty-with-a-publisher,quotation,rules,Pardon,Pardon,1,1,,Forgive,,,,,unchanged
+richard-wagner-a-few-lines-from-a-sickbed,quotation,rules,Pardon,Pardon,1,2,writing but a few lines,Forgive me,,,,,evidence changed
+thomas-jefferson-pressing-for-a-decision,quotation,rules,Pardon,Pardon,1,1,,Pardon me,,,,,unchanged
+voltaire-taking-a-liberty,quotation,rules,Pardon,Pardon,1,1,,Je vous demande pardon,,,,,unchanged
+anton-chekhov-an-awkward-visiting-card,quotation,rules,Pardon,Pardon,1,1,,forgive,,,,,unchanged
+john-keats-letting-too-much-time-pass,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+lafcadio-hearn-a-reply-cut-short-by-eyestrain,quotation,rules,Pardon,Pardon,1,1,,Excuse me,,,,,unchanged
+elizabeth-barrett-browning-a-note-left-unanswered,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+honore-de-balzac-events-out-of-order,quotation,rules,Pardon,Pardon,1,2,letter,Forgive,,,,,evidence changed
+charles-darwin-unsolicited-advice,quotation,rules,Pardon,Pardon,1,1,,pardon,,,,,unchanged
+henry-david-thoreau-the-best-paper-available,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+wolfgang-amadeus-mozart-belated-congratulations,quotation,rules,Pardon,Pardon,2,2,being so late in sending you my congratulations,forgive,,,,,unchanged
+richard-wagner-a-meeting-slipped-into-another-plan,quotation,rules,Pardon,Pardon,2,1,,Pardon me,,,,,evidence changed
+naomi-osaka-a-champion-faces-a-divided-crowd,quotation,rules,Direct,Direct,1,1,,I’m sorry,,,,,unchanged
+robert-louis-stevenson-a-horrid-delay,quotation,rules,Pardon,Pardon,2,2,horrid delay,forgive,,,,,unchanged
+queen-victoria-writing-during-a-foot-rub,quotation,rules,Pardon,Pardon,2,2,letter,forgive,,,,,evidence changed
+robert-burns-a-lengthened-scrawl,quotation,rules,Pardon,Pardon,1,1,,beg your pardon,,,,,unchanged
+marquis-de-lafayette-a-letter-in-another-hand,quotation,rules,Apology mentioned,Apology mentioned,1,1,not writing,,,,,,evidence changed
+lord-byron-a-petulant-outburst,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+elizabeth-barrett-browning-a-plea-for-indulgence,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+franz-liszt-a-delayed-reply,quotation,rules,Pardon,Pardon,2,2,delay,excuse,,,,,evidence changed
+felix-mendelssohn-an-errand-for-a-diplomat,quotation,rules,Pardon,Pardon,2,2,troubling you,Forgive,,,,,unchanged
+horace-walpole-an-overheated-remark,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+thomas-jefferson-pressing-matters-on-returning,quotation,rules,Apology mentioned,Apology mentioned,1,1,not having been able to write to you till now,,,,,,evidence changed
+charles-lamb-a-letter-written-while-tired,quotation,rules,Pardon,Pardon,2,2,maddish letter,Excuse,,,,,unchanged
+anton-chekhov-nowhere-else-to-turn,quotation,rules,Pardon,Pardon,1,2,troubling you,Forgive me,,,,,evidence changed
+ludwig-van-beethoven-yesterdays-behavior,quotation,rules,Pardon,Pardon,2,2,behavior,forgive,,,,,evidence changed
+lafcadio-hearn-an-aversion-to-typewriters,quotation,rules,Pardon,Pardon,1,1,,excuse me,,,,,unchanged
+voltaire-an-apology-on-linants-behalf,quotation,rules,Pardon,Pardon,1,1,,Je vous demande pardon,,,,,unchanged
+honore-de-balzac-the-tiger-box,quotation,rules,Pardon,Pardon,1,1,,Forgive,,,,,unchanged
+john-keats-hammering-instead-of-writing,quotation,rules,Pardon,Pardon,1,2,writing,Pardon me,,,,,evidence changed
+henry-david-thoreau-a-business-letter-from-eagleswood,quotation,rules,Pardon,Pardon,1,1,,excuse me,,,,,unchanged
+elizabeth-barrett-browning-writing-too-fast-and-too-much,quotation,rules,Pardon,Pardon,1,2,writing so fast and far,Forgive me,,,,,evidence changed
+richard-wagner-a-fear-of-having-shocked-a-friend,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+max-verstappen-contact-at-the-first-corner,quotation,rules,Apology mentioned,Apology mentioned,0,0,,,,,,,no evidence matched
+charles-darwin-dreadful-handwriting,quotation,rules,Pardon,Pardon,2,2,dreadful writing,forgive,,,,,unchanged
+queen-victoria-a-reply-postponed-at-windsor,quotation,rules,Pardon,Pardon,2,2,not answering her kind letter to-day,excuse,,,,,unchanged
+wolfgang-amadeus-mozart-a-journey-left-unannounced,quotation,rules,Pardon,Pardon,1,1,,excuse,,,,,unchanged
+marquis-de-lafayette-scrawls-from-a-ship-at-anchor,quotation,rules,Pardon,Pardon,1,2,,beg your pardon,,giving you so much trouble,,,evidence changed
+robert-louis-stevenson-a-sermon-for-home,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+elizabeth-barrett-browning-when-teasing-might-have-hurt,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+robert-burns-a-foolish-looking-letter,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+felix-mendelssohn-sharing-an-annoyance,quotation,rules,Pardon,Pardon,1,2,,Forgive me,,causing you to have your share of annoyance,,,evidence changed
+lord-byron-answering-late,quotation,rules,Pardon,Pardon,1,2,delay,excuse,,,,,evidence changed
+thomas-jefferson-advice-prompted-by-anxiety,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+franz-liszt-a-delay,quotation,rules,Pardon,Pardon,2,2,delay,excuse,,,,,unchanged
+anton-chekhov-a-harsh-word-about-fictional-characters,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+horace-walpole-a-weakness-for-puns,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+lafcadio-hearn-worn-books,quotation,rules,Pardon,Pardon,1,1,,Excuse,,,,,unchanged
+charles-lamb-an-overdue-reply,quotation,rules,Pardon,Pardon,2,2,not writing,excuse,,,,,evidence changed
+honore-de-balzac-sentences-left-unfinished,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+ludwig-van-beethoven-poor-handwriting,quotation,rules,Pardon,Pardon,2,2,bad writing,forgive,,,,,unchanged
+henry-david-thoreau-cutting-a-june-letter-short,quotation,rules,Pardon,Pardon,2,2,not writing,Excuse me,,,,,evidence changed
+john-keats-a-bare-bones-note,quotation,rules,Direct,Direct,2,1,,sorry,,,,,evidence changed
+queen-victoria-an-open-secret-in-the-family,quotation,rules,Pardon,Pardon,1,1,,forgive,,,,,unchanged
+shakira-a-concert-postponed-in-peru,quotation,rules,Direct,Direct,1,1,,Lo siento,,,,,unchanged
+elizabeth-barrett-browning-carried-away-by-impulse,quotation,rules,Conditional,Conditional,1,1,,forgive me,,,,,unchanged
+marquis-de-lafayette-an-overdue-letter-to-hamilton,quotation,rules,Pardon,Pardon,2,2,silence,excuse,,,,,evidence changed
+charles-darwin-a-long-ill-expressed-letter,quotation,rules,Direct,Direct,1,1,,apologise,,,,,unchanged
+elizabeth-barrett-browning-an-unnecessary-question,quotation,rules,Conditional,Conditional,1,1,,forgive me,,,,,unchanged
+wolfgang-amadeus-mozart-troubling-a-friend,quotation,rules,Pardon,Pardon,2,2,troubling you with these few lines,excuse,,,,,unchanged
+felix-mendelssohn-declining-to-follow-convention,quotation,rules,Pardon,Pardon,2,1,,excuse me,,,,,evidence changed
+robert-louis-stevenson-thanks-after-a-delay,quotation,rules,Pardon,Pardon,2,2,delay,forgive me,,,,,evidence changed
+thomas-jefferson-a-possible-misunderstanding,quotation,rules,Conditional,Conditional,0,0,,,,,,,no evidence matched
+robert-burns-breaking-a-long-silence,quotation,rules,Pardon,Pardon,1,2,long silence,Forgive me,,,,,evidence changed
+anton-chekhov-a-beetle-in-the-soup,quotation,rules,Pardon,Pardon,1,1,,forgive,,,,,unchanged
+lord-byron-adding-two-lines,quotation,rules,Pardon,Pardon,1,1,,Excuse,,,,,unchanged
+lafcadio-hearn-sharing-the-blues,quotation,rules,Apology mentioned,Apology mentioned,1,0,,,,,,,no evidence matched
+franz-liszt-an-obscure-commentary,quotation,rules,Pardon,Pardon,2,1,,excuse,,,,,evidence changed
+honore-de-balzac-a-writers-competing-deadlines,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+horace-walpole-a-serious-turn,quotation,rules,Pardon,Pardon,2,2,being so serious,Excuse,,,,,unchanged
+henry-david-thoreau-a-visit-announced-a-day-ahead,quotation,rules,Pardon,Pardon,2,2,short notice,Excuse,,,,,unchanged
+charles-lamb-worrying-about-dash,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+queen-victoria-a-confused-note-from-france,quotation,rules,Pardon,Pardon,2,2,confused and horrid scrawl,forgive,,,,,unchanged
+ludwig-van-beethoven-a-score-full-of-corrections,quotation,rules,Pardon,Pardon,1,1,,forgive,,,,,unchanged
+marquis-de-lafayette-a-hurried-message-from-williamsburg,quotation,rules,Pardon,Pardon,1,2,haste,Excuse,,,,,evidence changed
+lady-gaga-three-cities-and-a-postponed-tour,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+john-keats-owning-up-to-neglect,quotation,rules,Direct,Direct,1,2,neglect,I am sorry,,,,,evidence changed
+elizabeth-barrett-browning-falling-short-in-her-own-eyes,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+elizabeth-barrett-browning-a-broken-metaphor,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+felix-mendelssohn-a-plea-to-stay-in-berlin,quotation,rules,Pardon,Pardon,2,1,,Forgive,,,,,evidence changed
+charles-darwin-late-thanks-for-a-paper,quotation,rules,Pardon,Pardon,2,1,,forgive me,,,,,evidence changed
+thomas-jefferson-a-request-to-the-governor,quotation,rules,Apology mentioned,Apology mentioned,0,0,,,,,,,no evidence matched
+robert-louis-stevenson-a-short-letter-at-sea,quotation,rules,Conditional,Conditional,1,1,,Excuse me,,,,,unchanged
+anton-chekhov-new-year-wishes-in-mid-january,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+robert-burns-an-impertinently-long-letter,quotation,rules,Direct,Direct,1,2,epistle,apologise,,,,,evidence changed
+lafcadio-hearn-a-long-preamble,quotation,rules,Pardon,Pardon,2,2,long letter,Forgive,,,,,unchanged
+lord-byron-writing-too-flippantly,quotation,rules,Pardon,Pardon,2,1,,excuse,,,,,evidence changed
+honore-de-balzac-a-cry-of-pain,quotation,rules,Pardon,Pardon,2,1,,Forgive me,,,,,evidence changed
+franz-liszt-extravagant-tastes,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+henry-david-thoreau-an-obstinate-inkstand,quotation,rules,Pardon,Pardon,1,1,,Excuse,,,,,unchanged
+horace-walpole-speaking-frankly,quotation,rules,Pardon,Pardon,2,1,,Forgive,,,,,evidence changed
+queen-victoria-a-trembling-hand-at-sea,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+ludwig-van-beethoven-a-delay-under-pressure,quotation,rules,Pardon,Pardon,1,2,delay,pardon,,,,,evidence changed
+elizabeth-barrett-browning-a-word-intended-in-jest,quotation,rules,Pardon,Unclassified,1,0,,,,,,,no evidence matched
+john-keats-no-time-to-call,quotation,rules,Direct,Direct,1,1,,I am sorry,,,,,unchanged
+felix-mendelssohn-writing-without-an-introduction,quotation,rules,Pardon,Pardon,1,1,,excuse,,,,,unchanged
+apple-a-piano-under-a-hydraulic-press,quotation,rules,Direct,Direct,1,2,,sorry,We missed the mark,,,,evidence changed
+elizabeth-barrett-browning-a-remark-about-gregory,quotation,rules,Pardon,Pardon,1,1,,beg your pardon,,,,,unchanged
+thomas-jefferson-a-very-brief-account,quotation,rules,Pardon,Pardon,2,2,brevity,Excuse,,,,,unchanged
+charles-darwin-an-unfair-reading-of-a-paper,quotation,editorial,Direct,Direct,2,2,a touch of illiberality about your paper,Forgive me,,,,,unchanged
+anton-chekhov-a-doctors-analogy,quotation,rules,Pardon,Pardon,1,1,,Forgive,,,,,unchanged
+robert-louis-stevenson-a-few-follies,quotation,rules,Pardon,Pardon,1,1,,Excuse,,,,,unchanged
+lafcadio-hearn-a-note-instead-of-a-visit,quotation,rules,Pardon,Pardon,1,2,troubling you with this note,Excuse me,,,,,evidence changed
+lord-byron-a-little-cynicism,quotation,rules,Pardon,Pardon,2,2,being a little cynical,excuse,,,,,unchanged
+honore-de-balzac-gossip-from-chaillot,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+franz-liszt-meddling-in-a-delicate-matter,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+henry-david-thoreau-a-cool-response-to-friendly-notes,quotation,rules,Pardon,Pardon,2,1,,excuse me,,,,,evidence changed
+horace-walpole-silence-between-letters,quotation,rules,Pardon,Pardon,1,2,silence,beg your pardon,,,,,evidence changed
+queen-victoria-a-gloomy-birthday-message,quotation,rules,Direct,Direct,1,1,,apologise,,,,,unchanged
+ludwig-van-beethoven-an-urgent-request-for-the-score,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+elizabeth-barrett-browning-jokes-after-the-wedding,quotation,rules,Pardon,Pardon,1,1,,forgive,,,,,unchanged
+john-keats-a-trojan-horse,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+felix-mendelssohn-only-a-few-words,quotation,rules,Pardon,Pardon,2,2,not being able to say or write much,Forgive me,,,,,evidence changed
+elizabeth-barrett-browning-a-long-silence,quotation,rules,Pardon,Pardon,1,2,silence,forgive me,,,,,evidence changed
+thomas-jefferson-leaving-it-to-madisons-judgment,quotation,rules,Pardon,Pardon,2,1,,pardon,,,,,evidence changed
+charles-darwin-the-state-of-his-notes,quotation,rules,Pardon,Pardon,1,1,,forgive,,,,,unchanged
+anton-chekhov-writing-from-a-sickbed,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+kfc-a-chicken-shop-without-chicken,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+robert-louis-stevenson-dictating-a-letter,quotation,rules,Pardon,Pardon,1,1,,excuse me,,,,,unchanged
+lafcadio-hearn-observations-on-reality,quotation,rules,Pardon,Pardon,1,1,,pardon,,,,,unchanged
+lord-byron-repeated-interruptions,quotation,rules,Pardon,Pardon,2,1,,pardon,,,,,evidence changed
+honore-de-balzac-silence-in-a-difficult-spring,quotation,rules,Pardon,Pardon,2,2,silence,pardon,,,,,evidence changed
+franz-liszt-too-many-words,quotation,rules,Pardon,Pardon,2,1,,pardon,,,,,evidence changed
+queen-victoria-visitors-before-departure,quotation,rules,Pardon,Pardon,1,1,,forgive,,,,,unchanged
+horace-walpole-a-few-words-in-reply,quotation,rules,Pardon,Pardon,2,1,,excuse,,,,,evidence changed
+felix-mendelssohn-an-opening-request-from-berlin,quotation,rules,Apology mentioned,Apology mentioned,0,1,troubling you with this letter,,,,,,evidence changed
+john-keats-causing-worry-by-staying-silent,quotation,rules,Direct,Direct,1,3,not writing,sorry,,given you so much uneasiness,,,evidence changed
+thomas-jefferson-strong-feelings-in-philadelphia,quotation,rules,Conditional,Conditional,1,1,,Pardon me,,,,,unchanged
+elizabeth-barrett-browning-a-page-of-nonsense,quotation,rules,Conditional,Conditional,1,1,,forgive me,,,,,unchanged
+lafcadio-hearn-another-appeal-for-help,quotation,rules,Pardon,Pardon,2,1,,pardon,,,,,evidence changed
+charles-darwin-an-untidy-note,quotation,rules,Pardon,Pardon,2,1,,Forgive,,,,,evidence changed
+honore-de-balzac-a-mistaken-judgment,quotation,rules,Pardon,Pardon,2,1,,pardon me,,,,,evidence changed
+robert-louis-stevenson-a-stale-turn-of-phrase,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+queen-victoria-two-sets-of-ministers,quotation,rules,Pardon,Pardon,2,1,,excuse,,,,,evidence changed
+lord-byron-playing-the-fool,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+felix-mendelssohn-an-apology-by-proxy-in-london,quotation,rules,Direct,Direct,2,2,absence,apologize,,,,,evidence changed
+franz-liszt-a-letter-long-overdue,quotation,rules,Pardon,Pardon,2,2,not having written to you long ago,excuse,,,,,unchanged
+thomas-jefferson-no-answer-from-philadelphia,quotation,rules,Apology mentioned,Apology mentioned,1,1,not answering you from Philadelphia,,,,,,unchanged
+metropolitan-intercity-railway-company-twenty-seconds-early,quotation,rules,Direct,Direct,1,2,,apologise,,severe inconvenience imposed upon our customers,,,evidence changed
+horace-walpole-holding-on-to-a-manuscript,quotation,rules,Pardon,Pardon,2,1,,beg your pardon,,,,,evidence changed
+lafcadio-hearn-a-poor-effort-at-reassurance,quotation,rules,Pardon,Pardon,2,1,,excuse,,,,,evidence changed
+john-keats-a-letter-overdue,quotation,rules,Pardon,Pardon,2,2,not having written ere this,your pardon,,,,,evidence changed
+queen-victoria-papers-kept-too-long,quotation,rules,Direct,Direct,2,2,having kept the enclosed papers so long,apologise,,,,,evidence changed
+elizabeth-barrett-browning-a-missed-visit,quotation,rules,Pardon,Pardon,2,1,,forgive,,,,,evidence changed
+felix-mendelssohn-a-troubled-conscience-in-january,quotation,rules,Pardon,Pardon,2,1,,ask your pardon,,,,,evidence changed
+charles-darwin-a-lengthy-note,quotation,rules,Pardon,Pardon,2,1,,excuse,,,,,evidence changed
+thomas-jefferson-explaining-a-late-answer,quotation,rules,Direct,Direct,1,2,delay,apologize,,,,,evidence changed
+lord-byron-a-hurried-scrawl,quotation,rules,Pardon,Pardon,2,2,scrawl,Excuse,,,,,unchanged
+lafcadio-hearn-a-useful-book-and-a-long-goodbye,quotation,rules,Pardon,Pardon,2,1,,excuse,,,,,evidence changed
+franz-liszt-a-long-silence,quotation,rules,Pardon,Pardon,2,2,long silence,forgive,,,,,unchanged
+queen-victoria-a-wedding-morning,quotation,rules,Pardon,Pardon,2,2,letter,forgive,,,,,evidence changed
+horace-walpole-taking-up-a-readers-time,quotation,rules,Pardon,Pardon,1,1,,beg your pardon,,,,,unchanged
+felix-mendelssohn-an-illness-in-berlin,quotation,rules,Pardon,Pardon,2,2,long silence,Excuse,,,,,unchanged
+charles-darwin-so-many-questions,quotation,rules,Pardon,Pardon,1,1,,forgive me,,,,,unchanged
+thomas-jefferson-explaining-a-subject-to-an-expert,quotation,rules,Apology mentioned,Apology mentioned,1,0,,,,,,,no evidence matched
+lord-byron-promises-left-unfulfilled,quotation,rules,Pardon,Pardon,2,1,,pardons,,,,,evidence changed
+lafcadio-hearn-a-much-brighter-follow-up,quotation,rules,Direct,Direct,2,1,,I am sorry,,,,,evidence changed
+franz-liszt-bad-handwriting,quotation,rules,Pardon,Pardon,2,2,bad writing,excuse,,,,,evidence changed
+queen-victoria-just-back-from-aldershot,quotation,rules,Pardon,Pardon,2,2,letter,forgive,,,,,evidence changed
+sony-a-letter-to-playstation-users,quotation,rules,Direct,Direct,1,2,,apologize,,inconvenience and concern caused,,,evidence changed
+horace-walpole-a-brief-reply,quotation,rules,Pardon,Pardon,2,2,being so brief,excuse,,,,,unchanged
+felix-mendelssohn-a-letter-that-reflected-his-mood,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+charles-darwin-a-hard-hand-to-read,quotation,rules,Pardon,Pardon,2,1,,Forgive,,,,,evidence changed
+thomas-jefferson-talking-about-his-own-fortune,quotation,rules,Pardon,Pardon,1,1,,Pardon me,,,,,unchanged
+lord-byron-a-missed-appearance,quotation,rules,Pardon,Pardon,2,1,,Excuse me,,,,,evidence changed
+felix-mendelssohn-ten-days-for-a-reply,quotation,rules,Pardon,Pardon,2,2,not having answered your letter of the 7th before,Excuse,,,,,unchanged
+franz-liszt-late-thanks,quotation,rules,Pardon,Pardon,2,2,delay,excuse,,,,,evidence changed
+thomas-jefferson-out-of-his-depth,quotation,rules,Apology mentioned,Apology mentioned,0,0,,,,,,,no evidence matched
+horace-walpole-incivility-and-ingratitude,quotation,rules,Pardon,Pardon,2,1,,pardon,,,,,evidence changed
+felix-mendelssohn-a-hurried-musical-note,quotation,rules,Pardon,Pardon,1,1,,Excuse,,,,,unchanged
+charles-darwin-waiting-until-after-his-degree,quotation,rules,Pardon,Pardon,2,2,not writing,excuse,,,,,evidence changed
+thomas-jefferson-troubling-a-representative,quotation,rules,Direct,Direct,1,1,,apologize,,,,,unchanged
+lord-byron-an-endless-stream-of-requests,quotation,rules,Pardon,Pardon,1,2,,excuse,,the eternal trouble I inflict upon you,,,evidence changed
+felix-mendelssohn-a-promise-to-improve-in-london,quotation,rules,Pardon,Pardon,1,1,,pardon me,,,,,unchanged
+franz-liszt-bringing-danse-macabre-to-the-piano,quotation,rules,Pardon,Pardon,1,1,,excuse,,,,,unchanged
+thomas-jefferson-politics-at-great-length,quotation,rules,Direct,Direct,1,1,,I apologize,,,,,unchanged
+horace-walpole-a-promised-text,quotation,rules,Pardon,Pardon,2,2,"not having sent you the ""Thoughts on Comedy",forgive,,,,,unchanged
+felix-mendelssohn-a-missed-evening-in-june,quotation,rules,Direct,Direct,1,1,,I am very sorry,,,,,unchanged
+charles-darwin-an-almost-unintelligible-letter,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+felix-mendelssohn-silence-from-dusseldorf,quotation,rules,Pardon,Pardon,2,2,long silence,Pardon,,,,,unchanged
+cloudflare-when-websites-went-offline-in-november,quotation,rules,Direct,Direct,1,1,,sorry,,,,,unchanged
+lord-byron-a-thousand-apologies,quotation,rules,Direct,Direct,1,2,,I offer 1000 apologies,,the trouble I have given you,,,evidence changed
+felix-mendelssohn-disconnected-news-from-dusseldorf,quotation,rules,Pardon,Pardon,1,1,,excuse,,,,,unchanged
+franz-liszt-a-late-reply-to-anna,quotation,rules,Pardon,Pardon,2,2,delay,excuse,,,,,unchanged
+felix-mendelssohn-a-race-to-catch-the-post,quotation,rules,Pardon,Pardon,1,1,,Pardon,,,,,unchanged
+horace-walpole-commenting-on-a-comment,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+felix-mendelssohn-an-uncertain-offense,quotation,rules,Conditional,Conditional,2,2,long silence,forgive,,,,,unchanged
+charles-darwin-neglecting-to-reply,quotation,rules,Pardon,Pardon,2,1,,forgive me,,,,,evidence changed
+felix-mendelssohn-the-one-person-who-could-advise-him,quotation,rules,Direct,Direct,1,2,troubling you,apologize,,,,,evidence changed
+lord-byron-unintended-trouble,quotation,rules,Direct,Direct,1,1,,I am sorry,,,,,unchanged
+felix-mendelssohn-the-cost-of-a-letter,quotation,rules,Pardon,Pardon,1,1,,Excuse,,,,,unchanged
+franz-liszt-wandering-off-the-subject,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+felix-mendelssohn-a-fricassee-of-sharps-and-flats,quotation,rules,Pardon,Pardon,2,1,,excuse,,,,,evidence changed
+horace-walpole-talking-about-himself,quotation,rules,Pardon,Pardon,1,1,,beg your pardon,,,,,unchanged
+felix-mendelssohn-an-invitation-to-correct-him,quotation,rules,Pardon,Pardon,1,1,,excuse,,,,,unchanged
+charles-darwin-taking-too-much-for-granted,quotation,rules,Direct,Direct,1,2,letter,I apologise,,,,,evidence changed
+felix-mendelssohn-belated-thanks-to-the-moscheles-household,quotation,rules,Pardon,Pardon,2,1,,excuse,,,,,evidence changed
+franz-liszt-belated-thanks-to-wagner,quotation,rules,Pardon,Pardon,2,1,,forgive me,,,,,evidence changed
+felix-mendelssohn-too-excited-to-write-coherently,quotation,rules,Pardon,Pardon,2,2,writing so hurriedly,Excuse,,,,,unchanged
+horace-walpole-trivial-observations,quotation,rules,Pardon,Pardon,1,2,letter,beg your pardon,,,,,evidence changed
+github-a-day-of-delayed-updates,quotation,rules,Direct,Direct,1,1,,apologize,,,,,unchanged
+charles-darwin-a-postscript-to-make-the-case,quotation,rules,Pardon,Pardon,1,1,,Forgive me,,,,,unchanged
+franz-liszt-better-at-doing-than-describing,quotation,rules,Pardon,Pardon,2,1,,Excuse,,,,,evidence changed
+horace-walpole-a-night-without-news,quotation,rules,Pardon,Pardon,1,2,writing nothing to-night but about you two and myself,Forgive me,,,,,evidence changed
+charles-darwin-an-unreasonable-request,quotation,rules,Pardon,Pardon,1,1,,excuse,,,,,unchanged
+franz-liszt-a-december-silence,quotation,rules,Pardon,Pardon,2,2,long silence,Pardon me,,,,,unchanged
+horace-walpole-a-selfish-turn,quotation,rules,Pardon,Pardon,2,1,,beg your pardon,,,,,evidence changed
+charles-darwin-writing-in-pencil,quotation,rules,Pardon,Pardon,2,2,writing in pencil,Forgive,,,,,unchanged
+franz-liszt-waiting-for-the-flying-dutchman-scores,quotation,rules,Pardon,Pardon,1,2,delays,excuse,,,,,evidence changed
+horace-walpole-an-unfair-suspicion,quotation,rules,Pardon,Pardon,2,1,,Forgive,,,,,evidence changed
+charles-darwin-blaming-a-fascinating-correspondent,quotation,rules,Pardon,Pardon,2,2,scribbling at such unreasonable length,Forgive me,,,,,evidence changed
+rafael-nadal-a-wrist-injury-before-two-title-defenses,quotation,rules,Direct,Direct,1,1,,Pido disculpas,,,,,unchanged
+franz-liszt-a-friend-so-close-he-forgot-to-write,quotation,rules,Pardon,Pardon,2,1,,excuse me,,,,,evidence changed
+charles-darwin-a-long-letter-asking-for-a-short-reply,quotation,rules,Pardon,Pardon,1,2,writing at such length,Forgive me,,,,,evidence changed
+franz-liszt-up-to-his-ears-in-business,quotation,rules,Pardon,Pardon,2,2,having delayed writing to you so long,Excuse me,,,,,evidence changed
+marques-brownlee-speeding,quotation,rules,Direct,Direct,1,1,,I’m sorry,,,,,unchanged
+james-charles-to-alicia-keys,quotation,rules,Direct,Direct,1,1,,I'm sorry,,,,,unchanged
+ninja-to-icyfive,summary,rules,Summary only,Summary only,0,0,,,,,,,missing quotation
