@@ -26,13 +26,12 @@ body:has(#phone-study dialog[open]) {overflow:hidden}
 .archive .phone-close {display:block;margin:0 auto 10px;color:white;font-size:16px;border:0}
 #phone-study .phone-stage {
   background:var(--hi);border-radius:20px;padding:30px 12px;
-  overflow:hidden;max-height:900px;
+  overflow:hidden;
 }
 #phone-study .phone-stage.folded {max-height:270px;padding-bottom:0}
 .phone-stage.folded .story-device {transform:rotate(-5deg) translateY(6px)}
 .archive .phone-expand {min-height:48px;margin-top:8px;color:var(--ink);font-size:16px}
 @media(prefers-reduced-motion:no-preference){
-  .phone-stage {transition:max-height .42s ease}
   .phone-stage .story-device {transition:transform .32s ease}
   .phone-alert {transition:transform .2s ease}
   .phone-alert:hover {transform:translateY(-2px)}

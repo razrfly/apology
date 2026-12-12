@@ -1,4 +1,6 @@
 const groups = {
+  "the Hon. Augusta Leigh": ["the Hon. Augusta Byron"],
+  "T.H. Huxley": ["Thomas Henry Huxley"],
   "Sarah Palin and her family": ["Sarah Palin"],
   "Ariadna Gutiérrez and Pia Wurtzbach": ["Ariadna Gutiérrez", "Pia Wurtzbach"],
   "Britney Spears and Janet Jackson": ["Britney Spears", "Janet Jackson"]

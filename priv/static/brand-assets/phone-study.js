@@ -6,7 +6,10 @@ const intro = story.querySelector(".story-intro")
 const quote = story.querySelector("blockquote")
 const sender = intro.querySelector(".sender").textContent
 const recipient = intro.querySelector(".recipient").textContent
-const words = (quote.querySelector(".excerpt") || quote).textContent.trim()
+const translation = story.querySelector(".translation")
+const translated = translation || intro.querySelector(".medium").textContent === "Translated letter"
+const wording = translated ? "English translation" : "Excerpt"
+const words = (translation || quote.querySelector(".excerpt") || quote).textContent.trim()
 const css = document.createElement("link")
 css.rel = "stylesheet"
 css.href = new URL("phone-study.css", import.meta.url)
@@ -84,7 +87,7 @@ find(".phone-alert strong").textContent = sender + " sent you an apology."
 alert.setAttribute("aria-label", "Open the notification from " + sender)
 const screens = {
   invite: [sender + " sent you an apology", "You can read it whenever you’re ready.", "No account needed. A reply is optional.", "Read the apology →", "read"],
-  read: ["An apology from " + sender, "“" + words + "”", "Original words · " + intro.querySelector(".year").textContent, "Response options →", "reply"],
+  read: ["An apology from " + sender, "“" + words + "”", wording + " · " + intro.querySelector(".year").textContent, "Response options →", "reply"],
   reply: ["Would you like to reply?", "You can acknowledge the apology, write a personal note or leave it here.", "This is a historical preview. Nothing will be sent.", "Back to invitation ↺", "invite"]
 }
 function screen(key, handset = device) {

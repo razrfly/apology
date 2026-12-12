@@ -17,7 +17,7 @@
 #categories span {font-size:12px;font-variant-numeric:tabular-nums;opacity:.78}
 .refine {gap:12px;border-top:1px solid var(--line);padding-top:20px}
 .refine label {display:flex;align-items:center;gap:8px;font:550 15px system-ui;cursor:pointer}
-#quoted {width:18px;height:18px;accent-color:var(--ink);margin:0}
+#quoted,#recorded {width:18px;height:18px;accent-color:var(--ink);margin:0}
 #story-search {flex:1 1 270px}
 .results {justify-content:space-between;min-height:32px;font:600 15px system-ui;color:var(--quiet)}
 #clear {padding:4px 0;color:var(--ink)}
@@ -216,3 +216,15 @@
   .lead-photos {float:none;margin:0 0 16px}
   .lead-photos img {width:48px;height:48px}
 }
+
+.shelf .video-badge {float:right;font-size:12px;letter-spacing:.02em}
+.archive .recording {margin:28px 0 0}
+.story-document > .recording:first-child {margin-top:0}
+.recording figcaption {margin:12px 0 6px;font:600 16px/1.45 system-ui}
+.archive .recording iframe {display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#111}
+#play-recording {
+  padding:14px 22px;background:var(--ink);color:var(--bg);border:none;border-radius:30px;
+  font:650 16px system-ui;transition:background .15s,color .15s;
+}
+#play-recording:hover,#play-recording:focus-visible {background:var(--hi);color:var(--on)}
+.archive .story-summary .story-document blockquote[lang] + p {margin:16px 0;font:400 17px/1.5 system-ui}

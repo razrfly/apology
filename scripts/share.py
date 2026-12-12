@@ -129,7 +129,7 @@ for slug, content in stories.items():
     description = unescape(summary[1]) if summary else caption
     if len(description) > 165:
         description = description[:160].rsplit(" ", 1)[0].rstrip(".,") + "…"
-    excerpt = re.search(r'<span class="excerpt">([^<]+)</span>|<blockquote>([^<]+)</blockquote>', content)
+    excerpt = re.search(r'<span class="excerpt">([^<]+)</span>|<blockquote(?: lang="[a-z-]+")?>([^<]+)</blockquote>', content)
     if excerpt:
         quote = unescape(excerpt[1] or excerpt[2])
         description = f"“{quote}”"

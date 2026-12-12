@@ -1,7 +1,9 @@
 // Keep the original text or summary together with its source.
 for (const summary of document.querySelectorAll(".archive article")) {
   const headings = summary.querySelectorAll("h3")
-  const section = headings.length === 2 && summary.querySelector("blockquote") ? headings[0] : headings[1]
+  const section = summary.querySelector(".recording") && headings.length === 2
+    ? summary.querySelector(".recording")
+    : headings[1]
   const next = summary.querySelector(".next-story")
   if (section && next) {
     const children = [...summary.children]
@@ -18,6 +20,30 @@ for (const summary of document.querySelectorAll(".archive article")) {
 }
 
 import("./portraits/bylines.js")
+
+// Keep the publisher link available even if playback is restricted or JS is disabled.
+const recording = document.querySelector(".story-document .recording")
+if (recording) {
+  const link = recording.querySelector("a")
+  const id = new URL(link.href).searchParams.get("v")
+  if (/^[A-Za-z0-9_-]{11}$/.test(id || "")) {
+    const button = document.createElement("button")
+    button.id = "play-recording"
+    button.textContent = "▶  Play video"
+    const title = recording.querySelector("figcaption").textContent
+    button.setAttribute("aria-label", "Play video on YouTube. " + title)
+    button.onclick = () => {
+      const player = document.createElement("iframe")
+      player.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1"
+      player.title = title
+      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"
+      player.referrerPolicy = "strict-origin-when-cross-origin"
+      button.replaceWith(player)
+      player.focus()
+    }
+    recording.prepend(button)
+  }
+}
 
 if (document.querySelector(".story-document blockquote")) {
   import("./phone-study.js")

@@ -30,6 +30,7 @@ const cards = stories.map(story => {
   card.href = "/famous-apologies/" + story.dataset.slug
   const era = year < 1800 ? "early" : year < 1900 ? "1800s" : year < 2000 ? "1900s" : "modern"
   const tags = story.dataset.categories.split(" ")
+  const recorded = Boolean(story.querySelector(".recording"))
   const quoted = Boolean(story.querySelector("blockquote, .excerpt"))
   card.querySelector("small").textContent = year + " · " + story.querySelector(".medium").textContent
   card.querySelector("h2").textContent = story.querySelector(".sender").textContent
@@ -38,6 +39,12 @@ const cards = stories.map(story => {
   const topic = document.createElement("small")
   topic.className = "topic"
   topic.textContent = categories.get(tags.includes("love") ? "love" : tags[0])
+  if (recorded) {
+    const badge = document.createElement("span")
+    badge.className = "video-badge"
+    badge.textContent = "▶ Video"
+    topic.append(badge)
+  }
   card.prepend(topic)
   shelf.append(card)
 
@@ -46,12 +53,13 @@ const cards = stories.map(story => {
     featured.querySelector("blockquote").textContent = "“" + story.querySelector(".excerpt").textContent + "”"
   }
 
-  return {card, tags, era, quoted, text: normalize(story.textContent + " " + topic.textContent)}
+  return {card, tags, era, quoted, recorded, text: normalize(story.textContent + " " + topic.textContent)}
 })
 
 const search = catalog.querySelector("#story-search")
 const period = catalog.querySelector("#era")
 const words = catalog.querySelector("#quoted")
+const videos = catalog.querySelector("#recorded")
 const clear = catalog.querySelector("#clear")
 const results = catalog.querySelector("#result-count")
 const buttons = catalog.querySelector("#categories")
@@ -86,18 +94,22 @@ function filter() {
       (category && !item.tags.includes(category)) ||
       (period.value && item.era !== period.value) ||
       (words.checked && !item.quoted) ||
+      (videos.checked && !item.recorded) ||
       !terms.every(term => item.text.includes(term))
     )
     if (!item.card.hidden) count++
   }
   results.textContent = count + (count === 1 ? " story" : " stories")
   catalog.querySelector("#empty").hidden = count !== 0
-  const active = Boolean(category || period.value || words.checked || query)
+  const active = Boolean(category || period.value || words.checked || videos.checked || query)
   clear.hidden = !active
   featured.hidden = active
 
   const url = new URL(location.href)
-  const params = {category, era: period.value, words: words.checked ? "1" : "", q: query}
+  const params = {
+    category, era: period.value, words: words.checked ? "1" : "",
+    video: videos.checked ? "1" : "", q: query
+  }
   for (const [name, value] of Object.entries(params)) {
     if (value) url.searchParams.set(name, value)
     else url.searchParams.delete(name)
@@ -111,6 +123,7 @@ function restore() {
   period.value = params.get("era") || ""
   if (!period.value) period.selectedIndex = 0
   words.checked = params.get("words") === "1"
+  videos.checked = params.get("video") === "1"
   search.value = params.get("q") || ""
   filter()
 }
@@ -118,10 +131,12 @@ function restore() {
 search.oninput = filter
 period.onchange = filter
 words.onchange = filter
+videos.onchange = filter
 clear.onclick = () => {
   category = ""
   period.value = ""
   words.checked = false
+  videos.checked = false
   search.value = ""
   filter()
   search.focus()

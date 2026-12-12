@@ -1,4 +1,26 @@
 {
+  "A.R. Wallace": {
+    "credit": "London Stereoscopic and Photographic Company (active 1855-1922)",
+    "file": "a-r-wallace.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "d62c03f5db925389320bba759331d0c83dc77a2629991b4f419718f87b8c2951",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Alfred-Russel-Wallace-c1895.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Alfred-Russel-Wallace-c1895.jpg",
+    "webpSha256": "55aee67cb34d0c388a1a6fc3510cdb9c5afd0859ef7657ef7ec3c316e3dd6e76"
+  },
+  "Abigail Adams": {
+    "credit": "Gilbert Stuart",
+    "file": "abigail-adams.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "c43c82605fd0c43e15605666b0a28b3611bb39bda426b45b4225df7d848b0269",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Abigail_Adams_by_Gilbert_Stuart.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Abigail_Adams_by_Gilbert_Stuart.jpg",
+    "webpSha256": "0edc6da44bcbfecc2e86698fa740902dbc4b95d538036659fb486ef32b97150b"
+  },
   "Abraham Lincoln": {
     "credit": "D. Van Nostrand",
     "file": "lincoln.webp",
@@ -9,6 +31,61 @@
     "position": "50% 8%",
     "source": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln.jpg",
     "webpSha256": "9203a3d9d98468e38fbfe1164690ebae68ef1f5402f8c6cccfd4094f3e652849"
+  },
+  "Adele": {
+    "credit": "Marc E.",
+    "file": "adele.webp",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "originalSha256": "f5776f86c58db221cfa6a560a4d0d9d54d2c83ddcb2e9ff34e40fc95bda55f87",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Adele_2016.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Adele_2016.jpg",
+    "webpSha256": "ae75bbb86dacf69d0b495f29912d03a4d2ca8061abef1e78b5cc0f79a757c65d"
+  },
+  "Alicia Keys": {
+    "credit": "PhilipRomanoPhoto",
+    "file": "alicia-keys.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalSha256": "57711ae31a05949399a5f710887de5368e9126aae1b923f0c40eba638f518d10",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Alicia_Keys_%282025%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Alicia_Keys_%282025%29.jpg",
+    "webpSha256": "5beb9c45f3c523c8419150de4f65bd9f74377f20c415abce57adeef31506cb68"
+  },
+  "Andy Warhol": {
+    "credit": "Bernard Gotfryd",
+    "file": "andy-warhol.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "f16ff83aeebc2ef7ebaad2bb0b3d1514bf0bc732ff542ddc694d6bf4091a664b",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Andy_Warhol_by_Bernard_Gotfryd_1980.png",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Andy_Warhol_by_Bernard_Gotfryd_1980.png",
+    "webpSha256": "3865ce027b97565b94144b97dde53a22d3354d483127a0bb6b3b850a8ca0c4a3"
+  },
+  "Anton Diabelli": {
+    "credit": "Josef Kriehuber",
+    "file": "anton-diabelli.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "735a5154589867e40538caf9a084a44245ba861b640101489be1566833b7c57c",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Diabelli_by_Kriehuber.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Diabelli_by_Kriehuber.jpg",
+    "webpSha256": "d386e22fae9c54ddb65953feba3840d895cffcf0d1cc2ed26f7a94abc48e7aff"
+  },
+  "Archduke Rudolph": {
+    "credit": "Johann Baptist von Lampi the Elder",
+    "file": "archduke-rudolph.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "014d2a9c814a828a7e4be36e5477b6bad042c81be48e438cf3571271dbdd828f",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Rudolf-habsburg-olmuetz.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Rudolf-habsburg-olmuetz.jpg",
+    "webpSha256": "8acfa1ce1b153e6128387038c13990a919311527ca60d3751ca548bd23229df5"
   },
   "Ariadna Gutiérrez": {
     "credit": "National Police of Colombia",
@@ -21,6 +98,39 @@
     "source": "https://commons.wikimedia.org/wiki/File:Ariadna_Guti%C3%A9rrez.jpg",
     "webpSha256": "367022bea6c6429e5bdda0ce5f66b588f034cb1f8a5ee21f434feb9c225edc65"
   },
+  "Ariana Grande": {
+    "credit": "PhilipRomano",
+    "file": "ariana-grande.webp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "originalSha256": "793e4381faacd5552eefcd1e2bcc65a9d6b2e91e4d2b97d17cfc09c5ac846dbe",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/ArianaGrande-byPhilipRomano6_%28crop_1%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:ArianaGrande-byPhilipRomano6_%28crop_1%29.jpg",
+    "webpSha256": "f58b0b2f11359ad1f98318d00d37aa790d53015a8fd1d51361b34464a9291768"
+  },
+  "Asa Gray": {
+    "credit": "Unknown (Mondadori Publishers)",
+    "file": "asa-gray.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "fe0f9be508f0277066cdc38546a55bd9d9e958080ad0afad2abf225ce3997fd9",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Asa_Gray_1870s.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Asa_Gray_1870s.jpg",
+    "webpSha256": "71a56a1e79b2d5874bc4c1ebbe03447d3307b8746971ecd66c3db45622f2a7e6"
+  },
+  "Austin Dobson": {
+    "credit": "Frank Brooks (died 1937)",
+    "file": "austin-dobson.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "270345736ff471eb59551fc91838506afd0433a815efecf14173be77c399d221",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/%28Henry%29_Austin_Dobson_by_Frank_Brooks.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:%28Henry%29_Austin_Dobson_by_Frank_Brooks.jpg",
+    "webpSha256": "cf7c998da5ccc5d3272cced64550eb8f3817d5a8760e5addf508f472ad4dadf8"
+  },
   "Barack Obama": {
     "credit": "Pete Souza, White House",
     "file": "obama.webp",
@@ -31,6 +141,39 @@
     "position": "50% 9%",
     "source": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
     "webpSha256": "d83aca4fc11924d34d92c2b198d27ab98f9cd323a5f4366816ca389fc69379a0"
+  },
+  "Benjamin Ide Wheeler": {
+    "credit": "George L. Wilcox (Berkeley, California)",
+    "file": "benjamin-ide-wheeler.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "75cb818b7f61e6bfe60c55db22bf116358d6f4c3354945b59264c149a72d44e6",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Benjamin_Ide_Wheeler_cph.3b35782.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Ide_Wheeler_cph.3b35782.jpg",
+    "webpSha256": "ea93bcb0c1ed349f8515f1ef6d59e4817354ed3ebf4b74321c11ab873df023bd"
+  },
+  "Benjamin Robert Haydon": {
+    "credit": "Benjamin Haydon",
+    "file": "benjamin-robert-haydon.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "2773187e68dc7636a07eedf2b99a24fae10aa2106a3a6daf13e5ac7cc35cfe57",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Benjamin_Robert_Haydon_by_Benjamin_Robert_Haydon.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Robert_Haydon_by_Benjamin_Robert_Haydon.jpg",
+    "webpSha256": "fbf13e595babad03c6d8532f145986d165a6d3755e8a9258ab2c7b27c47d84ec"
+  },
+  "Bernard Barton": {
+    "credit": "Unknown (published by Hall, Virtue, and Co, 1849)",
+    "file": "bernard-barton.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "de3f25719c441758b2ff89193fd2e331751fb931932abe59b670393be757aabf",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Bernard_Barton.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Bernard_Barton.jpg",
+    "webpSha256": "8f1d38775ec2fb31df436ec49ea7e83b0e8808e489d6d98241639dadb9ad8337"
   },
   "Britney Spears": {
     "credit": "carnivalridexx",
@@ -43,6 +186,28 @@
     "source": "https://commons.wikimedia.org/wiki/File:Britney_Spears_2011.jpg",
     "webpSha256": "62a01389b8eca27a059db6779c276d3dd0b9bc6e09554ce42616718e1ab794d8"
   },
+  "C. Lyell": {
+    "credit": "George J. Stodart",
+    "file": "c-lyell.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "b5badc32295b79c69b466edd4d60e05cb7b03425defcdc3085427ede95dec441",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Charles_Lyell00.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Lyell00.jpg",
+    "webpSha256": "52e2d669dc318c91334f101e0c951808f7b8e0f9029a7da1d5581cd3d8550056"
+  },
+  "Camille Saint-Saëns": {
+    "credit": "Charles Reutlinger (1816–81)",
+    "file": "camille-saint-saens.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "53e708041b86079c2146f94f867f9374976909e760e716c3d59d88d0e6c739e6",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Saint-Sa%C3%ABns-circa-1880.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint-Sa%C3%ABns-circa-1880.jpg",
+    "webpSha256": "556d716e34829d626b1f8a91ba9c042efbafc1508be311986cfdea84368b347e"
+  },
   "Cassandra Austen": {
     "credit": "Unknown artist",
     "file": "cassandra.webp",
@@ -53,6 +218,28 @@
     "position": "50% 5%",
     "source": "https://commons.wikimedia.org/wiki/File:Cassandra_Austen.jpg",
     "webpSha256": "b5c74c7e175bed55e7c1c42a270e2b5aa6e589eff858b936368592e48752872d"
+  },
+  "Catherine, Princess of Wales": {
+    "credit": "Daniel Torok/White House",
+    "file": "catherine-princess-of-wales.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "a36f7ead7c59669aa2245316f06115c31a26eccc41cc05d680aae60c225cd89b",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Princess_of_Wales_at_State_Banquet_2025-09-17_%280.75_crop%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Princess_of_Wales_at_State_Banquet_2025-09-17_%280.75_crop%29.jpg",
+    "webpSha256": "52ea17df09d5d3c7abc470f569e26a4f0a8fc76451fefb692d09e9f3c0e1a0d6"
+  },
+  "Charles Darwin": {
+    "credit": "Henry Maull and John Fox, crop by Beao",
+    "file": "charles-darwin.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "08e67679abbeec69d81a5f70cc49d1422ecefde3e215b45f8e90c056368656a3",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated_crop.jpg",
+    "webpSha256": "72eeec3da9ce2b8aac82ec7885cb2f5717bd7c9a7f882dd54c5288710be61ed8"
   },
   "Charles Dickens": {
     "credit": "Unattributed",
@@ -65,6 +252,39 @@
     "source": "https://commons.wikimedia.org/wiki/File:Charles_Dickens_portrait_c1860s.jpg",
     "webpSha256": "f1b5aff9b8ccf6049df1bc78c16e43d7bd8997a12fa55f8602e3e3042ce44e3c"
   },
+  "Charles Kingsley": {
+    "credit": "Charles Watkins / Wellcome Collection",
+    "file": "charles-kingsley.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalSha256": "dce2330b171b67cfb81656a7c338bf3c1f5026f34e984d46082d651af3be4e27",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Charles_Kingsley._Photograph_by_Charles_Watkins._Wellcome_V0026646.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Kingsley._Photograph_by_Charles_Watkins._Wellcome_V0026646.jpg",
+    "webpSha256": "ad6e3888118ec6d81a97bebb33a390c7c9c538d70fc4e5ed0f21bbe832af6839"
+  },
+  "Charles Lamb": {
+    "credit": "After Henry Hoppner Meyer",
+    "file": "charles-lamb.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "fe372e44af961347f033c836d842780ec458c81529ed716a7a19c6bb32515292",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Charles_Lamb_by_Henry_Hoppner_Meyer.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Lamb_by_Henry_Hoppner_Meyer.jpg",
+    "webpSha256": "1b906456f9139a7ddfc3d943e7394d84963d3a42558e6be4153565db06f6300f"
+  },
+  "Charles Wentworth Dilke": {
+    "credit": "Ελ Γκρέκο",
+    "file": "charles-wentworth-dilke.webp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "originalSha256": "c71b73dbad5cbd712d861447e23b16ed3112a388b2d2dd1caa49760731da28fa",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Charles_Wentworth_Dilke_%281789-1864%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Wentworth_Dilke_%281789-1864%29.jpg",
+    "webpSha256": "969e47fe14f31f40f984275d49b721ef57ca053a0e8fd920b2d1d956b9c3b744"
+  },
   "Chris Rock": {
     "credit": "Zohar Elkayam",
     "file": "rock.webp",
@@ -75,6 +295,39 @@
     "position": "50% 16%",
     "source": "https://commons.wikimedia.org/wiki/File:ChrisRock.jpg",
     "webpSha256": "1fea1c768071961676d6b66fcc9b5b5c1c1bd4a6e01c4b007ad374f610d22178"
+  },
+  "Claude Monet": {
+    "credit": "Nadar",
+    "file": "claude-monet.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "3dea922f0a99fa73bab62e7a6dba976303a7b0d18e1de15e3fa6a5aae3adc472",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Claude_Monet_1899_Nadar_crop.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg",
+    "webpSha256": "9e38cb2408f4426b0fbf799b2b75e3d0881496d982caf807cffd33095d0f8445"
+  },
+  "Count Leo Festetics": {
+    "credit": "Unknown artist",
+    "file": "count-leo-festetics.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "b2f4d925d8c8e8ddf8c7cd923e3cff7dcf8f6da64d2c2d1da6705d3d8d729696",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Festetics_Le%C3%B3.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Festetics_Le%C3%B3.jpg",
+    "webpSha256": "9cbacff5414ab6179ff26b8231023c36bd28fee6956e4b43895e8bbea91db7a4"
+  },
+  "César Cui": {
+    "credit": "Unknown artist",
+    "file": "cesar-cui.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "a70b746eb6665db292b01b86ec3fc12dea8a382f09a9b39f21087616c3d22043",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Cui_CuiIP_Frontispiece_600.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Cui_CuiIP_Frontispiece_600.jpg",
+    "webpSha256": "ae34ca77a69e447233e9cb6e45d1df3c46e3c300dd81220e84268d141a8b13aa"
   },
   "David Letterman": {
     "credit": "Pete Souza",
@@ -98,6 +351,39 @@
     "source": "https://commons.wikimedia.org/wiki/File:David_Seymour_2023_cropped_headshot.jpg",
     "webpSha256": "5b2ad20297ab2f4a02b7371c298ca1cbbe33e4ed6542a3fc24dd03484b1f80cc"
   },
+  "Dorothy Osborne": {
+    "credit": "Gaspar Netscher (died 1684)",
+    "file": "dorothy-osborne.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "f89b3f67c814715577d3dc62cedfb0719135416e0ff6b2c3124d2fdbfe7bf4b8",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Dorothy%2C_Lady_Temple_by_Gaspar_Netscher.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Dorothy%2C_Lady_Temple_by_Gaspar_Netscher.jpg",
+    "webpSha256": "74e004d08e9f2701ac071ebecccc12978aa26e9cfde8d6e0d1cebeaece86da7b"
+  },
+  "Elin Nordegren": {
+    "credit": "U.S. Navy photo by Photographer's Mate 1st Class Brien Aho.",
+    "file": "elin-nordegren.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "1cde60a326b7e64155a061d7ec546a1bd1e7de946d1bdf650b0d7bf85b66142a",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Elin_Nordegren.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Elin_Nordegren.jpg",
+    "webpSha256": "4137a6bf995e3f2cf73905595f9876902d2f9d772b7ae717500ae3d46d019379"
+  },
+  "Elizabeth Barrett Browning": {
+    "credit": "Unknown artist",
+    "file": "elizabeth-barrett-browning.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "86f610c0eb439997388480633cc6a76903adff398ca6f0f9e43a354d6fc14871",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Elizabeth_Barrett_Browning.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Barrett_Browning.jpg",
+    "webpSha256": "5d7720a95a5a3b26d59ce54e6c41ffb59e5df837bde1b24d14e2267220cb67b6"
+  },
   "Elton John": {
     "credit": "David Shankbone",
     "file": "john.webp",
@@ -108,6 +394,105 @@
     "position": "50% 28%",
     "source": "https://commons.wikimedia.org/wiki/File:Elton_John_2011_Shankbone_2.JPG",
     "webpSha256": "f2815874854993d8c172dda0b5adee603f69c6a9ae4f565419b4fcfcec0ac24e"
+  },
+  "Emma Wedgwood": {
+    "credit": "George Richmond",
+    "file": "emma-wedgwood.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "f0e4a053c7e6e5b7a41272f676139e101c36de1510867be7c87ca2c607bf88af",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/George_Richmond_-_Emma_Darwin_-_1840.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:George_Richmond_-_Emma_Darwin_-_1840.jpg",
+    "webpSha256": "e73bdf4d9a997de0e94cad4488953bae815a7659d28f2f0cdcffa171807dcd2e"
+  },
+  "F. Muller": {
+    "credit": "Unknown artist",
+    "file": "f-muller.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "e1c823b7780f90f451d01068a130ab7ebf363da674581351c400723081656000",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Dr._Fritz_M%C3%BCller_1892.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Dr._Fritz_M%C3%BCller_1892.jpg",
+    "webpSha256": "a0ca3ca2b48ed36c11e63709b4b2fec6b3a201a5f9b7e5ae2903f4c850e14df7"
+  },
+  "Fanny Brawne": {
+    "credit": "Unknown artist",
+    "file": "fanny-brawne.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "b70ccd4589ef124355b8aea56e05ef897151a40bd1afcea8137cb53775ad0cc2",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Fannybrawne.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Fannybrawne.jpg",
+    "webpSha256": "22e946bf9f82d350468b83036fccaf918ccc6f8999cfa0710791dd650171ed3c"
+  },
+  "Fernando Alonso": {
+    "credit": "United Autosports",
+    "file": "fernando-alonso.webp",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "originalSha256": "2066bfc284b0c13be64cdc5f63ac7b167d2b993028df44ee092dbe5a30bf4a36",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Alonso-68_%2824710447098%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Alonso-68_%2824710447098%29.jpg",
+    "webpSha256": "ed7dd8cf7c0a1aa098e234f00116fb46dea1742eaec35a16aacacd1497990ecf"
+  },
+  "Franklin K. Lane": {
+    "credit": "Harris & Ewing, photographer",
+    "file": "franklin-k-lane.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "fb42cfba5a6e780acf46955bd78e5ab7f8e11a697cd90d3813a476c06e692a9a",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/LANE%2C_FRANKLIN_K._LCCN2016856093_Crop.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:LANE%2C_FRANKLIN_K._LCCN2016856093_Crop.jpg",
+    "webpSha256": "f921d9f7729abe700e0bad162580b05153b5094900e8656829b61bef2ad5ceb6"
+  },
+  "Franz Liszt": {
+    "credit": "Herman Biow",
+    "file": "franz-liszt.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "7b84b14bcd071462fc581ddb3024cca9dcf282320b19d21dba6d53793c2c6117",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Franz_Liszt_by_Herman_Biow-_1843.png",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Franz_Liszt_by_Herman_Biow-_1843.png",
+    "webpSha256": "37b850a61eb2d9a0bfdaee50b1baf9517069a95bc6c9b5a714b869943fabf3ea"
+  },
+  "George Colman": {
+    "credit": "After Joshua Reynolds",
+    "file": "george-colman.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "a62e2564e9b724d3100d5b26b8472888b66e1ab7b393f980b3c4fa992abde62e",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/George_Colman_the_Elder%2C_after_Joshua_Reynolds.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:George_Colman_the_Elder%2C_after_Joshua_Reynolds.jpg",
+    "webpSha256": "37522e4c65f79a192af59628698aaf3db544f0917c0cc24951734ac78b7069bc"
+  },
+  "George Eliot": {
+    "credit": "replica by François D’Albert Durade (1804–1886)",
+    "file": "george-eliot.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "cbd6f3d0660997cd01548eef1153f5635c826a46d798228a5e31c1a106757c3a",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/George_Eliot%2C_por_Fran%C3%A7ois_D%27Albert_Durade.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:George_Eliot%2C_por_Fran%C3%A7ois_D%27Albert_Durade.jpg",
+    "webpSha256": "cdd0bedb6cc5808d27e07787b7c3bd7d85fc1aee1010c7a59330892cc90771e1"
+  },
+  "Gerard Malanga": {
+    "credit": "Asako Kitaori",
+    "file": "gerard-malanga.webp",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "originalSha256": "63868c3a44babfd95d48770842f7b82aa63f60273226591c606f1bc76ddbaac2",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Gerard_Malanga_%26_Archie_%282005%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Gerard_Malanga_%26_Archie_%282005%29.jpg",
+    "webpSha256": "ebb204d045b80e42367f5ceb99c77ec1ee2491bf04feba5ec42d7adf71041324"
   },
   "Giorgio Chiellini": {
     "credit": "PUMA SE, derivative by Danyele",
@@ -120,6 +505,72 @@
     "source": "https://commons.wikimedia.org/wiki/File:Giorgio_Chiellini_(edited).jpg",
     "webpSha256": "ddeadb51bbc1b36ca7c1afea3465f4a38464e39e125c6da4e50220f585aaae93"
   },
+  "Gordon Ramsay": {
+    "credit": "Dave Pullig",
+    "file": "gordon-ramsay.webp",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "originalSha256": "9bbaf043097e1cc8447bc7224acef4658709c32e3acdbac55e4fae9eef7b045a",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Gordon_Ramsay_%283x4_cropped%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Gordon_Ramsay_%283x4_cropped%29.jpg",
+    "webpSha256": "0796129ddb48af12938f98c26789dec087d54551829ec33937362b54bd577560"
+  },
+  "H.W. Bates": {
+    "credit": "J. Thomson",
+    "file": "h-w-bates.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "5e8622bbebba6985af594b2647721098961b2764f23df81cfd437d088c0210ce",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/HenryWalterBates.JPG",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:HenryWalterBates.JPG",
+    "webpSha256": "056ce832636f37f35980f907564f092587e7c565630e5fe4a25b8983064b8f50"
+  },
+  "Henry James": {
+    "credit": "John Singer Sargent (died 1925)",
+    "file": "henry-james.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "0bac43090f42ee1e6c5ee4d9576c347818d3ab296f3989e66c4805dad4044cbd",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Henry_James_by_John_Singer_Sargent_cleaned.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Henry_James_by_John_Singer_Sargent_cleaned.jpg",
+    "webpSha256": "ffeaf60f78ecbdfdabbc056c87b2caae4903c36985611de3dd05c385960943b9"
+  },
+  "Horace Walpole": {
+    "credit": "Joshua Reynolds",
+    "file": "horace-walpole.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "a758e0b8cae06e28d006366466fa537e95f41ff061fea84e4246afd5e9d21dd8",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Horace_Walpole.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Horace_Walpole.jpg",
+    "webpSha256": "eb2f09d435820e3137fc9bacd55717b02d7642a814971587e19f5a1d08e407c4"
+  },
+  "J.D. Hooker": {
+    "credit": "Unknown artist",
+    "file": "j-d-hooker.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "7e296835c02e378b7e383a40003943c8eadcc77abad5c68879fdd60e2e9b7e4f",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Joseph_Dalton_Hooker_NLM3.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Joseph_Dalton_Hooker_NLM3.jpg",
+    "webpSha256": "0ca9cb450d6a7a9a4adeb8fb391d7b8e487945af21b4e1189bac8e56aa8f003b"
+  },
+  "J.S. Henslow": {
+    "credit": "Thomas Herbert Maguire",
+    "file": "j-s-henslow.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "09d2eb9e5ea0fe14f1616a506c2fbbf6f77a664aff66707bfd0fbb50be5e3f88",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/John_Stevens_Henslow.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Stevens_Henslow.jpg",
+    "webpSha256": "fb8c58b843349798f0ce14490ae3049594ce6f2c9e12ac0843198094e0702cb6"
+  },
   "Jacinda Ardern": {
     "credit": "Labour Party",
     "file": "ardern.webp",
@@ -130,6 +581,50 @@
     "position": "50% 32%",
     "source": "https://commons.wikimedia.org/wiki/File:Jacinda_Ardern.jpg",
     "webpSha256": "1679f2fbed12ef6d03951658a426e92e6c5c821c5ddbc3ae9e10a297f3e72853"
+  },
+  "James Charles": {
+    "credit": "Stay Tuned",
+    "file": "james-charles.webp",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "originalSha256": "376d23c21f932bc9b8438fa521f068113436ae58dd156d7fd3450da146f3e3d4",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/James_Charles_-_GLAAD_Media_Awards_2024_%28cropped%29.png",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Charles_-_GLAAD_Media_Awards_2024_%28cropped%29.png",
+    "webpSha256": "82e7995903b0cdef1e1c993871f71b68ae568dbd4aba0d2b76b6904dd1ae258c"
+  },
+  "James Corden": {
+    "credit": "iDominick",
+    "file": "james-corden.webp",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "originalSha256": "4d5afe2a6d0dc2f4f6c9d2d4b6c81a7298c31c42a5c60a7a4c3ed8cc1a904339",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/James_Corden_at_2015_PaleyFest_%28cropped%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Corden_at_2015_PaleyFest_%28cropped%29.jpg",
+    "webpSha256": "96fd185281464bf3359da96f3b04f9919622e893e4ba1365a783e44e28504c43"
+  },
+  "James Paget": {
+    "credit": "Unknown photographer / Wellcome Collection",
+    "file": "james-paget.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalSha256": "7b0acd2be94c5263d6cb538a4cdee8b77a58c82326ef1320cf608eec1b75a155",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/James_Paget_1870.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Paget_1870.jpg",
+    "webpSha256": "db32a11ff2a9b9281fa1c68202a5efb22b8d3992e5c9e2a921fec656b3d5e20f"
+  },
+  "James Payn": {
+    "credit": "W. & D. Downey",
+    "file": "james-payn.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "82d658d3efe5228dd7a4014e8a2070488bf3465ee4d5179d25687c30376cee1a",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Picture_of_James_Payn.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Picture_of_James_Payn.jpg",
+    "webpSha256": "8baffba1db829c7c8e50765f1c7a875d8843dad34c790292426cf9cbccde586a"
   },
   "Jane Austen": {
     "credit": "After Cassandra Austen",
@@ -153,6 +648,61 @@
     "source": "https://commons.wikimedia.org/wiki/File:Janet_Jackson.jpg",
     "webpSha256": "f3b7fad539c6146d57103b1f27ef2024b0e09ac23cc7f21db9cb69fcda53d394"
   },
+  "Jean le Rond d’Alembert": {
+    "credit": "After Maurice Quentin de La Tour",
+    "file": "jean-le-rond-dalembert.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "daac3c4ab4d567eded48db310f65070772e12afc271f1053c8c23619076b4909",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Jean_Le_Rond_d%27Alembert%2C_by_French_school.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Jean_Le_Rond_d%27Alembert%2C_by_French_school.jpg",
+    "webpSha256": "ea43f6fb88680b479015f27538f25d0ac7b4b8eed58aa76d4a6aec080aa974a1"
+  },
+  "Jennifer Lawrence": {
+    "credit": "Ciné Zooms 2",
+    "file": "jennifer-lawrence.webp",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "originalSha256": "29eb5ca650f40eba9e0fe1471c3937366941db7b13fec636a769d4fa9a3603a9",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Jennifer_Lawrence%2C_Cannes_Film_Festival_2025.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Jennifer_Lawrence%2C_Cannes_Film_Festival_2025.jpg",
+    "webpSha256": "4ba2e3dc4517a81e14f926077b8fcb3b9f48478e02af274176be695fe45c315f"
+  },
+  "John Adams": {
+    "credit": "Gilbert Stuart",
+    "file": "john-adams.webp",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "originalSha256": "5a4a9d937e2d9bffbfa57aa476e19e31b70259e60e3eb7d7e7bb0a4b0115ed70",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Gilbert_Stuart%2C_John_Adams%2C_c._1800-1815%2C_NGA_42933.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart%2C_John_Adams%2C_c._1800-1815%2C_NGA_42933.jpg",
+    "webpSha256": "7101b8f3e4930ecd03845462ef6bd3709848ea155cfb862be343ccbc5e034aa8"
+  },
+  "John Keats": {
+    "credit": "William Hilton",
+    "file": "john-keats.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "291b22a7e431e93c35b0faba154b4cc2f7aab58f232640fcf871ba2133f8902a",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/John_Keats_by_William_Hilton_circa_1822_02.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Keats_by_William_Hilton_circa_1822_02.jpg",
+    "webpSha256": "1dc4de0262124733155bd3e2551748ed56eab6297991cff8ce27d8e3a83adc5e"
+  },
+  "John Lennon": {
+    "credit": "Bob Gruen; Distributed by Capitol Records",
+    "file": "john-lennon.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "7b63c148b8e6a034cd377374a0a883dfe32357c8d5376f5150e6473032be1fce",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/John_Lennon_%22Walls_and_Bridges%22_1974_press_photo_2_%28color%29_%28cropped%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Lennon_%22Walls_and_Bridges%22_1974_press_photo_2_%28color%29_%28cropped%29.jpg",
+    "webpSha256": "d910f2d1f3e88009d97d2279e9edcf00108d168e93b9d0f362399f4ea59e4b07"
+  },
   "John Lewis": {
     "credit": "U.S. Congress",
     "file": "lewis.webp",
@@ -163,6 +713,61 @@
     "position": "50% 25%",
     "source": "https://commons.wikimedia.org/wiki/File:Johnlewis.jpg",
     "webpSha256": "58a90c5361101f422517d39d817e6151e2fd54c50c4f16263aeb1545691e0d49"
+  },
+  "John Morley": {
+    "credit": "W. & D. Downey",
+    "file": "john-morley.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "a6b4c87d9e0def96cd70880f1280e6814d8a0fcaa4b214018a83e812c24cec38",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Morley-John-Viscount.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Morley-John-Viscount.jpg",
+    "webpSha256": "f211c15f3ee808453c0b6ea4b59f5d0169a90de637223ce7d8f8b1799db8e82a"
+  },
+  "John Pinkerton": {
+    "credit": "William Holl the Elder",
+    "file": "john-pinkerton.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "7b0430be49b67fb318bc4a7709d28e10b42e9a2190d6f0fd196df612b6b9c9df",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/John_Pinkerton%2C_PA06324.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Pinkerton%2C_PA06324.jpg",
+    "webpSha256": "b1ffe0ce5ab35b04a42abe068cc04be016d4b2631daa1be2123a8155290e5260"
+  },
+  "Joseph Fayrer": {
+    "credit": "Joseph Fayrer",
+    "file": "joseph-fayrer.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "d10c80dff9d0710050c11a89fa7333466db62822ee06ebce6718ea575dc2fd31",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/JosephFayrer.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:JosephFayrer.jpg",
+    "webpSha256": "eea0a283fbb61d6045255d681559f9b454ff2f06601e43b363d10c8d60610349"
+  },
+  "Joséphine": {
+    "credit": "François Gérard",
+    "file": "josephine.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "fe4c9b5976081e09706d0f5ec3de7da335a81c64c28b8554825983891255eb35",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Baron_Fran%C3%A7ois_G%C3%A9rard_-_Jos%C3%A9phine_in_coronation_costume_-_Google_Art_Project_%28cropped%2C_Josephine_detail%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Baron_Fran%C3%A7ois_G%C3%A9rard_-_Jos%C3%A9phine_in_coronation_costume_-_Google_Art_Project_%28cropped%2C_Josephine_detail%29.jpg",
+    "webpSha256": "15c7bd9ef28fc007db073fc854ff922de19e142a0ab4773f1756bf2397a8cd43"
+  },
+  "Justin Bieber": {
+    "credit": "Daniel Torok",
+    "file": "justin-bieber.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "91ff6779379d4e9534f435d15f23c9f6333f8a1ad9557a874fadf01dbd2ca3d2",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg",
+    "webpSha256": "5ac9b7bbe5f0f4afe5bc2a3e1144216afc20328df5466a792931cfa6e72ee926"
   },
   "Justin Timberlake": {
     "credit": "Gary King",
@@ -197,6 +802,28 @@
     "source": "https://commons.wikimedia.org/wiki/File:Kanye_West_at_the_2009_Tribeca_Film_Festival.jpg",
     "webpSha256": "ae6e523575496b2f94188b6afec2ac62a0486b4369865bd931d2ccd250de6253"
   },
+  "Karamchand Gandhi": {
+    "credit": "Unknown artist",
+    "file": "karamchand-gandhi.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "9ac0299bb3bb133f599f3ef29536bb12ebc342acf2dd349562b0e9b4ae9777ad",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Karamchand_Gandhi.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Karamchand_Gandhi.jpg",
+    "webpSha256": "554fffb1f2a633115d5b523d2d976f0cd0cac347c183e9f917ca1979174e4a99"
+  },
+  "L. Horner": {
+    "credit": "After Colvin Smith",
+    "file": "l-horner.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "96febde4e55b6c8442285c0c04e048f78aee6ac662302e196a1f4933349e8675",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Leonard_Horner.png",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Leonard_Horner.png",
+    "webpSha256": "3dc6a3df1a8e217c73a7bf5cbbf39aaf02e8a3d2955d81d03547a26bc7f69e28"
+  },
   "Lance Armstrong": {
     "credit": "Paul Coster",
     "file": "armstrong.webp",
@@ -207,6 +834,72 @@
     "position": "50% 46%",
     "source": "https://commons.wikimedia.org/wiki/File:Lance_Armstrong_January_20,_2009.jpg",
     "webpSha256": "cb31db69d5c6931bacd5c90ed1213938c59376f3a5e0dab84b9093ad23c81c4a"
+  },
+  "Larry Bird": {
+    "credit": "Kurt Shimala",
+    "file": "larry-bird.webp",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "originalSha256": "6f20917dea7d84cbb49fcf03c9b00771499c37eb676decdb0f1b5efbd99c3d96",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Larrybird.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Larrybird.jpg",
+    "webpSha256": "feb8653bec8ffb9dede072038ff6701d385bcb57fd311c8e8164a23415750156"
+  },
+  "Leopold Mozart": {
+    "credit": "Pietro Antonio Lorenzoni",
+    "file": "leopold-mozart.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "ec3a78db0bdc1488c3888c9ae906b8a318897fb3f99a9253fddfafb1b4863eb5",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Leopold_Mozart.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Leopold_Mozart.jpg",
+    "webpSha256": "d345022cd3414cd25319a559f48c77c410cbe1936e379c4d2f0c1880802c3517"
+  },
+  "Lewis Hamilton": {
+    "credit": "Picture by Lauren Hurley / No 10 Downing Street",
+    "file": "lewis-hamilton.webp",
+    "license": "OGL 3",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3",
+    "originalSha256": "6025daaa4837c78c7a09554f79e9e1b88eb732fd7133078c2912b2b81c11f491",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_%2854566928382%29_%28cropped%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_%2854566928382%29_%28cropped%29.jpg",
+    "webpSha256": "d6eec32c4a7c3348008eac9946cd47f79affa7794f92a81b9c630a533752a28f"
+  },
+  "Lionel Messi": {
+    "credit": "Bryan Berlin",
+    "file": "lionel-messi.webp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "originalSha256": "5f23d054eb3770e73dea222e2ba9b38cca1d711fa21f0bdd3d56bab1d2d8992d",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+    "webpSha256": "46436b0d343d943279fc5a14c3b6f364ec9d127620b9f1028a961b2c6b1a2085"
+  },
+  "Lord Byron": {
+    "credit": "Thomas Phillips",
+    "file": "lord-byron.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "0170becae65005e3dac533bf12375409a0570ee28ca2f4cb9c90b6ba1bb1aafb",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Byron_1813_by_Phillips.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Byron_1813_by_Phillips.jpg",
+    "webpSha256": "5a14bf7e67843c98c66a081ffd0310239ecacf09d19345902d8a0c3dba3d0941"
+  },
+  "Lord Holland": {
+    "credit": "George Hayter",
+    "file": "lord-holland.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "f8df0ae53f12983ead3e6cef076e273bb8e172ab74f4fdc2f9ee74c5ae8663ed",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Henry_Richard_Vassall_Fox%2C_3rd_Baron_Holland_by_Sir_George_Hayter.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Henry_Richard_Vassall_Fox%2C_3rd_Baron_Holland_by_Sir_George_Hayter.jpg",
+    "webpSha256": "fbb82792a96953498ffc93b1feb08675ac6f9db884876c4ea8d5d9888c1d4826"
   },
   "Ludwig van Beethoven": {
     "credit": "Joseph Karl Stieler",
@@ -241,6 +934,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Madonna_by_David_Shankbone.jpg",
     "webpSha256": "70547c4f52a06933b2d9bee74585203b2e7ab00d247d85d852bc03980b814e7e"
   },
+  "Maria Anna Mozart": {
+    "credit": "Johann Nepomuk della Croce",
+    "file": "maria-anna-mozart.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "92a78aead48ebeba33b52722921b996bb632b663ffff690ce9a10a3879739f3f",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Maria_%22Nannerl%22_Anna_Mozart_%28cropped%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Maria_%22Nannerl%22_Anna_Mozart_%28cropped%29.jpg",
+    "webpSha256": "ca8ef32dfa15779af17bceb441b4e083a955f871957d110c3e9e222e91d87ec5"
+  },
   "Mark Twain": {
     "credit": "Unknown photographer",
     "file": "twain.webp",
@@ -251,6 +955,50 @@
     "position": "50% 16%",
     "source": "https://commons.wikimedia.org/wiki/File:Mark_Twain_circa_1890.jpg",
     "webpSha256": "d3943311102024f78feae582b7ec992b4f3e23048f0bf4a23b31e43f3022dcb1"
+  },
+  "Mark Zuckerberg": {
+    "credit": "The White House",
+    "file": "mark-zuckerberg.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "8a95fa1d22508eaeeb5690e346db9543d3ce18e13695a964fe9ce93f5b33bc2d",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg",
+    "webpSha256": "0525750c3960c505e3455a6cef1de127ada653156f951ecc89802fbd6a893c0e"
+  },
+  "Marques Brownlee": {
+    "credit": "Marques Brownlee",
+    "file": "marques-brownlee.webp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "originalSha256": "d4dff5aca261e3a665c84c5068f43741e1c68b251b4bf872b88dcf9693d8eb36",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Marques_Brownlee_cropped.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Marques_Brownlee_cropped.jpg",
+    "webpSha256": "339d7bc45a4641971784f772b3aa248c7c20b74d421e9e4230482d2141571fc8"
+  },
+  "Mary Wollstonecraft": {
+    "credit": "John Opie",
+    "file": "mary-wollstonecraft.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "e0f7ca2525caf58db239d35e30835b259dd596f543d007ff9195c5c5c592a753",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Mary_Wollstonecraft_Portrait.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_Portrait.jpg",
+    "webpSha256": "17c6b0f3618a40d44f723ed5875b1a903551dcfbcc3a13cc067013f7f7544274"
+  },
+  "Michael Jordan": {
+    "credit": "DOD photo by D. Myles Cullen",
+    "file": "michael-jordan.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "edacf51c129441c144c2cd257e14489c99a912b16cba0b3daabc356c9c309571",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Michael_Jordan_in_2014.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Michael_Jordan_in_2014.jpg",
+    "webpSha256": "fef99b20a0705d95fc561808cc5599be14106bd3f44777fe22d09c1b39fdc64d"
   },
   "Mohandas Gandhi": {
     "credit": "Elliott & Fry",
@@ -263,6 +1011,72 @@
     "source": "https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi,_studio,_1931.jpg",
     "webpSha256": "8d98a0739f84ee0a8b8ee33197d88784598396e481edac3533ad41bf85065508"
   },
+  "Monsieur Regnier": {
+    "credit": "Jules-Élie Delaunay",
+    "file": "monsieur-regnier.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "fd22f67820e1c71b9e3c294cf7b7a1d9711535b3200038bbf5001cf62eb8e1b1",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/R%C3%A9gnier_by_Jules-%C3%89lie_Delaunay_%281884%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:R%C3%A9gnier_by_Jules-%C3%89lie_Delaunay_%281884%29.jpg",
+    "webpSha256": "eb03a832894e23b4e01ff1d07018646a598515bf1ae0b39bd1d71c56f7c9b1b4"
+  },
+  "Mr. Antonio Panizzi": {
+    "credit": "Elliott & Fry.",
+    "file": "mr-antonio-panizzi.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalSha256": "584ae2db003c76ec9147ab5c7bc2b1a6d309011b72e02dd46a34c5ce6444fded",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Anthony_Panizzi.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Anthony_Panizzi.jpg",
+    "webpSha256": "19ddad68961042b4f840e099a08e16dbccc952e2c352ee42c34e9ec2b9ba9b9c"
+  },
+  "Mr. James Sheridan Knowles": {
+    "credit": "Wilhelm Trautschold",
+    "file": "mr-james-sheridan-knowles.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "dd8970de26811da6bf1d58bd44c6ca9bbe9578a93cf439d5a8cc2b0fe4d867d5",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/James_Sheridan_Knowles_by_Wilhelm_Trautschold.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Sheridan_Knowles_by_Wilhelm_Trautschold.jpg",
+    "webpSha256": "2fd48c307988881fa21d1f2c6975bb6b6eb931e498fe09aece223f1b2026e6c8"
+  },
+  "Mr. Robert Ainslie": {
+    "credit": "Professor Wilson. 1874",
+    "file": "robert-ainslie.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "3f99e7e85963ddc02b425e2246bd91712158db8fcec097ed08acf1cd173cc927",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Robert_Ainslie%2C_Lawyer_%26_friend_of_Robert_Burns.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Ainslie%2C_Lawyer_%26_friend_of_Robert_Burns.jpg",
+    "webpSha256": "c31882274e7da6a0006d44e6d6187fc8c09b82a86c4dc4e9677d15d630fea43d"
+  },
+  "Mrs. Gaskell": {
+    "credit": "William John Thomson (Scottish, born circa 1771-1845)",
+    "file": "mrs-gaskell.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "3cf2db84ea8c6cce3e69558e9d94274e127551bca965cfc7e1b119900c2ea2da",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Elizabeth_Gaskell_1832.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Gaskell_1832.jpg",
+    "webpSha256": "5396dba54be74171e8f476f060cd7d8c12071c8cff5cae79a96a114cffe2689c"
+  },
+  "Mrs. Jameson": {
+    "credit": "Hill & Adamson",
+    "file": "mrs-jameson.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "0ee7a6a5d2c39eb092c4a0ec367b72fa4257166136a7b32d281bf0f18004d220",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Anna_Brownell_Jameson_1844.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Anna_Brownell_Jameson_1844.jpg",
+    "webpSha256": "80e73375177c30d8bef1299b872541ce1cc84c4c88f1a7deae5d9bc5513a4f47"
+  },
   "Naomi Osaka": {
     "credit": "Peter Menzel",
     "file": "osaka.webp",
@@ -273,6 +1087,28 @@
     "position": "57% 16%",
     "source": "https://commons.wikimedia.org/wiki/File:Naomi_Osaka_(42699829781)_(cropped).jpg",
     "webpSha256": "31552e8c0e3ef0ea14bd69b036cc3333daf7f924a5995ba7ee01cfc7070f17ec"
+  },
+  "Napoleon Bonaparte": {
+    "credit": "Jacques-Louis David",
+    "file": "napoleon-bonaparte.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "d6a1bf8fb6608ccf3af8518ed3d509a0efe48a114c1f2fcf2a70f9e63da9c70d",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+    "webpSha256": "ed069b5e6cdd23bc8336240801d17beb9efae8b68cf22b0c3e9322d9b74df202"
+  },
+  "Nathaniel Hawthorne": {
+    "credit": "Mathew Benjamin Brady",
+    "file": "nathaniel-hawthorne.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "76a38e69ad1685c5df553ead3528333dab24c979bd5f2d6f53f2cae5fc8fd0e5",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Nathaniel_Hawthorne_by_Brady%2C_1860-64.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Nathaniel_Hawthorne_by_Brady%2C_1860-64.jpg",
+    "webpSha256": "a6f54b06cb29bab18a79aad4d68223bc6afa65e7932838c382bcda7fec2dbfaf"
   },
   "Nicki Minaj": {
     "credit": "Philip Nelson",
@@ -285,6 +1121,28 @@
     "source": "https://commons.wikimedia.org/wiki/File:Nicki_Minaj.jpg",
     "webpSha256": "b8628694115dceaaf42d937861cf066b6f58727846bfe7d2500dad28409f8f96"
   },
+  "Novak Djokovic": {
+    "credit": "Andymiah",
+    "file": "novak-djokovic.webp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "originalSha256": "636bf3b0d5399a7bea8064b9da60ee65f5195fde7856390dae7cdf5a3d0e814d",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Novak_Djokovic_Paris_2024_Olympic_Games_%28cropped%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Paris_2024_Olympic_Games_%28cropped%29.jpg",
+    "webpSha256": "a48997075d4d776774c32ba1fe6f6839375bcd7ff1aa745b10a20c9ced75a169"
+  },
+  "Oswald Heer": {
+    "credit": "Unbekannt",
+    "file": "oswald-heer.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "fcff25bd5b6ce99cbaedc1b69fc74dcad7aef2b545184a990da5d78d4ed9fe17",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/ETH-BIB-Heer%2C_Oswald_%281809-1883%29-Portrait-Portr_11212.tif",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Heer%2C_Oswald_%281809-1883%29-Portrait-Portr_11212.tif",
+    "webpSha256": "554a5ff7a0b87668cbda06775033a89e9701031bd68654f0b054e10d63b03fa0"
+  },
   "Pia Wurtzbach": {
     "credit": "Faith Yangyang, Public Affairs and Information Section",
     "file": "pia.webp",
@@ -295,6 +1153,138 @@
     "position": "50% 15%",
     "source": "https://commons.wikimedia.org/wiki/File:Pia_Wurtzbach_-_2019_(cropped).jpg",
     "webpSha256": "f513c8e553d2234d50f8ab52f0772a29e11af835bcdc9f1c7180785b0f836ac7"
+  },
+  "Pokimane": {
+    "credit": "Yvette Clarke",
+    "file": "pokimane.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "e06ba926c59c94dac557307462dc87b667abfefb3ebd3c75e41caf352258278c",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Pokimane_at_the_Creator_Economy_Caucus_launch%2C_2025_%28cropped%29_3.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Pokimane_at_the_Creator_Economy_Caucus_launch%2C_2025_%28cropped%29_3.jpg",
+    "webpSha256": "ae1aa99344d750f7659ddcfbfd62b2c97975fc23defc9f920f2fda3ac2ca43ac"
+  },
+  "Professor Julius Stern": {
+    "credit": "Ernst Milster (1835-1908)",
+    "file": "professor-julius-stern.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "a0ba92c73792d3b00c6d2e8f1825efc6d762d1d697407cd4daa4b20b145157fd",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Julius_Stern.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Julius_Stern.jpg",
+    "webpSha256": "d561458b387907ea6623e8ca6e2aa76d68a6fab8cb3bea80d24c93f197721cfc"
+  },
+  "Professor Romanes": {
+    "credit": "Elliott & Fry",
+    "file": "professor-romanes.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "7b0cdc4d0689a5fcc7598f86048183a8bc2864baf271936b0af4fb48e3824bbc",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/George_John_Romanes%2C_photograph_by_Elliott_%26_Fry.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:George_John_Romanes%2C_photograph_by_Elliott_%26_Fry.jpg",
+    "webpSha256": "66e7949d851c9fe9aaac98ba0dfdf6e0d7bbbc4e2b3c3a0f94779056f23aff03"
+  },
+  "Ralph Waldo Emerson": {
+    "credit": "Josiah Johnson Hawes",
+    "file": "ralph-waldo-emerson.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "de58e7bbaefbfefab1113aec4f8790dfb67ea5848415e303cab28badf58d0e6e",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ralph_Waldo_Emerson_by_Josiah_Johnson_Hawes_1857.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Ralph_Waldo_Emerson_by_Josiah_Johnson_Hawes_1857.jpg",
+    "webpSha256": "c3fdd35e00e56785546ba7580c1ae941967513894520d918cff21af39a2d2230"
+  },
+  "Reed Hastings": {
+    "credit": "re:publica from Germany",
+    "file": "reed-hastings.webp",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "originalSha256": "edbf10c27a1abc6dc590b9b7b88d404b280b593331786f342f58f04e8ee64833",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Re_publica_2015_-_Tag_1_%2817381870955%29_%28cropped%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Re_publica_2015_-_Tag_1_%2817381870955%29_%28cropped%29.jpg",
+    "webpSha256": "fa2995bf7a2bafd8ad9aaaffa40885cb02f9449b3c505184650e9d3f226a6808"
+  },
+  "Richard Bentley": {
+    "credit": "John Giles Eccardt",
+    "file": "richard-bentley.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "ba80b4fb0ee4f63c16c30d5d4cbe4ca9aca2ea94e7a672a046749b08639b6ee7",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Richard_Bentley_by_John_Giles_Eccardt.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Richard_Bentley_by_John_Giles_Eccardt.jpg",
+    "webpSha256": "30513e7f08601a22d64df7a017dc4312b7c758d11ef5a6391611880bf209cf5a"
+  },
+  "Richard Wagner": {
+    "credit": "Franz Hanfstaengl",
+    "file": "richard-wagner.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "d26486b911e6a30e7255a82d1d5d1c6ae4ce1f2b53fd0b2182d1872adeadfaba",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/RichardWagner.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:RichardWagner.jpg",
+    "webpSha256": "6c9f07484ab4d14d5a61f11cdc939125fe9e9a3a7c0c75fe63b6ae86401f4abb"
+  },
+  "Robert Browning": {
+    "credit": "Herbert Rose Barraud / Adam Cuerden",
+    "file": "robert-browning.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "a6b3938d44fa6f7c6341f6c43321179d97313555bad655430fe59032ae098c14",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Robert_Browning_by_Herbert_Rose_Barraud%2C_circa_1888.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Browning_by_Herbert_Rose_Barraud%2C_circa_1888.jpg",
+    "webpSha256": "b512fbd7c2d98311d68b62d38cd9f64a36f703914772499f7b7e48546f766e5a"
+  },
+  "Robert Burns": {
+    "credit": "Alexander Nasmyth",
+    "file": "robert-burns.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "94bc106e56532a56be0bac40e3ad65a7f81cfce327385417c4f7f4f4cdc62e89",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/PG_1063Burns_Naysmith.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:PG_1063Burns_Naysmith.jpg",
+    "webpSha256": "337c5f336464a046bba70505db2a9d05075ab950a7667d0901f46588625c4fb3"
+  },
+  "Robert Louis Stevenson": {
+    "credit": "Henry Walter Barnett",
+    "file": "robert-louis-stevenson.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "04f39254c322cf498d206b4146696e4c8e113d2b5e90fada2b5bcf2c72994d7e",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Robert_Louis_Stevenson_by_Henry_Walter_Barnett_bw.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Louis_Stevenson_by_Henry_Walter_Barnett_bw.jpg",
+    "webpSha256": "65de014345e438e22f14964600e5fa2469d5c5af28dae37b9f7054f942c448cd"
+  },
+  "Robert Southey": {
+    "credit": "John Opie",
+    "file": "robert-southey.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "476369957a197e33d5739fc7d9baff3bfa685642a2dd35a10616012c6ede97ca",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Robert_Southey_%281774%E2%80%931843%29%2C_Aged_31_John_Opie_%281761%E2%80%931807%29_Keswick_Museum.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Southey_%281774%E2%80%931843%29%2C_Aged_31_John_Opie_%281761%E2%80%931807%29_Keswick_Museum.jpg",
+    "webpSha256": "29f2396595e31b71d13b697519763e098bedd5c9dd798e41c7845566d6e5fa21"
+  },
+  "Samuel Taylor Coleridge": {
+    "credit": "Samuel Cousins / After Washington Allston",
+    "file": "samuel-taylor-coleridge.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "c330a543c7743aa039169f0ad0c9123570ef86993aa402426d61127910b8b430",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Samuel_Taylor_Coleridge_at_age_42.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Samuel_Taylor_Coleridge_at_age_42.jpg",
+    "webpSha256": "71ab701748fd5937ccaf469f7fdce4be91c97186b7b4f82916eadfb8f833fdeb"
   },
   "Sarah Palin": {
     "credit": "Bruce Tuten, derivative by Maximus0970",
@@ -318,6 +1308,39 @@
     "source": "https://commons.wikimedia.org/wiki/File:Serena_Williams_at_2013_US_Open.jpg",
     "webpSha256": "55e181f17a7c692256a980c9ffabb63c2e86f4d1a68420d6c068718ffea3a14f"
   },
+  "Sidney Colvin": {
+    "credit": "Edward Arnold",
+    "file": "sidney-colvin.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "6fcddbc11912d688be38019442eebc78ece037f5afc74ac2cf8521f23ed717bc",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Picture_of_Sidney_Colvin.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Picture_of_Sidney_Colvin.jpg",
+    "webpSha256": "b110ba798a04ab851f53d3408c614128cdb4bce4edf30d6932735328c8f151b4"
+  },
+  "Sir David Dalrymple": {
+    "credit": "William Anderson. No clear citation for the image.",
+    "file": "sir-david-dalrymple.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "a6a13277e809d0d53cacd859a62dcb6b3b9ae985f109161df6c2b4fbc1520cd9",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/David_Dalrymple%2C_Lord_Hailes.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:David_Dalrymple%2C_Lord_Hailes.jpg",
+    "webpSha256": "16d85009d68c007c3938bd85a756a2b091edee3cf237c7f714a8d33637e7786b"
+  },
+  "Sophia Peabody": {
+    "credit": "Chester Harding",
+    "file": "sophia-peabody.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "d4209771b983668dd1937c28e9bb2086afd0e9df9a5c2360d44d2d5ccd6b5916",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Sophia_Peabody_by_Chester_Harding_%28PEM_2016.59.1A%29_-_crop.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Sophia_Peabody_by_Chester_Harding_%28PEM_2016.59.1A%29_-_crop.jpg",
+    "webpSha256": "81f98ebba187ac5f1f306fa17c69c7f0da5bbed312a63c4910133072e78cb11d"
+  },
   "Steve Harvey": {
     "credit": "Angela George",
     "file": "harvey.webp",
@@ -328,6 +1351,61 @@
     "position": "55% 20%",
     "source": "https://commons.wikimedia.org/wiki/File:SteveHarveyHWOFMay2013.jpg",
     "webpSha256": "0151f62bde2d2a178a516e103b407461f6a48ddc65214980a02fe8582a9a3d6c"
+  },
+  "Steve Jobs": {
+    "credit": "Matthew Yohe",
+    "file": "steve-jobs.webp",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "originalSha256": "e1aaa487a9f945da08702cafdfdd22d233fa2c397ec62ed76576c943ad2e1ddc",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg",
+    "webpSha256": "8119447f812b9f3f1b080d499e616196305079c96ea89d0ae320a86cb9fa6ac5"
+  },
+  "Stéphane Mallarmé": {
+    "credit": "Paul Nadar",
+    "file": "stephane-mallarme.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "78375cc8854cb86e5f00bd9fb652b6e26a2fc6963204e7760b29c9569473b4aa",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Mallarm%C3%A9_Nadar.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Mallarm%C3%A9_Nadar.jpg",
+    "webpSha256": "1defe50424b0400f1d78ee2922371884b4b804b36853a9ff92a1130403a0448d"
+  },
+  "T.H. Farrer": {
+    "credit": "Stereoscopic Co.",
+    "file": "t-h-farrer.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "71d9bfc543f516ac5eb9c1bbb6cab8ecd279b9690067f48be4a02132c4007a34",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Photo_of_Thomas_Farrer%2C_1st_Baron_Farrer.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Photo_of_Thomas_Farrer%2C_1st_Baron_Farrer.jpg",
+    "webpSha256": "a865053804134c468e91b7d606eac74a056fe21eb1e98cbe239f8ad544d605f2"
+  },
+  "Takashi Murakami": {
+    "credit": "Sodacan",
+    "file": "takashi-murakami.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "0b0bb4491a3b227a322f45fc7cefe6830c2a9033111f52db41a79e97764253b2",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Takashi_Murakami_at_Versailles_Sept._2010_%28crop%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Takashi_Murakami_at_Versailles_Sept._2010_%28crop%29.jpg",
+    "webpSha256": "bf456f4b74758c7f7f283ac837255276ddc851497ad3516022eeabc1af97d2f0"
+  },
+  "Tana Mongeau": {
+    "credit": "Six Feet Above with Trevi Moran and Kate Lavrentios",
+    "file": "tana-mongeau.webp",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "originalSha256": "8938a05455e77967fd7336db44d6a09ee67f6eddffb2f0257c8f639f86b221ee",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Tana_Mongeau_in_Six_Feet_Above_podcast_02-24_-_2.png",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Tana_Mongeau_in_Six_Feet_Above_podcast_02-24_-_2.png",
+    "webpSha256": "15469d89adee7ee77974ae1209cb046a60013949a548fd033faadfc976025e81"
   },
   "Taylor Swift": {
     "credit": "© Glenn Francis, www.PacificProDigital.com",
@@ -340,6 +1418,61 @@
     "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg",
     "webpSha256": "887983bf0a95eade448a09b61d4677953936306799b6a6e6377ca75f37d56070"
   },
+  "The Hon. H. S. Conway": {
+    "credit": "Thomas Gainsborough",
+    "file": "the-hon-h-s-conway.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "8b79b89c20d205987685ec5a681ab87a199c47cad4c481c97d29ab58b157d055",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Henryseymour.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Henryseymour.jpg",
+    "webpSha256": "fdd7a333223e17944c774edfe53a4301d40ce0d5e33298ff336eb8383291a9be"
+  },
+  "Theo van Gogh": {
+    "credit": "Theo_van_Gogh_(1888).jpg: Ernest Ladrey c.1888 derivative work: Beao",
+    "file": "theo-van-gogh.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "a9448719bad7a71b5b8a777ccf6fe4ae83ba0af507e8b475ae0a88213e1f643a",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Theo_van_Gogh_%281888%29.png",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Theo_van_Gogh_%281888%29.png",
+    "webpSha256": "80d4272b7fbfdcd6cc1ff5dc26c3e637eaae604b33c90743fcfebff297f4faf6"
+  },
+  "Thomas Carlyle": {
+    "credit": "Elliott & Fry / Wellcome Collection",
+    "file": "thomas-carlyle.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalSha256": "e7987fe45205fd4f704e00a58b7c7e057d531e0e92dcbeab4ab10209d6748e6b",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Thomas_Carlyle._Photograph_by_Elliott_%26_Fry._Wellcome_V0027634_%28Cropped%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Thomas_Carlyle._Photograph_by_Elliott_%26_Fry._Wellcome_V0027634_%28Cropped%29.jpg",
+    "webpSha256": "3503662a3425d36866c281855fc45984f0c2fe4a9a98fa67eacd2411f76fc798"
+  },
+  "Thomas Henry Huxley": {
+    "credit": "Lock & Whitfield / Wellcome Collection",
+    "file": "thomas-henry-huxley.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalSha256": "da0229e6adc02996eee86b2afce8ce40be2437ccfab152312fac93873a9432c1",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Thomas_Henry_Huxley._Photograph_by_Lock_%26_Whitfield._Wellcome_V0026596.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Thomas_Henry_Huxley._Photograph_by_Lock_%26_Whitfield._Wellcome_V0026596.jpg",
+    "webpSha256": "de58e1bd6e5242335dadb6fe7f6a9d3b5df174e5bf672018c7eb24ce06173a71"
+  },
+  "Thomas Stevenson": {
+    "credit": "John Moffat",
+    "file": "thomas-stevenson.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "6c73ead395dbdbd9e5a2e8989ff7089e5c98b3224fa5accd07b28e5dbd1f8e2a",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/ThomasStevenson.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:ThomasStevenson.jpg",
+    "webpSha256": "d619d482c323e97d3c9dd4cbaa7c8ba020f25cc90e18ff6c623baf58c1259a4a"
+  },
   "Tiger Woods": {
     "credit": "Jim Epler",
     "file": "woods.webp",
@@ -350,6 +1483,28 @@
     "position": "65% 16%",
     "source": "https://commons.wikimedia.org/wiki/File:Tiger_Woods.jpg",
     "webpSha256": "ee9a98c6183ac856b2840a15c0fca065715899c111b5449bbe91e7cf824bfad8"
+  },
+  "Tim Cook": {
+    "credit": "Dati Bendo / European Union",
+    "file": "tim-cook.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalSha256": "a08e0e5da109eca31269c1adf5efa45f2521185b2c6ec9d87d6b9cd72cc4fa7c",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Tim_Cook_in_New_York_City_-_2026_%28cropped%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Tim_Cook_in_New_York_City_-_2026_%28cropped%29.jpg",
+    "webpSha256": "31c6de1c6aec0173385309d577c1d7aa9a971d627262238a62d56fd5ddc19714"
+  },
+  "Tyler “Ninja” Blevins": {
+    "credit": "State Farm",
+    "file": "tyler-ninja-blevins.webp",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "originalSha256": "0d4a2e1776f38635765b29b1a27086c7cd9230af28e0776debe5a9541bd2ea43",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Krystalogy%2C_Jess%2C_Ninja%2C_and_Typical_Gamer_relaxing_in_the_State_Farm_Gamerhood_%2852899874282%29_%283x4_cropped_on_Ninja_and_rotated%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Krystalogy%2C_Jess%2C_Ninja%2C_and_Typical_Gamer_relaxing_in_the_State_Farm_Gamerhood_%2852899874282%29_%283x4_cropped_on_Ninja_and_rotated%29.jpg",
+    "webpSha256": "86bd4c8259cdc5e29b34571019f596d53adeead290d479dd0fe1f81c589fa23f"
   },
   "Ulysses S. Grant": {
     "credit": "Brady-Handy Collection, Library of Congress",
@@ -362,6 +1517,72 @@
     "source": "https://commons.wikimedia.org/wiki/File:Ulysses_S._Grant_1870-1880.jpg",
     "webpSha256": "faa775f5c37840ffb3ad38ad55a56e6e8780e9e1859c57463e395bcfffa672bc"
   },
+  "Vincent van Gogh": {
+    "credit": "Vincent van Gogh",
+    "file": "vincent-van-gogh.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "98637e37bad2f1f3a83d9db89453124af5cf32cff4d59934542c79e06d191998",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg",
+    "webpSha256": "39b146882c2c7f560295eedea830844e258daafdb65924a4a6ca7d7ffe24f687"
+  },
+  "Voltaire": {
+    "credit": "Nicolas de Largillière",
+    "file": "voltaire.webp",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "originalSha256": "541789a92cf7ca3cf2647c6656f33d7ac60f4d022faf8f953e877957d2e29c67",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Nicolas_de_Largilli%C3%A8re_-_Portrait_de_Voltaire_%281694-1778%29_en_1718_-_P208_-_mus%C3%A9e_Carnavalet_-_5_%28cropped%29.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Nicolas_de_Largilli%C3%A8re_-_Portrait_de_Voltaire_%281694-1778%29_en_1718_-_P208_-_mus%C3%A9e_Carnavalet_-_5_%28cropped%29.jpg",
+    "webpSha256": "5832ec6b87550a8653a087293c9cba2036c4234c3f9ad1d7e8b868ea37f10180"
+  },
+  "W.B. Carpenter": {
+    "credit": "published by Lock & Whitfield",
+    "file": "w-b-carpenter.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "46ba6b470cf5380144a9692f6717fff423a34cd9f4b216ff08df2b21ad52f200",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/William_Carpenter.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:William_Carpenter.jpg",
+    "webpSha256": "1cb4ed6d81288b39fbd94cd5c2a6d12f27edd516872b231d7cb35ef4998412d6"
+  },
+  "W.B. Tegetmeier": {
+    "credit": "Ernest Gustave Girardot (1840–1904)",
+    "file": "w-b-tegetmeier.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "c8c50d220c5f8cfbeb7458da80c0b58a3ccf36168ae5a5b4357c306b195fb808",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/William_Bernhardt_Tegetmeier00.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:William_Bernhardt_Tegetmeier00.jpg",
+    "webpSha256": "40906daf99b53a4fe6e41bacdae7b1788b8d99aff911dff3ac4b702714926631"
+  },
+  "W.D. Fox": {
+    "credit": "Mayer / Wellcome Collection",
+    "file": "w-d-fox.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalSha256": "ed90c5ce0b79d42b8eaebddde649371a656ce27c13920fd0faaf3672c65e6b69",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/William_Darwin_Fox2.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:William_Darwin_Fox2.jpg",
+    "webpSha256": "32a5aab1b88308b64941d9e38d72c8e78448c0a700d3924b4f8cec292ac7cf26"
+  },
+  "Walter Scott": {
+    "credit": "Thomas Lawrence",
+    "file": "walter-scott.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "f5b1aad5443b4bf66968d7c29a66d3e5bf64fa4c6d76a5e255f7498d3e999522",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Sir_Thomas_Lawrence_%281769-1830%29_-_Sir_Walter_Scott_%281771-1832%29_-_RCIN_400644_-_Royal_Collection.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Sir_Thomas_Lawrence_%281769-1830%29_-_Sir_Walter_Scott_%281771-1832%29_-_RCIN_400644_-_Royal_Collection.jpg",
+    "webpSha256": "07bf51e32746d3eb39225c87cf95a3ec320b77471127857c6d489158413f3319"
+  },
   "Will Smith": {
     "credit": "Walmart Stores",
     "file": "smith.webp",
@@ -372,5 +1593,82 @@
     "position": "40% 11%",
     "source": "https://commons.wikimedia.org/wiki/File:Will_Smith_2011.jpg",
     "webpSha256": "7400d8763db9f65431caf471247335e0c348826e9004501ab44612e8c3d8ea5c"
+  },
+  "William Bankes": {
+    "credit": "George Hayter",
+    "file": "william-bankes.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "297c701e68411329026b6ac542e5534b2488f30518cc479610cbab781f861141",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/William_John_Bankes_Hayter.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:William_John_Bankes_Hayter.jpg",
+    "webpSha256": "dc2f955d272860a0c1eff712dbecc758fffc45088276627af03269f88f28b005"
+  },
+  "William Cole": {
+    "credit": "Engraver is unknown. Original painter is unknown. Printer is w:John Nichols (printer).",
+    "file": "william-cole.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "de29a57e7c017bd58b2a80f8c98a00e028c0e2a912bd9887ecd845baf17a1577",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/William_Cole%28FAS%29.png",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:William_Cole%28FAS%29.png",
+    "webpSha256": "bb2eed8209c3674ef88dc9c8a81766c16452fcaaab858169c7be91b5a6cbe571"
+  },
+  "William Temple": {
+    "credit": "Peter Lely",
+    "file": "william-temple.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "ee773c3bbc1f9883aad59898d7470cb6d56ec622b2d6a423f8e075228e7a698f",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Sir-William-Temple-Bt.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Sir-William-Temple-Bt.jpg",
+    "webpSha256": "9650e65fd5d486ec1bae10fff020aa5ab952457f88f48c338faf48db65a5c11d"
+  },
+  "William Wordsworth": {
+    "credit": "Benjamin Haydon",
+    "file": "william-wordsworth.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "4751273fb365e439c34a7f251e326d453cff3e37c6dec4d9ef5df038b7b4c499",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Wordsworth_on_Helvellyn_by_Benjamin_Robert_Haydon.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Wordsworth_on_Helvellyn_by_Benjamin_Robert_Haydon.jpg",
+    "webpSha256": "3e1fc138b15b38fa3a7d23632e0f8336b53a8844edba2c4a8bf04bb1c11fa7d0"
+  },
+  "Wolfgang Amadeus Mozart": {
+    "credit": "Johann Nepomuk della Croce",
+    "file": "wolfgang-amadeus-mozart.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "afccfa4c6a2d148b3ac5a4df94bc95527f20e523a46ad3ffb7ab4e5b29aedc30",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg",
+    "webpSha256": "c683ef0b427eba7f215b85d91d34f76ddcf40576a56606c1cf095972b12a3a3c"
+  },
+  "the Hon. Augusta Byron": {
+    "credit": "James Holmes",
+    "file": "the-hon-augusta-byron.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "5b86dc7efe7980fc95cdc2e6e57c1ed1047f2df694c87b8e5a388de2c501ae22",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Hon._Augusta_Leigh.jpg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Hon._Augusta_Leigh.jpg",
+    "webpSha256": "3ce3b3d75ed4fef80bac4a062944d47782986069145c22c9258778af278bb82d"
+  },
+  "Émile Bernard": {
+    "credit": "Émile Bernard",
+    "file": "emile-bernard.webp",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Help:Public_domain",
+    "originalSha256": "05952ec83fc12bed6ffa273e94a82afcfbe4eae3281dfebdde17c4bbae228962",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Zelfportret_Rijksmuseum_SK-A-3263.jpeg",
+    "position": "50% 12%",
+    "source": "https://commons.wikimedia.org/wiki/File:Zelfportret_Rijksmuseum_SK-A-3263.jpeg",
+    "webpSha256": "6a65c2afda71237f11cffb202b6be10c9fb9976e160438de4d638ad73560cc7b"
   }
 }
