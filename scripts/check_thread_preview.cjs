@@ -1,0 +1,30 @@
+// Run from the repository root with Wrangler's miniflare package on NODE_PATH.
+const { Miniflare, Response } = require("miniflare")
+const { readFileSync } = require("node:fs")
+const assert = require("node:assert/strict")
+const page = '<html><head><title>Thread</title></head><body><form id="create"><select name="kind"><option value="request">Request</option></select></form></body></html>'
+const html = body => new Response(body, {headers: {"content-type": "text/html", "cache-control": "no-store"}})
+const options = { compatibilityDate:"2026-01-25",
+  modules: true, scriptPath: "cloudflare/worker.js",
+  serviceBindings: {
+    PHOENIX: () => html(page),
+    ASSETS: req => {
+      assert.equal(req.url, "https://apolojee.com/brand-assets/share/thread.html")
+      return html(readFileSync("priv/static/brand-assets/share/thread.html", "utf8"))
+    }
+  }
+}
+const { convertV4MiniflareOptions } = require("miniflare")
+const worker = new Miniflare(convertV4MiniflareOptions ? convertV4MiniflareOptions(options) : options)
+async function verify() {
+  for (const suffix of ["", "/", "?intent=request&name=PrivateExample"]) {
+    const response = await worker.dispatchFetch("https://apolojee.com/thread" + suffix)
+    assert.equal(response.headers.get("cache-control"), "no-store")
+    const body = await response.text()
+    assert.equal(body.match(/<title>/g)?.length, 1)
+    assert.match(body, /property="og:image" content="https:\/\/apolojee.com\/brand-assets\/share\/thread-/)
+    assert.doesNotMatch(body, /PrivateExample/)
+    if (suffix.includes("request")) assert.match(body, /value="request" selected/)
+  }
+}
+verify().finally(() => worker.dispose())
