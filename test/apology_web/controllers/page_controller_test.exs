@@ -1,6 +1,14 @@
 defmodule ApologyWeb.PageControllerTest do
   use ApologyWeb.ConnCase
 
+  test "accountability links to the Change.org report and back", %{conn: conn} do
+    page = get(conn, ~p"/accountability") |> html_response(200) |> LazyHTML.from_document()
+    assert [_] = LazyHTML.query(page, "#change-org a[href='/accountability/change-org']") |> Enum.to_list()
+
+    report = get(conn, ~p"/accountability/change-org") |> html_response(200) |> LazyHTML.from_document()
+    assert [_] = LazyHTML.query(report, "main a[href='/accountability#change-org']") |> Enum.to_list()
+  end
+
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")
     page = conn |> html_response(200) |> LazyHTML.from_document()

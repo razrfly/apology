@@ -32,3 +32,27 @@
   .comparison .closing p:first-child {margin-top:0}
   .comparison .proposal {padding:24px 18px}
 }
+
+.comparison article .report-link {font:inherit;margin:0;text-decoration-thickness:1px}
+.spotlight,.report li {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.spotlight {margin-top:64px;padding:clamp(24px,5vw,68px);background:var(--ink);color:var(--bg);border-radius:8px}
+.spotlight p,.report li p {font-size:clamp(16px,1.35vw,19px);line-height:1.6;margin:18px 0}
+.comparison .spotlight h2 {font-size:clamp(32px,3.8vw,52px);text-wrap:balance}
+.comparison .spotlight small,.report .lead small {margin:0 0 24px}
+.amount {text-align:center;justify-self:center;max-width:29ch}
+.amount strong {display:block;font:720 clamp(112px,15vw,210px)/1 system-ui;letter-spacing:-.08em;margin:0 .08em 20px 0;color:var(--hi)}
+[data-mode=dark] .amount strong {color:var(--on)}
+.report .back {display:inline-block;margin-top:24px}
+.report .opening {padding-top:clamp(36px,5vw,72px)}
+.report .lead h1 {font-size:clamp(46px,6.65vw,86px)}
+.report ol {list-style:none;padding:0;margin:36px 0}
+.report li {grid-template-columns:1fr 2.4fr;align-items:start;border-top:1px solid var(--line);padding:36px 0}
+.report time {font:650 clamp(42px,6vw,84px)/1 system-ui;letter-spacing:-.075em}
+.report li p {max-width:62ch;color:var(--quiet)}
+.report li a {display:inline-block;margin:4px 20px 4px 0;font-size:15px}
+@media(max-width:850px){
+  .spotlight,.report li {grid-template-columns:1fr;gap:24px}
+  .report .lead h1 {font-size:clamp(38px,11.4vw,82px)}
+  .report .receipt {padding-inline:6%}
+  .report li {padding:26px 0}
+}
