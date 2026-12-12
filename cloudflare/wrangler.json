@@ -18,6 +18,8 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/",
+      "/privacy",
+      "/data-deletion",
       "/accountability",
       "/accountability/change-org",
       "/famous",

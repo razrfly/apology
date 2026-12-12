@@ -45,7 +45,7 @@ if (recording) {
   }
 }
 
-if (document.querySelector(".story-document blockquote")) {
+if (document.querySelector(".story-document blockquote") && !["conor-mcgregor-absolutely-nobody", "apple-samsung-a-court-ordered-notice"].includes(location.pathname.split("/").pop())) {
   import("./phone-study.js")
 }
 

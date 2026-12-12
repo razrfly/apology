@@ -2,7 +2,7 @@ import {badge, criteria, element, explanations, read} from "./readings.js"
 
 const account = document.querySelector(".story-document")
 const quote = account.querySelector("blockquote")
-const excerpt = account.querySelector(".excerpt") || quote
+const excerpt = quote
 const text = excerpt?.textContent || ""
 const reading = read(location.pathname.split("/").filter(Boolean).pop(), text.trim())
 const panel = element("section", "", "word-panel")
@@ -16,16 +16,24 @@ if (excerpt) {
   const rows = []
   const phrases = Object.entries(reading.marks).map(([key, phrase]) =>
     ({key, phrase, start:text.indexOf(phrase)})).sort((a,b) => a.start - b.start)
+  // Walk original text nodes so full letters retain paragraphs and inline markup.
+  const walker = document.createTreeWalker(excerpt, NodeFilter.SHOW_TEXT)
+  const nodes = []
+  while (walker.nextNode()) nodes.push(walker.currentNode)
   let offset = 0
-  const fragment = document.createDocumentFragment()
-  for (const {key, phrase, start} of phrases) {
-    const mark = element("mark", phrase, "cue-" + key)
-    highlights[key] = mark
-    fragment.append(text.slice(offset, start), mark)
-    offset = start + phrase.length
+  for (const node of nodes) {
+    const end = offset + node.length
+    for (const {key, phrase, start} of phrases.slice().reverse()) {
+      if (start < offset || start + phrase.length > end) continue
+      const part = node.splitText(start - offset)
+      part.splitText(phrase.length)
+      const mark = element("mark", phrase, "cue-" + key)
+      part.replaceWith(mark)
+      highlights[key] = mark
+    }
+    offset = end
   }
-  fragment.append(text.slice(offset))
-  excerpt.replaceChildren(fragment)
+  excerpt.querySelector(".excerpt")?.classList.add("word-annotated")
   excerpt.classList.add("word-annotated")
   const group = element("div", "", "word-rows")
   criteria.forEach((label, i) => {
@@ -47,7 +55,7 @@ if (excerpt) {
     group.append(row)
   })
   const method = reading.reviewed ? "Editorial notes" : "Automatic phrase matches"
-  panel.append(group, element("small", method + " on this excerpt only. A dash means no phrase was marked."))
+  panel.append(group, element("small", method + (excerpt.querySelector(".excerpt") ? " on the full letter." : " on the quoted text only.") + " A dash means no phrase was marked."))
 }
 const compare = element("a", "Compare " + reading.type.toLowerCase() + " stories →")
 compare.href = "/famous?view=list&type=" + encodeURIComponent(reading.type.toLowerCase())

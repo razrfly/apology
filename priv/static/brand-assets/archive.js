@@ -5,6 +5,7 @@ const template = catalog.querySelector("#card")
 const featured = catalog.querySelector(".lead-story")
 const categories = new Map([
   ["", "All"],
+  ["edge", "Edge cases"],
   ["love", "Love letters"],
   ["billionaires", "Billionaires"],
   ["polish", "Polish voices"],

@@ -34,12 +34,12 @@ export function setup(catalog, cards, filter) {
   const shelf = catalog.querySelector(".shelf")
   for (const item of cards) {
     const quote = item.story.querySelector(".excerpt") || item.story.querySelector("blockquote")
-    const text = quote?.textContent.trim() || ""
+    const text = item.story.querySelector("blockquote")?.textContent.trim() || ""
     item.name = item.story.querySelector(".sender").textContent
     item.reading = read(item.story.dataset.slug, text)
     const title = item.card.querySelector("strong")
     if (text) {
-      const excerpt = element("div", "“" + text + "”", "word-excerpt")
+      const excerpt = element("div", "“" + quote.textContent.trim() + "”", "word-excerpt")
       excerpt.lang = item.language
       title.before(excerpt)
     }
@@ -57,7 +57,7 @@ export function setup(catalog, cards, filter) {
   type.onchange = signal.onchange = filter
   const toggle = element("div", "", "word-toggle")
   controls.append(type, signal, toggle)
-  const hint = element("small", "Labels combine phrase matches and editorial notes. They describe the quoted words only.")
+  const hint = element("small", "Labels combine phrase matches and editorial notes. They describe the available quoted text only.")
   catalog.querySelector(".results").before(controls, hint)
 
   let list = false, sort = "", reverse = false

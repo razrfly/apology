@@ -23,6 +23,8 @@ defmodule ApologyWeb.Router do
     delete "/write/session", DraftController, :logout, log: false
     put "/write/drafts/:id", DraftController, :save, log: false
     get "/write/drafts/:id", DraftController, :show, log: false
+    get "/privacy", PageController, :privacy
+    get "/data-deletion", PageController, :data_deletion
     get "/write", ComposerController, :index, log: false
     get "/accountability/change-org", PageController, :change_org
     get "/accountability", PageController, :accountability

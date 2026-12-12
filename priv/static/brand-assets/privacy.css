@@ -1,0 +1,24 @@
+@import url("./edition-tokens.css");
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1080px,90%);background:var(--bg);color:var(--ink);font:1.0625rem/1.65 system-ui,sans-serif}
+header,footer,.logo{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);font-size:.9375rem}
+a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.logo{font-size:1.4rem;letter-spacing:-.055em;font-weight:600;text-decoration:none}
+.logo img{width:42px;border-radius:12px}
+header a,footer a,aside a{display:flex;align-items:center;min-height:44px}
+main{padding:clamp(44px,7vw,100px) 0}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(2.6rem,7.5vw,5.75rem);letter-spacing:-.065em;font-weight:600;line-height:1.05}
+.lead{font:clamp(1.35rem,2.4vw,1.9rem)/1.4 Georgia,serif;max-width:42ch;margin:22px 0 42px}
+.layout{display:grid;grid-template-columns: 1fr 2.5fr;gap:6%;border-top:1px solid var(--line);padding-top:32px}
+aside{font-size:.9375rem;color:var(--quiet)}
+aside p{margin-bottom:20px}
+section{max-width:65ch;scroll-margin:32px}
+section+section{margin-top:36px}
+h2{font-size:1.5rem;line-height:1.25;font-weight:600;letter-spacing:-.035em;margin-bottom:12px}
+p+p{margin-top:12px}
+footer{border-top:1px solid var(--line);border-bottom:none;flex-wrap:wrap}
+@media(max-width:720px){.layout{display:block}aside{margin-bottom:32px}aside p{margin:0}header{font-size:.875rem}.logo{gap:6px;font-size:1.25rem}.logo img{width:34px}}

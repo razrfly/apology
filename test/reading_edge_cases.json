@@ -1,0 +1,72 @@
+[
+  {
+    "name": "McGregor · UFC 205",
+    "text": "I’d just like to take this time to apologize. To absolutely nobody!",
+    "target": "Refusal",
+    "reason": "The punchline cancels the setup. Read across sentence boundaries.",
+    "source": "https://www.washingtonpost.com/news/early-lead/wp/2016/11/13/conor-mcgregor-wants-equity-after-ufc-205-win-im-coming-for-mine-now/"
+  },
+  {
+    "name": "United · first statement",
+    "text": "I apologize for having to re-accommodate these customers.",
+    "target": "Narrow scope",
+    "reason": "Names rebooking, leaving the removal itself implicit.",
+    "source": "https://www.ksl.com/article/43859520"
+  },
+  {
+    "name": "United · follow-up",
+    "text": "we take full responsibility and we will work to make it right.",
+    "target": "Ownership",
+    "reason": "A general promise gives no concrete remedy in this passage.",
+    "source": "https://www.ksl.com/article/43859520"
+  },
+  {
+    "name": "Pepsi · ad withdrawal",
+    "text": "We are removing the content and halting any further rollout.",
+    "target": "Repair underway",
+    "reason": "A corrective action can appear in a different sentence from regret.",
+    "source": "https://www.pepsico.com/newsroom/press-releases/2017/pepsi-statement-re--pepsi-moments-content"
+  },
+  {
+    "name": "Pepsi · second audience",
+    "text": "We also apologize for putting Kendall Jenner in this position.",
+    "target": "Direct",
+    "reason": "Track the named recipient separately from other affected groups.",
+    "source": "https://www.pepsico.com/newsroom/press-releases/2017/pepsi-statement-re--pepsi-moments-content"
+  },
+  {
+    "name": "Lizzo · Grrrls",
+    "text": "I'm proud to say there's a new version of 'Grrrls' with a lyric change",
+    "target": "Reported repair",
+    "reason": "The replacement is reported as released. No explicit regret in this excerpt.",
+    "source": "https://abcnews.com/GMA/Culture/lizzo-lyrics-song-grrrls-backlash-ableist-slur/story?id=85380565"
+  },
+  {
+    "name": "Musk · Halli",
+    "text": "I would like to apologize to Halli for my misunderstanding of his situation.",
+    "target": "Narrow scope",
+    "reason": "Apologizes for misunderstanding. Do not infer ownership of every aspect of the exchange.",
+    "source": "https://www.axios.com/2023/03/08/musk-apology-mocking-twitter-worker-disability"
+  },
+  {
+    "name": "Skorża · Polish Cup",
+    "text": "Jeżeli ktoś, z prezesem Listkiewiczem na czele, poczuł się urażony moimi wypowiedziami pod wpływem tych negatywnych emocji po meczu, to za taką sytuację przepraszam.",
+    "target": "Conditional",
+    "reason": "Jeżeli makes the offense conditional. The speaker still explicitly apologizes.",
+    "source": "https://sportowefakty.wp.pl/pilka-nozna/13970/maciej-skorza-przepraszam"
+  },
+  {
+    "name": "Grande · second statement",
+    "text": "I wanted to make a video to apologize again for the whole doughnut fiasco and craziness",
+    "target": "Repeated apology",
+    "reason": "Link to the first statement already in the archive and keep both scopes separate.",
+    "source": "https://www.cbsnews.com/news/ariana-grande-apologizes-for-doughnut-fiasco-in-new-video/"
+  },
+  {
+    "name": "Apple · Samsung notice",
+    "text": "They are not as cool.",
+    "target": "No apology",
+    "reason": "Quotation from a judgment inside a corrective notice. Attribute the voice correctly.",
+    "source": "https://www.theguardian.com/technology/2012/oct/26/apple-samsung-ruling-posted"
+  }
+]
