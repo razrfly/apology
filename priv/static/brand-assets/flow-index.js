@@ -1,3 +1,6 @@
+if(new URLSearchParams(location.search).get("flow")==="slice"){
+  import("./slice.js")
+}else{
 const groups = {
   'Sender · Write and preview': {
     blank:'Blank letter', compose:'Write', discard:'Discard draft', preview:'Delivery and preview', neutral:'Neutral chat preview'
@@ -37,13 +40,21 @@ for(const [title, stages] of Object.entries(groups)){
 }
 
 const selected = new URLSearchParams(location.search).get('flow')
-const flow = ['request','email'].includes(selected) ? selected : 'offer'
+const flow = ['request','email','write'].includes(selected) ? selected : 'offer'
 const request = flow === 'request'
 const email = flow === 'email'
 const kind = request ? 'request' : 'offer'
 const delivery = email ? 'email' : 'link'
 document.querySelector('.journey-tabs a[href="?flow='+flow+'"]').setAttribute('aria-current','page')
-const paths = [
+const comparing = flow === 'write'
+if(comparing){
+  document.querySelector('.journey-intro h1').textContent='Write an apology'
+  document.querySelector('.journey-intro p').textContent='Choose a layout to try writing, previewing and editing the same letter.'
+  document.querySelector('#journey').classList.add('compare-writing')
+}
+const paths = comparing ? [['Sam','Writing screen',[
+  ['compose','Letter','letter'],['compose','Simple form','simple'],['compose','Message first','message']
+]]] : [
   ['Sam', request ? 'Ask for an apology' : 'Make an apology', [
     ['home','Choose a path'],['compose', request?'Explain what happened':'Write the apology'],
     ['preview',email?'Preview the email':'Preview the link'],['signin','Sign in to send'],
@@ -66,8 +77,8 @@ for(const [actor,title,steps] of paths){
   const section=document.createElement('section')
   section.className='journey-part'
   section.innerHTML='<h2><span>'+actor+'</span>'+title+'</h2><div class="journey-grid"></div>'
-  for(const [stage,label] of steps){
-    const href=stage==='home'?'/brand/mockups/home':'/brand/mockups/thread?'+new URLSearchParams({intent:kind,stage,delivery})
+  for(const [stage,label,layout] of steps){
+    const href=stage==='home'?'/brand/mockups/home':'/brand/mockups/thread?'+new URLSearchParams({intent:kind,stage,delivery,...(layout?{layout}:{})})
     const link=document.createElement('a')
     link.href=href
     link.innerHTML='<b><small>'+String(++count).padStart(2,'0')+'</small>'+label+' <span aria-hidden="true">↗</span></b>'
@@ -89,3 +100,4 @@ window.addEventListener('apolojee:appearance',()=>{
     frame.contentDocument.documentElement.dataset.mode=document.documentElement.dataset.mode
   }
 })
+}
