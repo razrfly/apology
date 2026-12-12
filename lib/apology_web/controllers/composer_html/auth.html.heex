@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" class="composer">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <title>Sign in · Apolojee</title>
+    <link rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <script defer src={~p"/assets/js/app.js"}>
+    </script>
+  </head>
+  <body>
+    <main id="writer-auth" data-key={@public} data-issuer={@issuer} data-intent={@intent}>
+      <a href={~p"/write?intent=#{@intent}&cancel=1"}>← Back to delivery</a>
+      <img src="/brand-assets/postscript.svg" alt="Apolojee" width="44" height="44" />
+      <h1>Save your {if @intent == "request", do: "apology request", else: "apology"}</h1>
+      <p>Your letter is private. Nothing has been sent.</p>
+      <div id="auth-status" role="status">Loading sign-in…</div>
+      <div id="clerk-signin"></div>
+      <button id="auth-retry" type="button" hidden>Try again</button>
+    </main>
+  </body>
+</html>

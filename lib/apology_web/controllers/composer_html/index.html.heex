@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta :if={assigns[:auth_enabled]} name="csrf-token" content={get_csrf_token()} />
     <title>
       {if @intent == "request", do: "Request an apology", else: "Make an apology"} · Apolojee
     </title>
@@ -20,7 +21,12 @@
         <.icon name="hero-lock-closed" class="size-4" /> Private letter
       </span>
     </header>
-    <main id="composer" data-intent={@intent}>
+    <main
+      id="composer"
+      data-auth={if assigns[:auth_enabled], do: "enabled"}
+      data-signed={if assigns[:signed_in], do: "yes"}
+      data-intent={@intent}
+    >
       <nav aria-label="Letter progress" class="flex items-center justify-between">
         <a id="back" href="/" class="inline-flex items-center gap-1">
           <.icon name="hero-arrow-left" class="size-4" /> Back
@@ -37,7 +43,7 @@
               {"write", "Write"},
               {"preview", "Preview"},
               {"delivery", "Delivery"},
-              {"signin", "Sign in"}
+              {"signin", if(assigns[:signed_in], do: "Save", else: "Sign in")}
             ]
           }>
             <button type="button" data-jump={key} disabled>
@@ -196,7 +202,8 @@
                 </label>
               </div>
               <button type="submit" class="advance" id="ready">
-                Continue to sign in <.icon name="hero-arrow-right" />
+                {if assigns[:signed_in], do: "Save privately", else: "Continue to sign in"}
+                <.icon name="hero-arrow-right" />
               </button>
             </div>
           </div>
@@ -208,23 +215,36 @@
             <span data-recipient></span>
             is ready. <span id="destination"></span>
           </p>
-          <p id="availability">Sign-in isn’t available yet. Nothing has been sent.</p>
-          <div class="grid gap-3">
-            <button
-              :for={provider <- ~w(Google Apple Facebook email)}
-              id={"auth-#{provider}"}
-              type="button"
-              disabled
-              aria-describedby="availability"
-            >
-              Continue with {provider}
-            </button>
-          </div>
+          <%= if assigns[:auth_enabled] do %>
+            <p id="save-status" role="status">Your letter is private. Nothing has been sent.</p>
+            <button type="button" class="advance" id="save-letter">Sign in to save</button>
+            <article id="saved-preview" class="paper" hidden>
+              <.letterhead type={@type} />
+              <div><span data-recipient></span>,</div>
+              <div data-body class="whitespace-pre-wrap"></div>
+              <div data-sender></div>
+            </article>
+            <button type="button" id="delivery-next" class="advance" disabled hidden></button>
+          <% else %>
+            <p id="availability">Sign-in isn’t available yet. Nothing has been sent.</p>
+            <div class="grid gap-3">
+              <button
+                :for={provider <- ~w(Google Apple Facebook email)}
+                id={"auth-#{provider}"}
+                type="button"
+                disabled
+                aria-describedby="availability"
+              >
+                Continue with {provider}
+              </button>
+            </div>
+          <% end %>
           <button type="button" id="review" data-step="preview">Review {@noun}</button>
         </fieldset>
       </.form>
       <footer class="flex items-center justify-between gap-3">
         <span id="retention">This tab only · 30 min idle limit</span>
+        <button :if={assigns[:signed_in]} type="button" id="logout">Sign out</button>
         <button type="button" id="discard">Clear draft</button>
       </footer>
       <dialog id="clear-dialog" aria-labelledby="clear-title">

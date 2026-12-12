@@ -1,0 +1,67 @@
+// Run only against the opt-in localhost development server with Clerk test mode.
+const {chromium} = require("playwright")
+const assert = require("node:assert/strict")
+const {clerkSetup, setupClerkTestingToken} = require("@clerk/testing/playwright")
+async function run(browser, intent, width) {
+  const page = await browser.newPage({baseURL:"http://localhost:4077",viewport:{width,height:820}})
+  page.setDefaultTimeout(30000)
+  await setupClerkTestingToken({page})
+  const click = id => page.click("#" + id)
+  const fill = (name,value) => page.fill("#letter_" + name,value)
+  await page.goto("/write?intent=" + intent)
+  await fill("recipient","Alex")
+  await click("continue")
+  await fill("sender","Sam")
+  await fill("message","Development test letter")
+  await click("preview-letter")
+  await click("choose-delivery")
+  if (intent === "request") {
+    await click("email-method")
+    await fill("email","recipient@example.com")
+  }
+  await click("ready")
+  await page.waitForSelector("#writer-auth")
+  await page.click("#writer-auth a")
+  await page.waitForSelector("#delivery:visible")
+  await click("ready")
+  {
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), true)
+    await page.locator('#clerk-signin input[type=email], #clerk-signin input[name=identifier]').first().fill("apolojeeslice2+clerk_test@example.com")
+    await page.getByRole("button",{name:/^Continue$/i}).first().click()
+    await page.locator('input[autocomplete=one-time-code],input[data-index="0"]').first().pressSequentially("424242")
+    await page.waitForSelector("#saved-preview:visible")
+    const url = page.url()
+    await page.reload()
+    await page.waitForSelector("#saved-preview:visible")
+    assert.match(await page.innerText("#saved-preview"),/Development test letter/)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), true)
+    await click("review")
+    await fill("message","Revised test letter")
+    await click("preview-letter")
+    await click("choose-delivery")
+    await click("ready")
+    await page.waitForSelector("#saved-preview:visible")
+    assert.equal(page.url(),url)
+    assert.match(await page.innerText("#saved-preview"),/Revised test letter/)
+    await click("logout")
+    await page.waitForSelector("#name:visible")
+    await page.goto(url)
+    await page.waitForSelector("#draft-notice:visible")
+    assert.equal(await page.isVisible("#saved-preview"),false)
+    console.log(intent,width,"passed")
+
+  }
+  await page.close()
+}
+;(async()=>{
+  assert.ok(process.env.CLERK_SECRET_KEY?.startsWith("sk_test_"))
+  await clerkSetup()
+  const client = require("@clerk/backend").createClerkClient({secretKey:process.env.CLERK_SECRET_KEY})
+  const emailAddress = ["apolojeeslice2+clerk_test@example.com"]
+  if (!(await client.users.getUserList({emailAddress})).totalCount) await client.users.createUser({emailAddress})
+  const browser = await chromium.launch({channel:"chrome"})
+  try {
+    await run(browser,"offer",390)
+    await run(browser,"request",1280)
+  } finally { await browser.close() }
+})().catch(err=>{console.error(err.name, "Writer check failed",err.stack?.split("\n").find(line=>line.includes("check_writer.cjs")));process.exitCode=1})

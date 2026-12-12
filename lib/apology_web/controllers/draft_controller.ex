@@ -1,0 +1,58 @@
+defmodule ApologyWeb.DraftController do
+  use ApologyWeb, :controller
+  alias Apology.{Clerk, Draft}
+
+  plug :private_response
+  plug :authenticate when action in [:show, :save]
+
+  defp private_response(conn, _) do
+    conn = put_resp_header(conn, "cache-control", "private, no-store")
+    if Clerk.public(), do: conn, else: conn |> send_resp(404, "") |> halt()
+  end
+
+  defp authenticate(conn, _) do
+    with %{id: id, sid: sid, sub: sub} <- get_session(conn, :writer),
+         true <- Clerk.active?(sid, sub) do
+      assign(conn, :writer_id, id)
+    else
+      _ -> conn |> send_resp(401, "") |> halt()
+    end
+  end
+
+  def login(conn, _) do
+    with ["Bearer " <> token] <- get_req_header(conn, "authorization"),
+         {:ok, writer} <- Clerk.login(token) do
+      conn |> configure_session(renew: true) |> put_session(:writer, writer) |> send_resp(204, "")
+    else
+      _ -> send_resp(conn, 401, "")
+    end
+  end
+
+  def logout(conn, _) do
+    result =
+      case get_session(conn, :writer) do
+        %{sid: sid} -> Clerk.revoke(sid)
+        _ -> {:ok, nil}
+      end
+
+    case result do
+      {:ok, _} -> conn |> configure_session(drop: true) |> send_resp(204, "")
+      :error -> send_resp(conn, 502, "")
+    end
+  end
+
+  def show(conn, %{"id" => id}) do
+    case Draft.fetch(conn.assigns.writer_id, id) do
+      {:ok, draft} -> json(conn, draft)
+      :missing -> send_resp(conn, 404, "")
+    end
+  end
+
+  def save(conn, %{"id" => id}) do
+    case Draft.save(conn.assigns.writer_id, id, conn.body_params["draft"]) do
+      {:ok, uuid} -> json(conn, %{id: uuid})
+      :invalid -> send_resp(conn, 422, "")
+      :missing -> send_resp(conn, 404, "")
+    end
+  end
+end

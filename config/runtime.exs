@@ -117,3 +117,31 @@ if config_env() == :prod do
   #
   # See https://hexdocs.pm/swoosh/Swoosh.html#module-installation for details.
 end
+
+# Slice 2 is opt-in and local only. Static exports never include runtime keys.
+if config_env() == :dev do
+  public = System.get_env("CLERK_PUBLISHABLE_KEY")
+  secret = System.get_env("CLERK_SECRET_KEY")
+
+  if match?("pk_test_" <> _, public) and match?("sk_test_" <> _, secret) do
+    domain =
+      public
+      |> String.replace_prefix("pk_test_", "")
+      |> Base.decode64!(padding: false)
+      |> String.trim_trailing("$")
+
+    unless Regex.match?(~r/^[a-z0-9-]+\.clerk\.accounts\.dev$/, domain),
+      do: raise("Invalid Clerk development domain")
+
+    config :apology, :clerk,
+      public: public,
+      secret: secret,
+      issuer: "https://" <> domain,
+      origin: "http://localhost:" <> System.get_env("PORT", "4005")
+
+    config :apology, ApologyWeb.Endpoint,
+      secret_key_base: Base.encode64(:crypto.strong_rand_bytes(64))
+
+    config :apology, Apology.Repo, log: false
+  end
+end

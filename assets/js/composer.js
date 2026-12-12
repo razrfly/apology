@@ -1,4 +1,4 @@
-// The guest letter never leaves this tab. Only the step goes into browser history.
+// Keep guest content in tab storage until the writer signs in and saves.
 const composer = document.getElementById("composer")
 if (composer) startComposer(composer)
 
@@ -51,17 +51,19 @@ function startComposer(root) {
       byId("extend").hidden = true
     }
     schedule(Date.now() + lifetime)
-    const draft = {step, deadline, channel: form.elements.channel.value}
+    const draft = {step, draftId, deadline, channel: form.elements.channel.value}
     for (const field of fields) draft[field.id] = field.value
     try {
       sessionStorage.setItem(key, JSON.stringify(draft))
-    } catch { storageError() }
+      return true
+    } catch { storageError(); return false }
   }
 
   function clear(reason) {
     clearTimeout(warning)
     clearTimeout(expiry)
     deadline = null
+    draftId = null
     try { sessionStorage.removeItem(key) } catch { storageError() }
     byId("clear-dialog").close()
     byId("extend").hidden = true
@@ -87,6 +89,10 @@ function startComposer(root) {
   }
 
   function show(target, focus = true) {
+    if (persisted && target !== "signin") {
+      persisted = false
+      history.replaceState({step,trail},"",base)
+    }
     const index = steps.indexOf(target)
     step = index < 0 ? "name" : target
     // A user may go forward after clearing a draft or editing an earlier field.
@@ -119,6 +125,7 @@ function startComposer(root) {
     byId("summary").hidden = step !== "signin"
     byId("summary-channel").textContent = email.disabled ? "Private link" : "Email"
     byId("count").textContent = message.value.length + " / 2,000"
+    renderSave()
     if (focus) {
       byId(step).querySelector("h1").focus({preventScroll:true})
       window.scrollTo(0, 0)
@@ -138,7 +145,10 @@ function startComposer(root) {
 
   form.addEventListener("submit", event => {
     event.preventDefault()
-    if (step !== "signin") go(steps[steps.indexOf(step) + 1])
+    if (step !== "signin") {
+      go(steps[steps.indexOf(step) + 1])
+      if (enabled && step === "signin") submitDraft()
+    }
   })
   form.addEventListener("input", event => {
     if (checkExpiry()) return
@@ -168,6 +178,7 @@ function startComposer(root) {
     button.addEventListener("click", () => revisit(button.dataset.jump))
   })
   byId("back").addEventListener("click", event => {
+    if (busy) return event.preventDefault()
     if (step === "name") return
     event.preventDefault()
     revisit(steps[steps.indexOf(step) - 1])
@@ -186,6 +197,127 @@ function startComposer(root) {
   document.addEventListener("visibilitychange", checkExpiry)
   window.addEventListener("pageshow", checkExpiry)
 
+  const params = new URLSearchParams(location.search)
+  const enabled = root.dataset.auth === "enabled"
+  const signed = root.dataset.signed === "yes"
+  const intent = root.dataset.intent
+  const base = "/write?intent=" + intent
+  const csrf = document.querySelector("meta[name=csrf-token]")?.content
+  let draftId
+  let busy = false
+  let persisted = false
+
+  function renderSave() {
+    if (!enabled) return
+    const noun = intent === "request" ? "apology request" : "apology"
+    byId("signin").querySelector("h1").textContent = persisted
+      ? "Your " + noun + " is ready" : signed ? "Save your " + noun : "Sign in to save your " + noun
+    byId("save-status").textContent = persisted
+      ? "Saved privately. Nothing has been sent." : "Nothing has been sent."
+    byId("saved-preview").hidden = !persisted
+    byId("delivery-next").hidden = !persisted
+    byId("review").textContent = persisted ? "Edit " + noun : "Review " + noun
+    byId("review").dataset.step = persisted ? "write" : "preview"
+    if (persisted) byId("destination").textContent = email.disabled ? "Delivery by private link." : "Delivery by email to " + email.value + "."
+    byId("delivery-next").textContent = (email.disabled ? "Create private link" : "Send by email") + " · Coming soon"
+    byId("save-letter").hidden = persisted
+    byId("save-letter").textContent = signed ? "Save privately" : "Sign in to save"
+    byId("retention").textContent = persisted ? "Saved to your account" : "This tab only · 30 min idle limit"
+    byId("discard").hidden = persisted
+  }
+
+  function lock(value) {
+    busy = value
+    form.inert = value
+    byId("journey").inert = value
+    byId("discard").disabled = value
+    if (byId("logout")) byId("logout").disabled = value
+  }
+
+  function authenticate() {
+    if (!save()) {
+      notice("Allow tab storage before signing in so your draft can be restored.")
+      return
+    }
+    location.assign("/write/auth?intent=" + intent)
+  }
+
+  async function submitDraft() {
+    if (busy || checkExpiry() || step !== "signin" || persisted) return
+    if (!signed) return authenticate()
+    draftId ||= crypto.randomUUID()
+    save()
+    lock(true)
+    byId("save-status").textContent = "Saving privately…"
+    try {
+      const draft = {intent, channel: form.elements.channel.value, recipient: recipient.value,
+        sender: sender.value, message: message.value, email: email.disabled ? null : email.value}
+      const response = await fetch("/write/drafts/" + draftId, {
+        method:"PUT", headers:{"content-type":"application/json","x-csrf-token":csrf},
+        body: JSON.stringify({draft}),
+      })
+      if (response.status === 401) {
+        byId("save-letter").textContent = "Sign in again"
+        byId("save-letter").onclick = authenticate
+        byId("save-status").textContent = "Please sign in again to save this draft."
+        return
+      }
+      if (!response.ok) throw new Error()
+      location.replace(base + "&draft=" + draftId)
+    } catch {
+      byId("save-status").textContent = "Couldn’t save. Review your letter or try again."
+    } finally { lock(false) }
+  }
+
+  async function restoreDraft(id) {
+    lock(true)
+    notice("Opening your letter…")
+    try {
+      if (!signed || !/^[0-9a-f-]{36}$/.test(id)) throw new Error()
+      const response = await fetch("/write/drafts/" + id)
+      if (!response.ok) throw new Error()
+      const draft = await response.json()
+      if (draft.intent !== intent) throw new Error()
+      draftId = draft.id
+      for (const field of fields) field.value = draft[field.id.slice(7)] || ""
+      byId("email-method").checked = draft.channel === "email"
+      byId("link-method").checked = draft.channel === "link"
+      persisted = true
+      trail = []
+      show("signin", false)
+      history.replaceState({step,trail},"")
+      notice("")
+      try {
+        if (JSON.parse(sessionStorage.getItem(key))?.draftId === id) sessionStorage.removeItem(key)
+      } catch {}
+    } catch {
+      notice("This saved letter is unavailable. Check your account and try again.")
+    } finally { lock(false) }
+  }
+
+  if (enabled) {
+    byId("save-letter").onclick = submitDraft
+
+    if (signed) byId("logout").onclick = async () => {
+      lock(true)
+      try {
+        const response = await fetch("/write/session",{method:"DELETE", headers:{"x-csrf-token":csrf}})
+        if (!response.ok) throw new Error()
+        sessionStorage.removeItem(key)
+        location.replace(base)
+      } catch {
+        notice("Couldn’t confirm sign-out. Please retry.")
+        lock(false)
+      }
+    }
+    window.addEventListener("pageshow", event => { if (event.persisted) location.reload() })
+  }
+
+
+  if (enabled && params.has("draft")) {
+    restoreDraft(params.get("draft"))
+    return
+  }
   let saved
   try { saved = JSON.parse(sessionStorage.getItem(key)) } catch { storageError() }
   if (saved && saved.deadline > Date.now() && steps.includes(saved.step)) {
@@ -195,12 +327,18 @@ function startComposer(root) {
     }
     byId("email-method").checked = saved.channel === "email"
     byId("link-method").checked = saved.channel !== "email"
+    draftId = saved.draftId
     schedule(saved.deadline)
-    show(saved.step, false)
+    show(enabled && params.has("cancel") ? "delivery" : saved.step, false)
+    if (enabled && params.has("cancel")) save()
   } else if (saved) {
     clear("Your draft expired. You can start again.")
   } else {
     show("name", false)
   }
   history.replaceState({step, trail}, "")
+  if (enabled && (params.has("resume") || params.has("cancel"))) {
+    history.replaceState({step,trail},"",base)
+    if (params.has("resume") && signed && step === "signin") submitDraft()
+  }
 }
