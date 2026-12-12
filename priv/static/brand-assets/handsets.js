@@ -1,7 +1,7 @@
 const main = document.querySelector("main[data-study]")
 const face = document.querySelector(".phone-content")
 const companion = document.querySelector(".companion")
-companion.innerHTML = document.querySelector("#primary-phone").innerHTML
+if (companion) companion.innerHTML = document.querySelector("#primary-phone").innerHTML
 const chapters = ["Write", "Open", "Reply", "Return"]
 const studies = {
   tilt: ["Say it<br><em>directly.</em>", "Write an apology to one person, or ask them to acknowledge something that hurt.", 0],
@@ -35,7 +35,7 @@ function render() {
     layer.inert = !active
     layer.setAttribute("aria-hidden", String(!active))
   })
-  companion.querySelector(".phone-content").innerHTML = screen("Sam · Sender","Your letter",message(draft)+'<p>'+ (step===3?"Reply received.":"Keep your return link.")+'</p>')
+  if (companion) companion.querySelector(".phone-content").innerHTML = screen("Sam · Sender","Your letter",message(draft)+'<p>'+ (step===3?"Reply received.":"Keep your return link.")+'</p>')
   document.querySelectorAll(".guide-steps button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===step)))
 }
 function schedule() {
@@ -56,18 +56,25 @@ function variation() {
   step=start;render();schedule()
 }
 const steps=document.querySelector(".guide-steps")
-chapters.forEach((name,i)=>{
-  const button=document.createElement("button")
-  button.textContent=name
-  button.onclick=button.onmouseenter=button.onfocus=()=>select(i)
-  steps.append(button)
-})
-steps.onmouseleave=schedule
+if (steps) {
+  chapters.forEach((name,i)=>{
+    const button=document.createElement("button")
+    button.textContent=name
+    button.onclick=button.onmouseenter=button.onfocus=()=>select(i)
+    steps.append(button)
+  })
+  steps.onmouseleave=schedule
+}
 face.oninput=e=>{if(step===0)draft=e.target.value;else if(step===2)reply=e.target.value}
 face.onclick=e=>{if(e.target.closest("[data-advance]")){select(step+1);schedule()}}
 face.onfocusin=()=>clearInterval(timer)
 face.onfocusout=()=>setTimeout(schedule,0)
 document.addEventListener("visibilitychange",schedule)
 reduced.onchange=schedule
-window.addEventListener("hashchange",variation)
-variation()
+if (steps) {
+  window.addEventListener("hashchange",variation)
+  variation()
+} else {
+  render()
+  schedule()
+}
