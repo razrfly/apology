@@ -5,6 +5,7 @@ defmodule ApologyWeb.PageController do
 
   def home(conn, _params), do: brand_page(conn, "brand-public-home.html")
 
+  def archive(conn, _params), do: brand_page(conn, "brand-entry-archive.html")
   def why_we_exist(conn, _params), do: brand_page(conn, "brand-public-why.html")
   def how_it_works(conn, _params), do: brand_page(conn, "brand-public-how.html")
 
@@ -22,7 +23,7 @@ defmodule ApologyWeb.PageController do
     do: brand_page(conn, study <> ".html")
 
   def mockup(conn, %{"study" => study})
-      when study in ~w(home why how flows handsets reasons recipient-previews),
+      when study in ~w(home why how flows handsets archive reasons recipient-previews),
       do: brand_page(conn, "brand-entry-" <> study <> ".html")
 
   def mockup(conn, _params), do: send_resp(conn, 404, "Design not found")

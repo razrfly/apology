@@ -24,3 +24,12 @@
 .flow-row .action {display:inline-block;margin:4px 0 12px}
 .state-links {display:flex;flex-wrap:wrap;gap:8px 22px}
 .state-links a {padding-block:8px}
+.entry nav[aria-label="Public pages"], .entry nav[aria-label="Public pages"] div {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+@media(max-width:760px) {
+  .entry nav[aria-label="Public pages"] {position:relative; padding-top:18px}
+  .entry nav[aria-label="Public pages"] div {width:100%; justify-content:space-between; font-size:clamp(11px,3vw,14px); gap:6px; margin-top:10px}
+  .entry nav[aria-label="Public pages"] appearance-switch {position:absolute; top:10px; right:0}
+}

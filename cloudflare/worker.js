@@ -34,6 +34,7 @@ export default {
   }
   const brandPages = {
   "": "brand-public-home.html",
+  "/famous-apologies": "brand-entry-archive.html",
   "/why-we-exist": "brand-public-why.html",
   "/how-it-works": "brand-public-how.html",
   "/brand/signal": "brand-signal-editions.html",
@@ -42,6 +43,7 @@ export default {
   "/brand/logo/studies": "brand-explorations.html",
   "/brand/logo/postscript": "brand-postscript.html",
   "/brand/mockups/recipient-previews": "brand-entry-recipient-previews.html",
+  "/brand/mockups/archive": "brand-entry-archive.html",
   "/brand/mockups/reasons": "brand-entry-reasons.html",
   "/brand/mockups/handsets": "brand-entry-handsets.html",
   "/brand/mockups/flows": "brand-entry-flows.html",

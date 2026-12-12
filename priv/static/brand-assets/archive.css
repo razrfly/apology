@@ -1,0 +1,33 @@
+.archive [hidden] {display:none}
+.archive {padding-top:clamp(24px,4vw,60px)}
+.archive h1 {margin:0 0 32px;font:750 clamp(44px,7vw,100px)/.98 system-ui;letter-spacing:-.08em;text-wrap:balance}
+.archive a {color:inherit;text-underline-offset:4px}
+.archive .lead-story {display:block;background:var(--hi);color:var(--on);border-radius:10px;padding:clamp(24px,4vw,54px);text-decoration:none;font-weight:620}
+.archive blockquote {margin:24px 0;font:normal clamp(30px,3.8vw,56px)/1.08 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.archive a:hover strong {text-decoration:underline}
+.tools,.eras {display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.tools {justify-content:space-between;margin:32px 0 20px}
+.archive button {font:600 15px system-ui;color:var(--quiet);background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;padding:12px 0}
+.archive button[aria-pressed=true],.archive button:hover,#empty button {border-color:currentColor;color:var(--ink)}
+.archive input {padding:12px 16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;font:inherit;min-width:0}
+.shelf {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}
+.shelf a {display:flex;flex-direction:column;padding:24px;min-height:230px;border-radius:8px;border:1px solid var(--line);background:var(--surface);text-decoration:none;transition:border-color .15s}
+.shelf a:hover {border-color:var(--ink)}
+.shelf h2 {margin:24px 0 4px;font-size:30px}
+.shelf strong {margin-top:auto;padding-top:26px;font-size:15px}
+.archive small,.archive aside,.shelf span {color:var(--quiet)}
+.archive aside {margin-top:32px}
+.archive article {max-width:760px;margin:auto}
+.archive article h1 {margin:40px 0 18px;font-size:clamp(46px,6vw,82px);outline:none}
+.archive article h2 {margin:0 0 10px;font-size:26px}
+.archive article h3 {margin:38px 0 12px;font-size:19px}
+.archive article p,.archive article blockquote {font:normal clamp(21px,2vw,26px)/1.5 Georgia,serif;letter-spacing:-.015em;margin:0;text-wrap:pretty}
+.archive article blockquote {padding:clamp(18px,3vw,36px);background:var(--hi);color:var(--on);border-radius:8px}
+.archive article a {text-decoration:underline}
+.next-story {display:block;border-top:1px solid var(--line);margin-top:36px;padding:24px 0;text-align:right;font-weight:650}
+@media(max-width:760px){
+  .archive input {width:100%}
+  .eras {gap:6px 12px}
+  .archive button {font-size:13px}
+  .shelf a {min-height:190px}
+}
