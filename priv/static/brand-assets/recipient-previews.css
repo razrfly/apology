@@ -1,0 +1,26 @@
+.delivery-set {border-top:1px solid var(--line);padding-block:26px 56px;scroll-margin-top:16px}
+.delivery-set h2 {margin:0 0 24px}
+.delivery-grid {display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(22px,4vw,60px);align-items:start}
+.delivery-grid h3 {margin:0 0 10px;font-size:1rem}
+.delivery-grid p {line-height:1.5}
+.mail-frame,.chat-window {border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.mail-envelope,.mail-body,.mail-foot {padding:clamp(16px,3vw,34px)}
+.mail-envelope {border-bottom:1px solid var(--line)}
+.mail-envelope h4 {font-size:clamp(21px,2.4vw,32px);line-height:1.12;letter-spacing:-.04em;margin:8px 0 16px}
+.mail-envelope p,.mail-foot,.mail-body .mail-help {font-size:.84rem;color:var(--quiet)}
+.mail-envelope p {margin:2px 0}
+.mail-body .word {margin-bottom:18px}
+.mail-lead {font-weight:690;font-size:clamp(23px,2.6vw,36px);letter-spacing:-.045em;margin:6px 0}
+.mail-body .action {display:inline-flex;margin:10px 0}
+.mail-foot {border-top:1px solid var(--line)}
+.chat-studies {display:grid;gap:20px}
+.chat-window {padding-bottom:14px}
+.chat-window header {display:flex;align-items:center;gap:9px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.initial {display:grid;place-items:center;border-radius:50%;width:28px;height:28px;background:var(--ink);color:var(--bg)}
+.link-bubble {display:block;width:min(78%,320px);margin:14px 14px 0;text-decoration:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.wa .chat-window {background:color-mix(in srgb,var(--surface) 92%,#469879)}
+.messenger .link-bubble {border-radius:19px}
+.card-art {display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--hi);color:var(--on);padding:14px 18px;font-size:clamp(21px,2.2vw,30px);letter-spacing:-.055em;line-height:1.04}
+.card-art .aj {width:1.8em;height:1.8em}
+.card-info {padding:8px 12px}.card-info strong {display:block}.card-info small {color:var(--quiet)}
+@media(max-width:720px){.delivery-grid{grid-template-columns:minmax(0,1fr)}.entry .steps-title h1{font-size:clamp(45px,13vw,74px)}}

@@ -19,10 +19,10 @@ function start(useFixture = false) {
   else if (['preview','signin','confirm'].includes(fixture)) {
     model.phase = fixture;
     model.verified = fixture === 'confirm';
-  } else if (['recipient','result'].includes(fixture)) {
+  } else if (['recipient','letter','result'].includes(fixture)) {
     model.messages.push(letter());
     model.who = 'Alex';
-    model.phase = 'waiting';
+    model.phase = fixture === 'letter' ? 'choose' : 'waiting';
     if (fixture === 'result') {
       model.phase = 'complete';
       model.choice = kind === 'offer' ? 'accept' : 'reply';
