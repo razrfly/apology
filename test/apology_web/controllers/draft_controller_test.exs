@@ -437,7 +437,7 @@ defmodule ApologyWeb.DraftControllerTest do
       assert_no_email_sent()
       Apology.Delivery.dispatch()
       assert_received {:email, mail}
-      assert hd(mail.attachments).filename == "envelope-dark.png"
+      assert mail.html_body =~ "https://apolojee.com/brand-assets/envelope-dark.png"
       assert mail.text_body =~ "https://example.invalid/invite/"
       refute mail.text_body =~ sender_url
       refute mail.html_body =~ sender_url

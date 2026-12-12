@@ -18,11 +18,8 @@ cards =
         style
       )
 
-    [image] = email.attachments
-    src = "data:image/png;base64," <> Swoosh.Attachment.get_content(image, :base64)
-    html = String.replace(email.html_body, "cid:envelope", src)
     file = if style == :lime, do: Atom.to_string(kind), else: "#{kind}-dark"
-    File.write!(Path.join(dir, "#{file}.html"), html)
+    File.write!(Path.join(dir, "#{file}.html"), email.html_body)
     File.write!(Path.join(dir, "#{kind}.txt"), email.text_body)
 
     """
