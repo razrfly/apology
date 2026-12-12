@@ -23,6 +23,7 @@ defmodule ApologyWeb.ComposerControllerTest do
             "#preview #edit",
             "#delivery #link-method[checked]",
             "#delivery #postal-method[disabled]:not([name])",
+            "#delivery #handwritten-method[disabled]:not([name])",
             "#delivery #letter_email[disabled][type=email]",
             "#signin #review",
             "#clear-dialog #confirm-clear"

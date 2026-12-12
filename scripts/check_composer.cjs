@@ -69,6 +69,7 @@ async function exercise(browser, intent, width) {
     await click("choose-delivery")
   }
   assert.equal(await page.isDisabled("#postal-method"),true)
+  assert.equal(await page.isDisabled("#handwritten-method"),true)
   await click("email-method")
   await fill("email","invalid")
   await click("ready")

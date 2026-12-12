@@ -38,3 +38,6 @@
 
 .slice-page .method.postal{align-items:center;color:var(--quiet);cursor:not-allowed;border-style:dashed;padding-block:10px}
 .slice-page .postal small{margin:0 0 0 auto;font-size:13px}
+
+.slice-page .method.postal{gap:8px;font-size:15px;padding-inline:10px}
+.slice-page form:has(.postal){gap:12px;padding-top:22px}

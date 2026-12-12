@@ -176,16 +176,26 @@ html.composer {
   #composer #summary {margin-top:12px;padding-top:4px}
 }
 
+#composer .postal-options {display:grid;border:1px dashed var(--line);border-radius:14px}
+#composer .postal-option + .postal-option {border-top:1px dashed var(--line)}
 #composer .postal-option {
   display:flex;
   align-items:center;
   gap:12px;
   padding:10px 16px;
-  border:1px dashed var(--line);
-  border-radius:14px;
   color:var(--quiet);
   cursor:not-allowed;
 }
 #composer .postal-option input {width:20px;height:20px;flex:none}
 #composer .postal-option small {margin-left:auto;font-size:13px;text-align:right}
-#composer .delivery-options:has(#address:not([hidden])) {gap:14px}
+#composer .delivery-options {gap:14px}
+@media (max-width:400px) {
+  #composer .postal-option {gap:8px;padding:10px;font-size:15px}
+  #composer .postal-option small {font-size:12px}
+}
+@media (max-height:740px), (min-width:1024px) and (max-height:850px) {
+  #composer .delivery-options {gap:10px}
+  #composer .method {padding-block:10px}
+  #composer #delivery h1 {font-size:30px}
+  #composer #ready {margin-top:0}
+}

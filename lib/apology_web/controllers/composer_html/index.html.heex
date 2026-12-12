@@ -172,11 +172,21 @@
                   placeholder="alex@example.com"
                 />
               </div>
-              <label class="postal-option">
-                <input type="radio" id="postal-method" disabled />
-                <span>Physical letter</span>
-                <small>Coming soon</small>
-              </label>
+              <div class="postal-options">
+                <label
+                  :for={
+                    {id, label} <- [
+                      {"postal", "Physical letter"},
+                      {"handwritten", "Handwritten letter"}
+                    ]
+                  }
+                  class="postal-option"
+                >
+                  <input type="radio" id={id <> "-method"} disabled />
+                  <span>{label}</span>
+                  <small>Coming soon</small>
+                </label>
+              </div>
               <button type="submit" class="advance" id="ready">
                 Ready to send <.icon name="hero-arrow-right" />
               </button>
