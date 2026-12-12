@@ -61,6 +61,11 @@ export default {
   "/brand/mockups/interval": "interval.html",
   "/brand/mockups/storyboards": "apology-brand.html"
 };
+  const story = path.match(/^\/famous-apologies\/([a-z-]+)$/);
+  if (story) {
+    u.pathname = '/stories/' + story[1] + '.html';
+    return env.ASSETS.fetch(new Request(u, req));
+  }
   if (Object.hasOwn(brandPages, path)) {
     u.pathname = '/branding/' + brandPages[path];
     return env.ASSETS.fetch(new Request(u, req));

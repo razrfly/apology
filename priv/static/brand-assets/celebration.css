@@ -1,0 +1,32 @@
+.reunion {container-type:inline-size;width:100%;margin:auto}
+.entry #celebrate:not([hidden]) {
+  display:grid;grid-template-columns:1fr 200px;align-items:center;gap:32px;
+  max-width:850px;padding:32px 0;border-top:1px solid var(--line)
+}
+#celebrate small {color:var(--quiet);font:500 14px monospace}
+#celebrate h2 {margin:14px 0}
+#celebrate p {max-width:44ch;line-height:1.55;color:var(--quiet)}
+@media(max-width:600px){
+  .entry #celebrate:not([hidden]) {grid-template-columns:1fr;gap:22px}
+  #celebrate .reunion {max-width:210px}
+}
+.reunion-art {
+  aspect-ratio:9/16;border-radius:6cqw;overflow:hidden;position:relative;
+  text-align:center;background:radial-gradient(ellipse at 50% 40%,#fafcc5,#d3f579 75%);
+  color:#213722;font-family:system-ui;isolation:isolate;
+}
+.reunion-pair {position:absolute;inset:26% 0 auto;display:flex;justify-content:center}
+.reunion-pair img {width:46%;aspect-ratio:1;object-fit:cover;border:1.6cqw solid ivory;border-radius:50%;box-shadow:0 3cqw 6cqw #28161526}
+.reunion-pair img+img {margin-left:-7%}
+.reunion-pair:after {
+  content:"♥";position:absolute;bottom:-6cqw;font:900 17cqw/1 Georgia;color:#fe543c;
+  -webkit-text-stroke:1cqw ivory;transform:rotate(-9deg)
+}
+.reunion-title {position:absolute;top:58%;width:100%;font:750 13.5cqw/.98 system-ui;letter-spacing:-.045em;word-spacing:.06em}
+.reunion-names {position:absolute;top:78%;width:100%;font:italic 7cqw Georgia;letter-spacing:normal}
+.reunion-mark {position:absolute;bottom:7%;width:100%;font:750 5cqw system-ui;letter-spacing:-.06em}
+.reunion-art i {position:absolute;z-index:-1;width:1.8%;height:3%;background:#ff6747;rotate:var(--angle);animation:drift 7s linear infinite}
+.reunion-art i:nth-child(3n){background:#9366ef}
+.reunion-art i:nth-child(3n+1){background:#168875;border-radius:50%;height:1%}
+@keyframes drift {from{translate:0 -180cqw}to{translate:0 180cqw;rotate:calc(var(--angle) + 360deg)}}
+@media(prefers-reduced-motion:reduce){.reunion-art i{animation:none}}

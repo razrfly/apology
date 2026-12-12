@@ -20,6 +20,7 @@ defmodule ApologyWeb.Router do
     get "/", PageController, :home
     get "/accountability/change-org", PageController, :change_org
     get "/accountability", PageController, :accountability
+    get "/famous-apologies/:slug", PageController, :archive_story
     get "/famous-apologies", PageController, :archive
     get "/why-we-exist", PageController, :why_we_exist
     get "/how-it-works", PageController, :how_it_works

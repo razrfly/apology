@@ -14,7 +14,7 @@ async function load(path) {
 
 function addStory(story) {
   const link = document.createElement("a")
-  link.href = "/famous-apologies#" + story.dataset.story
+  link.href = "/famous-apologies/" + story.dataset.slug
   const year = document.createElement("time")
   year.textContent = story.querySelector(".year").textContent
   const names = document.createElement("strong")

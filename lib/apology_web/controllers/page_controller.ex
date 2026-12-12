@@ -7,6 +7,18 @@ defmodule ApologyWeb.PageController do
 
   def change_org(conn, _params), do: brand_page(conn, "brand-entry-change-org.html")
   def accountability(conn, _params), do: brand_page(conn, "brand-entry-comparison.html")
+
+  def archive_story(conn, %{"slug" => slug}) do
+    filename = "stories/#{slug}.html"
+
+    if Regex.match?(~r/^[a-z-]+$/, slug) and
+         File.regular?(Application.app_dir(:apology, "priv/static/" <> filename)) do
+      brand_page(conn, filename)
+    else
+      send_resp(conn, 404, "Story not found")
+    end
+  end
+
   def archive(conn, _params), do: brand_page(conn, "brand-entry-archive.html")
   def why_we_exist(conn, _params), do: brand_page(conn, "brand-public-why.html")
   def how_it_works(conn, _params), do: brand_page(conn, "brand-public-how.html")

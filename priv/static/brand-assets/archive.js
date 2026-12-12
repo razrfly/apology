@@ -3,83 +3,138 @@ const stories = [...document.querySelectorAll("[data-story]")]
 const shelf = catalog.querySelector(".shelf")
 const template = catalog.querySelector("#card")
 const featured = catalog.querySelector(".lead-story")
-const cards = stories.map((story, index) => {
+const categories = new Map([
+  ["", "All"],
+  ["love", "Love letters"],
+  ["art", "Visual artists"],
+  ["creators", "Influencers"],
+  ["writers", "Writers"],
+  ["philosophy", "Philosophers"],
+  ["music", "Musicians"],
+  ["screen", "Film & TV"],
+  ["sport", "Athletes"],
+  ["science", "Scientists"],
+  ["leaders", "Politics & royalty"],
+  ["business", "Business leaders"],
+  ["public", "Public life"]
+])
+
+function normalize(text) {
+  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[’']/g, "")
+}
+
+const cards = stories.map(story => {
   const card = template.content.firstElementChild.cloneNode(true)
   const year = Number(story.querySelector(".year").textContent)
   const title = story.querySelector("h1").textContent
-  card.href = "#" + story.dataset.story
-  card.dataset.era = year < 1900 ? 1 : year < 2019 ? 2 : 3
+  card.href = "/famous-apologies/" + story.dataset.slug
+  const era = year < 1800 ? "early" : year < 1900 ? "1800s" : year < 2000 ? "1900s" : "modern"
+  const tags = story.dataset.categories.split(" ")
+  const quoted = Boolean(story.querySelector("blockquote, .excerpt"))
   card.querySelector("small").textContent = year + " · " + story.querySelector(".medium").textContent
   card.querySelector("h2").textContent = story.querySelector(".sender").textContent
   card.querySelector("span").textContent = "to " + story.querySelector(".recipient").textContent
   card.querySelector("strong").textContent = title + " ↗"
+  const topic = document.createElement("small")
+  topic.className = "topic"
+  topic.textContent = categories.get(tags.includes("love") ? "love" : tags[0])
+  card.prepend(topic)
   shelf.append(card)
 
-  if (card.hash === featured.hash) {
+  if (card.pathname === featured.pathname) {
     featured.querySelector("span").textContent = story.querySelector("h2").textContent + " · " + year
     featured.querySelector("blockquote").textContent = "“" + story.querySelector(".excerpt").textContent + "”"
   }
 
-  const back = document.createElement("a")
-  back.href = "#archive"
-  back.textContent = "← All apologies"
-  story.prepend(back)
-  const next = document.createElement("a")
-  next.className = "next-story"
-  next.href = "#" + stories[(index + 1) % stories.length].dataset.story
-  next.textContent = "Next story →"
-  story.append(next)
-  return card
+  return {card, tags, era, quoted, text: normalize(story.textContent + " " + topic.textContent)}
 })
-const periods = [...catalog.querySelectorAll(".eras button")]
-const search = catalog.querySelector("input")
-periods[0].textContent = "All " + cards.length
-catalog.querySelector(".tools").hidden = false
-let period = 0
-let lastCard
 
-function filter() {
-  const query = search.value.toLowerCase().trim()
-  periods.forEach((button, index) => button.setAttribute("aria-pressed", index === period))
-  cards.forEach(card => {
-    card.hidden = (period && Number(card.dataset.era) !== period) ||
-      !card.textContent.toLowerCase().includes(query)
-  })
-  catalog.querySelector("#empty").hidden = cards.some(card => !card.hidden)
-  featured.hidden = Boolean(period || query)
-}
+const search = catalog.querySelector("#story-search")
+const period = catalog.querySelector("#era")
+const words = catalog.querySelector("#quoted")
+const clear = catalog.querySelector("#clear")
+const results = catalog.querySelector("#result-count")
+const buttons = catalog.querySelector("#categories")
+let category = ""
 
-periods.forEach((button, index) => {
+for (const [key, label] of categories) {
+  const count = key ? cards.filter(item => item.tags.includes(key)).length : cards.length
+  if (!count) continue
+  const button = document.createElement("button")
+  button.id = "category-" + (key || "all")
+  button.value = key
+  button.textContent = label
+  const total = document.createElement("span")
+  total.textContent = " " + count
+  button.append(total)
   button.onclick = () => {
-    period = index
+    category = key
     filter()
   }
-})
+  buttons.append(button)
+}
+
+function filter() {
+  const query = search.value.trim()
+  const terms = normalize(query).split(/\s+/)
+  for (const button of buttons.children) {
+    button.setAttribute("aria-pressed", button.value === category)
+  }
+  let count = 0
+  for (const item of cards) {
+    item.card.hidden = Boolean(
+      (category && !item.tags.includes(category)) ||
+      (period.value && item.era !== period.value) ||
+      (words.checked && !item.quoted) ||
+      !terms.every(term => item.text.includes(term))
+    )
+    if (!item.card.hidden) count++
+  }
+  results.textContent = count + (count === 1 ? " story" : " stories")
+  catalog.querySelector("#empty").hidden = count !== 0
+  const active = Boolean(category || period.value || words.checked || query)
+  clear.hidden = !active
+  featured.hidden = active
+
+  const url = new URL(location.href)
+  const params = {category, era: period.value, words: words.checked ? "1" : "", q: query}
+  for (const [name, value] of Object.entries(params)) {
+    if (value) url.searchParams.set(name, value)
+    else url.searchParams.delete(name)
+  }
+  if (url.href !== location.href) history.replaceState(history.state, "", url)
+}
+
+function restore() {
+  const params = new URLSearchParams(location.search)
+  category = categories.has(params.get("category")) ? params.get("category") : ""
+  period.value = params.get("era") || ""
+  if (!period.value) period.selectedIndex = 0
+  words.checked = params.get("words") === "1"
+  search.value = params.get("q") || ""
+  filter()
+}
+
 search.oninput = filter
-catalog.querySelector("#empty button").onclick = () => {
-  period = 0
+period.onchange = filter
+words.onchange = filter
+clear.onclick = () => {
+  category = ""
+  period.value = ""
+  words.checked = false
   search.value = ""
   filter()
   search.focus()
 }
-catalog.addEventListener("click", event => {
-  const link = event.target.closest("a")
-  if (link) lastCard = link
-})
+restore()
+window.addEventListener("pageshow", restore)
+catalog.querySelector(".tools").hidden = false
 
-function readStory() {
-  const story = stories.find(item => item.dataset.story === location.hash.slice(1))
-  catalog.hidden = Boolean(story)
-  stories.forEach(item => item.hidden = item !== story)
-  document.title = (story || catalog).querySelector("h1").textContent + " · Apolojee"
-  if (story) {
-    story.querySelector("h1").focus({preventScroll:true})
-    window.scrollTo(0, 0)
-  } else if (lastCard) {
-    lastCard.focus()
-    lastCard.scrollIntoView({block:"center"})
-  }
+function followLegacyLink() {
+  const match = stories.find(item => item.dataset.story === location.hash.slice(1))
+  if (match) location.replace("/famous-apologies/" + match.dataset.slug)
 }
-window.addEventListener("hashchange", readStory)
-filter()
-readStory()
+window.addEventListener("hashchange", followLegacyLink)
+followLegacyLink()
+
+import("./portraits/bylines.js")

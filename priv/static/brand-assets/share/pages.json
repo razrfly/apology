@@ -1,0 +1,1508 @@
+[
+  {
+    "path": "/",
+    "title": "Write or request an apology · Apolojee",
+    "description": "Write a private letter to one person, share it by link and give them time to respond. Start with an example or use your own words.",
+    "image": "/brand-assets/share/home-3f86091cf1.png"
+  },
+  {
+    "path": "/why-we-exist",
+    "title": "Why we exist · Apolojee",
+    "description": "Discover why Apolojee gives two people a private place to acknowledge hurt, take responsibility and respond in their own time.",
+    "image": "/brand-assets/share/why-we-exist-cd6cbadf85.png"
+  },
+  {
+    "path": "/how-it-works",
+    "title": "How Apolojee works · Apolojee",
+    "description": "Learn how to write an apology or request one, share a private invitation and keep your return link to read a reply.",
+    "image": "/brand-assets/share/how-it-works-f615f594f3.png"
+  },
+  {
+    "path": "/accountability",
+    "title": "Public accountability · Apolojee",
+    "description": "Compare a Change.org petition, a BBB complaint and a CFPB complaint. Learn who receives each one and what a response can mean.",
+    "image": "/brand-assets/share/accountability-6c32190d7d.png"
+  },
+  {
+    "path": "/accountability/change-org",
+    "title": "Who gets your money on Change.org? · Apolojee",
+    "description": "Follow the history of Change.org’s business model and learn what paid petition promotion buys and who receives the money.",
+    "image": "/brand-assets/share/change-org-8d1138183b.png"
+  },
+  {
+    "path": "/famous-apologies",
+    "title": "Famous apologies · Apolojee",
+    "description": "Explore historical letters, public statements and personal accounts of apologies, with the context and sources behind each exchange.",
+    "image": "/brand-assets/share/famous-apologies-f183b06d7d.png"
+  },
+  {
+    "path": "/brand",
+    "title": "Brand and design · Apolojee",
+    "description": "Explore the Postscript logo, design studies and social card previews for Apolojee.",
+    "image": "/brand-assets/share/brand-b786ba29c9.png"
+  },
+  {
+    "path": "/famous-apologies/wilson-to-lewis",
+    "title": "Elwin Wilson’s Apology to John Lewis · Apolojee",
+    "description": "In 1961 Wilson attacked Lewis, then a Freedom Rider, at the bus station in Rock Hill, South Carolina. Nearly 48 years later, Wilson visited Lewis in Washington…",
+    "image": "/brand-assets/share/wilson-to-lewis-e0883ea524.png"
+  },
+  {
+    "path": "/famous-apologies/voltaire-speaking-too-freely",
+    "title": "Voltaire’s Apology to Olympe Dunoyer · Apolojee",
+    "description": "“Je vous demande pardon, ma belle Pimpette, de vous parler avec cette liberté…” — Voltaire · 1713",
+    "image": "/brand-assets/share/voltaire-speaking-too-freely-5655d28523.png"
+  },
+  {
+    "path": "/famous-apologies/gerard-malanga-a-painting-offered-under-the-wrong-name",
+    "title": "Gerard Malanga’s Apology to Andy Warhol · Apolojee",
+    "description": "Malanga tried to sell a work in Rome as an Andy Warhol original. A biographical account reports that after returning to New York, Malanga apologized to Warhol…",
+    "image": "/brand-assets/share/gerard-malanga-a-painting-offered-under-the-wrong-name-1f3624da23.png"
+  },
+  {
+    "path": "/famous-apologies/austen-to-cassandra",
+    "title": "Jane Austen’s Apology to Cassandra Austen · Apolojee",
+    "description": "“I believe I told you Monday was to be the ball night, for which, and for all other errors into which I may ever have led you, I now humbly ask your pardon.”",
+    "image": "/brand-assets/share/austen-to-cassandra-3c25b7cd07.png"
+  },
+  {
+    "path": "/famous-apologies/claude-monet-a-late-reply-in-purple-ink",
+    "title": "Claude Monet’s Apology to Stéphane Mallarmé · Apolojee",
+    "description": "Writing from Giverny on 22 September, Monet apologized for taking so long to answer the poet. His letter, written in purple ink, describes repeated trips to Le…",
+    "image": "/brand-assets/share/claude-monet-a-late-reply-in-purple-ink-a28ae7032f.png"
+  },
+  {
+    "path": "/famous-apologies/jacqueline-roque-a-late-letter-signed-with-pablo-picasso",
+    "title": "Jacqueline Roque’s Apology to Max Pellequer · Apolojee",
+    "description": "Roque apologized for the wait while she sorted out paperwork for a household employee. She wrote the letter in Cannes on 13 February. Pablo Picasso added a…",
+    "image": "/brand-assets/share/jacqueline-roque-a-late-letter-signed-with-pablo-picasso-3303acdec6.png"
+  },
+  {
+    "path": "/famous-apologies/beethoven-to-breuning",
+    "title": "Ludwig van Beethoven’s Apology to Stephan von Breuning · Apolojee",
+    "description": "After a fierce argument with his longtime friend, Beethoven sent an apology with a gift. It was a miniature portrait of himself, painted two years earlier.",
+    "image": "/brand-assets/share/beethoven-to-breuning-6bf437003b.png"
+  },
+  {
+    "path": "/famous-apologies/vincent-van-gogh-sketches-with-a-late-reply",
+    "title": "Vincent van Gogh’s Apology to Émile Bernard · Apolojee",
+    "description": "“Perhaps you’ll be inclined to forgive me for not having replied to your letter straightaway…” — Vincent van Gogh · 1888",
+    "image": "/brand-assets/share/vincent-van-gogh-sketches-with-a-late-reply-8dc57cdb83.png"
+  },
+  {
+    "path": "/famous-apologies/napoleon-bonaparte-blaming-her-for-staying-in-paris",
+    "title": "Napoleon Bonaparte’s Apology to Joséphine · Apolojee",
+    "description": "“I have done you so much wrong that I know not how to atone for it; I accuse you of staying in Paris, and you were ill there. Forgive me, my dear; the love with which you have inspired me has bereft me of reason.”",
+    "image": "/brand-assets/share/napoleon-bonaparte-blaming-her-for-staying-in-paris-ef119ec997.png"
+  },
+  {
+    "path": "/famous-apologies/dickens-to-alfred",
+    "title": "Charles Dickens’s Apology to Alfred Dickens · Apolojee",
+    "description": "Dickens opened a New Year’s Day letter to his brother Alfred by apologizing for being unable to meet him in York as planned.",
+    "image": "/brand-assets/share/dickens-to-alfred-d8825adea6.png"
+  },
+  {
+    "path": "/famous-apologies/pokimane-the-price-of-a-cookie",
+    "title": "Pokimane’s Apology to Viewers · Apolojee",
+    "description": "During a discussion of the price of her cookies, the streamer joked about a viewer being broke. She later apologized for how insensitive the remark sounded.",
+    "image": "/brand-assets/share/pokimane-the-price-of-a-cookie-71cb0aeeb1.png"
+  },
+  {
+    "path": "/famous-apologies/michael-jordan-an-autograph-after-a-fender-bender",
+    "title": "Michael Jordan’s Apology to Shawn McCarville · Apolojee",
+    "description": "“To Shawn, sorry about the accident.” — Michael Jordan · 1987",
+    "image": "/brand-assets/share/michael-jordan-an-autograph-after-a-fender-bender-3c19a2f176.png"
+  },
+  {
+    "path": "/famous-apologies/lincoln-to-grant",
+    "title": "Abraham Lincoln’s Apology to Ulysses S. Grant · Apolojee",
+    "description": "“I now wish to make the personal acknowledgement that you were right and I was wrong.” — Abraham Lincoln to Ulysses S. Grant · 13 July 1863",
+    "image": "/brand-assets/share/lincoln-to-grant-5b364d6524.png"
+  },
+  {
+    "path": "/famous-apologies/mary-wollstonecraft-a-sharp-tone-in-earlier-letters",
+    "title": "Mary Wollstonecraft’s Apology to Gilbert Imlay · Apolojee",
+    "description": "“I ought to beg your pardon for having sometimes written peevishly…” — Mary Wollstonecraft · 1795",
+    "image": "/brand-assets/share/mary-wollstonecraft-a-sharp-tone-in-earlier-letters-1d61624dcc.png"
+  },
+  {
+    "path": "/famous-apologies/adele-a-video-call-instead-of-opening-night",
+    "title": "Adele’s Apology to Las Vegas fans · Apolojee",
+    "description": "“I love you too, I’m so sorry and I can’t wait to meet you, alright.” — Adele · 2022",
+    "image": "/brand-assets/share/adele-a-video-call-instead-of-opening-night-ee46ceb32e.png"
+  },
+  {
+    "path": "/famous-apologies/twain-whittier-dinner",
+    "title": "Mark Twain’s Apology to Emerson, Holmes and Longfellow · Apolojee",
+    "description": "At a birthday dinner for poet John Greenleaf Whittier, Twain caricatured three celebrated writers. In the aftermath he wrote to apologize for the joke.",
+    "image": "/brand-assets/share/twain-whittier-dinner-c7e8acb62d.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-a-joke-that-sounded-like-an-accusation",
+    "title": "John Keats’s Apology to Fanny Brawne · Apolojee",
+    "description": "“I did not seriously mean to say that you were endeavouring to make me keep my promise. I beg your pardon for it.”",
+    "image": "/brand-assets/share/john-keats-a-joke-that-sounded-like-an-accusation-42de5fc6d7.png"
+  },
+  {
+    "path": "/famous-apologies/takashi-murakami-when-the-market-for-flowers-stalled",
+    "title": "Takashi Murakami’s Apology to Murakami.Flowers collectors · Apolojee",
+    "description": "Murakami addressed the people who had bought his digital flowers. He apologized as prices and trading activity stalled.",
+    "image": "/brand-assets/share/takashi-murakami-when-the-market-for-flowers-stalled-6574d1a221.png"
+  },
+  {
+    "path": "/famous-apologies/gandhi-to-his-father",
+    "title": "Mohandas Gandhi’s Apology to Karamchand Gandhi · Apolojee",
+    "description": "At fifteen, Gandhi took gold from his brother’s armlet. He later recalled writing his father a confession, asking forgiveness and promising to stop stealing.",
+    "image": "/brand-assets/share/gandhi-to-his-father-7cbe59559e.png"
+  },
+  {
+    "path": "/famous-apologies/dorothy-osborne-the-letter-she-could-not-burn",
+    "title": "Dorothy Osborne’s Apology to William Temple · Apolojee",
+    "description": "“You must pardon me, I could not burn your other letter for my life; I was so pleased to see I had so much to read, and so sorry I had done so soon, that I resolved to begin them again…”",
+    "image": "/brand-assets/share/dorothy-osborne-the-letter-she-could-not-burn-340ac9e23b.png"
+  },
+  {
+    "path": "/famous-apologies/steve-jobs-a-price-cut-just-after-launch",
+    "title": "Steve Jobs’s Apology to Early iPhone buyers · Apolojee",
+    "description": "Apple cut the price of the first iPhone soon after it went on sale. Jobs apologized to early buyers and offered eligible customers store credit.",
+    "image": "/brand-assets/share/steve-jobs-a-price-cut-just-after-launch-7e17fa3937.png"
+  },
+  {
+    "path": "/famous-apologies/letterman-to-palin",
+    "title": "David Letterman’s Apology to Sarah Palin and her family · Apolojee",
+    "description": "Letterman apologized on air for a joke about Palin’s daughter at a baseball game. Palin publicly accepted the apology on behalf of her family.",
+    "image": "/brand-assets/share/letterman-to-palin-effdd74cae.png"
+  },
+  {
+    "path": "/famous-apologies/lionel-messi-a-missed-training-session",
+    "title": "Lionel Messi’s Apology to Paris Saint-Germain teammates · Apolojee",
+    "description": "Messi traveled to Saudi Arabia and missed a Monday practice. He posted a video apologizing to his teammates and club.",
+    "image": "/brand-assets/share/lionel-messi-a-missed-training-session-a10f0376ff.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-too-much-teasing",
+    "title": "Elizabeth Barrett Browning’s Apology to Robert Browning · Apolojee",
+    "description": "“forgive me for all this over-writing and teazing and vexing which is foolish and womanish in the bad sense.”",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-too-much-teasing-934464f547.png"
+  },
+  {
+    "path": "/famous-apologies/west-to-swift",
+    "title": "Kanye West’s Apology to Taylor Swift · Apolojee",
+    "description": "West took the microphone during Swift’s MTV Video Music Awards speech. Swift later told ABC that he called to apologize and that she found him sincere.",
+    "image": "/brand-assets/share/west-to-swift-d235283297.png"
+  },
+  {
+    "path": "/famous-apologies/jaclyn-hill-a-lipstick-launch-gone-wrong",
+    "title": "Jaclyn Hill’s Apology to Customers · Apolojee",
+    "description": "“It's so important to me that you guys know how sorry I am and how embarrassed I am.” — Jaclyn Hill · 2019",
+    "image": "/brand-assets/share/jaclyn-hill-a-lipstick-launch-gone-wrong-ab32f9a4ec.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-a-shamefully-untidy-letter",
+    "title": "Charles Darwin’s Apology to J.S. Henslow · Apolojee",
+    "description": "“This is a shamefully untidy letter, but you must forgive me.” — Charles Darwin · 1834",
+    "image": "/brand-assets/share/charles-darwin-a-shamefully-untidy-letter-4ac1fff3eb.png"
+  },
+  {
+    "path": "/famous-apologies/woods-to-nordegren",
+    "title": "Tiger Woods’s Apology to Elin Nordegren · Apolojee",
+    "description": "In a televised statement about his infidelity, Woods apologized for the hurt he had caused. He said his wife had told him that his actions over time would…",
+    "image": "/brand-assets/share/woods-to-nordegren-cf2cc84358.png"
+  },
+  {
+    "path": "/famous-apologies/wolfgang-amadeus-mozart-a-badly-written-letter",
+    "title": "Wolfgang Amadeus Mozart’s Apology to Maria Anna Mozart · Apolojee",
+    "description": "“Excuse my writing so badly, but the reason is that I have a bit of a headache myself.” — Wolfgang Amadeus Mozart · 1770",
+    "image": "/brand-assets/share/wolfgang-amadeus-mozart-a-badly-written-letter-696f165074.png"
+  },
+  {
+    "path": "/famous-apologies/robert-louis-stevenson-a-long-wait-for-a-letter",
+    "title": "Robert Louis Stevenson’s Apology to Mrs. De Mattos · Apolojee",
+    "description": "“Please pardon me for having been so long of writing, and show your pardon by writing soon to me; it will be a kindness, for I am sometimes very dull.”",
+    "image": "/brand-assets/share/robert-louis-stevenson-a-long-wait-for-a-letter-7335ab7052.png"
+  },
+  {
+    "path": "/famous-apologies/armstrong-to-andreu",
+    "title": "Lance Armstrong’s Apology to Betsy Andreu · Apolojee",
+    "description": "Andreu had challenged Armstrong’s account of his use of performance-enhancing drugs. She told CNN that he called her to apologize for how he had treated her.",
+    "image": "/brand-assets/share/armstrong-to-andreu-4ce150a6b3.png"
+  },
+  {
+    "path": "/famous-apologies/robert-burns-missing-a-visitor",
+    "title": "Robert Burns’s Apology to Mrs. Dunlop · Apolojee",
+    "description": "“MADAM,—I am truly sorry I was not at home yesterday…” — Robert Burns · 1786",
+    "image": "/brand-assets/share/robert-burns-missing-a-visitor-5fb58486b1.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-a-harsh-word-on-paper",
+    "title": "Lord Byron’s Apology to the Hon. Augusta Byron · Apolojee",
+    "description": "“pardon me for staining my paper with so harsh a word…” — Lord Byron · 1804",
+    "image": "/brand-assets/share/lord-byron-a-harsh-word-on-paper-1dbf9e07af.png"
+  },
+  {
+    "path": "/famous-apologies/obama-to-harris",
+    "title": "Barack Obama’s Apology to Kamala Harris · Apolojee",
+    "description": "Obama commented on the California attorney general’s looks while introducing her accomplishments. The White House said he called Harris to apologize for the…",
+    "image": "/brand-assets/share/obama-to-harris-b7ff47399f.png"
+  },
+  {
+    "path": "/famous-apologies/thomas-carlyle-a-little-too-much-preaching",
+    "title": "Thomas Carlyle’s Apology to Ralph Waldo Emerson · Apolojee",
+    "description": "“beg your pardon for all this preaching, if it be superfluous impute it to no miserable motive.” — Thomas Carlyle · 1835",
+    "image": "/brand-assets/share/thomas-carlyle-a-little-too-much-preaching-a9afd71f46.png"
+  },
+  {
+    "path": "/famous-apologies/ralph-waldo-emerson-repeated-questions-about-summer",
+    "title": "Ralph Waldo Emerson’s Apology to Thomas Carlyle · Apolojee",
+    "description": "“I am sorry to have worried you so often about the summer letter.” — Ralph Waldo Emerson · 1839",
+    "image": "/brand-assets/share/ralph-waldo-emerson-repeated-questions-about-summer-ec3a0dec4c.png"
+  },
+  {
+    "path": "/famous-apologies/suarez-to-chiellini",
+    "title": "Luis Suárez’s Apology to Giorgio Chiellini · Apolojee",
+    "description": "After biting Chiellini during Uruguay’s match against Italy, Suárez issued a written apology to the defender and the wider football community. He promised it…",
+    "image": "/brand-assets/share/suarez-to-chiellini-d046ddc303.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-holding-on-to-them-too-long",
+    "title": "Franz Liszt’s Apology to Breitkopf and Hartel · Apolojee",
+    "description": "“Forgive me for having kept them so long, and also for having corrected them with so much care.” — Franz Liszt · 1839",
+    "image": "/brand-assets/share/franz-liszt-holding-on-to-them-too-long-edc474076c.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-a-lapse-in-correspondence",
+    "title": "Horace Walpole’s Apology to George Montagu · Apolojee",
+    "description": "“Dear George: You will excuse my not having written to you, when you hear I have been a jaunt to Oxford.”",
+    "image": "/brand-assets/share/horace-walpole-a-lapse-in-correspondence-a5f5bae3e4.png"
+  },
+  {
+    "path": "/famous-apologies/swift-to-minaj",
+    "title": "Taylor Swift’s Apology to Nicki Minaj · Apolojee",
+    "description": "“I thought I was being called out. I missed the point, I misunderstood, then misspoke. I’m sorry, Nicki.”",
+    "image": "/brand-assets/share/swift-to-minaj-ec00fe806d.png"
+  },
+  {
+    "path": "/famous-apologies/samuel-taylor-coleridge-wandering-prose-and-illegible-handwriting",
+    "title": "Samuel Taylor Coleridge’s Apology to The Rev. George Coleridge · Apolojee",
+    "description": "“Excuse my desultory style and illegible scrawl…” — Samuel Taylor Coleridge · 1798",
+    "image": "/brand-assets/share/samuel-taylor-coleridge-wandering-prose-and-illegible-handwriting-a63b5ff0da.png"
+  },
+  {
+    "path": "/famous-apologies/george-eliot-late-news",
+    "title": "George Eliot’s Apology to The Brays · Apolojee",
+    "description": "“Pray forgive me for not sending you word before.” — George Eliot · 1852",
+    "image": "/brand-assets/share/george-eliot-late-news-3cd0011fb2.png"
+  },
+  {
+    "path": "/famous-apologies/harvey-miss-universe",
+    "title": "Steve Harvey’s Apology to Ariadna Gutiérrez and Pia Wurtzbach · Apolojee",
+    "description": "Harvey announced Miss Colombia as Miss Universe before correcting himself on stage. He apologized to both Gutiérrez and Wurtzbach, the winner from the Philippines.",
+    "image": "/brand-assets/share/harvey-miss-universe-4b61e57d5b.png"
+  },
+  {
+    "path": "/famous-apologies/charles-lamb-a-wordy-letter",
+    "title": "Charles Lamb’s Apology to Samuel Taylor Coleridge · Apolojee",
+    "description": "“Tuesday Eve.—Forgive my prolixity, which is yet too brief for all I could wish to say.” — Charles Lamb · 1796",
+    "image": "/brand-assets/share/charles-lamb-a-wordy-letter-5c4c801466.png"
+  },
+  {
+    "path": "/famous-apologies/franklin-k-lane-a-troublesome-matter",
+    "title": "Franklin K. Lane’s Apology to Benjamin Ide Wheeler · Apolojee",
+    "description": "“I must apologize for troubling you with this matter, but I do not wish you to regard me as indifferent or unappreciative.”",
+    "image": "/brand-assets/share/franklin-k-lane-a-troublesome-matter-ee37f70308.png"
+  },
+  {
+    "path": "/famous-apologies/williams-to-osaka",
+    "title": "Serena Williams’s Apology to Naomi Osaka · Apolojee",
+    "description": "Osaka won her first Grand Slam at the 2018 US Open. Williams later described writing to Osaka because the dispute with the chair umpire had drawn attention…",
+    "image": "/brand-assets/share/williams-to-osaka-bfbcdb0f53.png"
+  },
+  {
+    "path": "/famous-apologies/charles-dickens-an-imposition",
+    "title": "Charles Dickens’s Apology to Mrs. Gaskell · Apolojee",
+    "description": "“Forgive my troubling you for this reason, and believe me ever, Faithfully yours.” — Charles Dickens · 1850",
+    "image": "/brand-assets/share/charles-dickens-an-imposition-c4443f74df.png"
+  },
+  {
+    "path": "/famous-apologies/thomas-henry-huxley-a-delayed-reply",
+    "title": "Thomas Henry Huxley’s Apology to Charles Kingsley · Apolojee",
+    "description": "“Pray excuse my delay in replying to your letter.” — Thomas Henry Huxley · 1859",
+    "image": "/brand-assets/share/thomas-henry-huxley-a-delayed-reply-7b43dbcc51.png"
+  },
+  {
+    "path": "/famous-apologies/timberlake-to-spears-and-jackson",
+    "title": "Justin Timberlake’s Apology to Britney Spears and Janet Jackson · Apolojee",
+    "description": "Amid renewed scrutiny of how Spears had been treated in the media, Timberlake named both Spears and Jackson in a public apology. He acknowledged benefiting…",
+    "image": "/brand-assets/share/timberlake-to-spears-and-jackson-53adada72d.png"
+  },
+  {
+    "path": "/famous-apologies/ludwig-van-beethoven-causing-so-much-trouble",
+    "title": "Ludwig van Beethoven’s Apology to Herr Röckel · Apolojee",
+    "description": "“Do not also forget Marconi, and forgive me for giving you so much trouble.” — Ludwig van Beethoven · 1806",
+    "image": "/brand-assets/share/ludwig-van-beethoven-causing-so-much-trouble-ed68af18ae.png"
+  },
+  {
+    "path": "/famous-apologies/abigail-adams-a-subject-painful-to-john",
+    "title": "Abigail Adams’s Apology to John Adams · Apolojee",
+    "description": "“Forgive me for thus dwelling upon a subject sweet to me, but I fear painful to you.” — Abigail Adams · 1775",
+    "image": "/brand-assets/share/abigail-adams-a-subject-painful-to-john-0193d6a359.png"
+  },
+  {
+    "path": "/famous-apologies/smith-to-rock",
+    "title": "Will Smith’s Apology to Chris Rock · Apolojee",
+    "description": "“I would like to publicly apologize to you, Chris. I was out of line and I was wrong.” — Will Smith · 2022",
+    "image": "/brand-assets/share/smith-to-rock-a768c21712.png"
+  },
+  {
+    "path": "/famous-apologies/john-adams-too-busy-in-congress-to-write",
+    "title": "John Adams’s Apology to Abigail Adams · Apolojee",
+    "description": "“I don't mention this to make you think me a man of importance, because it is not I alone, but the whole Congress is thus employed, but to apologize for not writing to you oftener.”",
+    "image": "/brand-assets/share/john-adams-too-busy-in-congress-to-write-6f68f8eb9a.png"
+  },
+  {
+    "path": "/famous-apologies/nathaniel-hawthorne-disappointing-his-dove",
+    "title": "Nathaniel Hawthorne’s Apology to Sophia Peabody · Apolojee",
+    "description": "“So forgive me, and let me have my own way, and believe (for it is true) that I never cause you the slightest disappointment without pain and remorse on my part.”",
+    "image": "/brand-assets/share/nathaniel-hawthorne-disappointing-his-dove-75cb6c7267.png"
+  },
+  {
+    "path": "/famous-apologies/ardern-to-seymour",
+    "title": "Jacinda Ardern’s Apology to David Seymour · Apolojee",
+    "description": "After answering Seymour’s questions in New Zealand’s parliament, Ardern muttered an insult that the microphone picked up. She sent him an apology by text.",
+    "image": "/brand-assets/share/ardern-to-seymour-31ec928488.png"
+  },
+  {
+    "path": "/famous-apologies/robert-browning-a-moment-of-panic",
+    "title": "Robert Browning’s Apology to Elizabeth Barrett Browning · Apolojee",
+    "description": "“forgive my undue alarm, for the sake of the love that prompts it.” — Robert Browning · 1846",
+    "image": "/brand-assets/share/robert-browning-a-moment-of-panic-6c52653e2b.png"
+  },
+  {
+    "path": "/famous-apologies/tana-mongeau-hours-in-line-at-tanacon",
+    "title": "Tana Mongeau’s Apology to TanaCon attendees · Apolojee",
+    "description": "“I’m sorry and I will spend the rest of my life trying to make this better.” — Tana Mongeau · 2018",
+    "image": "/brand-assets/share/tana-mongeau-hours-in-line-at-tanacon-089ae1189f.png"
+  },
+  {
+    "path": "/famous-apologies/elton-john-to-madonna",
+    "title": "Elton John’s Apology to Madonna · Apolojee",
+    "description": "Madonna said she went backstage to see John after years of public criticism from him. In her account, he asked her forgiveness as soon as they met, and they hugged.",
+    "image": "/brand-assets/share/elton-john-to-madonna-6c28a37218.png"
+  },
+  {
+    "path": "/famous-apologies/james-corden-a-rude-remark-at-breakfast",
+    "title": "James Corden’s Apology to Balthazar staff · Apolojee",
+    "description": "After the New York restaurant banned him, Corden apologized for a rude remark he made to staff during a meal.",
+    "image": "/brand-assets/share/james-corden-a-rude-remark-at-breakfast-2d36bb0ad2.png"
+  },
+  {
+    "path": "/famous-apologies/justin-bieber-an-april-fools-announcement",
+    "title": "Justin Bieber’s Apology to Fans · Apolojee",
+    "description": "Bieber suggested that he and his wife were expecting a baby. He apologized after people explained why a fake pregnancy announcement could hurt.",
+    "image": "/brand-assets/share/justin-bieber-an-april-fools-announcement-5fe80fd855.png"
+  },
+  {
+    "path": "/famous-apologies/jennifer-lawrence-a-story-about-sacred-rocks",
+    "title": "Jennifer Lawrence’s Apology to The people of Hawaiʻi · Apolojee",
+    "description": "Lawrence told a television audience how she had treated sacred rocks while filming in Hawaiʻi. She apologized after viewers objected to the way she told the story.",
+    "image": "/brand-assets/share/jennifer-lawrence-a-story-about-sacred-rocks-342d9552be.png"
+  },
+  {
+    "path": "/famous-apologies/ariana-grande-words-caught-on-a-doughnut-shop-camera",
+    "title": "Ariana Grande’s Apology to The public · Apolojee",
+    "description": "“I am sorry for not using more discretion with my choice of words…” — Ariana Grande · 2015",
+    "image": "/brand-assets/share/ariana-grande-words-caught-on-a-doughnut-shop-camera-992074be42.png"
+  },
+  {
+    "path": "/famous-apologies/gordon-ramsay-from-a-spokesperson-to-a-phone-call",
+    "title": "Gordon Ramsay’s Apology to Tracy Grimshaw · Apolojee",
+    "description": "After his spokesperson apologized for his remarks about the Australian presenter, Ramsay spoke for himself on television and called Grimshaw directly.",
+    "image": "/brand-assets/share/gordon-ramsay-from-a-spokesperson-to-a-phone-call-fad243b44c.png"
+  },
+  {
+    "path": "/famous-apologies/elton-john-leaving-the-stage-early",
+    "title": "Elton John’s Apology to Auckland fans · Apolojee",
+    "description": "Illness forced John to cut an Auckland concert short. He apologized to the audience after losing his voice.",
+    "image": "/brand-assets/share/elton-john-leaving-the-stage-early-f75a73353c.png"
+  },
+  {
+    "path": "/famous-apologies/catherine-princess-of-wales-an-edited-family-photograph",
+    "title": "Catherine, Princess of Wales’s Apology to The public · Apolojee",
+    "description": "After news agencies withdrew a Mother’s Day photograph, Catherine acknowledged editing the picture and apologized for the confusion.",
+    "image": "/brand-assets/share/catherine-princess-of-wales-an-edited-family-photograph-c05f4f4b36.png"
+  },
+  {
+    "path": "/famous-apologies/novak-djokovic-a-ball-struck-in-frustration",
+    "title": "Novak Djokovic’s Apology to A US Open line judge · Apolojee",
+    "description": "Djokovic was disqualified after a ball he hit struck a line judge. He apologized after the match and acknowledged the consequences of his actions.",
+    "image": "/brand-assets/share/novak-djokovic-a-ball-struck-in-frustration-b2eb6df9cc.png"
+  },
+  {
+    "path": "/famous-apologies/john-lennon-the-beatles-and-a-comparison-with-jesus",
+    "title": "John Lennon’s Apology to Listeners offended by his remarks · Apolojee",
+    "description": "In Chicago, Lennon apologized for the offense caused by his comparison of the Beatles’ popularity with that of Jesus.",
+    "image": "/brand-assets/share/john-lennon-the-beatles-and-a-comparison-with-jesus-b48aaefe09.png"
+  },
+  {
+    "path": "/famous-apologies/larry-bird-caught-up-in-a-victory-rally",
+    "title": "Larry Bird’s Apology to The public · Apolojee",
+    "description": "At a Celtics championship rally, Bird made a crude remark about Houston’s Moses Malone. Afterward he apologized and said he had let the crowd carry him away.",
+    "image": "/brand-assets/share/larry-bird-caught-up-in-a-victory-rally-931607aeca.png"
+  },
+  {
+    "path": "/famous-apologies/tim-cook-directions-that-led-people-astray",
+    "title": "Tim Cook’s Apology to Apple Maps users · Apolojee",
+    "description": "Cook apologized for problems with the new Maps app. While Apple worked on fixes, he suggested alternatives, including services from competitors.",
+    "image": "/brand-assets/share/tim-cook-directions-that-led-people-astray-0f7356388f.png"
+  },
+  {
+    "path": "/famous-apologies/reed-hastings-a-surprise-on-the-netflix-bill",
+    "title": "Reed Hastings’s Apology to Netflix subscribers · Apolojee",
+    "description": "After Netflix separated streaming and DVD pricing, Hastings apologized for how the company communicated the change to subscribers.",
+    "image": "/brand-assets/share/reed-hastings-a-surprise-on-the-netflix-bill-543a03e9db.png"
+  },
+  {
+    "path": "/famous-apologies/mark-zuckerberg-a-surprise-in-the-news-feed",
+    "title": "Mark Zuckerberg’s Apology to Facebook users · Apolojee",
+    "description": "“We really messed this one up.” — Mark Zuckerberg · 2006",
+    "image": "/brand-assets/share/mark-zuckerberg-a-surprise-in-the-news-feed-8f7e99ca65.png"
+  },
+  {
+    "path": "/famous-apologies/fernando-alonso-a-heated-radio-message-at-spa",
+    "title": "Fernando Alonso’s Apology to Lewis Hamilton · Apolojee",
+    "description": "After a collision at the Belgian Grand Prix, Alonso criticized Hamilton over team radio. He later apologized for his choice of words.",
+    "image": "/brand-assets/share/fernando-alonso-a-heated-radio-message-at-spa-ed297ac94a.png"
+  },
+  {
+    "path": "/famous-apologies/richard-wagner-another-request-so-soon",
+    "title": "Richard Wagner’s Apology to Franz Liszt · Apolojee",
+    "description": "“Excuse me for applying to you again so soon.” — Richard Wagner · 1849",
+    "image": "/brand-assets/share/richard-wagner-another-request-so-soon-9db2e25c3d.png"
+  },
+  {
+    "path": "/famous-apologies/voltaire-forgetting-to-mention-her-son",
+    "title": "Voltaire’s Apology to Countess of Lutzelbourg · Apolojee",
+    "description": "“Je vous demande pardon, madame, de ne vous avoir pas parlé de votre digne et aimable fils…” — Voltaire · 1753",
+    "image": "/brand-assets/share/voltaire-forgetting-to-mention-her-son-e26bda5f18.png"
+  },
+  {
+    "path": "/famous-apologies/vincent-van-gogh-leaving-out-the-details",
+    "title": "Vincent van Gogh’s Apology to Theo van Gogh · Apolojee",
+    "description": "“Forgive me for not going into details…” — Vincent van Gogh · 1889",
+    "image": "/brand-assets/share/vincent-van-gogh-leaving-out-the-details-8628c310c5.png"
+  },
+  {
+    "path": "/famous-apologies/mary-wollstonecraft-asking-again-for-justice",
+    "title": "Mary Wollstonecraft’s Apology to Gilbert Imlay · Apolojee",
+    "description": "“Excuse me for again tormenting you, my heart thirsts for justice from you…” — Mary Wollstonecraft · 1795",
+    "image": "/brand-assets/share/mary-wollstonecraft-asking-again-for-justice-785446c4b6.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-scraps-of-paper",
+    "title": "John Keats’s Apology to Fanny Keats · Apolojee",
+    "description": "“My dear Fanny—Excuse these shabby scraps of paper I send you…” — John Keats · 1820",
+    "image": "/brand-assets/share/john-keats-scraps-of-paper-7bf3e1fade.png"
+  },
+  {
+    "path": "/famous-apologies/dorothy-osborne-a-secretarys-worth-of-letters",
+    "title": "Dorothy Osborne’s Apology to William Temple · Apolojee",
+    "description": "“I have had ladies with me all the afternoon that are for London to-morrow, and now I have as many letters to write as my Lord General's Secretary. Forgive me that this is no longer…”",
+    "image": "/brand-assets/share/dorothy-osborne-a-secretarys-worth-of-letters-1bc5e053ed.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-the-letter-she-wished-she-could-unsend",
+    "title": "Elizabeth Barrett Browning’s Apology to Robert Browning · Apolojee",
+    "description": "“I am sorry I sent mine. If I wrote that you had 'forgotten to write,' I did not mean it; not a word!”",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-the-letter-she-wished-she-could-unsend-fca86e2645.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-too-much-geology",
+    "title": "Charles Darwin’s Apology to J.S. Henslow · Apolojee",
+    "description": "“Excuse this geological prosy letter, and farewell till you hear from me at Sydney, and see me in the autumn of 1836.”",
+    "image": "/brand-assets/share/charles-darwin-too-much-geology-6e155246be.png"
+  },
+  {
+    "path": "/famous-apologies/wolfgang-amadeus-mozart-bad-ink-and-too-little-sleep",
+    "title": "Wolfgang Amadeus Mozart’s Apology to Leopold Mozart · Apolojee",
+    "description": "“I beg you will excuse my horrid writing, but ink, haste, sleep, and dreams are all against me.” — Wolfgang Amadeus Mozart · 1777",
+    "image": "/brand-assets/share/wolfgang-amadeus-mozart-bad-ink-and-too-little-sleep-06ee440f33.png"
+  },
+  {
+    "path": "/famous-apologies/robert-louis-stevenson-bringing-it-up-again",
+    "title": "Robert Louis Stevenson’s Apology to Sidney Colvin · Apolojee",
+    "description": "“I beg your pardon for referring to it again…” — Robert Louis Stevenson · 1876",
+    "image": "/brand-assets/share/robert-louis-stevenson-bringing-it-up-again-8daf92ca25.png"
+  },
+  {
+    "path": "/famous-apologies/robert-burns-a-letter-in-print",
+    "title": "Robert Burns’s Apology to The Rev. John Skinner · Apolojee",
+    "description": "“I must beg your pardon for the epistle you sent me appearing in the Magazine.” — Robert Burns · 1788",
+    "image": "/brand-assets/share/robert-burns-a-letter-in-print-e522165968.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-making-light-of-it",
+    "title": "Lord Byron’s Apology to the Hon. Augusta Byron · Apolojee",
+    "description": "“Adieu, my pretty Sister, forgive my levity, write soon, and God bless you.” — Lord Byron · 1804",
+    "image": "/brand-assets/share/lord-byron-making-light-of-it-99fb0a0b4a.png"
+  },
+  {
+    "path": "/famous-apologies/thomas-carlyle-a-fierce-turn-of-phrase",
+    "title": "Thomas Carlyle’s Apology to Ralph Waldo Emerson · Apolojee",
+    "description": "“Forgive me my ferocities; you do not quite know what I suffer in these latitudes, or perhaps it would be even easier for you.”",
+    "image": "/brand-assets/share/thomas-carlyle-a-fierce-turn-of-phrase-82cd28f139.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-horrible-handwriting",
+    "title": "Franz Liszt’s Apology to Count Leo Festetics · Apolojee",
+    "description": "“Excuse this horrible writing, but I did want to send you a few words.” — Franz Liszt · 1839",
+    "image": "/brand-assets/share/franz-liszt-horrible-handwriting-78aad77eca.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-a-short-letter",
+    "title": "Horace Walpole’s Apology to Sir Horace Mann · Apolojee",
+    "description": "“I have exhausted my news, and you shall excuse my being short to-day.” — Horace Walpole · 1743",
+    "image": "/brand-assets/share/horace-walpole-a-short-letter-d2602cbe39.png"
+  },
+  {
+    "path": "/famous-apologies/samuel-taylor-coleridge-a-spell-of-silence",
+    "title": "Samuel Taylor Coleridge’s Apology to Robert Southey · Apolojee",
+    "description": "“I am sure that you will excuse my silence, though indeed after two such letters from you I cannot scarcely excuse it myself.”",
+    "image": "/brand-assets/share/samuel-taylor-coleridge-a-spell-of-silence-b69670336a.png"
+  },
+  {
+    "path": "/famous-apologies/george-eliot-letting-a-correspondence-lapse",
+    "title": "George Eliot’s Apology to Sara Hennell · Apolojee",
+    "description": "“She says: \"My object in writing to you is to tell you how very sorry I have been that I ceased to write, and neglected one who, under all circumstances, was kind to me and mine.”",
+    "image": "/brand-assets/share/george-eliot-letting-a-correspondence-lapse-442b7fd18f.png"
+  },
+  {
+    "path": "/famous-apologies/charles-lamb-a-petulant-tone",
+    "title": "Charles Lamb’s Apology to Samuel Taylor Coleridge · Apolojee",
+    "description": "“Forgive my petulance and often, I fear, ill-founded criticisms…” — Charles Lamb · 1796",
+    "image": "/brand-assets/share/charles-lamb-a-petulant-tone-dbcdc1bc44.png"
+  },
+  {
+    "path": "/famous-apologies/franklin-k-lane-ungracious-moments",
+    "title": "Franklin K. Lane’s Apology to Mrs. Cordenio Severance · Apolojee",
+    "description": "“Forgive me for my many ungraciousnesses…” — Franklin K. Lane · 1921",
+    "image": "/brand-assets/share/franklin-k-lane-ungracious-moments-e0e2c85374.png"
+  },
+  {
+    "path": "/famous-apologies/charles-dickens-trouble-caused",
+    "title": "Charles Dickens’s Apology to Mr. Antonio Panizzi · Apolojee",
+    "description": "“Forgive me for the trouble I have occasioned you in the reading of this letter…” — Charles Dickens · 1859",
+    "image": "/brand-assets/share/charles-dickens-trouble-caused-a450832ba0.png"
+  },
+  {
+    "path": "/famous-apologies/thomas-henry-huxley-an-unanswered-letter",
+    "title": "Thomas Henry Huxley’s Apology to Joseph Fayrer · Apolojee",
+    "description": "“I lose no time in replying to your second letter, and my first business is to apologise for not having answered the first…”",
+    "image": "/brand-assets/share/thomas-henry-huxley-an-unanswered-letter-113d1acd75.png"
+  },
+  {
+    "path": "/famous-apologies/ludwig-van-beethoven-failing-to-visit",
+    "title": "Ludwig van Beethoven’s Apology to Archduke Rudolph · Apolojee",
+    "description": "“I hope you forgive me for not having come to you.” — Ludwig van Beethoven · 1814",
+    "image": "/brand-assets/share/ludwig-van-beethoven-failing-to-visit-dcfb6ff30c.png"
+  },
+  {
+    "path": "/famous-apologies/abigail-adams-writing-in-fits-and-starts",
+    "title": "Abigail Adams’s Apology to John Adams · Apolojee",
+    "description": "“You will excuse this very incorrect letter. You see in what perturbation it has been written, and how many times I have left off.”",
+    "image": "/brand-assets/share/abigail-adams-writing-in-fits-and-starts-08eb3eebb1.png"
+  },
+  {
+    "path": "/famous-apologies/nathaniel-hawthorne-no-homecoming-on-monday",
+    "title": "Nathaniel Hawthorne’s Apology to Sophia Peabody · Apolojee",
+    "description": "“Dove, there is little prospect for me, indeed; but forgive me for telling you so, dearest—no prospect of my returning so soon as next Monday…”",
+    "image": "/brand-assets/share/nathaniel-hawthorne-no-homecoming-on-monday-5d53a1f416.png"
+  },
+  {
+    "path": "/famous-apologies/robert-browning-second-guessing-himself",
+    "title": "Robert Browning’s Apology to Elizabeth Barrett Browning · Apolojee",
+    "description": "“My own Ba—forgive my mistaking! I had not enough confidence in my own correctness.” — Robert Browning · 1846",
+    "image": "/brand-assets/share/robert-browning-second-guessing-himself-b24f570e5d.png"
+  },
+  {
+    "path": "/famous-apologies/richard-wagner-last-minute-directions-for-lohengrin",
+    "title": "Richard Wagner’s Apology to Franz Liszt · Apolojee",
+    "description": "“I herewith send you the promised directions for the performance of \"Lohengrin.\" Pardon me if they come too late.”",
+    "image": "/brand-assets/share/richard-wagner-last-minute-directions-for-lohengrin-06eebbce60.png"
+  },
+  {
+    "path": "/famous-apologies/voltaire-letting-a-fellow-philosopher-down",
+    "title": "Voltaire’s Apology to Jean le Rond d’Alembert · Apolojee",
+    "description": "“Je vous demande pardon de vous avoir si mal servi.” — Voltaire · 1756",
+    "image": "/brand-assets/share/voltaire-letting-a-fellow-philosopher-down-6b62fa7604.png"
+  },
+  {
+    "path": "/famous-apologies/vincent-van-gogh-troubling-theo-about-a-falling-out",
+    "title": "Vincent van Gogh’s Apology to Theo van Gogh · Apolojee",
+    "description": "“Forgive me for bothering you with this, but you see, I’m so much in the dark.” — Vincent van Gogh · 1882",
+    "image": "/brand-assets/share/vincent-van-gogh-troubling-theo-about-a-falling-out-b78bfa794c.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-a-shabby-note-for-fanny",
+    "title": "John Keats’s Apology to Fanny Keats · Apolojee",
+    "description": "“Excuse my dear Fanny this very shabby note.” — John Keats · 1819",
+    "image": "/brand-assets/share/john-keats-a-shabby-note-for-fanny-cc0c50eb90.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-yesterdays-rash-letter",
+    "title": "Elizabeth Barrett Browning’s Apology to Miss I. Blagden · Apolojee",
+    "description": "“I am sorry I wrote rashly yesterday; but from an expression of yours I took for granted that the packet went by the post; and I have been really very anxious about it.”",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-yesterdays-rash-letter-6859fbc683.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-talking-about-himself",
+    "title": "Charles Darwin’s Apology to Emma Wedgwood · Apolojee",
+    "description": "“Excuse this much egotism…” — Charles Darwin · 1839",
+    "image": "/brand-assets/share/charles-darwin-talking-about-himself-ec1c135b57.png"
+  },
+  {
+    "path": "/famous-apologies/wolfgang-amadeus-mozart-putting-it-off-until-tomorrow",
+    "title": "Wolfgang Amadeus Mozart’s Apology to Leopold Mozart · Apolojee",
+    "description": "“I must write you some account of my fair cousin, but you must excuse my deferring this till to-morrow, for one ought to be quite fresh to praise her as highly as she deserves.”",
+    "image": "/brand-assets/share/wolfgang-amadeus-mozart-putting-it-off-until-tomorrow-022a6b5021.png"
+  },
+  {
+    "path": "/famous-apologies/robert-louis-stevenson-a-delayed-reply",
+    "title": "Robert Louis Stevenson’s Apology to A. Patchett Martin · Apolojee",
+    "description": "“and on this hypothesis you will be ready to forgive me the delay.” — Robert Louis Stevenson · 1877",
+    "image": "/brand-assets/share/robert-louis-stevenson-a-delayed-reply-ae61c5628f.png"
+  },
+  {
+    "path": "/famous-apologies/robert-burns-the-vanity-of-sending-a-trifle",
+    "title": "Robert Burns’s Apology to Clarinda · Apolojee",
+    "description": "“and I hope you will pardon my vanity in sending you the bagatelle as a tolerably off-hand jeu-d'esprit.”",
+    "image": "/brand-assets/share/robert-burns-the-vanity-of-sending-a-trifle-0fa96fdb1f.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-cut-short-by-the-bell",
+    "title": "Lord Byron’s Apology to the Hon. Augusta Byron · Apolojee",
+    "description": "“I hope you will excuse my sending so short a letter, but the Bell has just rung to summon us together.”",
+    "image": "/brand-assets/share/lord-byron-cut-short-by-the-bell-faafdd7f46.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-a-long-letter",
+    "title": "Franz Liszt’s Apology to Breitkopf and Hartel · Apolojee",
+    "description": "“Pray excuse this long letter, my dear Mr. Hartel…” — Franz Liszt · 1852",
+    "image": "/brand-assets/share/franz-liszt-a-long-letter-3bcac6c712.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-writing-in-haste",
+    "title": "Horace Walpole’s Apology to Sir Horace Mann · Apolojee",
+    "description": "“excuse my haste, but you must imagine that one is not much at leisure to write long letters—hope if you can!”",
+    "image": "/brand-assets/share/horace-walpole-writing-in-haste-6d6aed75c3.png"
+  },
+  {
+    "path": "/famous-apologies/samuel-taylor-coleridge-late-correspondence",
+    "title": "Samuel Taylor Coleridge’s Apology to Robert Southey · Apolojee",
+    "description": "“MY DEAR SOUTHEY,—It is seldom that a man can with literal truth apologise for delay in writing; but for the last three weeks I have had more upon my hands and spirits than my health was equal to.”",
+    "image": "/brand-assets/share/samuel-taylor-coleridge-late-correspondence-58f8d567a0.png"
+  },
+  {
+    "path": "/famous-apologies/charles-lamb-a-troublesome-request",
+    "title": "Charles Lamb’s Apology to Samuel Taylor Coleridge · Apolojee",
+    "description": "“Excuse my troubling you; but I have nobody by me to speak to me.” — Charles Lamb · 1800",
+    "image": "/brand-assets/share/charles-lamb-a-troublesome-request-863a8b8933.png"
+  },
+  {
+    "path": "/famous-apologies/charles-dickens-putting-a-friend-to-trouble",
+    "title": "Charles Dickens’s Apology to Monsieur Regnier · Apolojee",
+    "description": "“I only hope you will forgive my causing you so much trouble, after your hard work.” — Charles Dickens · 1859",
+    "image": "/brand-assets/share/charles-dickens-putting-a-friend-to-trouble-6ae94cc37b.png"
+  },
+  {
+    "path": "/famous-apologies/thomas-henry-huxley-a-long-wait-for-news",
+    "title": "Thomas Henry Huxley’s Apology to Henry Roscoe · Apolojee",
+    "description": "“forgive me for not having written to you before.” — Thomas Henry Huxley · 1871",
+    "image": "/brand-assets/share/thomas-henry-huxley-a-long-wait-for-news-e2152bd614.png"
+  },
+  {
+    "path": "/famous-apologies/ludwig-van-beethoven-asking-for-two-sonatas",
+    "title": "Ludwig van Beethoven’s Apology to Archduke Rudolph · Apolojee",
+    "description": "“Pray forgive my asking Y.R.H. to send me the two Sonatas with violin obbligato…” — Ludwig van Beethoven · 1815",
+    "image": "/brand-assets/share/ludwig-van-beethoven-asking-for-two-sonatas-1a5ea9503f.png"
+  },
+  {
+    "path": "/famous-apologies/abigail-adams-nearly-a-month-without-writing",
+    "title": "Abigail Adams’s Apology to John Adams · Apolojee",
+    "description": "“I must begin with apologizing to you for not writing since the 17th of June.” — Abigail Adams · 1776",
+    "image": "/brand-assets/share/abigail-adams-nearly-a-month-without-writing-621d29ab86.png"
+  },
+  {
+    "path": "/famous-apologies/richard-wagner-turning-down-a-meeting-in-strasbourg",
+    "title": "Richard Wagner’s Apology to Franz Liszt · Apolojee",
+    "description": "“You must pardon me for declining the Strassburg meeting…” — Richard Wagner · 1859",
+    "image": "/brand-assets/share/richard-wagner-turning-down-a-meeting-in-strasbourg-5ae3b6b596.png"
+  },
+  {
+    "path": "/famous-apologies/voltaire-a-letter-in-someone-elses-hand",
+    "title": "Voltaire’s Apology to M. Hennin · Apolojee",
+    "description": "“Je vous demande pardon de ne pas vous écrire de ma main, étant un peu malingre.” — Voltaire · 1760",
+    "image": "/brand-assets/share/voltaire-a-letter-in-someone-elses-hand-a528d49b61.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-all-business",
+    "title": "John Keats’s Apology to Charles Wentworth Dilke · Apolojee",
+    "description": "“Excuse this mere business letter for I assure you I have not a syllable at hand on any subject in the world.”",
+    "image": "/brand-assets/share/john-keats-all-business-e3f3e6a031.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-getting-too-worked-up",
+    "title": "Elizabeth Barrett Browning’s Apology to Mrs. Jameson · Apolojee",
+    "description": "“Forgive me when I get too much 'riled' by your England.” — Elizabeth Barrett Browning · 1859",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-getting-too-worked-up-f5ef34875c.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-when-the-pen-runs-away",
+    "title": "Charles Darwin’s Apology to J.S. Henslow · Apolojee",
+    "description": "“Pray forgive me and my pen for running away with me, and scribbling on at such length.” — Charles Darwin · 1860",
+    "image": "/brand-assets/share/charles-darwin-when-the-pen-runs-away-c5d29b2e17.png"
+  },
+  {
+    "path": "/famous-apologies/wolfgang-amadeus-mozart-a-short-message",
+    "title": "Wolfgang Amadeus Mozart’s Apology to Leopold Mozart · Apolojee",
+    "description": "“You must forgive my not writing much this time, but I really cannot—I am so afraid of bringing back my headache, and, besides, I feel no inclination to write to-day.”",
+    "image": "/brand-assets/share/wolfgang-amadeus-mozart-a-short-message-2b09e86240.png"
+  },
+  {
+    "path": "/famous-apologies/robert-louis-stevenson-a-long-discourse",
+    "title": "Robert Louis Stevenson’s Apology to Mrs. Thomas Stevenson · Apolojee",
+    "description": "“I beg your pardon for this long discourse; it is not all right, of course, but I am sure there is something in it.”",
+    "image": "/brand-assets/share/robert-louis-stevenson-a-long-discourse-7c867bbd1f.png"
+  },
+  {
+    "path": "/famous-apologies/robert-burns-a-fragment-for-clarinda",
+    "title": "Robert Burns’s Apology to Clarinda · Apolojee",
+    "description": "“I beg your pardon, my dear \"Clarinda,\" for the fragment scrawl I sent you yesterday.” — Robert Burns · 1787",
+    "image": "/brand-assets/share/robert-burns-a-fragment-for-clarinda-fa66ae92eb.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-a-plea-to-forget-his-impertinence",
+    "title": "Lord Byron’s Apology to the Hon. Augusta Byron · Apolojee",
+    "description": "“If you suppose this leads to either of those consequences, forgive my impertinence and bury it in oblivion.”",
+    "image": "/brand-assets/share/lord-byron-a-plea-to-forget-his-impertinence-d83ff73e33.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-a-mix-up",
+    "title": "Franz Liszt’s Apology to Breitkopf and Hartel · Apolojee",
+    "description": "“I beg that you will kindly excuse this confusion, of which I am only guilty quite unawares.” — Franz Liszt · 1852",
+    "image": "/brand-assets/share/franz-liszt-a-mix-up-97b62f0a57.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-a-ridiculous-detail",
+    "title": "Horace Walpole’s Apology to The Hon. H. S. Conway · Apolojee",
+    "description": "“Excuse this ridiculous detail…” — Horace Walpole · 1747",
+    "image": "/brand-assets/share/horace-walpole-a-ridiculous-detail-420566acab.png"
+  },
+  {
+    "path": "/famous-apologies/samuel-taylor-coleridge-a-moment-of-egotism",
+    "title": "Samuel Taylor Coleridge’s Apology to Daniel Stuart · Apolojee",
+    "description": "“Forgive this egotism…” — Samuel Taylor Coleridge · 1825",
+    "image": "/brand-assets/share/samuel-taylor-coleridge-a-moment-of-egotism-44ff8c58c2.png"
+  },
+  {
+    "path": "/famous-apologies/charles-lamb-remarks-made-in-hurt",
+    "title": "Charles Lamb’s Apology to William Wordsworth · Apolojee",
+    "description": "“excuse my remarks, because I am hurt and vexed that you should think it necessary, with a prose apology, to open the eyes of dead men that cannot see.”",
+    "image": "/brand-assets/share/charles-lamb-remarks-made-in-hurt-53dd6476e7.png"
+  },
+  {
+    "path": "/famous-apologies/thomas-henry-huxley-a-slow-reply",
+    "title": "Thomas Henry Huxley’s Apology to Professor Romanes · Apolojee",
+    "description": "“For which good service you will forgive my delay in replying to your letter.” — Thomas Henry Huxley · 1892",
+    "image": "/brand-assets/share/thomas-henry-huxley-a-slow-reply-d811c57035.png"
+  },
+  {
+    "path": "/famous-apologies/ludwig-van-beethoven-carls-late-return-home",
+    "title": "Ludwig van Beethoven’s Apology to G. del Rio · Apolojee",
+    "description": "“I must apologize to you, my good friend, for Carl having come home at so late an hour.” — Ludwig van Beethoven · 1816",
+    "image": "/brand-assets/share/ludwig-van-beethoven-carls-late-return-home-67b6ff4720.png"
+  },
+  {
+    "path": "/famous-apologies/abigail-adams-when-the-pen-ran-away",
+    "title": "Abigail Adams’s Apology to John Adams · Apolojee",
+    "description": "“Excuse me. My pen has run away with me.” — Abigail Adams · 1776",
+    "image": "/brand-assets/share/abigail-adams-when-the-pen-ran-away-838eee5ce7.png"
+  },
+  {
+    "path": "/famous-apologies/richard-wagner-a-few-lines-from-a-sickbed",
+    "title": "Richard Wagner’s Apology to Franz Liszt · Apolojee",
+    "description": "“Forgive me for writing but a few lines.” — Richard Wagner · 1860",
+    "image": "/brand-assets/share/richard-wagner-a-few-lines-from-a-sickbed-7a2a43614d.png"
+  },
+  {
+    "path": "/famous-apologies/voltaire-taking-a-liberty",
+    "title": "Voltaire’s Apology to M. Bordes · Apolojee",
+    "description": "“Je vous demande pardon de la liberté que je prends.” — Voltaire · 1766",
+    "image": "/brand-assets/share/voltaire-taking-a-liberty-ae3c74f19d.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-letting-too-much-time-pass",
+    "title": "John Keats’s Apology to Fanny Keats · Apolojee",
+    "description": "“My dear Fanny—You must forgive me for suffering so long a space to elapse between the dates of my letters.”",
+    "image": "/brand-assets/share/john-keats-letting-too-much-time-pass-54c60bfe4a.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-a-note-left-unanswered",
+    "title": "Elizabeth Barrett Browning’s Apology to Mrs. Jameson · Apolojee",
+    "description": "“If it is possible to forgive me, do. I received your note, delayed answering it because I fancied Robert might learn to accept your kindness…”",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-a-note-left-unanswered-fed16222a3.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-unsolicited-advice",
+    "title": "Charles Darwin’s Apology to H.W. Bates · Apolojee",
+    "description": "“Keep to simple style, as in your excellent letters,—but I beg pardon, I am again advising.” — Charles Darwin · 1861",
+    "image": "/brand-assets/share/charles-darwin-unsolicited-advice-e9c3f840fb.png"
+  },
+  {
+    "path": "/famous-apologies/wolfgang-amadeus-mozart-belated-congratulations",
+    "title": "Wolfgang Amadeus Mozart’s Apology to Leopold Mozart · Apolojee",
+    "description": "“20th.—Pray forgive my being so late in sending you my congratulations, but I wished to present my sister with a little prelude.”",
+    "image": "/brand-assets/share/wolfgang-amadeus-mozart-belated-congratulations-4ec0da160f.png"
+  },
+  {
+    "path": "/famous-apologies/robert-louis-stevenson-a-horrid-delay",
+    "title": "Robert Louis Stevenson’s Apology to Horatio F. Brown · Apolojee",
+    "description": "“Please, my dear Brown, forgive my horrid delay.” — Robert Louis Stevenson · 1881",
+    "image": "/brand-assets/share/robert-louis-stevenson-a-horrid-delay-f9e693dd79.png"
+  },
+  {
+    "path": "/famous-apologies/robert-burns-a-lengthened-scrawl",
+    "title": "Robert Burns’s Apology to Mr. Peter Hill · Apolojee",
+    "description": "“I must beg your pardon for this lengthened scrawl.” — Robert Burns · 1788",
+    "image": "/brand-assets/share/robert-burns-a-lengthened-scrawl-fc95758ed1.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-a-petulant-outburst",
+    "title": "Lord Byron’s Apology to John M. B. Pigot · Apolojee",
+    "description": "“Dear Pigot, forgive this petulant effusion…” — Lord Byron · 1806",
+    "image": "/brand-assets/share/lord-byron-a-petulant-outburst-0b748cce54.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-a-delayed-reply",
+    "title": "Franz Liszt’s Apology to Professor Julius Stern · Apolojee",
+    "description": "“I hope you will excuse my delay in replying to your friendly lines, for which I thank you very affectionately.”",
+    "image": "/brand-assets/share/franz-liszt-a-delayed-reply-d8a386e383.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-an-overheated-remark",
+    "title": "Horace Walpole’s Apology to Sir Horace Mann · Apolojee",
+    "description": "“Excuse this sally, which is more warm than just; for even this assembly was not without a few lovely creatures.”",
+    "image": "/brand-assets/share/horace-walpole-an-overheated-remark-4411a3f758.png"
+  },
+  {
+    "path": "/famous-apologies/charles-lamb-a-letter-written-while-tired",
+    "title": "Charles Lamb’s Apology to William Wordsworth · Apolojee",
+    "description": "“Excuse this maddish letter; I am too tired to write in formâ.” — Charles Lamb · 1815",
+    "image": "/brand-assets/share/charles-lamb-a-letter-written-while-tired-824390c3d8.png"
+  },
+  {
+    "path": "/famous-apologies/ludwig-van-beethoven-yesterdays-behavior",
+    "title": "Ludwig van Beethoven’s Apology to Zmeskall · Apolojee",
+    "description": "“Pray forgive my behavior yesterday; I intended to have asked your pardon this very afternoon.” — Ludwig van Beethoven · 1817",
+    "image": "/brand-assets/share/ludwig-van-beethoven-yesterdays-behavior-97ac320084.png"
+  },
+  {
+    "path": "/famous-apologies/voltaire-an-apology-on-linants-behalf",
+    "title": "Voltaire’s Apology to Countess of La Neuville · Apolojee",
+    "description": "“Je vous demande pardon, madame, de la témérité de Linant…” — Voltaire · 1735",
+    "image": "/brand-assets/share/voltaire-an-apology-on-linants-behalf-7988e3b07c.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-hammering-instead-of-writing",
+    "title": "John Keats’s Apology to John Taylor · Apolojee",
+    "description": "“Pardon me for hammering instead of writing.” — John Keats · 1819",
+    "image": "/brand-assets/share/john-keats-hammering-instead-of-writing-0e9385eef4.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-writing-too-fast-and-too-much",
+    "title": "Elizabeth Barrett Browning’s Apology to Mr. Chorley · Apolojee",
+    "description": "“Forgive me for writing so fast and far.” — Elizabeth Barrett Browning · 1845",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-writing-too-fast-and-too-much-14e2e0704e.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-dreadful-handwriting",
+    "title": "Charles Darwin’s Apology to W.B. Tegetmeier · Apolojee",
+    "description": "“Pray forgive my dreadful writing; I have been very unwell all day, and have no strength to re-write this scrawl.”",
+    "image": "/brand-assets/share/charles-darwin-dreadful-handwriting-8ac0b19333.png"
+  },
+  {
+    "path": "/famous-apologies/wolfgang-amadeus-mozart-a-journey-left-unannounced",
+    "title": "Wolfgang Amadeus Mozart’s Apology to Leopold Mozart · Apolojee",
+    "description": "“PRAY excuse my not having told you of my journey previous to leaving Paris.” — Wolfgang Amadeus Mozart · 1778",
+    "image": "/brand-assets/share/wolfgang-amadeus-mozart-a-journey-left-unannounced-042a075328.png"
+  },
+  {
+    "path": "/famous-apologies/robert-louis-stevenson-a-sermon-for-home",
+    "title": "Robert Louis Stevenson’s Apology to Thomas Stevenson · Apolojee",
+    "description": "“Excuse this sermon…” — Robert Louis Stevenson · 1883",
+    "image": "/brand-assets/share/robert-louis-stevenson-a-sermon-for-home-993408163c.png"
+  },
+  {
+    "path": "/famous-apologies/robert-burns-a-foolish-looking-letter",
+    "title": "Robert Burns’s Apology to William Burns · Apolojee",
+    "description": "“Forgive me this foolish looking scrawl of an epistle…” — Robert Burns · 1789",
+    "image": "/brand-assets/share/robert-burns-a-foolish-looking-letter-a44018958e.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-answering-late",
+    "title": "Lord Byron’s Apology to Robert Charles Dallas · Apolojee",
+    "description": "“and as the date is the 6th, you will excuse the delay of my answer.” — Lord Byron · 1808",
+    "image": "/brand-assets/share/lord-byron-answering-late-b7161ef0ae.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-a-delay",
+    "title": "Franz Liszt’s Apology to August Kiel · Apolojee",
+    "description": "“I beg that you will kindly excuse this delay.” — Franz Liszt · 1855",
+    "image": "/brand-assets/share/franz-liszt-a-delay-f60d17740d.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-a-weakness-for-puns",
+    "title": "Horace Walpole’s Apology to Sir Horace Mann · Apolojee",
+    "description": "“forgive my puns, I hate them; but it shows how I have been puzzled, and how little I have succeeded.”",
+    "image": "/brand-assets/share/horace-walpole-a-weakness-for-puns-45ef697254.png"
+  },
+  {
+    "path": "/famous-apologies/charles-lamb-an-overdue-reply",
+    "title": "Charles Lamb’s Apology to Bernard Barton · Apolojee",
+    "description": "“Dear B.B.,—You must excuse my not writing before, when I tell you we are on a visit at Enfield, where I do not feel it natural to sit down to a letter.”",
+    "image": "/brand-assets/share/charles-lamb-an-overdue-reply-65b8cda370.png"
+  },
+  {
+    "path": "/famous-apologies/ludwig-van-beethoven-poor-handwriting",
+    "title": "Ludwig van Beethoven’s Apology to Archduke Rudolph · Apolojee",
+    "description": "“forgive my bad writing.” — Ludwig van Beethoven · 1819",
+    "image": "/brand-assets/share/ludwig-van-beethoven-poor-handwriting-c97af51ad7.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-a-bare-bones-note",
+    "title": "John Keats’s Apology to Benjamin Robert Haydon · Apolojee",
+    "description": "“Excuse this dry bones of a note: for though my pen may grow cold, I should be sorry my Life should freeze— Your affectionate friend JOHN KEATS.”",
+    "image": "/brand-assets/share/john-keats-a-bare-bones-note-847dd81745.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-carried-away-by-impulse",
+    "title": "Elizabeth Barrett Browning’s Apology to Mr. Chorley · Apolojee",
+    "description": "“Do forgive me if an impulse has carried me too far.” — Elizabeth Barrett Browning · 1845",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-carried-away-by-impulse-78c0b6bd61.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-a-long-ill-expressed-letter",
+    "title": "Charles Darwin’s Apology to John Morley · Apolojee",
+    "description": "“But I have much cause to apologise for the length of this ill-expressed letter.” — Charles Darwin · 1871",
+    "image": "/brand-assets/share/charles-darwin-a-long-ill-expressed-letter-b4ebc7e049.png"
+  },
+  {
+    "path": "/famous-apologies/wolfgang-amadeus-mozart-troubling-a-friend",
+    "title": "Wolfgang Amadeus Mozart’s Apology to Baron von Dalberg · Apolojee",
+    "description": "“I hope you will therefore excuse my troubling you with these few lines, as it is very important to me to explain myself fully.”",
+    "image": "/brand-assets/share/wolfgang-amadeus-mozart-troubling-a-friend-874191e81e.png"
+  },
+  {
+    "path": "/famous-apologies/robert-louis-stevenson-thanks-after-a-delay",
+    "title": "Robert Louis Stevenson’s Apology to Austin Dobson · Apolojee",
+    "description": "“Will you forgive me, then, for my delay and accept my thanks not only for your present, but for the letter which followed it…”",
+    "image": "/brand-assets/share/robert-louis-stevenson-thanks-after-a-delay-27b9ab7324.png"
+  },
+  {
+    "path": "/famous-apologies/robert-burns-breaking-a-long-silence",
+    "title": "Robert Burns’s Apology to Mr. Robert Ainslie · Apolojee",
+    "description": "“Forgive me, my dear Sir, for this long silence.” — Robert Burns · 1789",
+    "image": "/brand-assets/share/robert-burns-breaking-a-long-silence-9ad2cca216.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-adding-two-lines",
+    "title": "Lord Byron’s Apology to R. C. Dallas · Apolojee",
+    "description": "“Excuse the trouble, but I have added two lines which are necessary to complete the poetical character of Lord Carlisle.”",
+    "image": "/brand-assets/share/lord-byron-adding-two-lines-83c3ff0adc.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-an-obscure-commentary",
+    "title": "Franz Liszt’s Apology to Frau von Kaulbach · Apolojee",
+    "description": "“Kindly excuse this somewhat obscure commentary…” — Franz Liszt · 1857",
+    "image": "/brand-assets/share/franz-liszt-an-obscure-commentary-7d530889f2.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-a-serious-turn",
+    "title": "Horace Walpole’s Apology to Richard Bentley · Apolojee",
+    "description": "“Excuse my being so serious, but I find it is necessary.” — Horace Walpole · 1755",
+    "image": "/brand-assets/share/horace-walpole-a-serious-turn-0aa6940ba5.png"
+  },
+  {
+    "path": "/famous-apologies/charles-lamb-worrying-about-dash",
+    "title": "Charles Lamb’s Apology to P. G. Patmore · Apolojee",
+    "description": "“Dear P.,—Excuse my anxiety, but how is Dash?” — Charles Lamb · 1827",
+    "image": "/brand-assets/share/charles-lamb-worrying-about-dash-8a7088c753.png"
+  },
+  {
+    "path": "/famous-apologies/ludwig-van-beethoven-a-score-full-of-corrections",
+    "title": "Ludwig van Beethoven’s Apology to Herr Peters · Apolojee",
+    "description": "“You must forgive the numerous corrections in the works I send; my old copyist no longer sees distinctly, and the younger one has yet to be trained, but at all events there are no errors left.”",
+    "image": "/brand-assets/share/ludwig-van-beethoven-a-score-full-of-corrections-e0faea913d.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-owning-up-to-neglect",
+    "title": "John Keats’s Apology to George and Georgiana Keats · Apolojee",
+    "description": "“Why did I not write to Philadelphia? Really I am sorry for that neglect.” — John Keats · 1818",
+    "image": "/brand-assets/share/john-keats-owning-up-to-neglect-81e2b27c04.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-a-broken-metaphor",
+    "title": "Elizabeth Barrett Browning’s Apology to H.S. Boyd · Apolojee",
+    "description": "“forgive me that broken metaphor, for the sake of Aeschylus's genius, and my own particular intoxication.”",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-a-broken-metaphor-46c31934bc.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-late-thanks-for-a-paper",
+    "title": "Charles Darwin’s Apology to A.R. Wallace · Apolojee",
+    "description": "“forgive me for not having sooner thanked you for your paper on Man…” — Charles Darwin · 1864",
+    "image": "/brand-assets/share/charles-darwin-late-thanks-for-a-paper-d78ad78563.png"
+  },
+  {
+    "path": "/famous-apologies/robert-louis-stevenson-a-short-letter-at-sea",
+    "title": "Robert Louis Stevenson’s Apology to Charles Baxter · Apolojee",
+    "description": "“Excuse me if I write little: when I am at sea, it gives me a headache…” — Robert Louis Stevenson · 1888",
+    "image": "/brand-assets/share/robert-louis-stevenson-a-short-letter-at-sea-9e8768519e.png"
+  },
+  {
+    "path": "/famous-apologies/robert-burns-an-impertinently-long-letter",
+    "title": "Robert Burns’s Apology to Mr. John Francis Erskine · Apolojee",
+    "description": "“I know not how to apologise for the impertinent length of this epistle…” — Robert Burns · 1793",
+    "image": "/brand-assets/share/robert-burns-an-impertinently-long-letter-5e28fc7603.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-writing-too-flippantly",
+    "title": "Lord Byron’s Apology to R. C. Dallas · Apolojee",
+    "description": "“You must excuse my flippancy, for I am writing I know not what, to escape from myself.” — Lord Byron · 1811",
+    "image": "/brand-assets/share/lord-byron-writing-too-flippantly-c3ef12792b.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-extravagant-tastes",
+    "title": "Franz Liszt’s Apology to Eduard Liszt · Apolojee",
+    "description": "“Forgive me for all these Lucullian extravagances!— I will write soon to Cornelius.” — Franz Liszt · 1860",
+    "image": "/brand-assets/share/franz-liszt-extravagant-tastes-d3ff452fa5.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-speaking-frankly",
+    "title": "Horace Walpole’s Apology to The Rev. Henry Zouch · Apolojee",
+    "description": "“Forgive my frankness; I am not old, but I have lived long enough to be sure that I give you good advice.”",
+    "image": "/brand-assets/share/horace-walpole-speaking-frankly-9ea969551e.png"
+  },
+  {
+    "path": "/famous-apologies/ludwig-van-beethoven-a-delay-under-pressure",
+    "title": "Ludwig van Beethoven’s Apology to Herr Geheimrath Von Könneritz · Apolojee",
+    "description": "“pardon the delay from my great pressure of business, owing to my health having improved, and God knows how long this may continue.”",
+    "image": "/brand-assets/share/ludwig-van-beethoven-a-delay-under-pressure-0f1ecca2ec.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-no-time-to-call",
+    "title": "John Keats’s Apology to John Taylor · Apolojee",
+    "description": "“My dear Taylor—I am sorry I have not had time to call and wish you health till my return—Really I have been hard run these last three days—However, au revoir, God keep us all well!”",
+    "image": "/brand-assets/share/john-keats-no-time-to-call-79f0ad98f2.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-a-remark-about-gregory",
+    "title": "Elizabeth Barrett Browning’s Apology to H.S. Boyd · Apolojee",
+    "description": "“I humbly beg your pardon, and Gregory's, for the insolence of my note.” — Elizabeth Barrett Browning · 1842",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-a-remark-about-gregory-d17504bf46.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-an-unfair-reading-of-a-paper",
+    "title": "Charles Darwin’s Apology to A.R. Wallace · Apolojee",
+    "description": "“Forgive me, if you can, for a touch of illiberality about your paper.” — Charles Darwin · 1867",
+    "image": "/brand-assets/share/charles-darwin-an-unfair-reading-of-a-paper-961691bc02.png"
+  },
+  {
+    "path": "/famous-apologies/robert-louis-stevenson-a-few-follies",
+    "title": "Robert Louis Stevenson’s Apology to James Payn · Apolojee",
+    "description": "“Excuse these follies, and accept the expression of all my regards…” — Robert Louis Stevenson · 1890",
+    "image": "/brand-assets/share/robert-louis-stevenson-a-few-follies-3b8ab69ea1.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-a-little-cynicism",
+    "title": "Lord Byron’s Apology to the Hon. Augusta Leigh · Apolojee",
+    "description": "“You must excuse my being a little cynical…” — Lord Byron · 1811",
+    "image": "/brand-assets/share/lord-byron-a-little-cynicism-d9f1dfce4d.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-meddling-in-a-delicate-matter",
+    "title": "Franz Liszt’s Apology to Professor Franz Gotze · Apolojee",
+    "description": "“Excuse my interference in so delicate a matter…” — Franz Liszt · 1860",
+    "image": "/brand-assets/share/franz-liszt-meddling-in-a-delicate-matter-00ba0712ad.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-silence-between-letters",
+    "title": "Horace Walpole’s Apology to The Earl Of Strafford · Apolojee",
+    "description": "“My dear lord, I beg your pardon for so long a silence in the late reign…” — Horace Walpole · 1760",
+    "image": "/brand-assets/share/horace-walpole-silence-between-letters-a7f9d59c9a.png"
+  },
+  {
+    "path": "/famous-apologies/ludwig-van-beethoven-an-urgent-request-for-the-score",
+    "title": "Ludwig van Beethoven’s Apology to Anton Diabelli · Apolojee",
+    "description": "“Pray forgive my asking you to send me the score of my Mass, being in urgent need of it…” — Ludwig van Beethoven · 1824",
+    "image": "/brand-assets/share/ludwig-van-beethoven-an-urgent-request-for-the-score-4031504462.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-a-trojan-horse",
+    "title": "John Keats’s Apology to John Hamilton Reynolds · Apolojee",
+    "description": "“Forgive me for vexing you and making a Trojan horse of such a Trifle…” — John Keats · 1818",
+    "image": "/brand-assets/share/john-keats-a-trojan-horse-049ed23dcb.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-a-long-silence",
+    "title": "Elizabeth Barrett Browning’s Apology to H.S. Boyd · Apolojee",
+    "description": "“If you can forgive me, my ever dear friend, for a silence which has not been intended, there will be another reason for being thankful to you, in addition to the many.”",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-a-long-silence-631e497fd8.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-the-state-of-his-notes",
+    "title": "Charles Darwin’s Apology to J. Geikie · Apolojee",
+    "description": "“For heaven's sake forgive the untidiness of this whole note.” — Charles Darwin · 1880",
+    "image": "/brand-assets/share/charles-darwin-the-state-of-his-notes-7680c1b019.png"
+  },
+  {
+    "path": "/famous-apologies/robert-louis-stevenson-dictating-a-letter",
+    "title": "Robert Louis Stevenson’s Apology to Lieutenant Eeles · Apolojee",
+    "description": "“DEAR EELES,—In the first place, excuse me writing to you by another hand, as that is the way in which alone all my correspondence gets effected.”",
+    "image": "/brand-assets/share/robert-louis-stevenson-dictating-a-letter-d1bd400b0d.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-repeated-interruptions",
+    "title": "Lord Byron’s Apology to R. C. Dallas · Apolojee",
+    "description": "“pardon my frequent invasions on your attention, because I have at this moment nothing to interpose between you and my epistles.”",
+    "image": "/brand-assets/share/lord-byron-repeated-interruptions-9003c14bea.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-too-many-words",
+    "title": "Franz Liszt’s Apology to C.F. Kahnt · Apolojee",
+    "description": "“Pray pardon my verbosity—it is not usually my way to indulge in unnecessary words…” — Franz Liszt · 1860",
+    "image": "/brand-assets/share/franz-liszt-too-many-words-6fcc9456e2.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-a-few-words-in-reply",
+    "title": "Horace Walpole’s Apology to William Cole · Apolojee",
+    "description": "“Dear Sir, The little leisure I have to-day will, I trust, excuse my saying very few words in answer to your obliging letter…”",
+    "image": "/brand-assets/share/horace-walpole-a-few-words-in-reply-36520ed462.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-causing-worry-by-staying-silent",
+    "title": "John Keats’s Apology to George and Thomas Keats · Apolojee",
+    "description": "“My dear Brothers—I am extremely sorry to have given you so much uneasiness by not writing; however, you know good news is no news or vice versa.”",
+    "image": "/brand-assets/share/john-keats-causing-worry-by-staying-silent-0af2a80d24.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-a-page-of-nonsense",
+    "title": "Elizabeth Barrett Browning’s Apology to Miss Commeline · Apolojee",
+    "description": "“Pray forgive me if I have written a great deal of nonsense…” — Elizabeth Barrett Browning · 1837",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-a-page-of-nonsense-e9c7d41ec0.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-an-untidy-note",
+    "title": "Charles Darwin’s Apology to Oswald Heer · Apolojee",
+    "description": "“Forgive this untidy note, as it is rather an effort to write.” — Charles Darwin · 1875",
+    "image": "/brand-assets/share/charles-darwin-an-untidy-note-a14e3678ef.png"
+  },
+  {
+    "path": "/famous-apologies/robert-louis-stevenson-a-stale-turn-of-phrase",
+    "title": "Robert Louis Stevenson’s Apology to Henry James · Apolojee",
+    "description": "“Let us have your news anyway, and forgive this silly stale effusion…” — Robert Louis Stevenson · 1892",
+    "image": "/brand-assets/share/robert-louis-stevenson-a-stale-turn-of-phrase-a8d8322b9f.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-playing-the-fool",
+    "title": "Lord Byron’s Apology to Lord Holland · Apolojee",
+    "description": "“I trust you will forgive this and all my other buffooneries…” — Lord Byron · 1812",
+    "image": "/brand-assets/share/lord-byron-playing-the-fool-8d92be8108.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-a-letter-long-overdue",
+    "title": "Franz Liszt’s Apology to Eduard Liszt · Apolojee",
+    "description": "“Accept my thanks for your kind lines, and excuse my not having written to you long ago.” — Franz Liszt · 1862",
+    "image": "/brand-assets/share/franz-liszt-a-letter-long-overdue-948083c5f8.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-holding-on-to-a-manuscript",
+    "title": "Horace Walpole’s Apology to William Cole · Apolojee",
+    "description": "“I ought to beg your pardon for having detained it so long.” — Horace Walpole · 1764",
+    "image": "/brand-assets/share/horace-walpole-holding-on-to-a-manuscript-80487223b2.png"
+  },
+  {
+    "path": "/famous-apologies/john-keats-a-letter-overdue",
+    "title": "John Keats’s Apology to George and Thomas Keats · Apolojee",
+    "description": "“My dear Brothers—I must crave your pardon for not having written ere this…” — John Keats · 1817",
+    "image": "/brand-assets/share/john-keats-a-letter-overdue-7054c8168f.png"
+  },
+  {
+    "path": "/famous-apologies/elizabeth-barrett-browning-a-missed-visit",
+    "title": "Elizabeth Barrett Browning’s Apology to H.S. Boyd · Apolojee",
+    "description": "“forgive my not going to you this week, and to receive me kindly on that day instead—provided, you know, it is not wet.”",
+    "image": "/brand-assets/share/elizabeth-barrett-browning-a-missed-visit-47673f6ed4.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-a-lengthy-note",
+    "title": "Charles Darwin’s Apology to L. Horner · Apolojee",
+    "description": "“But excuse this lengthy note, and once more let me thank you for the pleasure and encouragement you have given me…”",
+    "image": "/brand-assets/share/charles-darwin-a-lengthy-note-5ca7b0dcd1.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-a-hurried-scrawl",
+    "title": "Lord Byron’s Apology to Walter Scott · Apolojee",
+    "description": "“P.S.—Excuse this scrawl, scratched in a great hurry, and just after a journey.” — Lord Byron · 1812",
+    "image": "/brand-assets/share/lord-byron-a-hurried-scrawl-cd989d6376.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-a-long-silence",
+    "title": "Franz Liszt’s Apology to Justizrath Dr. Gille of Jena · Apolojee",
+    "description": "“I trust you will forgive my long silence.” — Franz Liszt · 1863",
+    "image": "/brand-assets/share/franz-liszt-a-long-silence-c0a6a249bf.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-taking-up-a-readers-time",
+    "title": "Horace Walpole’s Apology to The Hon. H. S. Conway · Apolojee",
+    "description": "“I beg your pardon for taking up your time with these trifles.” — Horace Walpole · 1766",
+    "image": "/brand-assets/share/horace-walpole-taking-up-a-readers-time-2d6bc28b1b.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-so-many-questions",
+    "title": "Charles Darwin’s Apology to F. Muller · Apolojee",
+    "description": "“I am sure I can trust to your kindness to forgive me for asking you so many questions.” — Charles Darwin · 1877",
+    "image": "/brand-assets/share/charles-darwin-so-many-questions-378a5ca5f6.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-promises-left-unfulfilled",
+    "title": "Lord Byron’s Apology to William Bankes · Apolojee",
+    "description": "“I have to ask you a thousand pardons for not fulfilling some orders before I left town…” — Lord Byron · 1812",
+    "image": "/brand-assets/share/lord-byron-promises-left-unfulfilled-113b29a40b.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-bad-handwriting",
+    "title": "Franz Liszt’s Apology to E. Repos · Apolojee",
+    "description": "“In this latter please excuse my very bad writing, over and above whatever there may be defective in the composition.”",
+    "image": "/brand-assets/share/franz-liszt-bad-handwriting-da8ed9681f.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-a-brief-reply",
+    "title": "Horace Walpole’s Apology to Sir David Dalrymple · Apolojee",
+    "description": "“I am so much hurried with it just now, that you will excuse my being so brief.” — Horace Walpole · 1768",
+    "image": "/brand-assets/share/horace-walpole-a-brief-reply-b0432f3507.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-a-hard-hand-to-read",
+    "title": "Charles Darwin’s Apology to T.H. Farrer · Apolojee",
+    "description": "“Forgive my dreadful handwriting, none of my womenkind are about to act as amanuensis.” — Charles Darwin · 1869",
+    "image": "/brand-assets/share/charles-darwin-a-hard-hand-to-read-aee6c83680.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-a-missed-appearance",
+    "title": "Lord Byron’s Apology to John Hanson · Apolojee",
+    "description": "“Excuse me to Mrs. H. for my non-appearance last night; I was detained in the H. of L. till too late to dress for her party.”",
+    "image": "/brand-assets/share/lord-byron-a-missed-appearance-7b701a8a41.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-late-thanks",
+    "title": "Franz Liszt’s Apology to César Cui · Apolojee",
+    "description": "“Pray excuse my delay in thanking you for your very kind letter…” — Franz Liszt · 1873",
+    "image": "/brand-assets/share/franz-liszt-late-thanks-92e3c545a0.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-incivility-and-ingratitude",
+    "title": "Horace Walpole’s Apology to William Cole · Apolojee",
+    "description": "“beg pardon for my incivility, nay, ingratitude, in not thanking you for your present of a whole branch of most respectable ancestors…”",
+    "image": "/brand-assets/share/horace-walpole-incivility-and-ingratitude-ad1422e882.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-waiting-until-after-his-degree",
+    "title": "Charles Darwin’s Apology to W.D. Fox · Apolojee",
+    "description": "“I do hope you will excuse my not writing before I took my degree.” — Charles Darwin · 1831",
+    "image": "/brand-assets/share/charles-darwin-waiting-until-after-his-degree-ae648bb148.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-an-endless-stream-of-requests",
+    "title": "Lord Byron’s Apology to John Murray · Apolojee",
+    "description": "“You will excuse the eternal trouble I inflict upon you.” — Lord Byron · 1813",
+    "image": "/brand-assets/share/lord-byron-an-endless-stream-of-requests-b067658ad0.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-bringing-danse-macabre-to-the-piano",
+    "title": "Franz Liszt’s Apology to Camille Saint-Saëns · Apolojee",
+    "description": "“In sending you today the transcription of your \"Danse macabre,\" I beg you to excuse my unskilfulness in reducing the marvellous coloring of the score to the possibilities of the piano.”",
+    "image": "/brand-assets/share/franz-liszt-bringing-danse-macabre-to-the-piano-389ae6c1a0.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-a-promised-text",
+    "title": "Horace Walpole’s Apology to Robert Jephson · Apolojee",
+    "description": "“You will forgive my not having sent you the \"Thoughts on Comedy,\"…” — Horace Walpole · 1777",
+    "image": "/brand-assets/share/horace-walpole-a-promised-text-413780cf4d.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-an-almost-unintelligible-letter",
+    "title": "Charles Darwin’s Apology to J.S. Henslow · Apolojee",
+    "description": "“Excuse this almost unintelligible letter…” — Charles Darwin · 1832",
+    "image": "/brand-assets/share/charles-darwin-an-almost-unintelligible-letter-e734133096.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-a-thousand-apologies",
+    "title": "Lord Byron’s Apology to John M. B. Pigot · Apolojee",
+    "description": "“I offer 1000 apologies for the trouble I have given you in this and other instances.” — Lord Byron · 1806",
+    "image": "/brand-assets/share/lord-byron-a-thousand-apologies-466c045dbd.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-a-late-reply-to-anna",
+    "title": "Franz Liszt’s Apology to Frau Anna Benfey-Schuppe · Apolojee",
+    "description": "“Pray excuse this delay.” — Franz Liszt · 1880",
+    "image": "/brand-assets/share/franz-liszt-a-late-reply-to-anna-c04eaa9961.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-commenting-on-a-comment",
+    "title": "Horace Walpole’s Apology to George Colman · Apolojee",
+    "description": "“Excuse my commenting your comment, but I had no other way of proving that I really approve both your version and criticism than by stating the grounds of my applause.”",
+    "image": "/brand-assets/share/horace-walpole-commenting-on-a-comment-a389988f26.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-neglecting-to-reply",
+    "title": "Charles Darwin’s Apology to J.D. Hooker · Apolojee",
+    "description": "“Now I hope that you will forgive me for my negligence in not having sooner answered your letter.” — Charles Darwin · 1849",
+    "image": "/brand-assets/share/charles-darwin-neglecting-to-reply-7a6e68b1d5.png"
+  },
+  {
+    "path": "/famous-apologies/lord-byron-unintended-trouble",
+    "title": "Lord Byron’s Apology to Captain John Leacroft · Apolojee",
+    "description": "“I am sorry that I have been the unintentional cause of so disagreeable a business.” — Lord Byron · 1807",
+    "image": "/brand-assets/share/lord-byron-unintended-trouble-628dec4eb1.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-wandering-off-the-subject",
+    "title": "Franz Liszt’s Apology to Madame Malwine Tardieu · Apolojee",
+    "description": "“Forgive me for wandering off thus into political matters, of which I don't understand anything, and of which it does not concern me to talk.”",
+    "image": "/brand-assets/share/franz-liszt-wandering-off-the-subject-6692fa5d36.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-talking-about-himself",
+    "title": "Horace Walpole’s Apology to John Pinkerton · Apolojee",
+    "description": "“I beg your pardon for talking so much of myself; but an answer was due to the unmerited attention which you have paid to my writings.”",
+    "image": "/brand-assets/share/horace-walpole-talking-about-himself-cdc4b330a0.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-taking-too-much-for-granted",
+    "title": "Charles Darwin’s Apology to Asa Gray · Apolojee",
+    "description": "“How can I apologise enough for all my presumption and the extreme length of this letter?” — Charles Darwin · 1855",
+    "image": "/brand-assets/share/charles-darwin-taking-too-much-for-granted-b2bb5a5dae.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-belated-thanks-to-wagner",
+    "title": "Franz Liszt’s Apology to Richard Wagner · Apolojee",
+    "description": "“forgive me for not having thanked you before…” — Franz Liszt · 1850",
+    "image": "/brand-assets/share/franz-liszt-belated-thanks-to-wagner-563bff7bcf.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-trivial-observations",
+    "title": "Horace Walpole’s Apology to John Pinkerton · Apolojee",
+    "description": "“I beg your pardon for these trivial observations: I assure you I could write a letter ten times as long, if I were to specify all I like in your work.”",
+    "image": "/brand-assets/share/horace-walpole-trivial-observations-63d14c9982.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-a-postscript-to-make-the-case",
+    "title": "Charles Darwin’s Apology to C. Lyell · Apolojee",
+    "description": "“Forgive me for adding a P.S. to make the case as strong as possible against myself.” — Charles Darwin · 1858",
+    "image": "/brand-assets/share/charles-darwin-a-postscript-to-make-the-case-37ddbc2219.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-better-at-doing-than-describing",
+    "title": "Franz Liszt’s Apology to Richard Wagner · Apolojee",
+    "description": "“Excuse my bad German style; I am better at doing a thing than at writing about it.” — Franz Liszt · 1852",
+    "image": "/brand-assets/share/franz-liszt-better-at-doing-than-describing-f0c86ed204.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-a-night-without-news",
+    "title": "Horace Walpole’s Apology to The Miss Berrys · Apolojee",
+    "description": "“Forgive me for writing nothing to-night but about you two and myself.” — Horace Walpole · 1790",
+    "image": "/brand-assets/share/horace-walpole-a-night-without-news-ffa864ee97.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-an-unreasonable-request",
+    "title": "Charles Darwin’s Apology to W.B. Carpenter · Apolojee",
+    "description": "“Again pray excuse this, I fear, unreasonable request.” — Charles Darwin · 1859",
+    "image": "/brand-assets/share/charles-darwin-an-unreasonable-request-76925fba9a.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-a-december-silence",
+    "title": "Franz Liszt’s Apology to Richard Wagner · Apolojee",
+    "description": "“Pardon me, dearest friend, for my long silence.” — Franz Liszt · 1852",
+    "image": "/brand-assets/share/franz-liszt-a-december-silence-f48831dabc.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-a-selfish-turn",
+    "title": "Horace Walpole’s Apology to Miss Berry · Apolojee",
+    "description": "“I will not say a word more on your return, and beg your pardon for having been so selfish as to desire it: my only request now is, that we may say no more about it.”",
+    "image": "/brand-assets/share/horace-walpole-a-selfish-turn-7a2af2b33c.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-writing-in-pencil",
+    "title": "Charles Darwin’s Apology to T.H. Huxley · Apolojee",
+    "description": "“Forgive my writing in pencil, as I can do so lying down.” — Charles Darwin · 1865",
+    "image": "/brand-assets/share/charles-darwin-writing-in-pencil-d4dc77c63f.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-waiting-for-the-flying-dutchman-scores",
+    "title": "Franz Liszt’s Apology to Richard Wagner · Apolojee",
+    "description": "“Kindly excuse these delays.” — Franz Liszt · 1853",
+    "image": "/brand-assets/share/franz-liszt-waiting-for-the-flying-dutchman-scores-2a6b958512.png"
+  },
+  {
+    "path": "/famous-apologies/horace-walpole-an-unfair-suspicion",
+    "title": "Horace Walpole’s Apology to Miss Berry · Apolojee",
+    "description": "“Forgive my injurious surmise; for you see, that though you can wound my affection, you cannot allay its eagerness to please you, at the expense of my own satisfaction and peace.”",
+    "image": "/brand-assets/share/horace-walpole-an-unfair-suspicion-3b06bf016c.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-blaming-a-fascinating-correspondent",
+    "title": "Charles Darwin’s Apology to James Paget · Apolojee",
+    "description": "“Forgive me for scribbling at such unreasonable length; but you are to blame for having interested me so much.”",
+    "image": "/brand-assets/share/charles-darwin-blaming-a-fascinating-correspondent-4f303e5654.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-a-friend-so-close-he-forgot-to-write",
+    "title": "Franz Liszt’s Apology to Richard Wagner · Apolojee",
+    "description": "“you must excuse me for not having thanked you at once. You are often so near to me that I almost forget writing…”",
+    "image": "/brand-assets/share/franz-liszt-a-friend-so-close-he-forgot-to-write-0bfadcc6bc.png"
+  },
+  {
+    "path": "/famous-apologies/charles-darwin-a-long-letter-asking-for-a-short-reply",
+    "title": "Charles Darwin’s Apology to J.D. Hooker · Apolojee",
+    "description": "“Forgive me for writing at such length; a very brief answer will suffice.” — Charles Darwin · 1861",
+    "image": "/brand-assets/share/charles-darwin-a-long-letter-asking-for-a-short-reply-e644ca88d6.png"
+  },
+  {
+    "path": "/famous-apologies/franz-liszt-up-to-his-ears-in-business",
+    "title": "Franz Liszt’s Apology to Richard Wagner · Apolojee",
+    "description": "“Excuse me for having delayed writing to you so long.” — Franz Liszt · 1858",
+    "image": "/brand-assets/share/franz-liszt-up-to-his-ears-in-business-c80a7f5446.png"
+  },
+  {
+    "path": "/famous-apologies/marques-brownlee-speeding",
+    "title": "Marques Brownlee’s Apology to MKBHD viewers · Apolojee",
+    "description": "“That’s a terrible example to set and I’m sorry for it.” — Marques Brownlee · 2024",
+    "image": "/brand-assets/share/marques-brownlee-speeding-404589cc1a.png"
+  },
+  {
+    "path": "/famous-apologies/james-charles-to-alicia-keys",
+    "title": "James Charles’s Apology to Alicia Keys · Apolojee",
+    "description": "“so to @aliciakeys I owe a direct apology—I'm sorry” — James Charles · 2020",
+    "image": "/brand-assets/share/james-charles-to-alicia-keys-c98d3c6579.png"
+  },
+  {
+    "path": "/famous-apologies/ninja-to-icyfive",
+    "title": "Tyler “Ninja” Blevins’s Apology to IcyFive · Apolojee",
+    "description": "Blevins reported IcyFive for allegedly watching his livestream to gain an advantage in a match. IcyFive disputed the accusation. Blevins apologized on Twitter…",
+    "image": "/brand-assets/share/ninja-to-icyfive-dddf8f6bb3.png"
+  },
+  {
+    "path": "/thread",
+    "title": "A private exchange · Apolojee",
+    "description": "Open Apolojee to write or respond to a private letter.",
+    "image": "/brand-assets/share/thread-a40dedb3dc.png"
+  }
+]
