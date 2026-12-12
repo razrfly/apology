@@ -151,7 +151,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', dismiss);
   document.addEventListener('focusin', dismiss);
   compact.addEventListener('change', () => show(null));
-  window.addEventListener('pageshow', () => show(null));
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) show(null);
+  });
   show(null);
   menu.hidden = false;
 });
