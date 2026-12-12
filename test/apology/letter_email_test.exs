@@ -26,10 +26,15 @@ defmodule Apology.LetterEmailTest do
       assert email.text_body =~ unquote(action)
       assert email.text_body =~ url
       doc = LazyHTML.from_document(email.html_body)
-      assert [%{type: :inline, cid: "envelope", filename: filename}] = email.attachments
-      assert filename == "envelope-#{unquote(style)}.png"
+      assert email.attachments == []
+      filename = "envelope-#{unquote(style)}.png"
+      assert File.regular?(Application.app_dir(:apology, "priv/static/brand-assets/" <> filename))
       assert LazyHTML.attribute(LazyHTML.query(doc, "table[bgcolor]"), "bgcolor") == [unquote(bg)]
-      assert LazyHTML.attribute(LazyHTML.query(doc, "img"), "src") == ["cid:envelope"]
+
+      assert LazyHTML.attribute(LazyHTML.query(doc, "img"), "src") == [
+               "https://apolojee.com/brand-assets/" <> filename
+             ]
+
       assert LazyHTML.text(LazyHTML.query(doc, "h1")) =~ "<Alex>"
       assert LazyHTML.text(LazyHTML.query(doc, "a")) =~ unquote(action)
       assert LazyHTML.attribute(LazyHTML.query(doc, "a"), "href") == [url, url]

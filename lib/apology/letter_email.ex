@@ -17,19 +17,9 @@ defmodule Apology.LetterEmail do
         do: "Sign in with the account you used to send your letter.",
         else: "Keep this link private. Anyone with it may be able to read the letter."
 
-    image = "envelope-#{style}.png"
-    path = Application.app_dir(:apology, "priv/static/brand-assets/" <> image)
-
-    envelope =
-      Swoosh.Attachment.new({:data, File.read!(path)},
-        filename: image,
-        content_type: "image/png",
-        type: :inline,
-        cid: "envelope"
-      )
-
     assigns = %{
       theme: theme(style),
+      envelope_url: "https://apolojee.com/brand-assets/envelope-#{style}.png",
       subject: subject,
       title: title,
       description: description,
@@ -44,7 +34,6 @@ defmodule Apology.LetterEmail do
     |> from({"Apolojee", Application.get_env(:apology, :letter_sender, "letters@apolojee.com")})
     |> to(recipient)
     |> subject(subject)
-    |> attachment(envelope)
     |> html_body(html)
     |> text_body("Apolojee\n\n#{title}\n\n#{description}\n\n#{action}\n#{url}\n\n#{warning}\n")
   end
@@ -99,7 +88,7 @@ defmodule Apology.LetterEmail do
                   <td align="center" style={"color:#{@theme.ink};overflow-wrap:anywhere"}>
                     <img
                       alt=""
-                      src="cid:envelope"
+                      src={@envelope_url}
                       width="160"
                       height="108"
                       style="display:block;margin:auto"
