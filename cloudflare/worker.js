@@ -40,6 +40,7 @@ export default {
   "/brand/mockups/comparison": "brand-entry-comparison.html",
   "/famous-apologies": "brand-entry-archive.html",
   "/why-we-exist": "brand-public-why.html",
+  "/psychology-of-apology": "brand-public-psychology.html",
   "/how-it-works": "brand-public-how.html",
   "/brand/signal": "brand-signal-editions.html",
   "/brand": "brand-hub.html",

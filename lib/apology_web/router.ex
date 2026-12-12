@@ -23,6 +23,7 @@ defmodule ApologyWeb.Router do
     get "/famous-apologies/:slug", PageController, :archive_story
     get "/famous-apologies", PageController, :archive
     get "/why-we-exist", PageController, :why_we_exist
+    get "/psychology-of-apology", PageController, :psychology
     get "/how-it-works", PageController, :how_it_works
     get "/brand/signal", PageController, :signal_editions
     get "/brand", PageController, :brand_hub

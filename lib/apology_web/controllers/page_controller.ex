@@ -21,6 +21,7 @@ defmodule ApologyWeb.PageController do
 
   def archive(conn, _params), do: brand_page(conn, "brand-entry-archive.html")
   def why_we_exist(conn, _params), do: brand_page(conn, "brand-public-why.html")
+  def psychology(conn, _params), do: brand_page(conn, "brand-public-psychology.html")
   def how_it_works(conn, _params), do: brand_page(conn, "brand-public-how.html")
 
   def old_thread(conn, _), do: redirect(conn, to: "/brand/mockups/thread")
