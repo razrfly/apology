@@ -58,7 +58,7 @@ def card(slug, headline, caption):
 def metadata(path, headline, description, caption, public=True, artwork=None):
     url = origin + path
     title = headline + " · Apolojee"
-    story = path.startswith("/famous-apologies/")
+    story = path.startswith("/famous-apologies/") or path == "/social-media-and-apologies"
     artwork = artwork or headline
     image = card(path.split("/")[-1] or "home", artwork, caption)
     pages.append(dict(path=path, title=title, description=description, image=image))
@@ -90,6 +90,9 @@ def replace_head(source, head):
 for file, path, title, description, caption in [
     ("public-home", "/", "Write or request an apology", "Write a private letter to one person, share it by link and give them time to respond. Start with an example or use your own words.", "Say it directly."),
     ("public-why", "/why-we-exist", "Why we exist", "Discover why Apolojee gives two people a private place to acknowledge hurt, take responsibility and respond in their own time.", "Room for a private conversation."),
+    ("public-guide", "/how-apologies-work", "How apologies work", "Compare apology drafts, explore conditional apologies and learn how timing and responsibility affect acceptance.", "The words, the timing and the response"),
+    ("public-psychology", "/psychology-of-apology", "The psychology of apology", "Explore guilt, repair, forgiveness and trust through one broken promise, from Freud and Kant to modern apology research.", "Guilt, repair and forgiveness"),
+    ("public-social", "/social-media-and-apologies", "Did the internet make us worse at saying sorry?", "Explore research on public apologies, online outrage and forgiveness through interactive charts and Mark Zuckerberg’s public statements.", "Social media and apologies"),
     ("public-how", "/how-it-works", "How Apolojee works", "Learn how to write an apology or request one, share a private invitation and keep your return link to read a reply.", "Write. Share. Respond."),
     ("entry-comparison", "/accountability", "Public accountability", "Compare a Change.org petition, a BBB complaint and a CFPB complaint. Learn who receives each one and what a response can mean.", "Where does a complaint go?"),
     ("entry-change-org", "/accountability/change-org", "Who gets your money on Change.org?", "Follow the history of Change.org’s business model and learn what paid petition promotion buys and who receives the money.", "A history of paid petition promotion"),

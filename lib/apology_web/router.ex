@@ -25,6 +25,7 @@ defmodule ApologyWeb.Router do
     get "/why-we-exist", PageController, :why_we_exist
     get "/psychology-of-apology", PageController, :psychology
     get "/how-apologies-work", PageController, :apology_guide
+    get "/social-media-and-apologies", PageController, :social_essay
     get "/how-it-works", PageController, :how_it_works
     get "/brand/signal", PageController, :signal_editions
     get "/brand", PageController, :brand_hub

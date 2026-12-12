@@ -12,6 +12,24 @@
     "image": "/brand-assets/share/why-we-exist-cd6cbadf85.png"
   },
   {
+    "path": "/how-apologies-work",
+    "title": "How apologies work · Apolojee",
+    "description": "Compare apology drafts, explore conditional apologies and learn how timing and responsibility affect acceptance.",
+    "image": "/brand-assets/share/how-apologies-work-508d43e993.png"
+  },
+  {
+    "path": "/psychology-of-apology",
+    "title": "The psychology of apology · Apolojee",
+    "description": "Explore guilt, repair, forgiveness and trust through one broken promise, from Freud and Kant to modern apology research.",
+    "image": "/brand-assets/share/psychology-of-apology-9befa0ae57.png"
+  },
+  {
+    "path": "/social-media-and-apologies",
+    "title": "Did the internet make us worse at saying sorry? · Apolojee",
+    "description": "Explore research on public apologies, online outrage and forgiveness through interactive charts and Mark Zuckerberg’s public statements.",
+    "image": "/brand-assets/share/social-media-and-apologies-20e52586d6.png"
+  },
+  {
     "path": "/how-it-works",
     "title": "How Apolojee works · Apolojee",
     "description": "Learn how to write an apology or request one, share a private invitation and keep your return link to read a reply.",
@@ -466,6 +484,24 @@
     "title": "Mark Zuckerberg’s Apology to Facebook users · Apolojee",
     "description": "“We really messed this one up.” — Mark Zuckerberg · 2006",
     "image": "/brand-assets/share/mark-zuckerberg-a-surprise-in-the-news-feed-8f7e99ca65.png"
+  },
+  {
+    "path": "/famous-apologies/mark-zuckerberg-beacon",
+    "title": "Mark Zuckerberg’s Apology to Facebook users · Apolojee",
+    "description": "“We simply did a bad job with this release, and I apologize for it.” — Mark Zuckerberg · 2007",
+    "image": "/brand-assets/share/mark-zuckerberg-beacon-334110fab8.png"
+  },
+  {
+    "path": "/famous-apologies/mark-zuckerberg-cambridge-analytica",
+    "title": "Mark Zuckerberg’s Apology to Facebook users and US senators · Apolojee",
+    "description": "“And it was my mistake, and I am sorry. I started Facebook, I run it, and I am responsible for what happens here.”",
+    "image": "/brand-assets/share/mark-zuckerberg-cambridge-analytica-bf384d8083.png"
+  },
+  {
+    "path": "/famous-apologies/mark-zuckerberg-families",
+    "title": "Mark Zuckerberg’s Apology to Families at the Senate hearing · Apolojee",
+    "description": "“I’m sorry for everything you have all been through.” — Mark Zuckerberg · 2024",
+    "image": "/brand-assets/share/mark-zuckerberg-families-e6ff865aae.png"
   },
   {
     "path": "/famous-apologies/fernando-alonso-a-heated-radio-message-at-spa",

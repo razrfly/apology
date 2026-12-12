@@ -1,8 +1,8 @@
 defmodule ApologyWeb.PublicMenuTest do
   use ApologyWeb.ConnCase
 
-  test "public pages and archive stories include both guides in the mobile menu" do
-    guides = ~w(/psychology-of-apology /how-apologies-work)
+  test "public pages and archive stories include the guides and social media feature in the mobile menu" do
+    guides = ~w(/psychology-of-apology /how-apologies-work /social-media-and-apologies)
     pages = ~w(/ /why-we-exist /how-it-works /accountability /accountability/change-org
                /famous-apologies /famous-apologies/ardern-to-seymour)
 
