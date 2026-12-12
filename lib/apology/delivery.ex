@@ -41,7 +41,6 @@ defmodule Apology.Delivery do
       %{
         status: if(draft.status == "pending", do: "queued", else: draft.status),
         link: link(draft),
-        anonymous: draft.anonymous,
         revision: draft.revision,
         email_style: draft.email_style,
         share_name: draft.share_name,
@@ -150,8 +149,6 @@ defmodule Apology.Delivery do
 
         if draft.revision != revision or draft.status in ["queued", "pending"],
           do: Repo.rollback(:changed)
-
-        if draft.anonymous and share, do: Repo.rollback(:blocked)
 
         exchange =
           Repo.one(
@@ -293,7 +290,7 @@ defmodule Apology.Delivery do
       "letter-" <> d.exchange_id <> if(d.email_version == 0, do: "", else: "-#{d.email_version}")
 
     mail =
-      Apology.LetterEmail.build(kind, d.email, d.sender, link(d), style)
+      Apology.LetterEmail.build(kind, d.email, if(d.share_name, do: d.sender), link(d), style)
       |> Swoosh.Email.put_provider_option(:idempotency_key, provider_key)
 
     fields =

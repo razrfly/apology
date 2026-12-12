@@ -1,10 +1,34 @@
 defmodule ApologyWeb.SharePicker do
   use ApologyWeb, :html
+  attr :group, :string, required: true
+
+  def privacy(assigns) do
+    ~H"""
+    <div role="radiogroup" aria-labelledby={@group <> "-title"} class="invitation-privacy">
+      <strong id={@group <> "-title"}>Invitation privacy</strong>
+      <div class="identity-options">
+        <label :for={{value, label} <- [{"personal", "Personal"}, {"private", "Private"}]}>
+          <input
+            type="radio"
+            name={@group}
+            id={@group <> "-" <> value}
+            value={value}
+            checked={value == "personal"}
+          />
+          {label}
+        </label>
+      </div>
+      <small aria-live="polite" id={@group <> "-hint"}></small>
+    </div>
+    """
+  end
+
   attr :writer, :boolean, default: false
 
   def picker(assigns) do
     ~H"""
     <div id="share-picker">
+      <.privacy group="visibility" />
       <fieldset id="email-styles">
         <legend>Invitation theme</legend>
         <label :for={{style, label} <- [{"light", "Light"}, {"dark", "Dark"}]}>
@@ -16,14 +40,6 @@ defmodule ApologyWeb.SharePicker do
               <text data-share-subject x="68" y="377" letter-spacing="-2"></text>
             </svg>
           </div>
-          <img
-            :if={@writer}
-            class="email-sample"
-            src={"/brand-assets/envelope-#{if style=="dark",do: "dark",else: "lime"}.png"}
-            alt=""
-            width="90"
-            height="61"
-          />
           <span>
             <input
               type="radio"
@@ -36,16 +52,7 @@ defmodule ApologyWeb.SharePicker do
           </span>
         </label>
       </fieldset>
-      <div id="link-preview-options">
-        <label for="share-name">
-          <input type="checkbox" id="share-name" name="share_name" value="yes" />
-          Show my name and letter type in chat previews
-        </label>
-        <p id="share-caption" aria-live="polite">A private letter for you.</p>
-        <small>
-          Anyone who sees the preview can see this wording. Chat apps may keep it after the link expires.
-        </small>
-      </div>
+      <span class="sr-only" id="share-caption" aria-live="polite"></span>
     </div>
     """
   end

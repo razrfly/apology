@@ -106,7 +106,7 @@ defmodule ApologyWeb.ComposerController do
 
   defp writer_assets(conn) do
     if Apology.Clerk.config()[:static_writer] do
-      conn |> assign(:css_path, "/writer/app.css") |> assign(:js_path, "/writer/app.js")
+      conn |> assign(:css_path, "/writer/v2/app.css") |> assign(:js_path, "/writer/v2/app.js")
     else
       conn
     end

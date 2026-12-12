@@ -9,7 +9,6 @@ defmodule Apology.Draft do
   schema "letter_drafts" do
     belongs_to :user, Apology.Accounts.User
     for field <- @fields, do: field(field, :string, redact: true)
-    field :anonymous, :boolean, default: false
     field :share_name, :boolean, default: false
     field :email_style, :string, default: "lime"
     field :revision, :integer, default: 1
@@ -30,7 +29,7 @@ defmodule Apology.Draft do
          %__MODULE__{} = draft <- Repo.get_by(__MODULE__, id: uuid, user_id: user_id) do
       {:ok,
        Map.merge(
-         Map.take(draft, [:id, :revision, :email_style, :anonymous, :share_name | @fields]),
+         Map.take(draft, [:id, :revision, :email_style, :share_name | @fields]),
          Apology.Delivery.receipt(draft)
        )}
     else
@@ -38,13 +37,15 @@ defmodule Apology.Draft do
     end
   end
 
+  # Old browser tabs must review the new signature policy before saving.
+  def save(_, _, %{"anonymous" => true}), do: :invalid
+
   def save(user_id, id, attrs) when is_map(attrs) do
     with {:ok, uuid} <- Ecto.UUID.cast(id) do
       changes =
         %__MODULE__{id: uuid, user_id: user_id}
-        |> cast(attrs, [:email_style, :anonymous, :share_name | @fields])
-        |> signature()
-        |> validate_required([:email_style, :anonymous])
+        |> cast(attrs, [:email_style, :share_name | @fields])
+        |> validate_required([:email_style, :share_name])
         |> validate_inclusion(:email_style, ~w(lime dark))
         |> validate_required(@fields -- [:email])
         |> validate_inclusion(:intent, ~w(offer request))
@@ -58,7 +59,7 @@ defmodule Apology.Draft do
         data =
           changes
           |> apply_changes()
-          |> Map.take([:email_style, :anonymous, :share_name | @fields])
+          |> Map.take([:email_style, :share_name | @fields])
 
         update =
           from d in __MODULE__,
@@ -86,15 +87,6 @@ defmodule Apology.Draft do
   end
 
   def save(_, _, _), do: :invalid
-
-  # Never persist a personal signature on an anonymous draft.
-  defp signature(changes) do
-    if get_field(changes, :anonymous) do
-      changes |> put_change(:sender, "Anonymous") |> put_change(:share_name, false)
-    else
-      changes
-    end
-  end
 
   defp destination(changes) do
     if get_field(changes, :channel) == "email" do

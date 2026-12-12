@@ -320,8 +320,8 @@ defmodule ApologyWeb.DraftControllerTest do
         page = conn |> html_response(200) |> LazyHTML.from_document()
 
         for selector <- [
-              "script[src='/writer/app.js']",
-              "link[href='/writer/app.css']",
+              "script[src='/writer/v2/app.js']",
+              "link[href='/writer/v2/app.css']",
               "meta[name='csrf-token']"
             ] do
           assert [_] = page |> LazyHTML.query(selector) |> Enum.to_list()
@@ -344,43 +344,37 @@ defmodule ApologyWeb.DraftControllerTest do
       :ok
     end
 
-    test "anonymous requests omit the author everywhere and cannot be unmasked", %{
-      writer: writer,
-      path: path
-    } do
+    test "old anonymous tabs must review before sending", %{writer: writer, path: path} do
       conn = init_test_session(build_conn(), writer: writer)
+      assert response(put(conn, path, %{draft: Map.put(@letter, :anonymous, true)}), 422)
+    end
 
-      attrs =
-        Map.merge(@letter, %{
-          intent: "request",
-          channel: "email",
-          anonymous: true,
-          share_name: true
-        })
+    for intent <- ["offer", "request"] do
+      test "private #{intent} invitations conceal identity and type until opening", %{
+        writer: writer,
+        path: path
+      } do
+        conn = init_test_session(build_conn(), writer: writer)
 
-      assert response(put(conn, path, %{draft: attrs}), 200)
+        attrs =
+          Map.merge(@letter, %{intent: unquote(intent), channel: "email", share_name: false})
 
-      assert %{"anonymous" => true, "sender" => "Anonymous", "share_name" => false} =
-               json_response(get(conn, path), 200)
+        assert response(put(conn, path, %{draft: attrs}), 200)
+        assert %{"sender" => "Sam", "share_name" => false} = json_response(get(conn, path), 200)
+        %{"link" => url} = json_response(post(conn, path, %{revision: 1}), 200)
+        assert {_, "A private letter for you."} = Apology.Private.preview(Path.basename(url))
+        Apology.Delivery.dispatch()
+        assert_received {:email, mail}
 
-      %{"link" => url} = json_response(post(conn, path, %{revision: 1}), 200)
-      Apology.Delivery.dispatch()
-      assert_received {:email, mail}
-      refute mail.html_body =~ "Sam"
-      refute mail.text_body =~ "Sam"
+        for part <- [mail.subject, mail.html_body, mail.text_body] do
+          refute part =~ "Sam"
+          refute part =~ ~r/apology|request/i
+          assert part =~ "A private letter for you"
+        end
 
-      assert %{"exchange" => %{"sender_name" => "Anonymous"}} =
-               json_response(post(build_conn(), URI.parse(url).path), 200)
-
-      assert response(
-               post(conn, path, %{
-                 action: "appearance",
-                 email_style: "dark",
-                 share_name: true,
-                 revision: 1
-               }),
-               422
-             )
+        assert %{"exchange" => %{"sender_name" => "Sam", "message" => "Sorry"}} =
+                 json_response(post(build_conn(), URI.parse(url).path), 200)
+      end
     end
 
     test "appearance edits preserve old links and clear personalized artwork", %{
@@ -498,6 +492,19 @@ defmodule ApologyWeb.DraftControllerTest do
       Apology.Delivery.dispatch()
       assert_received {:email, mail}
       assert mail.text_body =~ url
+      refute mail.text_body =~ "Sam"
+
+      assert %{"link" => ^url} =
+               json_response(
+                 post(conn, path, %{
+                   action: "appearance",
+                   email_style: "dark",
+                   share_name: true,
+                   revision: 1
+                 }),
+                 200
+               )
+
       next = %{first | email_version: 1}
       assert response(post(conn, path, next), 429)
       assert response(post(conn, path, %{next | address: "different@example.invalid"}), 422)
@@ -507,6 +514,8 @@ defmodule ApologyWeb.DraftControllerTest do
       Apology.Delivery.dispatch()
       assert_received {:email, second}
       assert second.text_body =~ url
+      assert second.text_body =~ "Sam sent you an apology."
+      assert second.html_body =~ "Sam sent you an apology."
       refute second.provider_options.idempotency_key == mail.provider_options.idempotency_key
       assert Repo.aggregate(Apology.PreviousMailing, :count) == 1
       assert Repo.aggregate(Apology.Private.Exchange, :count) == 1
