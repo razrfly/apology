@@ -6,8 +6,12 @@ defmodule ApologyWeb.ThreadController do
   plug :private_headers
   plug :authenticate when action in [:create, :show, :respond]
 
-  def index(conn, _params),
-    do: conn |> put_layout(false) |> put_root_layout(false) |> render("index.html")
+  def index(conn, params),
+    do:
+      conn
+      |> put_layout(false)
+      |> put_root_layout(false)
+      |> render("index.html", offer?: params["intent"] == "offer")
 
   def create(conn, params),
     do:

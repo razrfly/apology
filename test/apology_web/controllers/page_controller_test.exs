@@ -3,6 +3,10 @@ defmodule ApologyWeb.PageControllerTest do
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")
-    assert html_response(conn, 200) =~ "Active Initiatives"
+    page = conn |> html_response(200) |> LazyHTML.from_document()
+
+    for intent <- ["offer", "request"] do
+      assert [_] = page |> LazyHTML.query("a[href='/thread?intent=#{intent}']") |> Enum.to_list()
+    end
   end
 end

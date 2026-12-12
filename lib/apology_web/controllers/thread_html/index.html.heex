@@ -32,7 +32,10 @@
               required
             /></label>
             <label>
-              I want to<select name="kind"><option value="request">Request an apology</option><option value="offer">Make an apology</option></select>
+              I want to<select name="kind"><option value="request">Request an apology</option><option
+                  value="offer"
+                  selected={@offer?}
+                >Make an apology</option></select>
             </label>
             <label>
               Your message<textarea name="message" maxlength="2000" required></textarea>

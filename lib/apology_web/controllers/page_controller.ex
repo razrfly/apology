@@ -1,18 +1,9 @@
 defmodule ApologyWeb.PageController do
   use ApologyWeb, :controller
 
-  alias Apology.Campaigns
-
   plug :put_layout, html: {ApologyWeb.Layouts, :app}
 
-  def home(conn, _params) do
-    initiatives = Campaigns.list_public_initiatives()
-
-    conn
-    |> assign(:current_path, conn.request_path)
-    |> assign(:initiatives, initiatives)
-    |> render(:home)
-  end
+  def home(conn, _params), do: brand_page(conn, "brand-public-home.html")
 
   def old_thread(conn, _), do: redirect(conn, to: "/brand/mockups/thread")
 

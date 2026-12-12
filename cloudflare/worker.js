@@ -33,6 +33,7 @@ export default {
     return Response.redirect(u.href, 301);
   }
   const brandPages = {
+  "": "brand-public-home.html",
   "/brand/signal": "brand-signal-editions.html",
   "/brand": "brand-hub.html",
   "/brand/logo": "brand-logo.html",
@@ -54,7 +55,17 @@ export default {
     return env.ASSETS.fetch(new Request(u, req));
   }
   if (/^\/thread\/?$/.test(u.pathname) || u.pathname.startsWith('/thread-assets/') || u.pathname.startsWith('/api/thread/')) {
-    return env.PHOENIX.fetch(req);
+    const response = await env.PHOENIX.fetch(req);
+    const intent = u.searchParams.get('intent');
+    if (path === '/thread' && req.method === 'GET' && response.ok && ['offer', 'request'].includes(intent)) {
+      return new HTMLRewriter().on('#create select[name="kind"] option', {
+        element(option) {
+          if (option.getAttribute('value') === intent) option.setAttribute('selected', '');
+          else option.removeAttribute('selected');
+        }
+      }).transform(response);
+    }
+    return response;
   }
   if(!u.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
   if(req.headers.get('Origin') && req.headers.get('Origin')!==u.origin)return error('Access denied.',403);
