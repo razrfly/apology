@@ -15,7 +15,9 @@ defmodule ApologyWeb.PageControllerTest do
                |> Enum.to_list()
     end
 
-    assert length(Enum.to_list(LazyHTML.query(page, "#reasons article"))) == 6
+    for panel <- ["#offer-examples", "#request-examples[hidden]"] do
+      assert length(Enum.to_list(LazyHTML.query(page, panel <> " article"))) == 6
+    end
 
     assert [_] =
              page |> LazyHTML.query("#reasons a[href='/thread?intent=offer']") |> Enum.to_list()
