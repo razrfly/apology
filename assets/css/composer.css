@@ -236,15 +236,9 @@ html.composer {
 #composer .identity-options {margin-block:10px}
 #composer .identity-options label,#composer #name-option {display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
 #composer .identity-options label {flex:1;padding:12px;border:1px solid var(--line);border-radius:12px;transition:background .15s}
-#composer .identity-options label:has(:checked),#composer #sent-menu [aria-current=page] {background:color-mix(in srgb,var(--accent) 18%,var(--surface));border-color:var(--quiet)}
+#composer .identity-options label:has(:checked) {background:color-mix(in srgb,var(--accent) 18%,var(--surface));border-color:var(--quiet)}
 #composer :is(.identity-options,#name-option) input {width:18px;height:18px;flex:none;accent-color:var(--ink)}
-#composer #sent-menu {grid-area:steps;display:flex;gap:4px;padding:14px 12px 0;justify-content:center;flex-wrap:wrap}
-#sent-menu small,#composer #sent-menu a:last-child {display:none}
-#composer #sent-menu :is(button,a),#composer #card-heading button,#composer #sent-state {display:flex;align-items:center;gap:8px;font-size:14px}
-#composer #sent-menu :is(button,a) {padding:8px;border-radius:12px;transition:background .16s}
-#composer #sent-menu :is(button,a):hover {background:var(--bg);text-decoration:none}
 #composer #sent-state,#composer #receipt small {color:var(--quiet);font-size:14px}
-#composer #card-heading {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 #composer #receipt h2 {font:620 21px/1.15 system-ui;letter-spacing:-.04em}
 #composer #sent-card {overflow:hidden;position:relative;border-radius:14px;outline:1px solid var(--line);outline-offset:-1px}
 #sent-card img {width:100%;height:auto;display:block}
@@ -260,19 +254,29 @@ html.composer {
 #composer #receipt :is(p,small,strong):empty,#composer #mail-summary:has(#receipt-status:empty) {display:none}
 #composer #mail-again:not(.has-email) #email-review {width:100%}
 #mail-again #mail-note {flex-basis:100%}
-#composer #sender-access a {display:inline-flex;align-items:center}
 @media(min-width:1024px){
-  #composer #sent-menu {flex-direction:column;padding:8px 0}
-  #composer #sent-menu :is(button,a),#composer #sent-menu a:last-child {display:flex;gap:12px;padding:13px 15px;font-size:16px}
-  #composer #sent-menu small {display:block;margin:0 15px 14px;color:var(--quiet)}
-  #composer #sent-menu a:last-child {margin-top:16px;border-top:1px solid var(--line);border-radius:0}
-  #composer #signin:has(#receipt:not([hidden])) {max-width:680px;padding:0;border:0;background:transparent;gap:12px}
-  #composer #receipt {padding:26px 30px;background:var(--surface);border:1px solid var(--line);border-radius:22px;margin-top:10px}
 }
 @media(max-width:420px){
-  #composer #sent-menu :is(button,a) {padding:6px;gap:4px;font-size:13px}
   #composer .identity-options label,#composer .sent-actions button {font-size:14px;padding:9px}
   #composer #receipt h2 {font-size:18px}
-  #composer #card-heading button {font-size:13px}
   #composer .sent-actions {gap:6px}
+}
+
+#composer[hidden] {display:none}
+
+#composer:has(#receipt:not([hidden])) {display:block;max-width:640px;min-height:0}
+#composer #signin:has(#receipt:not([hidden])) {max-width:none;padding-bottom:24px}
+#composer #sent-state,#composer #sender-access :is(button,a),#sent-links a {display:flex;align-items:center;gap:9px}
+#composer #sent-state {font-size:14px}
+#composer #link-actions .sent-actions {display:grid;gap:4px}
+#composer #link-actions #share-invite {border:none;text-decoration:underline;text-underline-offset:4px}
+#composer #private-url {background:var(--bg);padding:14px}
+#composer #sender-access :is(button,a) {width:100%;text-align:left;flex-wrap:wrap}
+#composer #edit-appearance {color:var(--quiet);font-size:15px}
+#appearance-summary {margin-left:auto;font-weight:400}
+#sent-links {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#composer #receipt :is(#sender-access,#mail-again) {border-color:var(--line)}
+@media(max-width:420px) {
+  #composer #edit-appearance small {order:3;flex-basis:100%;padding-left:29px}
+  #edit-appearance span:last-child {margin-left:auto}
 }
