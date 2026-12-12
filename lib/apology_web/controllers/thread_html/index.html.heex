@@ -23,9 +23,6 @@
     <link rel="stylesheet" href="/brand-assets/direct-site.css" />
     <script src="/brand-assets/appearance.js">
     </script>
-    <link rel="stylesheet" href="/brand-assets/account.css" />
-    <script defer src="/brand-assets/account.js">
-    </script>
   </head>
   <body class="direct-private">
     <main>
@@ -35,33 +32,13 @@
         </span>
         <b>Thread</b>
         <appearance-switch></appearance-switch>
-        <div id="account" data-from="thread"></div>
       </nav>
       <section>
         <div id="view">
-          <small>Private exchange</small>
-          <h1>Say it directly.</h1>
-          <form id="create" autocomplete="off">
-            <label>Your name<input name="sender_name" maxlength="60" required /></label><label>Their name<input
-              name="recipient_name"
-              maxlength="60"
-              required
-            /></label>
-            <label>
-              I want to<select name="kind"><option value="request">Request an apology</option><option
-                  value="offer"
-                  selected={@offer?}
-                >Make an apology</option></select>
-            </label>
-            <label>
-              Your message<textarea name="message" maxlength="2000" required></textarea>
-            </label>
-            <ApologyWeb.SharePicker.picker />
-            <p>
-              Share their invitation and keep your own return link. Anyone with a link can act as its owner. Links expire after 90 days.
-            </p>
-            <button type="submit">Create private links</button>
-          </form>
+          <p>Opening your private letter…</p>
+          <noscript>
+            Enable JavaScript to read your letter or <a href="/write?intent=offer">start an apology</a>.
+          </noscript>
         </div>
         <p id="status" role="status"></p>
       </section>

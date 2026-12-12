@@ -329,6 +329,10 @@ function startComposer(root) {
     }
     const status = byId("receipt-status")
     status.textContent = messages[result.status] || ""
+    if (result.return_link) {
+      byId("return-link").href = result.return_link
+      byId("sender-access").hidden = false
+    }
     if (!result.link) return
     byId("link-actions").hidden = false
     byId("private-url").textContent = result.link

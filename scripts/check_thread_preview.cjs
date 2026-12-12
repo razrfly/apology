@@ -21,14 +21,18 @@ async function verify() {
     const response = await worker.dispatchFetch("https://apolojee.com/thread/card/11111111-2222-4333-8444-555555555555" + extension)
     assert.equal(await response.text(), "per-invitation")
   }
-  for (const suffix of ["", "/", "?intent=request&name=PrivateExample"]) {
+  for (const suffix of ["", "/"]) {
     const response = await worker.dispatchFetch("https://apolojee.com/thread" + suffix)
     assert.equal(response.headers.get("cache-control"), "no-store")
     const body = await response.text()
     assert.equal(body.match(/<title>/g)?.length, 1)
     assert.match(body, /property="og:image" content="https:\/\/apolojee.com\/brand-assets\/share\/thread-/)
     assert.doesNotMatch(body, /PrivateExample/)
-    if (suffix.includes("request")) assert.match(body, /value="request" selected/)
+  }
+  for(const intent of ["offer","request"]){
+    const r=await worker.dispatchFetch("https://apolojee.com/thread?intent="+intent+"&name=PrivateExample",{redirect:"manual"})
+    assert.equal(r.status,302)
+    assert.equal(r.headers.get("location"),"https://apolojee.com/write?intent="+intent)
   }
 }
 verify().finally(() => worker.dispose())

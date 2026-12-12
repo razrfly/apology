@@ -69,7 +69,6 @@ defmodule ApologyWeb.DraftControllerTest do
 
     for {path, from} <- [
           {"/", "home"},
-          {"/thread", "thread"},
           {"/write?view=letters", "letters"},
           {"/write?intent=request", "writer"}
         ] do
@@ -83,7 +82,7 @@ defmodule ApologyWeb.DraftControllerTest do
           {"intent=home", "/"},
           {"intent=letters", "/write?view=letters"},
           {"intent=request&from=writer", "/write?intent=request"},
-          {"intent=offer&from=thread", "/thread?intent=offer"}
+          {"intent=offer&from=thread", "/write?intent=offer"}
         ] do
       page =
         build_conn()
@@ -303,6 +302,8 @@ defmodule ApologyWeb.DraftControllerTest do
       assert %{"link" => url, "status" => "ready"} = result
       [id, secret] = String.split(URI.parse(url).fragment, ".")
       assert {:ok, {%{message: "Sorry"}, :recipient}} = Apology.Private.fetch(id, secret)
+      [^id, sender] = String.split(URI.parse(result["return_link"]).fragment, ".")
+      assert {:ok, {_, :sender}} = Apology.Private.fetch(id, sender)
       assert result == json_response(post(conn, path, %{revision: 2}), 200)
       assert response(put(conn, path, %{draft: @letter}), 404)
       assert Repo.aggregate(Apology.Private.Exchange, :count) == 1
@@ -317,12 +318,17 @@ defmodule ApologyWeb.DraftControllerTest do
       email = Map.merge(@letter, %{channel: "email", email_style: "dark", intent: "request"})
       assert response(put(conn, path, %{draft: email}), 200)
       assert %{"email_style" => "dark"} = json_response(get(conn, path), 200)
-      assert %{"status" => "queued"} = json_response(post(conn, path, %{revision: 1}), 200)
+
+      assert %{"status" => "queued", "return_link" => sender_url} =
+               json_response(post(conn, path, %{revision: 1}), 200)
+
       assert_no_email_sent()
       Apology.Delivery.dispatch()
       assert_received {:email, mail}
       assert hd(mail.attachments).filename == "envelope-dark.png"
       assert mail.text_body =~ "https://example.invalid/thread#"
+      refute mail.text_body =~ sender_url
+      refute mail.html_body =~ sender_url
       assert mail.provider_options.idempotency_key
       Apology.Delivery.dispatch()
       assert_no_email_sent()

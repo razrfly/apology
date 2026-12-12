@@ -1,4 +1,3 @@
-import { updateShareSample } from "/brand-assets/share-sample.js"
 const view = document.querySelector("#view");
 const status = document.querySelector("#status");
 let id, key, revision, pending = false;
@@ -32,24 +31,16 @@ view.addEventListener("click",async e=>{
 });
 view.addEventListener("submit",async e=>{
   e.preventDefault();if(pending)return;
-  const form=e.target,creating=form.id==="create",button=form.querySelector("button[type=submit]");
+  const form=e.target,button=form.querySelector("button[type=submit]");
   pending=true;button.disabled=true;
   try{
-    if(creating&&!id){id=crypto.randomUUID();key=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");}
-    await request(creating?"PUT":"POST",Object.fromEntries(new FormData(form)));
-    if(creating){
-      history.replaceState(null,"",link(key));
-      document.getElementById("account")?.setAttribute("hidden", "");
-    }
-    status.textContent=creating?"Save your return link before sharing the invitation.":"Response sent.";
+    await request("POST",Object.fromEntries(new FormData(form)));
+    status.textContent="Response sent.";
   }catch(err){status.textContent=err.message;}finally{pending=false;button.disabled=false;}
 });
-const create = document.querySelector("#create");
-if(create) {
-  create.addEventListener("input",()=>{
-    const fields=create.elements;
-    updateShareSample(fields.sender_name.value, fields.share_name.checked, fields.kind.value);
-  });
+// Only the browser can distinguish a bare /thread visit from a private fragment link.
+if(!location.hash && /^\/thread\/?$/.test(location.pathname)){
+  location.replace("/write?intent=offer");
 }
 if(!location.hash && location.pathname.startsWith("/thread/card/")){
   view.replaceChildren();

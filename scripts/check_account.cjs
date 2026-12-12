@@ -15,7 +15,7 @@ async function check(browser, path, width) {
     if (r.method() !== "GET" && /^\/(api\/thread|write\/drafts)/.test(new URL(r.url()).pathname)) writes.push(r.method())
   })
   await page.goto(path)
-  const field = path.startsWith("/thread") ? "[name=message]" : path.startsWith("/write") ? "#letter_recipient" : null
+  const field = path.startsWith("/write") ? "#letter_recipient" : null
   if (field) await page.fill(field, "Guest draft")
   await page.click("#account-login")
   await page.click("#writer-auth a")
@@ -58,7 +58,7 @@ async function check(browser, path, width) {
   await clerkSetup()
   const browser = await chromium.launch({channel:"chrome"})
   try {
-    for (const [path, width] of [["/",320],["/thread?intent=request",390],["/write?intent=offer",1280]]) {
+    for (const [path, width] of [["/",320],["/write?intent=request",390],["/write?intent=offer",1280]]) {
       await check(browser,path,width)
     }
   } finally { await browser.close() }

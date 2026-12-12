@@ -28,7 +28,9 @@ defmodule Apology.Delivery do
   def receipt(%{exchange_id: nil}), do: %{}
 
   def receipt(draft) do
-    result = %{status: draft.status}
+    origin = Application.get_env(:apology, :letter_origin, ApologyWeb.Endpoint.url())
+    id = draft.exchange_id
+    result = %{status: draft.status, return_link: origin <> "/thread#" <> id <> "." <> secret(id)}
     if draft.channel == "link", do: Map.put(result, :link, link(draft)), else: result
   end
 

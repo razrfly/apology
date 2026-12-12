@@ -6,12 +6,15 @@ defmodule ApologyWeb.ThreadController do
   plug :private_headers
   plug :authenticate when action in [:create, :show, :respond]
 
-  def index(conn, params),
+  def index(conn, %{"intent" => intent}) when intent in ["offer", "request"],
+    do: redirect(conn, to: ~p"/write?intent=#{intent}")
+
+  def index(conn, _params),
     do:
       conn
       |> put_layout(false)
       |> put_root_layout(false)
-      |> render("index.html", offer?: params["intent"] == "offer")
+      |> render("index.html")
 
   def card(conn, %{"id" => id}) do
     case Apology.ShareCard.fetch(id, false) do
