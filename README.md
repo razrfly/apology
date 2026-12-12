@@ -37,3 +37,22 @@ public site's new-exchange entry point only after verifying that origin. Keep th
 legacy hosts and routes available for at least 90 days after the last legacy
 creation. Keep the Phoenix origin available for links it issues even if new traffic
 is switched back.
+
+## Guest composer (Slice 1)
+
+Run Phoenix with the asset watchers and open the homepage. Its two writing
+actions select /write?intent=offer or /write?intent=request. Each intent has a
+separate sessionStorage draft. Only the step is saved in browser history.
+The composer ends at the unavailable sign-in screen. It does not authenticate,
+send mail, mint invitations or persist letters on the server.
+
+For the browser smoke test, make Playwright available on NODE_PATH, set BASE_URL
+to your local Phoenix origin and run `node scripts/check_composer.cjs`. Set
+CHROME_CHANNEL=chrome to use installed Chrome.
+
+The public Cloudflare Worker keeps homepage visitors on /thread by default.
+Deploy the Phoenix build with its digested JS and CSS and the updated ingress
+before the public Worker. Check /write and both asset responses on staging.
+Set GUEST_COMPOSER=enabled on the Worker only for a review environment while
+sign-in and sending are unfinished. Removing that variable restores the old entry
+points. Existing /thread links and legacy D1 routes stay on their original backends.

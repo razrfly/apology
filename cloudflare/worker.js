@@ -75,7 +75,24 @@ export default {
   }
   if (Object.hasOwn(brandPages, path)) {
     u.pathname = '/branding/' + brandPages[path];
-    return env.ASSETS.fetch(new Request(u, req));
+    const page = await env.ASSETS.fetch(new Request(u, req));
+    // Keep the existing live sender until authenticated sending is available.
+    if (path === '' && env.GUEST_COMPOSER !== 'enabled' && page.ok) {
+      return new HTMLRewriter()
+        .on('a[href^="/write?intent="]', {
+          element(link) {
+            link.setAttribute('href', link.getAttribute('href').replace('/write?', '/thread?'));
+          }
+        })
+        .on('.hero .fine', {
+          element(note) { note.setInnerContent('No account needed. Write your letter, then create a private link to share.'); }
+        })
+        .transform(page);
+    }
+    return page;
+  }
+  if (path === '/write' || /^\/assets\/(js|css)\/app(-[a-f0-9]+)?\.(js|css)$/.test(path)) {
+    return env.PHOENIX.fetch(req);
   }
   if (/^\/thread\/?$/.test(u.pathname) || u.pathname.startsWith('/thread-assets/') || u.pathname.startsWith('/api/thread/')) {
     const response = await env.PHOENIX.fetch(req);

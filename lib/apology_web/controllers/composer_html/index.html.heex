@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="composer">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <title>
+      {if @intent == "request", do: "Request an apology", else: "Make an apology"} · Apolojee
+    </title>
+    <link rel="icon" href={~p"/brand-assets/postscript.svg"} />
+    <link rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <script defer src={~p"/assets/js/app.js"}>
+    </script>
+  </head>
+  <body>
+    <main id="composer" data-intent={@intent}>
+      <nav aria-label="Letter progress" class="flex items-center justify-between">
+        <a id="back" href={~p"/"} class="inline-flex items-center gap-1">
+          <.icon name="hero-arrow-left" class="size-4" /> Back
+        </a>
+        <strong>{if @intent == "request", do: "Apology request", else: "Apology"}</strong>
+        <span id="progress" aria-live="polite">1 / 5</span>
+      </nav>
+      <noscript>Enable JavaScript to write a letter in this tab.</noscript>
+      <p id="draft-notice" role="status" hidden></p>
+      <button id="extend" type="button" hidden>Continue editing</button>
+      <.form id="letter" for={@form} autocomplete="off" method="post" csrf_token={false}>
+        <fieldset id="name" disabled>
+          <h1 tabindex="-1">
+            {if @intent == "request",
+              do: "Who are you asking?",
+              else: "Who are you apologizing to?"}
+          </h1>
+          <p>Use the name you’d write at the top of their letter.</p>
+          <.input
+            field={@form[:recipient]}
+            label="Their first name or nickname"
+            placeholder="Alex"
+            required
+            maxlength="60"
+            class="entry"
+          />
+          <p>You’ll choose how to reach them later.</p>
+          <button type="submit" class="advance" id="continue">
+            Continue <.icon name="hero-arrow-right" />
+          </button>
+        </fieldset>
+        <fieldset id="write" hidden disabled>
+          <h1 tabindex="-1">
+            <%= if @intent == "request" do %>
+              Ask <span data-recipient></span> for an apology
+            <% else %>
+              Write to <span data-recipient></span>
+            <% end %>
+          </h1>
+          <p>
+            {if @intent == "request",
+              do: "What happened, and what would you like them to acknowledge?",
+              else: "What are you sorry for? What will you do differently?"}
+          </p>
+          <div class="paper">
+            <div><span data-recipient></span>,</div>
+            <.input
+              field={@form[:message]}
+              type="textarea"
+              aria-label="Letter"
+              required
+              maxlength="2000"
+              rows="5"
+              class="message"
+              placeholder={if @intent == "request", do: "When you…", else: "I’m sorry I…"}
+            />
+            <small id="count" class="self-end">0 / 2,000</small>
+          </div>
+          <.input
+            field={@form[:sender]}
+            label="Sign your name"
+            placeholder="Sam"
+            required
+            maxlength="60"
+            class="entry"
+          />
+          <button type="submit" class="advance" id="preview-letter">
+            Preview letter <.icon name="hero-arrow-right" />
+          </button>
+        </fieldset>
+        <fieldset id="preview" hidden disabled>
+          <h1 tabindex="-1">Your letter</h1>
+          <p>Here’s what <span data-recipient></span> will see.</p>
+          <article class="paper">
+            <div><span data-recipient></span>,</div>
+            <div id="body-preview" class="whitespace-pre-wrap"></div>
+            <div id="signature"></div>
+          </article>
+          <div class="flex justify-between gap-2">
+            <button type="button" id="edit" data-step="write">Edit letter</button>
+            <button type="button" id="change-recipient" data-step="name">Change recipient</button>
+          </div>
+          <button type="submit" class="advance" id="choose-delivery">
+            Choose delivery <.icon name="hero-arrow-right" />
+          </button>
+        </fieldset>
+        <fieldset id="delivery" hidden disabled>
+          <h1 tabindex="-1">How will you share it?</h1>
+          <p>Choose how <span data-recipient></span> gets the invitation.</p>
+          <label class="method">
+            <input id="link-method" type="radio" name="channel" value="link" checked />
+            <span>
+              Private link<small>Copy or share it yourself. Anyone with the link can open it.</small>
+            </span>
+          </label>
+          <label class="method">
+            <input id="email-method" type="radio" name="channel" value="email" />
+            <span>Email<small>Send an invitation to one address.</small></span>
+          </label>
+          <div id="address" hidden>
+            <.input
+              field={@form[:email]}
+              label="Recipient email"
+              type="email"
+              maxlength="254"
+              required
+              disabled
+              class="entry"
+              placeholder="alex@example.com"
+            />
+          </div>
+          <button type="submit" class="advance" id="ready">
+            Ready to send <.icon name="hero-arrow-right" />
+          </button>
+        </fieldset>
+        <fieldset id="signin" hidden disabled>
+          <h1 tabindex="-1">Sign in to send</h1>
+          <p>
+            Your {if @intent == "request", do: "request", else: "apology"} for
+            <span data-recipient></span>
+            is ready. <span id="destination"></span>
+          </p>
+          <p id="availability">Sign-in isn’t available yet. Nothing has been sent.</p>
+          <div class="grid gap-3">
+            <button
+              :for={provider <- ~w(Google Apple Facebook email)}
+              id={"auth-#{provider}"}
+              type="button"
+              disabled
+              aria-describedby="availability"
+            >
+              Continue with {provider}
+            </button>
+          </div>
+          <button type="button" id="review" data-step="preview">Review letter</button>
+        </fieldset>
+      </.form>
+      <footer class="flex items-center justify-between gap-3">
+        <span id="retention">This tab only · 30 min idle limit</span>
+        <button type="button" id="discard">Clear draft</button>
+      </footer>
+      <dialog id="clear-dialog" aria-labelledby="clear-title">
+        <h2 id="clear-title">Clear this draft?</h2>
+        <p>Your letter and delivery details will be removed from this tab.</p>
+        <button id="keep" type="button" autofocus>Keep editing</button>
+        <button id="confirm-clear" type="button">Clear draft</button>
+      </dialog>
+    </main>
+  </body>
+</html>
