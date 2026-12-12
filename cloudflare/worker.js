@@ -111,7 +111,22 @@ export default {
     return env.ASSETS.fetch(new Request(u, req));
   }
   if (/^\/thread\/?$/.test(u.pathname) || u.pathname.startsWith('/thread-assets/') || u.pathname.startsWith('/api/thread/')) {
-    const response = await env.PHOENIX.fetch(req);
+    let response = await env.PHOENIX.fetch(req);
+    if (path === '/thread' && req.method === 'GET' && response.ok) {
+      // The Phoenix origin can roll out independently of the static site.
+      const head = await env.ASSETS.fetch(new URL('/brand-assets/share/thread.html', u));
+      if (head.ok) {
+        const metadata = await head.text();
+        const rewrite = new HTMLRewriter();
+        for (const selector of ['head title', 'head meta[property^="og:"]', 'head meta[name^="twitter:"]',
+          'head meta[name="description"]', 'head meta[name="robots"]', 'head link[rel="canonical"]']) {
+          rewrite.on(selector, { element(tag) { tag.remove(); } });
+        }
+        response = rewrite.on('head', {
+          element(tag) { tag.append(metadata, {html: true}); }
+        }).transform(response);
+      }
+    }
     const intent = u.searchParams.get('intent');
     if (path === '/thread' && req.method === 'GET' && response.ok && ['offer', 'request'].includes(intent)) {
       return new HTMLRewriter().on('#create select[name="kind"] option', {
