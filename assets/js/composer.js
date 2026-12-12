@@ -10,19 +10,12 @@ function startComposer(root) {
   const steps = ["name", "write", "preview", "delivery", "signin"]
   const fields = ["recipient", "message", "sender", "email"].map(key => byId("letter_" + key))
   const [recipient, message, sender, email] = fields
-  if (byId("anonymous")) byId("anonymous").disabled = false
-  const anonymous = () => byId("anonymous")?.checked === true
-  function syncIdentity() {
-    if (!byId("signature-entry")) return
-    const hide = anonymous()
-    byId("signature-entry").hidden = hide
-    byId("anonymous-note").hidden = !hide
-    sender.disabled = hide
-    if (hide) {
-      sender.value = ""
-      sender.setCustomValidity("")
-      form.elements.share_name.checked = false
-    }
+  function explainPrivacy(group) {
+    const personal = form.elements[group].value === "personal"
+    byId(group + "-hint").textContent = personal
+      ? "Chat previews and emails show your name and letter type. Chat apps may keep a copy."
+      : "Chat previews and emails hide your name and letter type. Your signature appears inside the letter."
+    return personal
   }
   const key = "apolojee.guest." + root.dataset.intent
   const lifetime = 30 * 60 * 1000
@@ -66,8 +59,8 @@ function startComposer(root) {
       byId("extend").hidden = true
     }
     schedule(Date.now() + lifetime)
-    const draft = {owner: root.dataset.owner, step, draftId, deadline, anonymous: anonymous(), share_name: form.elements.share_name.checked, email_style: form.elements.email_style.value, channel: form.elements.channel.value}
-    for (const field of fields) draft[field.id] = anonymous() && field === sender ? "" : field.value
+    const draft = {owner: root.dataset.owner, step, draftId, deadline, share_name: form.elements.visibility.value === "personal", email_style: form.elements.email_style.value, channel: form.elements.channel.value}
+    for (const field of fields) draft[field.id] = field.value
     try {
       sessionStorage.setItem(key, JSON.stringify(draft))
       return true
@@ -91,12 +84,9 @@ function startComposer(root) {
   }
 
   function delivery() {
-    syncIdentity()
     const link = byId("link-method").checked
     byId("address").hidden = link
-    byId("link-preview-options").hidden = anonymous()
-    byId("share-picker").toggleAttribute("data-email", !link)
-    updateShareSample(sender.value, form.elements.share_name.checked, root.dataset.intent)
+    updateShareSample(sender.value, explainPrivacy("visibility"), root.dataset.intent)
     email.disabled = link
     byId("destination").textContent = link
       ? "You’ll confirm before a link is created."
@@ -134,7 +124,7 @@ function startComposer(root) {
     root.querySelectorAll("[data-recipient]").forEach(node => node.textContent = recipient.value.trim())
     root.dataset.current = step
     root.querySelectorAll("[data-body]").forEach(node => node.textContent = message.value.trim())
-    root.querySelectorAll("[data-sender]").forEach(node => node.textContent = anonymous() ? "Anonymous" : sender.value.trim())
+    root.querySelectorAll("[data-sender]").forEach(node => node.textContent = sender.value.trim())
     root.querySelectorAll("[data-jump]").forEach(button => {
       const current = button.dataset.jump === step
       const completed = steps.indexOf(button.dataset.jump) < steps.indexOf(step)
@@ -172,7 +162,7 @@ function startComposer(root) {
   form.addEventListener("input", event => {
     if (completed || checkExpiry()) return
     validate(event.target)
-    if (["channel","share_name","identity"].includes(event.target.name)) delivery()
+    if (["channel","visibility"].includes(event.target.name)) delivery()
     byId("count").textContent = message.value.length + " / 2,000"
     notice("")
     save()
@@ -246,7 +236,7 @@ function startComposer(root) {
     byId("delivery-next").textContent = (email.disabled ? "Create private link" : "Create link & send email") + (canSend ? "" : " · Coming soon")
     if (persisted) {
       const theme = form.elements.email_style.value === "dark" ? "Dark" : "Light"
-      byId("destination").textContent += " " + theme + " theme." + " Preview: " + byId("share-caption").textContent
+      byId("destination").textContent += " " + theme + " theme. " + (form.elements.visibility.value === "personal" ? "Personal invitation." : "Private invitation. Your signature appears inside.")
     }
     byId("save-letter").hidden = persisted
     byId("save-letter").textContent = signed ? "Save privately" : "Sign in to save"
@@ -278,8 +268,8 @@ function startComposer(root) {
     lock(true)
     byId("save-status").textContent = "Saving privately…"
     try {
-      const draft = {intent, anonymous: anonymous(), share_name: form.elements.share_name.checked, email_style: form.elements.email_style.value, channel: form.elements.channel.value, recipient: recipient.value,
-        sender: anonymous() ? "" : sender.value, message: message.value, email: email.disabled ? null : email.value}
+      const draft = {intent, share_name: form.elements.visibility.value === "personal", email_style: form.elements.email_style.value, channel: form.elements.channel.value, recipient: recipient.value,
+        sender: sender.value, message: message.value, email: email.disabled ? null : email.value}
       const response = await fetch("/write/drafts/" + draftId, {
         method:"PUT", headers:{"content-type":"application/json","x-csrf-token":csrf},
         body: JSON.stringify({draft}),
@@ -309,8 +299,7 @@ function startComposer(root) {
       if (draft.intent !== intent) throw new Error()
       draftId = draft.id
       revision = draft.revision
-      if (draft.anonymous) byId("anonymous").checked = true
-      form.elements.share_name.checked = draft.share_name === true
+      form.elements.visibility.value = draft.share_name ? "personal" : "private"
       form.elements.email_style.value = draft.email_style || "lime"
       for (const field of fields) field.value = draft[field.id.slice(7)] || ""
       byId("email-method").checked = draft.channel === "email"
@@ -335,13 +324,13 @@ function startComposer(root) {
 
   function manageAppearance(result) {
     const card = byId("sent-card")
-    const name = byId("new-name")
+    const visibility = form.elements.new_visibility
     const theme = form.elements.new_style
     const title = byId("signin").querySelector("h1")
     const heading = title.textContent
     const status = byId("copy-status")
     const draw = () => {
-      const named = !anonymous() && name.checked
+      const named = explainPrivacy("new_visibility")
       updateShareSample(sender.value, named, intent)
       const sample = byId("share-picker").querySelector(theme.value === "dark" ? ".sample-dark" : ".sample-light")
       card.replaceChildren(sample.cloneNode(true))
@@ -355,15 +344,13 @@ function startComposer(root) {
       for (const id of ["link-actions","mail-again","sender-access"]) byId(id).hidden = edit
       status.textContent = ""
       theme.value = result.email_style || form.elements.email_style.value || "lime"
-      name.checked = !anonymous() && (result.share_name ?? form.elements.share_name.checked)
-      byId("name-option").hidden = anonymous()
-      byId("signature-note").textContent = anonymous() ? "Your letter stays anonymous. Your message is locked." :
-        "Your letter stays signed by " + sender.value.trim() + ". Your message is locked."
+      visibility.value = (result.share_name ?? (form.elements.visibility.value === "personal")) ? "personal" : "private"
+      byId("signature-note").textContent = "Your letter stays signed by " + sender.value.trim() + ". Your message is locked."
       byId("appearance-summary").textContent = (theme.value === "dark" ? "Dark" : "Light") +
-        (name.checked ? " · Name shown" : " · Name hidden")
+        (visibility.value === "personal" ? " · Personal" : " · Private")
       if (edit) draw()
     }
-    for (const input of [...theme, name]) input.onchange = draw
+    for (const input of [...theme, ...visibility]) input.onchange = draw
     root.querySelectorAll("[data-panel]").forEach(button => button.onclick = () => {
       if (busy) return
       panel(button.dataset.panel === "appearance")
@@ -376,7 +363,7 @@ function startComposer(root) {
         const response = await fetch("/write/drafts/" + draftId, {
           method:"POST", headers:{"content-type":"application/json","x-csrf-token":csrf},
           body:JSON.stringify({action:"appearance",revision:result.revision ?? revision,
-            email_style:theme.value,share_name:!anonymous() && name.checked})
+            email_style:theme.value,share_name:visibility.value === "personal"})
         })
         if (!response.ok) {
           status.textContent = response.status === 409 ? "An email is queued or the invitation changed. Refresh and try again." : "Couldn’t save. Refresh and try again."
@@ -522,8 +509,7 @@ function startComposer(root) {
       field.value = String(saved[field.id] ?? "").slice(0, field.maxLength)
       validate(field)
     }
-    if (saved.anonymous) byId("anonymous").checked = true
-    form.elements.share_name.checked = saved.share_name === true
+    form.elements.visibility.value = saved.share_name ? "personal" : "private"
     form.elements.email_style.value = saved.email_style || "lime"
     byId("email-method").checked = saved.channel === "email"
     byId("link-method").checked = saved.channel !== "email"

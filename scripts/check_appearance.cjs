@@ -2,8 +2,8 @@
 const {chromium} = require("playwright")
 const assert = require("node:assert/strict")
 
-async function check(browser,width,anonymous) {
-  const intent = anonymous ? "request" : "offer"
+async function check(browser,width,privatePreview) {
+  const intent = privatePreview ? "request" : "offer"
   const p = await browser.newPage({baseURL:"http://localhost:"+(process.env.PORT || 4077),viewport:{width,height:900}})
   p.setDefaultTimeout(4500)
   const errors = []
@@ -19,7 +19,7 @@ async function check(browser,width,anonymous) {
     const id=req.url().split("/").pop()
     if(req.method()==="PUT"){
       draft={...req.postDataJSON().draft,id,revision:1}
-      if (anonymous) draft.sender="Anonymous"
+
     } else if(req.method()==="POST"){
       const body=req.postDataJSON()
       if(body.action==="appearance"){
@@ -27,7 +27,7 @@ async function check(browser,width,anonymous) {
         draft.share_name=body.share_name
         draft.revision++
       } else {
-        Object.assign(draft,{link:"https://example.invalid/invite/demo",return_link:"/write?view=letters",email_version:0,status:anonymous?"delivered":"ready"})
+        Object.assign(draft,{link:"https://example.invalid/invite/demo",return_link:"/write?view=letters",email_version:0,status:privatePreview?"delivered":"ready"})
       }
     }
     await route.fulfill({json:draft})
@@ -35,21 +35,27 @@ async function check(browser,width,anonymous) {
   await p.goto("/write?intent="+intent)
   await p.fill("#letter_recipient","Alex")
   await p.click("#continue")
-  assert(await p.isChecked("#personal"))
+  assert.equal(await p.locator("#identity,#anonymous,#share-name").count(),0)
   await p.fill("#letter_message","A fictional letter for design review.")
   await p.fill("#letter_sender","Sam")
-  if(anonymous) await p.check("#anonymous")
+
   await p.click("#preview-letter")
-  assert.equal(await p.textContent("#signature"),anonymous?"Anonymous":"Sam")
+  assert.equal(await p.textContent("#signature"),"Sam")
   await p.click("#choose-delivery")
-  if(anonymous){
-    assert(!await p.isVisible("#share-name"))
+  assert(await p.isChecked("#visibility-personal"))
+  assert(await p.locator("#share-picker[data-personalized]").count())
+  if(privatePreview){
+    await p.check("#visibility-private")
+    assert.equal(await p.locator("#share-picker[data-personalized]").count(),0)
     await p.check("#email-method")
     await p.fill("#letter_email","alex@example.invalid")
-  } else await p.check("#share-name")
+  }
+  if(process.env.CAPTURE) await p.locator("#share-picker").screenshot({path:"tmp/visibility-"+width+"-"+intent+".png"})
   await p.click("#ready")
   await p.waitForSelector("#delivery-next:visible")
-  assert.equal(draft.anonymous,anonymous)
+  assert.equal(draft.sender,"Sam")
+  assert.equal(draft.share_name,!privatePreview)
+  assert(!("anonymous" in draft))
   await p.click("#delivery-next")
   await p.waitForSelector("#private-url")
   assert.equal(await p.textContent("#private-url"),draft.link)
@@ -59,8 +65,8 @@ async function check(browser,width,anonymous) {
   if(process.env.CAPTURE) await p.screenshot({path:"tmp/share"+width+".png",fullPage:true})
   await p.click("#edit-appearance")
   await p.check("#new-dark")
-  assert.equal(await p.isVisible("#new-name"),!anonymous)
-  if (!anonymous) await p.uncheck("#new-name")
+  assert(await p.isChecked(privatePreview ? "#new_visibility-private" : "#new_visibility-personal"))
+  await p.check(privatePreview ? "#new_visibility-personal" : "#new_visibility-private")
   await p.click("#save-appearance")
   await p.waitForSelector("#link-actions:visible")
   let release
@@ -76,7 +82,7 @@ async function check(browser,width,anonymous) {
   await p.click("#edit-appearance")
   await p.waitForSelector("#sent-card .sample-dark")
   assert(!await p.isVisible("#opening-letter"))
-  assert.equal(await p.getAttribute("#sent-card","aria-label"),"A private letter for you.")
+  assert.equal(await p.getAttribute("#sent-card","aria-label"),privatePreview ? "Sam asked you for an apology." : "A private letter for you.")
   await p.route("**/write/drafts/*",route=>route.fulfill({status:404}),{times:1})
   await p.reload()
   await p.getByText(/This saved letter is unavailable/).waitFor()
@@ -88,6 +94,6 @@ async function check(browser,width,anonymous) {
 ;(async()=>{
   const browser=await chromium.launch({channel:"chrome"})
   try{
-    for(const width of [1240,390,320]) for(const anonymous of [false,true]) await check(browser,width,anonymous)
+    for(const width of [1240,390,320]) for(const privatePreview of [false,true]) await check(browser,width,privatePreview)
   }finally{await browser.close()}
 })()

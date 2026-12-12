@@ -131,20 +131,6 @@
             />
             <small id="count" class="self-end">0 / 2,000</small>
           </div>
-          <div id="identity">
-            <strong>Who is it from?</strong>
-            <div class="identity-options">
-              <label>
-                <input type="radio" name="identity" value="personal" id="personal" checked />Personal
-              </label>
-              <label>
-                <input type="radio" name="identity" value="anonymous" id="anonymous" disabled />Anonymous
-              </label>
-            </div>
-            <p hidden id="anonymous-note">
-              Your name stays off the letter, email and preview. Apolojee still knows your account. Your words or messaging app could identify you.
-            </p>
-          </div>
           <div class="sign-letter">
             <div id="signature-entry">
               <.input
@@ -205,12 +191,12 @@
               <label class="method">
                 <input id="link-method" type="radio" name="channel" value="link" checked />
                 <span>
-                  Private link<small>Copy or share it yourself. Anyone with the link can open it.</small>
+                  Link only<small>Copy or share it yourself. Anyone with the link can open it.</small>
                 </span>
               </label>
               <label class="method">
                 <input id="email-method" type="radio" name="channel" value="email" />
-                <span>Private link + email<small>Send an invitation to one address.</small></span>
+                <span>Link + email<small>Send an invitation to one address.</small></span>
               </label>
               <div id="address" hidden>
                 <.input
@@ -279,9 +265,7 @@
                     <input type="radio" name="new_style" value="dark" id="new-dark" />Dark
                   </label>
                 </div>
-                <label id="name-option">
-                  <input id="new-name" type="checkbox" />Show my name and letter type in chat previews
-                </label>
+                <ApologyWeb.SharePicker.privacy group="new_visibility" />
                 <p id="signature-note"></p>
                 <small>
                   Changes apply to new previews and future emails. Delivered emails and cached previews may keep their previous appearance.

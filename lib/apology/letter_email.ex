@@ -4,7 +4,8 @@ defmodule Apology.LetterEmail do
   import Swoosh.Email
 
   def build(kind, recipient, name, url, style \\ :lime)
-      when style in [:lime, :dark] and is_binary(recipient) and is_binary(name) do
+      when style in [:lime, :dark] and is_binary(recipient) and
+             (is_binary(name) or (is_nil(name) and kind in [:apology, :request])) do
     case URI.new(url) do
       {:ok, %URI{scheme: "https", host: host}} when is_binary(host) and host != "" -> :ok
       _ -> raise ArgumentError, "Expected an HTTPS letter link"
@@ -37,6 +38,12 @@ defmodule Apology.LetterEmail do
     |> html_body(html)
     |> text_body("Apolojee\n\n#{title}\n\n#{description}\n\n#{action}\n#{url}\n\n#{warning}\n")
   end
+
+  defp copy(kind, nil) when kind in [:apology, :request],
+    do:
+      {"A private letter for you", "A private letter for you.",
+       "Open the letter to see who sent it. You can read and reply without an account.",
+       "Open letter"}
 
   defp copy(:apology, name),
     do:
