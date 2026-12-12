@@ -4,7 +4,7 @@ defmodule ApologyWeb.PublicMenuTest do
   test "public pages and archive stories include the guides and social media feature in the mobile menu" do
     guides = ~w(/psychology-of-apology /how-apologies-work /social-media-and-apologies)
     pages = ~w(/ /why-we-exist /how-it-works /accountability /accountability/change-org
-               /famous-apologies /famous-apologies/ardern-to-seymour)
+               /famous /famous/ardern-to-seymour)
 
     for path <- guides ++ pages do
       page = build_conn() |> get(path) |> html_response(200) |> LazyHTML.from_document()

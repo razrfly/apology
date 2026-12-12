@@ -7,7 +7,7 @@ const quote = story.querySelector("blockquote")
 const sender = intro.querySelector(".sender").textContent
 const recipient = intro.querySelector(".recipient").textContent
 const translation = story.querySelector(".translation")
-const translated = translation || intro.querySelector(".medium").textContent === "Translated letter"
+const translated = translation || intro.querySelector(".medium").textContent.startsWith("Translated ")
 const wording = translated ? "English translation" : "Excerpt"
 const words = (translation || quote.querySelector(".excerpt") || quote).textContent.trim()
 const css = document.createElement("link")

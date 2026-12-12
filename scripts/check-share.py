@@ -18,9 +18,9 @@ def fetch(path):
 pages = json.loads(fetch("/brand-assets/share/pages.json"))
 sitemap = {item.text for item in ET.fromstring(fetch("/sitemap.xml")).findall("./{*}url/{*}loc")}
 if "--archive" in sys.argv:
-    pages = [p for p in pages if p["path"].startswith("/famous-apologies")]
+    pages = [p for p in pages if p["path"].startswith("/famous")]
     assert len(pages) > 1
-    assert {origin + p["path"] for p in pages} == {url for url in sitemap if url.startswith(origin + "/famous-apologies")}
+    assert {origin + p["path"] for p in pages} == {url for url in sitemap if url.startswith(origin + "/famous")}
 else:
     assert sitemap == {origin + p["path"] for p in pages if p["path"] not in ["/brand", "/thread"]}
 assert "Sitemap: " + origin + "/sitemap.xml" in fetch("/robots.txt").decode()

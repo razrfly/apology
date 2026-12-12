@@ -3,11 +3,11 @@ defmodule ApologyWeb.SocialEssayTest do
 
   test "Zuckerberg stories appear in the archive and link back to the timeline" do
     feature = document("/social-media-and-apologies")
-    archive = document("/famous-apologies")
+    archive = document("/famous")
 
     for suffix <- ~w(a-surprise-in-the-news-feed beacon cambridge-analytica families) do
       slug = "mark-zuckerberg-#{suffix}"
-      path = "/famous-apologies/#{slug}"
+      path = "/famous/#{slug}"
       assert [_] = Enum.to_list(LazyHTML.query(feature, "#platform a[href='#{path}']"))
       assert [_] = Enum.to_list(LazyHTML.query(archive, "article[data-slug='#{slug}']"))
       story = document(path)

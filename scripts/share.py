@@ -58,7 +58,7 @@ def card(slug, headline, caption):
 def metadata(path, headline, description, caption, public=True, artwork=None):
     url = origin + path
     title = headline + " · Apolojee"
-    story = path.startswith("/famous-apologies/") or path == "/social-media-and-apologies"
+    story = path.startswith("/famous/") or path == "/social-media-and-apologies"
     artwork = artwork or headline
     image = card(path.split("/")[-1] or "home", artwork, caption)
     pages.append(dict(path=path, title=title, description=description, image=image))
@@ -96,7 +96,7 @@ for file, path, title, description, caption in [
     ("public-how", "/how-it-works", "How Apolojee works", "Learn how to write an apology or request one, share a private invitation and keep your return link to read a reply.", "Write. Share. Respond."),
     ("entry-comparison", "/accountability", "Public accountability", "Compare a Change.org petition, a BBB complaint and a CFPB complaint. Learn who receives each one and what a response can mean.", "Where does a complaint go?"),
     ("entry-change-org", "/accountability/change-org", "Who gets your money on Change.org?", "Follow the history of Change.org’s business model and learn what paid petition promotion buys and who receives the money.", "A history of paid petition promotion"),
-    ("entry-archive", "/famous-apologies", "Famous apologies", "Explore historical letters, public statements and personal accounts of apologies, with the context and sources behind each exchange.", "Letters and stories from 1653 to 2025"),
+    ("entry-archive", "/famous", "Famous apologies", "Explore historical letters, public statements and personal accounts of apologies, with the context and sources behind each exchange.", "Letters and stories from 1653 to 2025"),
     ("hub", "/brand", "Brand and design", "Explore the Postscript logo, design studies and social card previews for Apolojee.", "Design and social cards"),
 ]:
     file = static / ("brand-" + file + ".html")
@@ -110,7 +110,7 @@ if len(entries) != len(stories) or len(entries) != archive.count("<article hidde
 def listing(slug, body):
     people = re.search(r"<h2>(.*?)</h2>", body)[1]
     title = re.search(r"<h1.*?>(.*?)</h1>", body)[1]
-    return f'<li><a href="/famous-apologies/{slug}">{people} · {title}</a></li>'
+    return f'<li><a href="/famous/{slug}">{people} · {title}</a></li>'
 
 
 links = "".join(listing(slug, body) for slug, body in stories.items())
@@ -140,9 +140,9 @@ for slug, content in stories.items():
             caption = description
         if len(description) < 100:
             description += f" — {attribution}"
-    head = metadata("/famous-apologies/" + slug, title, description, attribution, artwork=caption)
+    head = metadata("/famous/" + slug, title, description, attribution, artwork=caption)
     nxt = list(stories)[(list(stories).index(slug)+1) % len(stories)]
-    body = f'<article><a href="/famous-apologies">← All apologies</a>{content}<a class="next-story" href="/famous-apologies/{nxt}">Next story →</a></article>'
+    body = f'<article><a href="/famous">← All apologies</a>{content}<a class="next-story" href="/famous/{nxt}">Next story →</a></article>'
     page = archive.split('<section id="catalog">')[0] + body + '</main>' + archive.split('</main>')[1]
     preview = '<script defer src="/brand-assets/story-summary.js"></script>'
     page = re.sub(r'<script[^>]+src="/brand-assets/archive.js"></script>', preview, page)

@@ -28,7 +28,7 @@ for (const [id, label] of Object.entries(options)) {
   choices.append(a)
 }
 root.prepend(choices)
-for (const a of root.querySelectorAll('a[href^="/famous-apologies"]')) {
+for (const a of root.querySelectorAll('a[href^="/famous"]')) {
   a.search = "?portraits=" + mode
 }
 

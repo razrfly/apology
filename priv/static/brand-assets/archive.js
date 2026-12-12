@@ -6,6 +6,9 @@ const featured = catalog.querySelector(".lead-story")
 const categories = new Map([
   ["", "All"],
   ["love", "Love letters"],
+  ["billionaires", "Billionaires"],
+  ["polish", "Polish voices"],
+  ["family", "Family letters"],
   ["art", "Visual artists"],
   ["creators", "Influencers"],
   ["writers", "Writers"],
@@ -16,22 +19,32 @@ const categories = new Map([
   ["science", "Scientists"],
   ["leaders", "Politics & royalty"],
   ["business", "Business leaders"],
+  ["brands", "Brands"],
+  ["tech", "Technology"],
+  ["composers", "Composers"],
+  ["poets", "Poets"],
+  ["royalty", "Royalty"],
+  ["football", "Football"],
+  ["tennis", "Tennis"],
+  ["racing", "Motorsport"],
   ["public", "Public life"]
 ])
 
 function normalize(text) {
-  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[’']/g, "")
+  return text.toLowerCase().replaceAll("ł", "l").normalize("NFD").replace(/\p{M}/gu, "").replace(/[’']/g, "")
 }
 
 const cards = stories.map(story => {
   const card = template.content.firstElementChild.cloneNode(true)
   const year = Number(story.querySelector(".year").textContent)
   const title = story.querySelector("h1").textContent
-  card.href = "/famous-apologies/" + story.dataset.slug
+  card.href = "/famous/" + story.dataset.slug
   const era = year < 1800 ? "early" : year < 1900 ? "1800s" : year < 2000 ? "1900s" : "modern"
   const tags = story.dataset.categories.split(" ")
   const recorded = Boolean(story.querySelector(".recording"))
-  const quoted = Boolean(story.querySelector("blockquote, .excerpt"))
+  const quote = story.querySelector("blockquote, .excerpt")
+  const quoted = Boolean(quote)
+  const language = quote ? quote.lang || "en" : ""
   card.querySelector("small").textContent = year + " · " + story.querySelector(".medium").textContent
   card.querySelector("h2").textContent = story.querySelector(".sender").textContent
   card.querySelector("span").textContent = "to " + story.querySelector(".recipient").textContent
@@ -53,10 +66,12 @@ const cards = stories.map(story => {
     featured.querySelector("blockquote").textContent = "“" + story.querySelector(".excerpt").textContent + "”"
   }
 
-  return {card, tags, era, quoted, recorded, text: normalize(story.textContent + " " + topic.textContent)}
+  const topics = tags.map(tag => categories.get(tag)).join(" ")
+  return {card, tags, era, quoted, recorded, language, text: normalize(story.textContent + " " + topics)}
 })
 
 const search = catalog.querySelector("#story-search")
+const languageFilter = catalog.querySelector("#language")
 const period = catalog.querySelector("#era")
 const words = catalog.querySelector("#quoted")
 const videos = catalog.querySelector("#recorded")
@@ -93,6 +108,7 @@ function filter() {
     item.card.hidden = Boolean(
       (category && !item.tags.includes(category)) ||
       (period.value && item.era !== period.value) ||
+      (languageFilter.value && item.language !== languageFilter.value) ||
       (words.checked && !item.quoted) ||
       (videos.checked && !item.recorded) ||
       !terms.every(term => item.text.includes(term))
@@ -101,13 +117,13 @@ function filter() {
   }
   results.textContent = count + (count === 1 ? " story" : " stories")
   catalog.querySelector("#empty").hidden = count !== 0
-  const active = Boolean(category || period.value || words.checked || videos.checked || query)
+  const active = Boolean(category || languageFilter.value || period.value || words.checked || videos.checked || query)
   clear.hidden = !active
   featured.hidden = active
 
   const url = new URL(location.href)
   const params = {
-    category, era: period.value, words: words.checked ? "1" : "",
+    category, lang: languageFilter.value, era: period.value, words: words.checked ? "1" : "",
     video: videos.checked ? "1" : "", q: query
   }
   for (const [name, value] of Object.entries(params)) {
@@ -120,6 +136,8 @@ function filter() {
 function restore() {
   const params = new URLSearchParams(location.search)
   category = categories.has(params.get("category")) ? params.get("category") : ""
+  languageFilter.value = params.get("lang") || ""
+  if (!languageFilter.value) languageFilter.selectedIndex = 0
   period.value = params.get("era") || ""
   if (!period.value) period.selectedIndex = 0
   words.checked = params.get("words") === "1"
@@ -130,11 +148,13 @@ function restore() {
 
 search.oninput = filter
 period.onchange = filter
+languageFilter.onchange = filter
 words.onchange = filter
 videos.onchange = filter
 clear.onclick = () => {
   category = ""
   period.value = ""
+  languageFilter.value = ""
   words.checked = false
   videos.checked = false
   search.value = ""
@@ -147,7 +167,7 @@ catalog.querySelector(".tools").hidden = false
 
 function followLegacyLink() {
   const match = stories.find(item => item.dataset.story === location.hash.slice(1))
-  if (match) location.replace("/famous-apologies/" + match.dataset.slug)
+  if (match) location.replace("/famous/" + match.dataset.slug)
 }
 window.addEventListener("hashchange", followLegacyLink)
 followLegacyLink()

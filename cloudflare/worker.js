@@ -9,6 +9,10 @@ export default {
  async fetch(req,env){
   const u=new URL(req.url);
   const path = u.pathname.replace(/\/$/, '');
+  if (/^\/famous-apologies(?:\/[a-z-]+)?$/.test(path)) {
+    u.pathname = path.replace('/famous-apologies', '/famous');
+    return Response.redirect(u.href, 301);
+  }
   const oldBrandPages = {
   "/branding": "/brand",
   "/branding/logo-studies.html": "/brand/logo/studies",
@@ -38,7 +42,7 @@ export default {
   "/accountability": "brand-entry-comparison.html",
   "/brand/mockups/change-org": "brand-entry-change-org.html",
   "/brand/mockups/comparison": "brand-entry-comparison.html",
-  "/famous-apologies": "brand-entry-archive.html",
+  "/famous": "brand-entry-archive.html",
   "/why-we-exist": "brand-public-why.html",
   "/social-media-and-apologies": "brand-public-social.html",
   "/how-apologies-work": "brand-public-guide.html",
@@ -64,7 +68,7 @@ export default {
   "/brand/mockups/interval": "interval.html",
   "/brand/mockups/storyboards": "apology-brand.html"
 };
-  const story = path.match(/^\/famous-apologies\/([a-z-]+)$/);
+  const story = path.match(/^\/famous\/([a-z-]+)$/);
   if (story) {
     u.pathname = '/stories/' + story[1] + '.html';
     return env.ASSETS.fetch(new Request(u, req));

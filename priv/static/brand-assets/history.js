@@ -14,7 +14,7 @@ async function load(path) {
 
 function addStory(story) {
   const link = document.createElement("a")
-  link.href = "/famous-apologies/" + story.dataset.slug
+  link.href = "/famous/" + story.dataset.slug
   const year = document.createElement("time")
   year.textContent = story.querySelector(".year").textContent
   const names = document.createElement("strong")
@@ -68,7 +68,7 @@ try {
     document.body.append(wrap)
     await Promise.all([import("./handsets.js"), import("./perspectives.js")])
   }
-  const archive = await load("/famous-apologies")
+  const archive = await load("/famous")
   const stories = [...archive.querySelectorAll("[data-story]")]
   const picks = view === "feature" ? ["lincoln", "wilson", "williams"] :
     view === "carousel" ? ["lincoln", "swift", "smith", "austen"] :

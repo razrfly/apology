@@ -13,7 +13,7 @@ defmodule ApologyWeb.PageControllerTest do
     conn = get(conn, ~p"/")
     page = conn |> html_response(200) |> LazyHTML.from_document()
 
-    for route <- ["/why-we-exist", "/how-it-works", "/famous-apologies", "/accountability"] do
+    for route <- ["/why-we-exist", "/how-it-works", "/famous", "/accountability"] do
       assert [_] = page |> LazyHTML.query("nav a[href='#{route}']") |> Enum.to_list()
       destination = build_conn() |> get(route) |> html_response(200) |> LazyHTML.from_document()
 

@@ -20,6 +20,8 @@
       "/",
       "/accountability",
       "/accountability/change-org",
+      "/famous",
+      "/famous/*",
       "/famous-apologies",
       "/why-we-exist",
       "/social-media-and-apologies",

@@ -8,6 +8,12 @@ defmodule ApologyWeb.PageController do
   def change_org(conn, _params), do: brand_page(conn, "brand-entry-change-org.html")
   def accountability(conn, _params), do: brand_page(conn, "brand-entry-comparison.html")
 
+  def old_archive(conn, _params) do
+    path = String.replace_prefix(conn.request_path, "/famous-apologies", "/famous")
+    query = if conn.query_string == "", do: "", else: "?" <> conn.query_string
+    conn |> put_status(:moved_permanently) |> redirect(to: path <> query)
+  end
+
   def archive_story(conn, %{"slug" => slug}) do
     filename = "stories/#{slug}.html"
 

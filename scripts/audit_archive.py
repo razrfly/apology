@@ -15,7 +15,8 @@ report = root / "docs/archive-audit.csv"
 archive = (static / "brand-entry-archive.html").read_text()
 people = json.loads((photos / "people.json").read_text())
 groups = json.loads(re.search(r"const groups = (\{.*?\})", (photos / "bylines.js").read_text(), re.S)[1])
-categories = set("public art creators writers philosophy love music sport science leaders screen business".split())
+categories = set(re.findall(r'^  \["([a-z]+)", "', (photos.parent / "archive.js").read_text(), re.M))
+languages = set(re.findall(r'<option value="([a-z]{2})">', archive))
 no_photo = {"Elwin Wilson", "Jacqueline Roque", "Jaclyn Hill", "Chrissey Clarke"}
 summaries = {
     "gerard-malanga-a-painting-offered-under-the-wrong-name": "Seek original statement beyond biography",
@@ -74,16 +75,21 @@ def inventory():
         sources = re.findall(r'href="(https://[^"]+)"', body.split("<h3>Source")[-1])
         if "<h3>Source" not in body or not sources or not year.isdigit():
             raise ValueError(f"Check date and citations for {slug}")
-        if not portrait(sender) and sender not in no_photo:
+        organization = "brands" in tags.split()
+        if not organization and not portrait(sender) and sender not in no_photo:
             raise ValueError(f"Find or document a portrait for {sender}")
         quoted = bool(re.search(r"<blockquote[^>]*>\s*\S.+?</blockquote>", body, re.S))
         if not quoted and slug not in summaries:
             raise ValueError(f"Find or document wording for {slug}")
         preview = "Excerpt" if quoted else "Summary only"
-        if '<blockquote lang="' in body and '<blockquote lang="en">' not in body:
+        language = re.search(r'<blockquote lang="([^"]+)"', body)
+        code = language[1] if language else ("en" if quoted else "")
+        if code and code not in languages:
+            raise ValueError(f"Missing language filter for {slug}")
+        if code and code != "en":
             field(r'<span class="translation" lang="en">(.*?)</span>')
             preview = "English translation"
-        elif medium == "Translated letter" and quoted:
+        elif medium.startswith("Translated ") and quoted:
             preview = "Translated edition"
         video = ""
         caption = ""
@@ -94,11 +100,11 @@ def inventory():
             caption = field(r"<figcaption>(.*?)</figcaption>")
         elif medium in {"Video", "Video call", "Television", "Press conference"}:
             raise ValueError(f"Check original recording for {slug}")
-        yield [f"https://apolojee.com/famous-apologies/{slug}", sender, recipient, year, tags, medium,
+        yield [f"https://apolojee.com/famous/{slug}", sender, recipient, year, tags, medium,
                len(context.split()), "Excerpt" if quoted else summaries[slug],
-               portrait(sender) or "Need verified reusable portrait",
+               portrait(sender) or ("Organization" if organization else "Need verified reusable portrait"),
                portrait(recipient) or "No image (may be group or private)",
-               video, caption, preview, " | ".join(map(html.unescape, sources))]
+               video, caption, code, preview, " | ".join(map(html.unescape, sources))]
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -107,7 +113,7 @@ if __name__ == "__main__":
     output = io.StringIO()
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(["Page", "Sender", "Recipient", "Year", "Categories", "Medium", "Context words",
-                     "Wording", "Sender portrait", "Recipient portrait", "Video", "Recording scope", "Phone preview", "Sources"])
+                     "Wording", "Sender portrait", "Recipient portrait", "Video", "Recording scope", "Excerpt language", "Phone preview", "Sources"])
     rows = list(inventory())
     writer.writerows(rows)
     if args.check:

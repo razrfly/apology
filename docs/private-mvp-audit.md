@@ -27,7 +27,7 @@ These are target journeys. The following table separates what can be reviewed to
 | Sender return | Simulated result, conditional follow-up | Owner sign-in, waiting, received, expired, wrong account, new letter. Review and confirm the last conditional answer. Show final state on both devices. |
 | Report and block | Missing | Offer from invitation and letter, confirmation, cancel, report receipt, block future contact and show unavailable after blocking. Define how a guest blocks across separate direct links. |
 | PWA | Mobile mockups | Browser and standalone launch, offline entry, interrupted verification, reconnect and status check. Never queue a private send offline. Test keyboard, Back, focus, rotation, text scaling and screen reader. |
-| Editorial | Archive and accountability routes exist | Compare /famous-apologies and /accountability with #23’s archive and complaint guide. Update stale pending links in the index after review. |
+| Editorial | Archive and accountability routes exist | Compare /famous and /accountability with #23’s archive and complaint guide. Update stale pending links in the index after review. |
 
 Review [email and chat examples](https://apolojee.com/brand/mockups/recipient-previews) alongside the separate account verification message. Check light and dark, narrow inbox, plain text, fallback, expiry and unexpected-message help. Add actor, type, before/after state, direct fixture and approval status to each index row. Walk through on two devices before release.
 
