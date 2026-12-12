@@ -123,12 +123,13 @@ defmodule Apology.Letters do
     do: {if(sent, do: "Complete", else: "Replied"), "done"}
 
   defp status(_, false, _), do: {"Awaiting your reply", "action"}
-  defp status(%{channel: "link"}, _, _), do: {"Link created", ""}
+  defp status(%{delivery: "ready"}, _, _), do: {"Link created", ""}
 
   defp status(%{delivery: s}, _, _) when s in ~w(bounced suppressed failed complained),
     do: {"Delivery failed", "fail"}
 
-  defp status(%{delivery: "queued"}, _, _), do: {"Queued", ""}
+  defp status(%{delivery: s}, _, _) when s in ~w(queued pending), do: {"Email queued", ""}
   defp status(%{delivery: "sent"}, _, _), do: {"Email sent", ""}
+  defp status(%{delivery: "delivered"}, _, _), do: {"Email delivered", "done"}
   defp status(_, _, _), do: {"Waiting for reply", ""}
 end

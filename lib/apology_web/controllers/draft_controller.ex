@@ -62,7 +62,19 @@ defmodule ApologyWeb.DraftController do
   end
 
   def confirm(conn, %{"id" => id}) do
-    case Apology.Delivery.confirm(conn.assigns.writer_id, id, conn.body_params["revision"]) do
+    result =
+      case conn.body_params do
+        %{"action" => "email", "address" => address, "email_version" => version} ->
+          Apology.Delivery.email(conn.assigns.writer_id, id, address, version)
+
+        %{"action" => _} ->
+          {:error, :blocked}
+
+        params ->
+          Apology.Delivery.confirm(conn.assigns.writer_id, id, params["revision"])
+      end
+
+    case result do
       {:ok, receipt} -> json(conn, receipt)
       {:error, :changed} -> send_resp(conn, 409, "")
       {:error, :limited} -> send_resp(conn, 429, "")

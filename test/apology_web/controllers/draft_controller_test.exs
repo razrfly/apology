@@ -340,8 +340,12 @@ defmodule ApologyWeb.DraftControllerTest do
                json_response(get(conn, path), 200)
 
       %{"link" => url} = json_response(post(conn, path, %{revision: 1}), 200)
-      assert %URI{path: "/thread/card/" <> id, fragment: fragment} = URI.parse(url)
-      refute String.contains?(fragment, id)
+      assert %URI{path: "/invite/" <> key, fragment: nil} = URI.parse(url)
+      {id, _} = Apology.Private.preview(key)
+      preview = html_response(get(build_conn(), "/invite/" <> key), 200)
+      refute preview =~ "Sorry"
+      assert preview =~ "open-letter"
+      assert %{"role" => "recipient"} = json_response(post(build_conn(), "/invite/" <> key), 200)
       assert %{"link" => ^url} = json_response(get(conn, path), 200)
       assert {"dark", _} = Apology.ShareCard.fetch(id, true)
       assert Apology.ShareCard.fetch(id, false) == "Sam sent you an apology."
@@ -368,7 +372,8 @@ defmodule ApologyWeb.DraftControllerTest do
       assert Apology.Letters.list(writer.id, "sent", nil).rows == []
       result = json_response(post(conn, path, %{revision: 2}), 200)
       assert %{"link" => url, "status" => "ready"} = result
-      [id, secret] = String.split(URI.parse(url).fragment, ".")
+      secret = Path.basename(URI.parse(url).path)
+      id = Repo.get!(Draft, Path.basename(path)).exchange_id
       assert {:ok, {%{message: "Sorry"}, :recipient}} = Apology.Private.fetch(id, secret)
 
       assert %{rows: [%{status: "Link created"}], detail: %{role: :sender}} =
@@ -378,10 +383,40 @@ defmodule ApologyWeb.DraftControllerTest do
       assert %{detail: nil} = Apology.Letters.list(writer.id + 1, "sent", id)
       assert {:ok, _} = Apology.Private.respond(id, secret, %{"choice" => "accept"})
       assert %{rows: [%{status: "Complete"}]} = Apology.Letters.list(writer.id, "sent", id)
-      [^id, sender] = String.split(URI.parse(result["return_link"]).fragment, ".")
-      assert {:ok, {_, :sender}} = Apology.Private.fetch(id, sender)
+      assert URI.decode_query(URI.parse(result["return_link"]).query)["letter"] == id
       assert result == json_response(post(conn, path, %{revision: 2}), 200)
       assert response(put(conn, path, %{draft: @letter}), 404)
+      assert Repo.aggregate(Apology.Private.Exchange, :count) == 1
+    end
+
+    test "additional email and intentional resend share a conversation", %{
+      writer: writer,
+      path: path
+    } do
+      conn = init_test_session(build_conn(), writer: writer)
+      assert response(put(conn, path, %{draft: @letter}), 200)
+      %{"link" => url} = json_response(post(conn, path, %{revision: 1}), 200)
+      first = %{action: "email", address: "pilot@example.invalid", email_version: 0}
+
+      for _ <- 1..2 do
+        assert %{"link" => ^url, "email_version" => 1} =
+                 json_response(post(conn, path, first), 200)
+      end
+
+      Apology.Delivery.dispatch()
+      assert_received {:email, mail}
+      assert mail.text_body =~ url
+      next = %{first | email_version: 1}
+      assert response(post(conn, path, next), 429)
+      assert response(post(conn, path, %{next | address: "different@example.invalid"}), 422)
+      draft = Repo.get!(Draft, Path.basename(path))
+      Repo.update!(Ecto.Changeset.change(draft, queued_at: DateTime.add(draft.queued_at, -61)))
+      assert %{"link" => ^url, "email_version" => 2} = json_response(post(conn, path, next), 200)
+      Apology.Delivery.dispatch()
+      assert_received {:email, second}
+      assert second.text_body =~ url
+      refute second.provider_options.idempotency_key == mail.provider_options.idempotency_key
+      assert Repo.aggregate(Apology.PreviousMailing, :count) == 1
       assert Repo.aggregate(Apology.Private.Exchange, :count) == 1
     end
 
@@ -398,12 +433,12 @@ defmodule ApologyWeb.DraftControllerTest do
       assert %{"status" => "queued", "return_link" => sender_url} =
                json_response(post(conn, path, %{revision: 1}), 200)
 
-      assert %{rows: [%{status: "Queued"}]} = Apology.Letters.list(writer.id, "sent", nil)
+      assert %{rows: [%{status: "Email queued"}]} = Apology.Letters.list(writer.id, "sent", nil)
       assert_no_email_sent()
       Apology.Delivery.dispatch()
       assert_received {:email, mail}
       assert hd(mail.attachments).filename == "envelope-dark.png"
-      assert mail.text_body =~ "https://example.invalid/thread#"
+      assert mail.text_body =~ "https://example.invalid/invite/"
       refute mail.text_body =~ sender_url
       refute mail.html_body =~ sender_url
       assert mail.provider_options.idempotency_key

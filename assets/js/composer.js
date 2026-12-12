@@ -79,9 +79,9 @@ function startComposer(root) {
   function delivery() {
     const link = byId("link-method").checked
     byId("address").hidden = link
-    byId("link-preview-options").hidden = !link
+    byId("link-preview-options").hidden = false
     byId("share-picker").toggleAttribute("data-email", !link)
-    updateShareSample(sender.value, link && form.elements.share_name.checked, root.dataset.intent)
+    updateShareSample(sender.value, form.elements.share_name.checked, root.dataset.intent)
     email.disabled = link
     byId("destination").textContent = link
       ? "You’ll confirm before a link is created."
@@ -155,7 +155,7 @@ function startComposer(root) {
     }
   })
   form.addEventListener("input", event => {
-    if (checkExpiry()) return
+    if (completed || checkExpiry()) return
     validate(event.target)
     if (["channel","share_name"].includes(event.target.name)) delivery()
     byId("count").textContent = message.value.length + " / 2,000"
@@ -226,12 +226,12 @@ function startComposer(root) {
     byId("delivery-next").hidden = !persisted
     byId("review").textContent = persisted ? "Edit " + noun : "Review " + noun
     byId("review").dataset.step = persisted ? "write" : "preview"
-    if (persisted) byId("destination").textContent = email.disabled ? "Delivery by private link." : "Delivery by email to " + email.value + "."
+    if (persisted) byId("destination").textContent = email.disabled ? "Delivery by private link." : "Private link and email to " + email.value + "."
     byId("delivery-next").disabled = !canSend
-    byId("delivery-next").textContent = (email.disabled ? "Create private link" : "Send by email") + (canSend ? "" : " · Coming soon")
+    byId("delivery-next").textContent = (email.disabled ? "Create private link" : "Create link & send email") + (canSend ? "" : " · Coming soon")
     if (persisted) {
       const theme = form.elements.email_style.value === "dark" ? "Dark" : "Light"
-      byId("destination").textContent += " " + theme + " theme." + (email.disabled ? " Preview: " + byId("share-caption").textContent : "")
+      byId("destination").textContent += " " + theme + " theme." + " Preview: " + byId("share-caption").textContent
     }
     byId("save-letter").hidden = persisted
     byId("save-letter").textContent = signed ? "Save privately" : "Sign in to save"
@@ -317,7 +317,7 @@ function startComposer(root) {
     for (const id of ["delivery-next","review","back","journey","save-status","summary","saved-preview","destination"]) byId(id).hidden = true
     byId("destination").parentElement.hidden = true
     byId("receipt").hidden = false
-    byId("signin").querySelector("h1").textContent = result.link ? "Your link is ready" : "Email status"
+    byId("signin").querySelector("h1").textContent = result.link ? "Your invitation is ready" : "This invitation has expired"
     const messages = {
       queued:"Your invitation is queued. Refresh this page to check delivery.",
       sent:"Your invitation was sent. Delivery hasn’t been confirmed yet.",
@@ -327,8 +327,48 @@ function startComposer(root) {
       complained:"Further invitations to this address are blocked.",
       suppressed:"We can’t deliver to this address."
     }
-    const status = byId("receipt-status")
-    status.textContent = messages[result.status] || ""
+    byId("receipt-status").textContent = messages[result.status] || ""
+    const status = byId("copy-status")
+    const address = byId("mail-address")
+    const review = byId("email-review")
+    const confirm = byId("email-confirm")
+    const cancel = byId("email-cancel")
+    const note = byId("mail-note")
+    byId("mail-again").hidden = !result.link
+    address.value = result.email || ""
+    review.textContent = result.email ? "Resend email" : "Add email delivery"
+    review.disabled = ["queued","bounced","complained","suppressed"].includes(result.status)
+    function resetMail() {
+      address.readOnly = !!result.email
+      review.hidden = false
+      cancel.hidden = confirm.hidden = true
+      note.textContent = "This shares the same conversation with one person."
+    }
+    resetMail()
+    cancel.onclick = resetMail
+    review.onclick = () => {
+      if (!address.value.trim() || !address.reportValidity()) return address.focus()
+      address.readOnly = true
+      review.hidden = true
+      cancel.hidden = confirm.hidden = false
+      note.textContent = "Send this invitation to " + address.value.trim() + "?"
+      confirm.focus()
+    }
+    confirm.onclick = async () => {
+      if (busy || confirm.hidden) return
+      lock(true)
+      note.textContent = "Confirming…"
+      try {
+        const response = await fetch("/write/drafts/" + draftId, {
+          method:"POST", headers:{"content-type":"application/json","x-csrf-token":csrf},
+          body:JSON.stringify({action:"email", address:address.value.trim(), email_version:result.email_version})
+        })
+        if (response.ok) return receipt(await response.json())
+        note.textContent = response.status === 429 ? "Please wait a minute. Resends are limited." :
+          response.status === 422 ? "We can’t deliver to this address." : "Refresh to check delivery before trying again."
+      } catch { note.textContent = "Refresh to check delivery before trying again." }
+      finally { lock(false) }
+    }
     if (result.return_link) {
       byId("return-link").href = result.return_link
       byId("sender-access").hidden = false

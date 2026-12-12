@@ -62,6 +62,13 @@ defmodule ApologyWeb.Router do
     get "/thread/card/:id/image.png", ThreadController, :image, log: false
     get "/thread/card/:id", ThreadController, :card, log: false
     get "/thread", ThreadController, :index, log: false
+    post "/thread", ThreadController, :open, log: false
+
+    if Application.compile_env(:apology, :dev_routes, false) or
+         Application.compile_env(:apology, :invitation_test_routes, false) do
+      get "/invite/:invitation", ThreadController, :index, log: false
+      post "/invite/:invitation", ThreadController, :open, log: false
+    end
   end
 
   scope "/api/thread", ApologyWeb do

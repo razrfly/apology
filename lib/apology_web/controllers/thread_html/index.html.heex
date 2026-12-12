@@ -4,14 +4,14 @@
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#151617" />
     <link rel="icon" type="image/svg+xml" href="/brand-assets/postscript.svg" />
-    <title>{assigns[:card_title] || "Thread · Apolojee"}</title>
-    <%= if assigns[:card_url] do %>
+    <title>{assigns[:card_title] || "Private letter · Apolojee"}</title>
+    <%= if assigns[:image_url] do %>
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Apolojee" />
       <meta property="og:title" content={@card_title} />
       <meta property="og:description" content="Read in private. Reply if you want." />
-      <meta property="og:url" content={@card_url} />
-      <meta property="og:image" content={@card_url <> "/image.png"} />
+      <meta :if={assigns[:card_url]} property="og:url" content={assigns[:card_url]} />
+      <meta property="og:image" content={@image_url} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={@card_title} />
@@ -26,16 +26,29 @@
   </head>
   <body class="direct-private">
     <main>
-      <nav aria-label="Apolojee Thread">
+      <nav aria-label="Apolojee">
         <span class="signature">
           <img src="/brand-assets/postscript.svg" width="36" height="36" alt="" />apolojee
         </span>
-        <b>Thread</b>
+        <b>Private letter</b>
         <appearance-switch></appearance-switch>
       </nav>
       <section>
         <div id="view">
-          <p>Opening your private letter…</p>
+          <%= cond do %>
+            <% assigns[:unavailable] -> %>
+              <h1>Letter unavailable</h1>
+              <p>This invitation has expired or is incomplete. Ask the sender for a new link.</p>
+            <% assigns[:invitation] -> %>
+              <div id="sealed">
+                <img src="/brand-assets/envelope-lime.png" alt="" width="140" />
+                <h1>{@card_title}</h1>
+                <p>Read in private. Reply if you want. No account needed.</p>
+                <button type="button" id="open-letter">Open letter →</button>
+              </div>
+            <% true -> %>
+              <p>Opening your private letter…</p>
+          <% end %>
           <noscript>
             Enable JavaScript to read your letter or <a href="/write?intent=offer">start an apology</a>.
           </noscript>
@@ -50,7 +63,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Sign in in a new tab
+            Sign in to save
           </a>
           <button type="button" id="save-confirm" hidden>Confirm save</button>
           <a id="saved-letter" hidden>Open in My letters →</a>

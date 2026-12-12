@@ -13,3 +13,8 @@ button, select, summary { min-height: 44px; }
 #save-invitation{padding-top:16px;border-top:1px solid var(--line);margin-top:20px;overflow-wrap:anywhere}
 #save-invitation a{color:inherit;text-decoration:underline}
 #save-info:empty{display:none}
+#sealed{text-align:center;padding:clamp(12px,4vw,36px) 0}
+#sealed img{display:block;margin:0 auto 28px}
+#sealed h1{overflow-wrap:anywhere}
+#sealed #open-letter{background:var(--hi);color:var(--on);border:0;border-radius:8px;min-height:50px;font-weight:650;margin-top:18px}
+#view>a{color:inherit;text-decoration:underline}

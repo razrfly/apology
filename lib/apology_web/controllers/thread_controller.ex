@@ -9,12 +9,46 @@ defmodule ApologyWeb.ThreadController do
   def index(conn, %{"intent" => intent}) when intent in ["offer", "request"],
     do: redirect(conn, to: ~p"/write?intent=#{intent}")
 
-  def index(conn, _params),
-    do:
-      conn
-      |> put_layout(false)
-      |> put_root_layout(false)
-      |> render("index.html")
+  def index(conn, _params) do
+    case invitation(conn) do
+      nil ->
+        page(conn)
+
+      key ->
+        case Private.preview(key) do
+          nil ->
+            conn |> put_status(404) |> assign(:unavailable, true) |> page()
+
+          {card_id, title} ->
+            image =
+              if card_id,
+                do: "/thread/card/" <> card_id <> "/image.png",
+                else: "/brand-assets/card-light.png"
+
+            conn
+            |> assign(:invitation, true)
+            |> assign(:card_title, title || "A private letter for you.")
+            |> assign(:image_url, ApologyWeb.Endpoint.url() <> image)
+            |> page()
+        end
+    end
+  end
+
+  def open(conn, _) do
+    case invitation(conn) do
+      nil -> result(conn, {:error, :missing})
+      key -> result(conn, Private.open_invitation(key))
+    end
+  end
+
+  defp invitation(conn) do
+    key =
+      conn.path_params["invitation"] || List.first(get_req_header(conn, "x-apolojee-invitation"))
+
+    if is_binary(key) and Regex.match?(~r/\A[A-Za-z0-9_-]{43}\z/, key), do: key
+  end
+
+  defp page(conn), do: conn |> put_layout(false) |> put_root_layout(false) |> render("index.html")
 
   def card(conn, %{"id" => id}) do
     case Apology.ShareCard.fetch(id, false) do
@@ -23,7 +57,12 @@ defmodule ApologyWeb.ThreadController do
 
       title ->
         url = ApologyWeb.Endpoint.url() <> "/thread/card/" <> id
-        conn |> assign(:card_title, title) |> assign(:card_url, url) |> index(%{})
+
+        conn
+        |> assign(:card_title, title)
+        |> assign(:card_url, url)
+        |> assign(:image_url, url <> "/image.png")
+        |> page()
     end
   end
 
@@ -91,6 +130,7 @@ defmodule ApologyWeb.ThreadController do
         do:
           Map.merge(payload, %{
             invite: Private.invite(conn.assigns.secret),
+            invitation_url: Apology.Delivery.invitation_url(Private.invite(conn.assigns.secret)),
             card_id: exchange.card_id
           }),
         else: payload

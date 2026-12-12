@@ -170,7 +170,7 @@
                 <% else %>
                   You’re apologizing to <span data-recipient></span>.
                 <% end %>
-                Choose how they’ll receive it.
+                You’ll get a private link. You can also send it by email now or later.
               </p>
               <label class="method">
                 <input id="link-method" type="radio" name="channel" value="link" checked />
@@ -180,7 +180,7 @@
               </label>
               <label class="method">
                 <input id="email-method" type="radio" name="channel" value="email" />
-                <span>Email<small>Send an invitation to one address.</small></span>
+                <span>Private link + email<small>Send an invitation to one address.</small></span>
               </label>
               <div id="address" hidden>
                 <.input
@@ -243,12 +243,32 @@
                 <button type="button" class="advance" id="copy-invite">Copy private link</button>
                 <button type="button" id="share-invite">Share…</button>
               </div>
+              <p id="copy-status" role="status"></p>
+              <div id="mail-again" class="grid gap-3 border-t pt-4" hidden>
+                <.input
+                  type="email"
+                  name="mail_address"
+                  id="mail-address"
+                  label="Recipient email"
+                  value=""
+                  class="entry"
+                  maxlength="254"
+                />
+                <p id="mail-note" role="status" class="break-words"></p>
+                <button type="button" class="advance" id="email-review">
+                  Add email delivery
+                </button>
+                <button type="button" class="advance" id="email-confirm" hidden>
+                  Confirm and send email
+                </button>
+                <button type="button" id="email-cancel" hidden>Cancel</button>
+              </div>
               <div id="sender-access" class="border-t pt-4" hidden>
                 <a id="return-link" class="font-semibold underline" rel="noreferrer">
                   Check for replies →
                 </a>
                 <p>
-                  Bookmark this private return link for yourself. Anyone with it can act as you. It expires after 90 days.
+                  Sign in to My letters to check replies or share this invitation again.
                 </p>
               </div>
               <a class="underline" href="/write?view=letters&box=sent">View sent letters →</a>
