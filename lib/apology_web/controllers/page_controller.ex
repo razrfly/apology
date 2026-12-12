@@ -5,6 +5,9 @@ defmodule ApologyWeb.PageController do
 
   def home(conn, _params), do: brand_page(conn, "brand-public-home.html")
 
+  def why_we_exist(conn, _params), do: brand_page(conn, "brand-public-why.html")
+  def how_it_works(conn, _params), do: brand_page(conn, "brand-public-how.html")
+
   def old_thread(conn, _), do: redirect(conn, to: "/brand/mockups/thread")
 
   def old_mockup(conn, %{"study" => study}) when study in ~w(storyboards signal airmail interval),

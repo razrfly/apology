@@ -34,6 +34,8 @@ export default {
   }
   const brandPages = {
   "": "brand-public-home.html",
+  "/why-we-exist": "brand-public-why.html",
+  "/how-it-works": "brand-public-how.html",
   "/brand/signal": "brand-signal-editions.html",
   "/brand": "brand-hub.html",
   "/brand/logo": "brand-logo.html",

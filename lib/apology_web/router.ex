@@ -18,6 +18,8 @@ defmodule ApologyWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    get "/why-we-exist", PageController, :why_we_exist
+    get "/how-it-works", PageController, :how_it_works
     get "/brand/signal", PageController, :signal_editions
     get "/brand", PageController, :brand_hub
     get "/brand/logo/postscript", PageController, :brand_postscript

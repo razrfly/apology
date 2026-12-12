@@ -5,6 +5,16 @@ defmodule ApologyWeb.PageControllerTest do
     conn = get(conn, ~p"/")
     page = conn |> html_response(200) |> LazyHTML.from_document()
 
+    for route <- ["/why-we-exist", "/how-it-works"] do
+      assert [_] = page |> LazyHTML.query("nav a[href='#{route}']") |> Enum.to_list()
+      destination = build_conn() |> get(route) |> html_response(200) |> LazyHTML.from_document()
+
+      assert [_] =
+               destination
+               |> LazyHTML.query("nav a[aria-current='page'][href='#{route}']")
+               |> Enum.to_list()
+    end
+
     for intent <- ["offer", "request"] do
       assert [_] = page |> LazyHTML.query("a[href='/thread?intent=#{intent}']") |> Enum.to_list()
     end
