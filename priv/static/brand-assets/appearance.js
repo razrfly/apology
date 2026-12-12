@@ -44,3 +44,29 @@
   }
   customElements.define('appearance-switch',AppearanceSwitch);
 })();
+
+
+// Keep all links available until the disclosure is ready.
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.getElementById('public-toggle');
+  if (!toggle) return;
+  const nav = toggle.closest('nav');
+  const compact = matchMedia('(max-width:1240px)');
+  function expand(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
+  }
+  toggle.addEventListener('click', () => expand(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target) || event.target.closest('a')) expand(false);
+  });
+  compact.addEventListener('change', () => expand(false));
+  window.addEventListener('pageshow', () => expand(false));
+  toggle.hidden = false;
+});
