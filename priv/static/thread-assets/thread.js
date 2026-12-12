@@ -1,7 +1,8 @@
+import { updateShareSample } from "/brand-assets/share-sample.js"
 const view = document.querySelector("#view");
 const status = document.querySelector("#status");
 let id, key, revision, pending = false;
-function link(secret) {return location.origin + "/thread#" + id + "." + secret;}
+function link(secret,card) {return location.origin + "/thread" + (card ? "/card/"+card : "") + "#" + id + "." + secret;}
 async function request(method, body) {
   const response = await fetch("/api/thread/" + id, {method,cache:"no-store",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:body && JSON.stringify(body)});
   const data = await response.json();
@@ -9,7 +10,7 @@ async function request(method, body) {
   if (revision === undefined || data.revision > revision) {
     revision=data.revision;
     view.innerHTML=data.html;
-    if(data.invite){document.querySelector("#invite").value=link(data.invite);document.querySelector("#return").value=link(key);}
+    if(data.invite){document.querySelector("#invite").value=link(data.invite,data.card_id);document.querySelector("#return").value=link(key);}
     updateFields();
   }
 }
@@ -40,6 +41,17 @@ view.addEventListener("submit",async e=>{
     status.textContent=creating?"Save your return link before sharing the invitation.":"Response sent.";
   }catch(err){status.textContent=err.message;}finally{pending=false;button.disabled=false;}
 });
+const create = document.querySelector("#create");
+if(create) {
+  create.addEventListener("input",()=>{
+    const fields=create.elements;
+    updateShareSample(fields.sender_name.value, fields.share_name.checked, fields.kind.value);
+  });
+}
+if(!location.hash && location.pathname.startsWith("/thread/card/")){
+  view.replaceChildren();
+  status.textContent="Open the full invitation link to read this letter.";
+}
 if(location.hash){
   view.replaceChildren();
   const match=/^#([0-9a-f-]{36})\.([A-Za-z0-9_-]{43})$/.exec(location.hash);

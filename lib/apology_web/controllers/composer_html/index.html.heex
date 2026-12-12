@@ -186,35 +186,8 @@
                   class="entry"
                   placeholder="alex@example.com"
                 />
-                <fieldset id="email-styles" class="mt-4 grid grid-cols-2 gap-3">
-                  <legend class="mb-2">Email style</legend>
-                  <label
-                    :for={{style, label} <- [{"lime", "Lime"}, {"dark", "Dark"}]}
-                    class={[
-                      "cursor-pointer rounded-xl border p-3 text-center has-checked:outline-2 has-checked:outline-offset-2",
-                      if(style == "lime",
-                        do: "bg-white text-black",
-                        else: "bg-[#151617] text-white"
-                      )
-                    ]}
-                  >
-                    <img
-                      class="mx-auto"
-                      src={"/brand-assets/envelope-#{style}.png"}
-                      alt=""
-                      width="90"
-                      height="61"
-                    />
-                    <input
-                      type="radio"
-                      name="email_style"
-                      id={"style-#{style}"}
-                      value={style}
-                      checked={style == "lime"}
-                    /> {label}
-                  </label>
-                </fieldset>
               </div>
+              <ApologyWeb.SharePicker.picker writer={true} />
               <div class="postal-options">
                 <label
                   :for={

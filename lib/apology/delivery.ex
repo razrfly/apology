@@ -33,8 +33,19 @@ defmodule Apology.Delivery do
   end
 
   defp link(draft) do
+    card_id =
+      if draft.channel == "link",
+        do:
+          Repo.one(
+            from e in Apology.Private.Exchange,
+              where: e.id == ^draft.exchange_id,
+              select: e.card_id
+          )
+
+    path = if card_id, do: "/thread/card/" <> card_id, else: "/thread"
+
     Application.get_env(:apology, :letter_origin, ApologyWeb.Endpoint.url()) <>
-      "/thread#" <> draft.exchange_id <> "." <> Private.invite(secret(draft.exchange_id))
+      path <> "#" <> draft.exchange_id <> "." <> Private.invite(secret(draft.exchange_id))
   end
 
   def confirm(owner, id, revision) do
@@ -64,6 +75,11 @@ defmodule Apology.Delivery do
 
     attrs = %{
       kind: draft.intent,
+      card_theme:
+        if(draft.channel == "link",
+          do: if(draft.email_style == "dark", do: "dark", else: "light")
+        ),
+      share_name: draft.share_name,
       sender_name: draft.sender,
       recipient_name: draft.recipient,
       message: draft.message

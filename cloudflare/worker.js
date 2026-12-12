@@ -110,7 +110,7 @@ export default {
     u.search = '';
     return env.ASSETS.fetch(new Request(u, req));
   }
-  if (/^\/thread\/?$/.test(u.pathname) || u.pathname.startsWith('/thread-assets/') || u.pathname.startsWith('/api/thread/')) {
+  if (/^\/thread(?:\/card\/[a-f0-9-]{36}(?:\/image\.png)?)?\/?$/.test(u.pathname) || u.pathname.startsWith('/thread-assets/') || u.pathname.startsWith('/api/thread/')) {
     let response = await env.PHOENIX.fetch(req);
     if (path === '/thread' && req.method === 'GET' && response.ok) {
       // The Phoenix origin can roll out independently of the static site.

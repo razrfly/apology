@@ -47,6 +47,8 @@ defmodule Apology.Private do
               attrs
             )
 
+          changeset = Apology.ShareCard.attach(changeset, attrs)
+
           case Repo.insert(changeset, on_conflict: :nothing, conflict_target: :id, log: false) do
             {:ok, _} -> :ok
             {:error, _} -> Repo.rollback(:invalid)

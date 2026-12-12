@@ -7,7 +7,7 @@ const html = body => new Response(body, {headers: {"content-type": "text/html", 
 const options = { compatibilityDate:"2026-01-25",
   modules: true, scriptPath: "cloudflare/worker.js",
   serviceBindings: {
-    PHOENIX: () => html(page),
+    PHOENIX: req => html(req.url.includes("/thread/card/") ? "per-invitation" : page),
     ASSETS: req => {
       assert.equal(req.url, "https://apolojee.com/brand-assets/share/thread.html")
       return html(readFileSync("priv/static/brand-assets/share/thread.html", "utf8"))
@@ -17,6 +17,10 @@ const options = { compatibilityDate:"2026-01-25",
 const { convertV4MiniflareOptions } = require("miniflare")
 const worker = new Miniflare(convertV4MiniflareOptions ? convertV4MiniflareOptions(options) : options)
 async function verify() {
+  for (const extension of ["", "/image.png"]) {
+    const response = await worker.dispatchFetch("https://apolojee.com/thread/card/11111111-2222-4333-8444-555555555555" + extension)
+    assert.equal(await response.text(), "per-invitation")
+  }
   for (const suffix of ["", "/", "?intent=request&name=PrivateExample"]) {
     const response = await worker.dispatchFetch("https://apolojee.com/thread" + suffix)
     assert.equal(response.headers.get("cache-control"), "no-store")

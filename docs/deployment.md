@@ -39,3 +39,9 @@ For delivery changes, also follow [Slice 3](slice-three.md). Preserve the curren
 
 4. Verify the [offer](https://apolojee.com/write?intent=offer) and [request](https://apolojee.com/write?intent=request) paths at phone and desktop widths. Confirm the composer has `data-auth="enabled"`, Clerk loads, and cancel returns to delivery with the draft intact. With an authorized test account, save, refresh, edit, verify the same draft URL and sign out. Never use development test codes in production.
 5. Check `/thread`, `/privacy` and `/data-deletion`. If a check fails, restore the previous affected Worker or upstream per the private guide. Report exactly what was verified and update both guides if the topology changes.
+
+## Themed share cards
+
+Run migration 20261212000002 before upgrading the writer and Thread. Both services need the same schema and release. Include rsvg-convert (Debian librsvg2-bin) and a sans-serif font such as fonts-liberation in the runtime image. Without the renderer, the title still follows the chosen privacy setting but the artwork falls back to the neutral PNG for the chosen theme. Verify personalized PNG rendering inside the image before rollout.
+
+Pass /thread/card/<uuid> and its /image.png subpath through the origin proxy to the upgraded Thread service. Keep the existing /thread, /thread-assets and /api/thread routes. Deploy both Workers, including new brand assets. Check that the neutral and personalized previews return the right title, image and expiry status and that the full link opens in a signed-out browser. Never log the full invitation. See the [invitation library](design/invitations/README.md).
