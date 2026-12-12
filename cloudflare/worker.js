@@ -39,6 +39,8 @@ export default {
   const brandPages = {
   "": "brand-public-home.html",
   "/accountability/change-org": "brand-entry-change-org.html",
+  "/privacy": "brand-privacy.html",
+  "/data-deletion": "brand-data-deletion.html",
   "/accountability": "brand-entry-comparison.html",
   "/brand/mockups/change-org": "brand-entry-change-org.html",
   "/brand/mockups/comparison": "brand-entry-comparison.html",

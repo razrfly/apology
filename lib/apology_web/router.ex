@@ -18,6 +18,8 @@ defmodule ApologyWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    get "/privacy", PageController, :privacy
+    get "/data-deletion", PageController, :data_deletion
     get "/write", ComposerController, :index, log: false
     get "/accountability/change-org", PageController, :change_org
     get "/accountability", PageController, :accountability
