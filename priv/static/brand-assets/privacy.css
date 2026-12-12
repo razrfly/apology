@@ -22,3 +22,13 @@ h2{font-size:1.5rem;line-height:1.25;font-weight:600;letter-spacing:-.035em;marg
 p+p{margin-top:12px}
 footer{border-top:1px solid var(--line);border-bottom:none;flex-wrap:wrap}
 @media(max-width:720px){.layout{display:block}aside{margin-bottom:32px}aside p{margin:0}header{font-size:.875rem}.logo{gap:6px;font-size:1.25rem}.logo img{width:34px}}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:48px 0}
+.steps section{border-top:1px solid var(--line);padding-top:22px;margin:0}
+.steps small{display:inline-block;background:var(--hi);color:var(--on);padding:3px 12px;border-radius:20px;margin-bottom:16px}
+.questions{margin:48px auto}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+summary:hover{text-decoration:underline}
+details p{margin-top:10px}
+@media(max-width:720px){.steps{grid-template-columns:1fr}}

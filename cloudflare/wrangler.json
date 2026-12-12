@@ -19,6 +19,7 @@
     "run_worker_first": [
       "/",
       "/privacy",
+      "/encryption",
       "/data-deletion",
       "/accountability",
       "/accountability/change-org",

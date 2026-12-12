@@ -6,6 +6,7 @@ defmodule ApologyWeb.PageController do
   def home(conn, _params), do: brand_page(conn, "brand-public-home.html")
 
   def privacy(conn, _params), do: brand_page(conn, "brand-privacy.html")
+  def encryption(conn, _params), do: brand_page(conn, "brand-encryption.html")
   def data_deletion(conn, _params), do: brand_page(conn, "brand-data-deletion.html")
 
   def change_org(conn, _params), do: brand_page(conn, "brand-entry-change-org.html")
