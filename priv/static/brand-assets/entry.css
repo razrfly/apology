@@ -34,37 +34,78 @@
   .entry nav[aria-label="Public pages"] appearance-switch {position:absolute; top:10px; right:0}
 }
 
-.entry nav[aria-label="Public pages"] {
-  flex-wrap:wrap;
-  gap:12px;
-  padding-block:14px;
-}
-.entry nav #public-links {display:flex;flex-wrap:wrap;gap:8px clamp(12px,1.3vw,24px);margin-left:auto}
+.entry nav[aria-label="Public pages"] {flex-wrap:wrap;gap:12px;padding-block:14px}
+.entry nav #public-links {display:flex;flex-wrap:wrap;gap:8px 20px;margin-left:auto}
 .entry nav #public-links a {display:flex;align-items:center;min-height:48px}
 .entry nav #public-links .public-link {position:static;transform:none}
 .entry nav > appearance-switch {margin-left:0}
 .entry nav > appearance-switch button {min-height:48px}
 .entry nav .word {min-height:48px;display:inline-flex;align-items:center}
 #public-toggle {display:none}
-@media(max-width:1240px) {
-  .entry nav[aria-label="Public pages"] {gap:8px;padding-block:10px}
-  .entry nav > appearance-switch {margin-left:auto}
+
+.entry nav.learn-nav {position:relative;z-index:10;font:550 14px/1.35 system-ui}
+.learn-nav #public-links strong {
+  display:block;margin:10px 14px;color:var(--quiet);
+  font:550 13px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;
+}
+.entry nav.learn-nav #public-links section a {
+  display:flex;flex-direction:column;justify-content:center;align-items:start;
+  gap:4px;padding:12px 14px;border-radius:8px;font-size:16px;letter-spacing:-.02em;
+}
+#learn-links small {font:400 14px/1.4 system-ui;color:var(--quiet);letter-spacing:normal}
+.entry nav.learn-nav #public-links section a:is(:hover,:focus-visible) {
+  background:var(--hi);color:var(--on);text-decoration:none
+}
+#learn-links a:is(:hover,:focus-visible) small {color:inherit}
+
+@media(min-width:1081px) {
+  .entry nav.learn-nav, .entry nav.learn-nav #public-links {
+    flex-wrap:nowrap;align-items:center;gap:clamp(18px,2vw,30px);white-space:nowrap;
+  }
+  .learn-nav > appearance-switch {order:3}
+  .learn-nav #public-links #learn-links strong {display:none}
+  .nav-disclosure:first-of-type {position:relative}
+  .nav-disclosure > button {display:flex;align-items:center;gap:9px;min-height:48px;padding:0}
+  .nav-disclosure > button::after {
+    content:"";width:7px;height:7px;border-right:1.6px solid;border-bottom:1.6px solid;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  .nav-disclosure > button[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+  .nav-disclosure > button:is(:hover,[aria-expanded=true]),
+  .nav-disclosure:first-of-type:has([aria-current]) > button {text-decoration:underline;text-underline-offset:.4em}
+  #public-links .nav-disclosure > button[aria-expanded=false] + section {display:none}
+  #learn-links, #explore-links {
+    position:absolute;top:calc(100% + 6px);left:0;right:0;
+    background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 18px 38px #0002;white-space:normal;
+    overflow:auto;max-height:calc(100dvh - 100px);overscroll-behavior:contain;
+  }
+  #learn-links {top:calc(100% + 10px);left:auto;right:-20px;width:330px;padding:12px}
+  #explore-links {display:grid;grid-template-columns:repeat(3,1fr);padding:22px;gap:24px}
+  #explore-links section+section {border-left:1px solid var(--line);padding-left:24px}
+}
+@media(max-width:1080px) {
+  .entry nav.learn-nav {gap:8px;padding-block:10px}
+  .entry nav.learn-nav > appearance-switch {position:static;margin-left:auto}
   #public-toggle:not([hidden]) {
     display:inline-flex;align-items:center;justify-content:center;min-height:48px;
     min-width:68px;padding:0 12px;font-size:15px;font-weight:600;
     background:var(--ink);color:var(--bg);border-radius:5px;
   }
-  .entry nav #public-links {width:100%;margin:0;gap:0;order:4;display:grid;grid-template-columns:1fr;font-size:16px}
-  .entry nav #public-toggle[aria-expanded="false"]:not([hidden]) + #public-links {display:none}
-  .entry nav #public-links a {border-top:1px solid var(--line);padding:10px 4px;line-height:1.4}
-  .entry nav #public-links a[aria-current] {font-weight:650}
+  .entry nav.learn-nav #public-links a.nav-shortcut,
+  .nav-disclosure > button, #learn-links small {display:none!important}
+  .entry nav.learn-nav #public-links {
+    position:absolute;top:100%;left:0;display:block;width:100%;margin:0;
+    background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 18px 38px #0002;padding:10px;font-size:16px;
+    overflow:auto;max-height:calc(100dvh - 85px);overscroll-behavior:contain;
+  }
+  .entry nav #public-toggle[aria-expanded=false]:not([hidden]) + #public-links {display:none}
+  #explore-links > section {border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+  .entry nav.learn-nav #public-links section a {width:100%;padding:10px 14px;line-height:1.4}
 }
 @media(max-width:380px) {
-  .entry nav[aria-label="Public pages"] {gap:5px}
+  .entry nav.learn-nav {gap:5px}
   .entry nav .word {font-size:21px}
   .entry nav > appearance-switch button {padding-inline:7px}
-}
-.entry nav[aria-label="Public pages"]:has(#public-toggle) > appearance-switch {position:static}
-@media(min-width:1241px) {
-  .entry nav:has(#public-toggle) > appearance-switch {order:3}
 }

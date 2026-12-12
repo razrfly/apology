@@ -45,28 +45,113 @@
   customElements.define('appearance-switch',AppearanceSwitch);
 })();
 
-
-// Keep all links available until the disclosure is ready.
+// Keep the original links available until the enhanced menu is ready.
 document.addEventListener('DOMContentLoaded', () => {
-  const toggle = document.getElementById('public-toggle');
-  if (!toggle) return;
-  const nav = toggle.closest('nav');
-  const compact = matchMedia('(max-width:1240px)');
-  function expand(open) {
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Close' : 'Menu';
+  const menu = document.getElementById('public-toggle');
+  const links = document.getElementById('public-links');
+  if (!menu || !links) return;
+
+  const nav = menu.closest('nav');
+  const compact = matchMedia('(max-width: 1080px)');
+  const descriptions = new Map([
+    ['/psychology-of-apology', 'Guilt, shame and forgiveness'],
+    ['/how-apologies-work', 'What makes an apology land?'],
+    ['/social-media-and-apologies', 'Saying sorry in public']
+  ]);
+
+  function group(title) {
+    const section = document.createElement('section');
+    const heading = document.createElement('strong');
+    heading.textContent = title;
+    section.append(heading);
+    return section;
   }
-  toggle.addEventListener('click', () => expand(toggle.getAttribute('aria-expanded') !== 'true'));
+
+  function destination(path, label) {
+    const link = document.createElement('a');
+    link.href = path;
+    link.textContent = label;
+    if (path === location.pathname) link.setAttribute('aria-current', 'page');
+    return link;
+  }
+
+  function disclosure(title, content) {
+    const region = document.createElement('section');
+    const button = document.createElement('button');
+    const id = title.toLowerCase();
+    button.type = 'button';
+    button.id = id + '-toggle';
+    button.textContent = title;
+    button.setAttribute('aria-controls', id + '-links');
+    content.id = id + '-links';
+    region.className = 'nav-disclosure';
+    region.append(button, content);
+    return region;
+  }
+
+  const about = group('Apolojee');
+  const guides = group('Learn');
+  const community = group('Public life');
+  const writing = group('Private letters');
+  const shortcuts = [];
+  for (const link of links.querySelectorAll('a')) {
+    if (descriptions.has(link.pathname)) {
+      const description = document.createElement('small');
+      description.textContent = descriptions.get(link.pathname);
+      link.append(description);
+      guides.append(link);
+    } else if (['/', '/why-we-exist', '/how-it-works'].includes(link.pathname)) {
+      about.append(link);
+    } else {
+      community.append(link);
+    }
+    if (['/how-it-works', '/famous-apologies', '/famous'].includes(link.pathname)) {
+      const shortcut = link.cloneNode(true);
+      shortcut.className = 'nav-shortcut';
+      shortcuts.push(shortcut);
+    }
+  }
+  community.append(destination('/accountability/change-org', 'How Change.org works'));
+  writing.append(
+    destination('/thread?intent=offer', 'Write an apology'),
+    destination('/thread?intent=request', 'Request an apology')
+  );
+
+  const directory = document.createElement('section');
+  directory.append(about, community, writing);
+  const learn = disclosure('Learn', guides);
+  const explore = disclosure('Explore', directory);
+  links.replaceChildren(...shortcuts, learn, explore);
+  nav.classList.add('learn-nav');
+
+  let active;
+  function show(button) {
+    for (const control of [menu, learn.firstChild, explore.firstChild]) {
+      control.setAttribute('aria-expanded', String(control === button));
+    }
+    active = button;
+    menu.textContent = active === menu ? 'Close' : 'Menu';
+    if (active === menu) links.scrollTop = 0;
+  }
+  for (const button of [menu, learn.firstChild, explore.firstChild]) {
+    button.addEventListener('click', () => show(active === button ? null : button));
+  }
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-      expand(false);
-      toggle.focus();
+    if (event.key === 'Escape' && active) {
+      const trigger = active;
+      show(null);
+      trigger.focus();
     }
   });
-  document.addEventListener('click', event => {
-    if (!nav.contains(event.target) || event.target.closest('a')) expand(false);
-  });
-  compact.addEventListener('change', () => expand(false));
-  window.addEventListener('pageshow', () => expand(false));
-  toggle.hidden = false;
+  function dismiss(event) {
+    if (!active) return;
+    const region = active === menu ? nav : active.parentElement;
+    if (!region.contains(event.target) || (event.type === 'click' && event.target.closest('a'))) show(null);
+  }
+  document.addEventListener('click', dismiss);
+  document.addEventListener('focusin', dismiss);
+  compact.addEventListener('change', () => show(null));
+  window.addEventListener('pageshow', () => show(null));
+  show(null);
+  menu.hidden = false;
 });
