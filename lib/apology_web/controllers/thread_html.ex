@@ -65,12 +65,12 @@ defmodule ApologyWeb.ThreadHTML do
         condition={entry["condition"]}
       />
     </div>
-    <details :if={@sender} open={is_nil(@exchange.response)}>
+    <details :if={@sender && !assigns[:inbox]} open={is_nil(@exchange.response)}>
       <summary>Your private links</summary>
       <label>Share with {@other}<input id="invite" readonly /></label><button data-copy="invite">Copy invitation</button>
       <label>Keep for yourself<input id="return" readonly /></label><button data-copy="return">Copy my return link</button>
     </details>
-    <form :if={@choices != []} id="respond">
+    <form :if={@choices != []} id="respond" method="post" autocomplete="off">
       <label>
         Your response<select name="choice"><option :for={choice <- @choices} value={choice}>{label(choice)}</option></select>
       </label>

@@ -33,7 +33,35 @@ defmodule ApologyWeb.ComposerController do
 
   def auth(conn, _), do: redirect(conn, to: ~p"/")
 
-  def index(conn, %{"view" => "letters"}) do
+  def letter(conn, params) do
+    conn = put_resp_header(conn, "cache-control", "private, no-store")
+
+    with %{id: owner} <- Apology.Clerk.current(get_session(conn, :writer)),
+         true <- params["owner"] == to_string(owner),
+         {:ok, id} <- Ecto.UUID.cast(params["letter"]) do
+      case params do
+        %{"action" => "save", "key" => key} ->
+          case Apology.Letters.save(owner, id, key) do
+            :ok -> send_resp(conn, 204, "")
+            _ -> send_resp(conn, 409, "")
+          end
+
+        %{"action" => "reply", "box" => box} when box in ["sent", "received"] ->
+          case Apology.Private.respond(id, {:account, owner, box}, params) do
+            {:ok, _} -> send_resp(conn, 204, "")
+            {:error, :invalid} -> send_resp(conn, 422, "")
+            _ -> send_resp(conn, 409, "")
+          end
+
+        _ ->
+          send_resp(conn, 400, "")
+      end
+    else
+      _ -> send_resp(conn, 401, "")
+    end
+  end
+
+  def index(conn, %{"view" => "letters"} = params) do
     conn =
       conn
       |> put_resp_header("cache-control", "private, no-store")
@@ -43,8 +71,13 @@ defmodule ApologyWeb.ComposerController do
       !Apology.Clerk.public() ->
         redirect(conn, to: "/")
 
-      Apology.Clerk.current(get_session(conn, :writer)) ->
-        conn |> put_root_layout(false) |> put_layout(false) |> render(:letters)
+      user = Apology.Clerk.current(get_session(conn, :writer)) ->
+        box = if params["box"] == "sent", do: "sent", else: "received"
+
+        conn
+        |> put_root_layout(false)
+        |> put_layout(false)
+        |> render(:letters, Apology.Letters.list(user.id, box, params["letter"]))
 
       true ->
         redirect(conn, to: "/write/auth?intent=letters")

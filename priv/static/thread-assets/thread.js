@@ -9,6 +9,7 @@ async function request(method, body) {
   if (revision === undefined || data.revision > revision) {
     revision=data.revision;
     view.innerHTML=data.html;
+    if(data.role==="recipient") document.getElementById("save-invitation")?.removeAttribute("hidden");
     if(data.invite){document.querySelector("#invite").value=link(data.invite,data.card_id);document.querySelector("#return").value=link(key);}
     updateFields();
   }
@@ -56,3 +57,59 @@ setInterval(()=>{if(revision!==undefined&&!pending&&!document.hidden)request("GE
 
 // A second participant link can open in the same tab with only the fragment changed.
 window.addEventListener("hashchange", () => location.reload());
+
+// Reading and replying work without saving. Keep the invitation in this tab during sign-in.
+const saveStart = document.getElementById("save-start")
+const confirmSave = document.getElementById("save-confirm")
+const signIn = document.getElementById("save-login")
+const info = document.getElementById("save-info")
+async function checkAccount() {
+  saveStart.disabled = true
+  confirmSave.hidden = true
+  try {
+    const session = await fetch("/write/session",{cache:"no-store"})
+    if(!session.ok) throw new Error()
+    const {account,csrf} = await session.json()
+    signIn.hidden = !!account
+    if(!account){
+      info.textContent = "Sign in, then come back here to confirm. You can also reply without saving."
+      saveStart.textContent = "Check sign-in"
+      return
+    }
+    saveStart.hidden = true
+    info.textContent = "Save this invitation to " + account.email + "? Only save letters intended for you."
+    confirmSave.hidden = false
+    confirmSave.onclick = async () => {
+      confirmSave.disabled = true
+      try {
+        const response = await fetch("/write", {method:"POST", headers:{"Content-Type":"application/json","x-csrf-token":csrf},
+          body:JSON.stringify({action:"save",owner:String(account.id),letter:id,key})})
+        if(response.status===401) return checkAccount()
+        if(!response.ok) throw new Error()
+        confirmSave.hidden = true
+        info.textContent = "Saved to My letters."
+        const link = document.getElementById("saved-letter")
+        link.href = "/write?view=letters&box=received&letter=" + id
+        link.hidden = false
+      } catch {
+        info.textContent = "This invitation couldn’t be saved to this account. You can still use the original link."
+        confirmSave.hidden = true
+        saveStart.hidden = false
+      } finally { confirmSave.disabled = false }
+    }
+  } catch { info.textContent = "Couldn’t check your account. Please try again." }
+  finally { saveStart.disabled = false }
+}
+if(saveStart) {
+  saveStart.onclick = checkAccount
+  window.addEventListener("focus",()=>{if(!signIn.hidden) checkAccount()})
+  window.addEventListener("storage",event=>{
+    if(event.key!=="apolojee.account-change") return
+    info.textContent=""
+    confirmSave.hidden=true
+    document.getElementById("saved-letter").hidden=true
+    saveStart.hidden=false
+    saveStart.textContent="Save to My letters"
+    if(!signIn.hidden)checkAccount()
+  })
+}

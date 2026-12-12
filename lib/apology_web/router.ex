@@ -28,6 +28,7 @@ defmodule ApologyWeb.Router do
     get "/privacy", PageController, :privacy
     get "/encryption", PageController, :encryption
     get "/data-deletion", PageController, :data_deletion
+    post "/write", ComposerController, :letter, log: false
     get "/write", ComposerController, :index, log: false
     get "/accountability/change-org", PageController, :change_org
     get "/accountability", PageController, :accountability

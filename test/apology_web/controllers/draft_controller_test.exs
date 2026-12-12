@@ -97,6 +97,73 @@ defmodule ApologyWeb.DraftControllerTest do
     end
   end
 
+  test "an invitation is saved explicitly, at most once, and only by its recipient", %{
+    writer: writer
+  } do
+    id = Ecto.UUID.generate()
+    key = Base.url_encode64(:crypto.strong_rand_bytes(32), padding: false)
+    invite = Apology.Private.invite(key)
+
+    assert {:ok, _} =
+             Apology.Private.create(
+               id,
+               key,
+               %{
+                 kind: "request",
+                 sender_name: "Pat",
+                 recipient_name: "Sam",
+                 message: "Private example"
+               },
+               {127, 0, 0, 1}
+             )
+
+    {:ok, other} = Accounts.create_user(%{clerk_id: "user_other", email: "other@example.com"})
+    conn = init_test_session(build_conn(), writer: writer)
+    save = %{action: "save", owner: to_string(writer.id), letter: id, key: invite}
+    assert response(post(build_conn(), "/write", save), 401)
+    assert response(post(conn, "/write", %{save | owner: to_string(other.id)}), 401)
+    assert response(post(conn, "/write", %{save | key: key}), 409)
+    assert Apology.Letters.list(writer.id, "received", nil).rows == []
+    for _ <- 1..2, do: assert(response(post(conn, "/write", save), 204))
+    assert :unavailable = Apology.Letters.save(other.id, id, invite)
+    assert %{rows: [], detail: nil} = Apology.Letters.list(other.id, "received", id)
+
+    assert %{rows: [%{status: "Awaiting your reply"}]} =
+             Apology.Letters.list(writer.id, "received", nil)
+
+    page =
+      conn
+      |> get("/write?view=letters&box=received&letter=" <> id)
+      |> html_response(200)
+      |> LazyHTML.from_document()
+
+    assert [_] = page |> LazyHTML.query("#reader #respond") |> Enum.to_list()
+    assert [] = page |> LazyHTML.query("#reader #return, #reader #invite") |> Enum.to_list()
+
+    reply = %{
+      action: "reply",
+      owner: to_string(writer.id),
+      letter: id,
+      box: "received",
+      choice: "reply",
+      note: "Sorry"
+    }
+
+    assert response(post(conn, "/write", %{reply | box: "sent"}), 409)
+    assert response(post(conn, "/write", reply), 204)
+    assert response(post(conn, "/write", reply), 409)
+    assert %{rows: [%{status: "Replied"}]} = Apology.Letters.list(writer.id, "received", nil)
+
+    Repo.get!(Apology.Private.Exchange, id)
+    |> Ecto.Changeset.change(expires_at: DateTime.add(DateTime.utc_now(), -10))
+    |> Repo.update!()
+
+    assert response(post(conn, "/write", save), 409)
+
+    assert %{rows: [%{status: "Expired"}], detail: nil} =
+             Apology.Letters.list(writer.id, "received", id)
+  end
+
   test "rejects unsigned login and guest reads and writes", %{path: path} do
     assert response(post(build_conn(), "/write/session"), 401)
     assert response(get(build_conn(), path), 401)
@@ -298,10 +365,19 @@ defmodule ApologyWeb.DraftControllerTest do
       assert response(put(conn, path, %{draft: @letter}), 200)
       assert response(post(conn, path, %{revision: 1}), 409)
       assert Repo.aggregate(Apology.Private.Exchange, :count) == 0
+      assert Apology.Letters.list(writer.id, "sent", nil).rows == []
       result = json_response(post(conn, path, %{revision: 2}), 200)
       assert %{"link" => url, "status" => "ready"} = result
       [id, secret] = String.split(URI.parse(url).fragment, ".")
       assert {:ok, {%{message: "Sorry"}, :recipient}} = Apology.Private.fetch(id, secret)
+
+      assert %{rows: [%{status: "Link created"}], detail: %{role: :sender}} =
+               Apology.Letters.list(writer.id, "sent", id)
+
+      assert :unavailable = Apology.Letters.save(writer.id, id, secret)
+      assert %{detail: nil} = Apology.Letters.list(writer.id + 1, "sent", id)
+      assert {:ok, _} = Apology.Private.respond(id, secret, %{"choice" => "accept"})
+      assert %{rows: [%{status: "Complete"}]} = Apology.Letters.list(writer.id, "sent", id)
       [^id, sender] = String.split(URI.parse(result["return_link"]).fragment, ".")
       assert {:ok, {_, :sender}} = Apology.Private.fetch(id, sender)
       assert result == json_response(post(conn, path, %{revision: 2}), 200)
@@ -322,6 +398,7 @@ defmodule ApologyWeb.DraftControllerTest do
       assert %{"status" => "queued", "return_link" => sender_url} =
                json_response(post(conn, path, %{revision: 1}), 200)
 
+      assert %{rows: [%{status: "Queued"}]} = Apology.Letters.list(writer.id, "sent", nil)
       assert_no_email_sent()
       Apology.Delivery.dispatch()
       assert_received {:email, mail}
