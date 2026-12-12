@@ -7,7 +7,7 @@ To start your Phoenix server:
 
 Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
 
-Ready to run in production? Please [check our deployment guides](https://hexdocs.pm/phoenix/deployment.html).
+See the [Apolojee production deployment guide](docs/deployment.md) for the Cloudflare and Phoenix release paths, verification and rollback.
 
 ## Learn more
 
@@ -43,8 +43,8 @@ is switched back.
 Run Phoenix with the asset watchers and open the homepage. Its two writing
 actions select /write?intent=offer or /write?intent=request. Each intent has a
 separate sessionStorage draft. Only the step is saved in browser history.
-The static fallback ends at sign-in. It does not authenticate,
-send mail, mint invitations or persist letters on the server.
+The guest fallback ends before sign-in. With Clerk enabled, [Slice 2](docs/slice-two.md)
+lets a verified writer save and edit private drafts. Delivery is a separate step.
 
 For the browser smoke test, make Playwright available on NODE_PATH, set BASE_URL
 to your local Phoenix origin and run `node scripts/check_composer.cjs`. Set

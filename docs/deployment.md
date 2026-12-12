@@ -1,0 +1,41 @@
+# Deploying Apolojee
+
+Start with the private operator guide at `~/.config/apolojee/deployment.md` on the deployment Mac. It contains the SSH destinations, Docker recipe, migration commands, proxy switch and rollback steps. It is shared by all worktrees on that machine. On other machines obtain the guide through the operator. Keep host details, environment files and credentials out of Git and chat.
+
+## Choose the release path
+
+| Change | Production destination |
+| --- | --- |
+| Public pages, branding, archive, writer CSS or JS | Public Worker in `cloudflare/`. Despite the name `apolojee-exchange-preview`, this serves **apolojee.com**. |
+| Writer templates, controllers, Clerk or PostgreSQL | Phoenix writer on the Mac mini. Build the image on the Mac Studio. Deploy matching public assets when needed. |
+| New Phoenix paths | Update the public Worker, `cloudflare/production-ingress/worker.js`, the origin proxy and Phoenix router together. |
+| Existing private exchanges | The homepage uses `/thread` on a separate Phoenix container. Legacy `/private.html` and `/api/exchange` use D1. Preserve existing links. |
+
+A GitHub merge alone does not deploy. The live writer depends on both the public Worker and a running Phoenix release. A 200 from `/write` alone can be the static fallback.
+
+For delivery changes, also follow [Slice 3](slice-three.md). Preserve the current delivery configuration and secret key base. Check queue and webhook readiness before enabling delivery.
+
+## Release checklist
+
+1. Confirm release authorization and use a clean checkout of the intended merged commit. Run `mix precommit`. Compare the deployed versions and record rollback targets before changing them.
+2. For backend changes follow the private guide to back up PostgreSQL, apply reviewed migrations, stage a parallel container, test it and switch the appropriate upstream. Production keys belong only in the origin environment.
+3. For Cloudflare changes use the project configuration in each directory. Review the build and bindings with a dry run first. Deploy only the affected Workers. The public build exports the writer bundles using Mix. Never deploy from a checkout containing unrelated edits.
+
+```sh
+# Run from the repository root. Inspect each dry run before the corresponding deploy.
+(cd cloudflare/production-ingress && npx wrangler deploy --dry-run)
+(cd cloudflare && npx wrangler deploy --dry-run)
+```
+
+```sh
+# Only for an ingress change
+(cd cloudflare/production-ingress && npx wrangler deploy --message "$(git rev-parse --short HEAD) ingress")
+```
+
+```sh
+# For public site or writer assets
+(cd cloudflare && npx wrangler deploy --message "$(git rev-parse --short HEAD) public")
+```
+
+4. Verify the [offer](https://apolojee.com/write?intent=offer) and [request](https://apolojee.com/write?intent=request) paths at phone and desktop widths. Confirm the composer has `data-auth="enabled"`, Clerk loads, and cancel returns to delivery with the draft intact. With an authorized test account, save, refresh, edit, verify the same draft URL and sign out. Never use development test codes in production.
+5. Check `/thread`, `/privacy` and `/data-deletion`. If a check fails, restore the previous affected Worker or upstream per the private guide. Report exactly what was verified and update both guides if the topology changes.

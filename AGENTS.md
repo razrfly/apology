@@ -1,5 +1,9 @@
 This is a web application written using the Phoenix web framework.
 
+## Production deployment
+
+Before deploying or investigating hosting, read [docs/deployment.md](docs/deployment.md) and the private operator guide at `~/.config/apolojee/deployment.md`. The latter is shared across worktrees on the deployment Mac. Cloudflare serves the public site, the Mac Studio builds Phoenix images, and the Mac mini runs the production containers. Never commit the private guide or credentials.
+
 ## Project guidelines
 
 - Use `mix precommit` alias when you are done with all changes and fix any pending issues
