@@ -328,6 +328,82 @@ defmodule ApologyWeb.DraftControllerTest do
       :ok
     end
 
+    test "anonymous requests omit the author everywhere and cannot be unmasked", %{
+      writer: writer,
+      path: path
+    } do
+      conn = init_test_session(build_conn(), writer: writer)
+
+      attrs =
+        Map.merge(@letter, %{
+          intent: "request",
+          channel: "email",
+          anonymous: true,
+          share_name: true
+        })
+
+      assert response(put(conn, path, %{draft: attrs}), 200)
+
+      assert %{"anonymous" => true, "sender" => "Anonymous", "share_name" => false} =
+               json_response(get(conn, path), 200)
+
+      %{"link" => url} = json_response(post(conn, path, %{revision: 1}), 200)
+      Apology.Delivery.dispatch()
+      assert_received {:email, mail}
+      refute mail.html_body =~ "Sam"
+      refute mail.text_body =~ "Sam"
+
+      assert %{"exchange" => %{"sender_name" => "Anonymous"}} =
+               json_response(post(build_conn(), URI.parse(url).path), 200)
+
+      assert response(
+               post(conn, path, %{
+                 action: "appearance",
+                 email_style: "dark",
+                 share_name: true,
+                 revision: 1
+               }),
+               422
+             )
+    end
+
+    test "appearance edits preserve old links and clear personalized artwork", %{
+      writer: writer,
+      path: path
+    } do
+      conn = init_test_session(build_conn(), writer: writer)
+      assert response(put(conn, path, %{draft: Map.put(@letter, :share_name, true)}), 200)
+      %{"link" => url} = json_response(post(conn, path, %{revision: 1}), 200)
+      key = Path.basename(url)
+      {card, _} = Apology.Private.preview(key)
+
+      settings = %{
+        action: "appearance",
+        email_style: "dark",
+        share_name: false,
+        revision: 1,
+        message: "changed",
+        sender: "changed",
+        anonymous: true
+      }
+
+      assert {:error, :missing} =
+               Apology.Delivery.appearance(
+                 writer.id + 1,
+                 Path.basename(path),
+                 Jason.decode!(Jason.encode!(settings))
+               )
+
+      assert %{"link" => ^url, "revision" => 2} = json_response(post(conn, path, settings), 200)
+      assert {^card, "A private letter for you."} = Apology.Private.preview(key)
+      assert {"dark", nil} = Apology.ShareCard.fetch(card, true)
+
+      assert {:ok, {%{sender_name: "Sam", message: "Sorry"}, :recipient}} =
+               Apology.Private.open_invitation(key)
+
+      assert response(post(conn, path, settings), 409)
+    end
+
     test "a saved link keeps its theme and consent through confirmation", %{
       writer: writer,
       path: path
