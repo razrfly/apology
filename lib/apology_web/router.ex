@@ -21,6 +21,7 @@ defmodule ApologyWeb.Router do
     get "/write/auth", ComposerController, :auth, log: false
     post "/write/session", DraftController, :login, log: false
     delete "/write/session", DraftController, :logout, log: false
+    post "/write/drafts/:id", DraftController, :confirm, log: false
     put "/write/drafts/:id", DraftController, :save, log: false
     get "/write/drafts/:id", DraftController, :show, log: false
     get "/privacy", PageController, :privacy

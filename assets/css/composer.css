@@ -223,4 +223,9 @@ html.composer {
 #writer-auth :is(a,#auth-retry) {font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #clerk-signin {max-width:100%;min-width:0}
 #composer #saved-preview {white-space:normal;overflow-wrap:anywhere}
-#composer #delivery-next {background:var(--bg);color:var(--quiet);padding:12px}
+#composer #delivery-next:disabled {background:var(--bg);color:var(--quiet);padding:12px}
+#composer #receipt {display:grid;gap:18px;overflow-wrap:anywhere}
+#composer #link-actions {display:grid;gap:14px}
+#composer #private-url {font-size:14px;padding:12px;border:1px solid var(--line);border-radius:8px}
+#composer #share-invite {min-height:44px;text-decoration:underline}
+#composer #email-styles label:has(:checked) {outline:2px solid var(--ink);outline-offset:2px}

@@ -3,7 +3,7 @@ defmodule ApologyWeb.DraftController do
   alias Apology.{Clerk, Draft}
 
   plug :private_response
-  plug :authenticate when action in [:show, :save]
+  plug :authenticate when action in [:show, :save, :confirm]
 
   defp private_response(conn, _) do
     conn = put_resp_header(conn, "cache-control", "private, no-store")
@@ -45,6 +45,16 @@ defmodule ApologyWeb.DraftController do
     case Draft.fetch(conn.assigns.writer_id, id) do
       {:ok, draft} -> json(conn, draft)
       :missing -> send_resp(conn, 404, "")
+    end
+  end
+
+  def confirm(conn, %{"id" => id}) do
+    case Apology.Delivery.confirm(conn.assigns.writer_id, id, conn.body_params["revision"]) do
+      {:ok, receipt} -> json(conn, receipt)
+      {:error, :changed} -> send_resp(conn, 409, "")
+      {:error, :limited} -> send_resp(conn, 429, "")
+      {:error, :blocked} -> send_resp(conn, 422, "")
+      _ -> send_resp(conn, 404, "")
     end
   end
 

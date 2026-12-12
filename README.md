@@ -43,7 +43,7 @@ is switched back.
 Run Phoenix with the asset watchers and open the homepage. Its two writing
 actions select /write?intent=offer or /write?intent=request. Each intent has a
 separate sessionStorage draft. Only the step is saved in browser history.
-The composer ends at the unavailable sign-in screen. It does not authenticate,
+The static fallback ends at sign-in. It does not authenticate,
 send mail, mint invitations or persist letters on the server.
 
 For the browser smoke test, make Playwright available on NODE_PATH, set BASE_URL
@@ -59,3 +59,5 @@ Check /write and both /writer asset responses on staging.
 Set GUEST_COMPOSER=enabled on the Worker only for a review environment while
 sign-in and sending are unfinished. Removing that variable restores the old entry
 points. Existing /thread links and legacy D1 routes stay on their original backends.
+
+Production runs on the Mac mini. The Mac Studio builds Phoenix releases. See [private delivery](docs/slice-three.md) and [writer authentication](docs/slice-two.md).
