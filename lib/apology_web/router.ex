@@ -18,6 +18,7 @@ defmodule ApologyWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    get "/write", ComposerController, :index, log: false
     get "/accountability/change-org", PageController, :change_org
     get "/accountability", PageController, :accountability
     get "/famous-apologies", PageController, :old_archive
