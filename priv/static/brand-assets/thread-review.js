@@ -59,6 +59,25 @@ function go(stage){
   }catch{document.querySelector('.foot').textContent='Temporary storage unavailable. Stay on this page to keep your demo.'}
   render()
 }
+const layout=['simple','message'].includes(params.get('layout'))?params.get('layout'):'letter'
+function writer(request){
+  const title=request?'Request an apology':'Write an apology'
+  const prompt=request?'What would you like them to acknowledge?':'What do you take responsibility for?'
+  const sender=text('sender',layout==='simple'?'Your display name':'From')
+  const recipient=text('recipient',layout==='simple'?'Recipient name':'To')
+  const draft=field('draft',layout==='simple'?prompt:'Your message',m.draft)
+  const fields={
+    letter:recipient+draft+sender,
+    simple:sender+recipient+draft,
+    message:draft+recipient+sender
+  }
+  return '<form class="writer '+layout+'" data-next="preview">'+
+    '<div class="write-heading"><h2>'+title+'</h2>'+btn('discard','Clear draft','clear')+'</div>'+
+    (layout==='simple'?'':'<p>'+prompt+'</p>')+
+    '<div class="writing-fields">'+fields[layout]+'</div>'+
+    '<div class="write-actions"><button class="send">Preview letter →</button>'+
+    '<p>Sign in when you’re ready to send.</p></div></form>'
+}
 function panel(){
   const sender=esc(m.sender.trim()||'Sender'),to=esc(m.recipient.trim()||'Recipient')
   const email=m.channel==='email',request=m.kind==='request'
@@ -70,9 +89,9 @@ function panel(){
   const back=btn('preview','Back to preview')
   const edit=btn('compose','Edit letter')
   switch(m.stage){
-    case 'compose':return form('preview','<label for="intent">I want to</label><select id="intent"><option value="offer">Make an apology</option><option value="request" '+(request?'selected':'')+'>Request an apology</option></select>'+text('sender','Your display name')+text('recipient','Recipient name (optional)',true)+field('draft',request?'What happened? What would you like acknowledged?':'What do you take responsibility for?',m.draft)+'<p class="silent">Use fictional details. Sign in when ready to send.</p>','Preview letter →')+btn('discard','Clear draft')
+    case 'compose':return writer(request)
     case 'discard':return 'Clear this letter from this tab?'+primary('clear','Clear draft')+btn('compose','Keep editing')
-    case 'preview':return '<strong>From '+sender+' to '+to+'</strong>'+copy(m.draft)+form(m.verified?'confirm':'signin','<label for="channel">Delivery</label><select id="channel"><option value="email">Email</option><option value="link" '+(!email?'selected':'')+'>Private link</option></select>'+(email?text('email','Recipient email',false,'email'):'<label for="card">Chat preview</label><select id="card"><option>Show name and type</option><option '+(m.neutral?'selected':'')+'>Neutral</option></select>')+'<p class="silent">'+(email?'Inbox':'Chat')+' · '+(!email&&m.neutral?'A private letter for you':headline)+'</p>','Ready to send →')+edit
+    case 'preview':return '<strong>From '+sender+' to '+to+'</strong>'+copy(m.draft)+form(m.verified?'confirm':'signin','<label for="channel">Delivery</label><select id="channel"><option value="email">Email</option><option value="link" '+(!email?'selected':'')+'>Private link</option><option disabled>Physical letter · Coming soon</option><option disabled>Handwritten letter · Coming soon</option></select>'+(email?text('email','Recipient email',false,'email'):'<label for="card">Chat preview</label><select id="card"><option>Show name and type</option><option '+(m.neutral?'selected':'')+'>Neutral</option></select>')+'<p class="silent">'+(email?'Inbox':'Chat')+' · '+(!email&&m.neutral?'A private letter for you':headline)+'</p>','Ready to send →')+edit
     case 'signin':case 'register':return '<strong>'+(m.stage==='register'?'Create your account':m.returning?'Welcome back':'Sign in to send')+'</strong><p class="silent">Simulation only. No credentials needed.</p>'+methods+btn(m.stage==='register'?'signin':'register',m.stage==='register'?'Already registered? Sign in':'New here? Create account')+(m.returning?home:back)
     case 'verify':case 'consent':return '<strong>'+esc(m.provider)+'</strong>'+copy(m.stage==='verify'?'Check your email for a verification code. Demo code · 246810':'Allow Apolojee to use your demo account?')+primary('verified',m.stage==='verify'?'Verify demo code':'Allow')+btn('signin','Choose another method')+btn(m.stage==='verify'?'expiredCode':'denied',m.stage==='verify'?'Code expired':'Cancel')
     case 'expiredCode':return 'That code has expired.'+primary('verify','Resend demo code')+btn('signin','Change method')
@@ -126,6 +145,7 @@ function render(){
     const controls=stage.querySelector('.panel')
     const other=name==='Sam'?m.recipient:m.sender
     stage.querySelector('header .avatar').textContent=terminal.includes(m.stage)?'–':other.trim().slice(0,1)||'?'
+    stage.classList.toggle('composing',active&&m.stage==='compose')
     controls.classList.toggle('solo',!messages.length&&active)
     stage.querySelector('header b').textContent=terminal.includes(m.stage)?'Private letter':other||'Private letter'
     const display=name==='Sam'?m.sender:m.recipient
@@ -149,8 +169,7 @@ document.addEventListener('input',e=>{
   }
 })
 document.addEventListener('change',e=>{
-  if(e.target.id==='intent')m.kind=e.target.value
-  else if(e.target.id==='channel')m.channel=e.target.value
+  if(e.target.id==='channel')m.channel=e.target.value
   else if(e.target.id==='card')m.neutral=e.target.selectedIndex===1
   else return
   go(m.stage)

@@ -109,3 +109,10 @@
   .entry nav .word {font-size:21px}
   .entry nav > appearance-switch button {padding-inline:7px}
 }
+
+.entry .hero .actions a.other,
+.hero .actions a.other[href*="intent=request"] {
+  display:inline-flex;
+  min-height:50px;
+  align-items:center;
+}

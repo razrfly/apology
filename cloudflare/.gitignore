@@ -1,3 +1,7 @@
 .wrangler/
 public/branding/
 public/brand-assets/
+public/writer/
+public/stories/
+public/robots.txt
+public/sitemap.xml

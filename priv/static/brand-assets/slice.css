@@ -1,0 +1,49 @@
+.slice-options,.slice-review,.slice-nav,.slice-page .edits{display:flex;align-items:center;gap:14px}
+.slice-options{margin:0 0 20px;gap:24px;border-bottom:1px solid var(--line)}
+.slice-options a{padding:12px 0;font:600 16px system-ui;text-decoration:none;border-bottom:3px solid transparent;color:var(--quiet)}
+.slice-options a[aria-current=true],.slice-options a:hover{color:var(--ink);border-color:currentColor}
+.slice-shell{max-width:480px;margin:auto;padding:16px 12px;color:var(--ink);font:16px/1.45 system-ui}
+.slice-shell.embedded{padding:0}
+.slice-shell .slice-page{background:var(--surface);display:flex;flex-direction:column;min-height:min(790px,calc(100dvh - 94px));border-radius:24px;overflow:hidden;padding:0;overflow-wrap:anywhere}
+.embedded .slice-page{border-radius:0;min-height:100dvh}
+.slice-review,.slice-nav{justify-content:space-between;font:550 14px system-ui;padding:12px 18px}
+.slice-nav{min-height:60px;background:var(--hi);color:var(--on);gap:8px}
+.slice-mark{display:flex;gap:6px;align-items:center;font:700 26px Georgia;letter-spacing:-.06em}
+.slice-mark:before{content:'';width:32px;height:32px;background:currentColor;mask:url('/brand-assets/postscript.svg') center/contain no-repeat}
+.slice-page form{display:flex;flex:1;flex-direction:column;gap:18px;padding:32px 22px 22px}
+.slice-page h1{font:620 36px/1.04 system-ui;letter-spacing:-.055em;text-wrap:balance;margin:0;outline:none}
+.slice-page:has(.slice-mark) h1{font-size:clamp(54px,17vw,74px);margin-top:20px;letter-spacing:-.08em}
+.slice-page em{font-style:normal;text-decoration:underline .09em var(--hi);text-underline-offset:.05em}
+.slice-page p{margin:0;color:var(--quiet);text-wrap:pretty}
+.slice-page .hint{font-size:15px}
+.slice-page label{display:grid;gap:8px;font-weight:550}
+.slice-page input:not([type=radio]),.slice-page textarea{width:100%;min-width:0;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px;font:400 17px/1.4 system-ui}
+.slice-page :is(input,textarea):focus-visible{outline:2px solid var(--ink);outline-offset:-1px}
+.slice-page .paper{display:flex;flex-direction:column;flex:auto;gap:14px;padding-block:18px;border-block:1px solid var(--line);font:20px/1.45 Georgia,serif}
+.slice-page .paper p{font:inherit;color:inherit;white-space:pre-wrap}
+.slice-page .paper textarea{border:0;border-radius:4px;padding:4px;flex:auto;min-height:176px;font:inherit;resize:vertical}
+.slice-page button{cursor:pointer;font:550 16px system-ui;text-align:center;padding:0;min-height:44px;background:transparent;color:inherit;border:none}
+.slice-page button:hover{text-decoration:underline;text-underline-offset:4px}
+.slice-page footer{margin:auto 0 0;padding:8px 0 0;border:none;display:block}
+.slice-choices{display:grid;gap:12px;margin-top:12px}
+.slice-page .slice-choices button,.slice-page .next-step{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);font-weight:600}
+.slice-page .next-step,.slice-choices button[data-go=offer]{background:var(--hi);color:var(--on);border-color:transparent}
+.slice-page .edits{justify-content:space-between}
+.slice-page .edits button{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.slice-page .method{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.slice-page .method:has(:checked){outline:2px solid var(--ink);outline-offset:-2px}
+.slice-page .method input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink);flex:none}
+.slice-page .method small{display:block;color:var(--quiet);font:400 15px/1.4 system-ui;margin-top:5px}
+@media(max-width:500px){.slice-shell{padding:0}.slice-shell .slice-page{border-radius:0}.slice-review{padding:10px;font-size:13px}}
+
+.slice-page .method.postal{align-items:center;color:var(--quiet);cursor:not-allowed;border-style:dashed;padding-block:10px}
+.slice-page .postal small{margin:0 0 0 auto;font-size:13px}
+
+.slice-page .method.postal{gap:8px;font-size:15px;padding-inline:10px}
+.slice-page form:has(.postal){gap:12px;padding-top:22px}
+.slice-page .letterhead{display:flex;gap:10px;align-items:center;font:600 21px/1.15 system-ui}
+.slice-page .letterhead small{display:block;font:500 13px/1.4 system-ui;color:var(--quiet)}
+.slice-page .letterhead img{background:var(--hi);padding:4px;border-radius:9px}
+.slice-page .paper .letterhead{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.slice-page form:has(.postal){gap:10px}
+.slice-page form:has(.postal) h1{font-size:30px}

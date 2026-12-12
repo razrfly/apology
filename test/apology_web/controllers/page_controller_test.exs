@@ -3,10 +3,16 @@ defmodule ApologyWeb.PageControllerTest do
 
   test "accountability links to the Change.org report and back", %{conn: conn} do
     page = get(conn, ~p"/accountability") |> html_response(200) |> LazyHTML.from_document()
-    assert [_] = LazyHTML.query(page, "#change-org a[href='/accountability/change-org']") |> Enum.to_list()
 
-    report = get(conn, ~p"/accountability/change-org") |> html_response(200) |> LazyHTML.from_document()
-    assert [_] = LazyHTML.query(report, "main a[href='/accountability#change-org']") |> Enum.to_list()
+    assert [_] =
+             LazyHTML.query(page, "#change-org a[href='/accountability/change-org']")
+             |> Enum.to_list()
+
+    report =
+      get(conn, ~p"/accountability/change-org") |> html_response(200) |> LazyHTML.from_document()
+
+    assert [_] =
+             LazyHTML.query(report, "main a[href='/accountability#change-org']") |> Enum.to_list()
   end
 
   test "GET /", %{conn: conn} do
@@ -28,12 +34,12 @@ defmodule ApologyWeb.PageControllerTest do
     end
 
     assert [_] =
-             page |> LazyHTML.query("#reasons a[href='/thread?intent=offer']") |> Enum.to_list()
+             page |> LazyHTML.query("#reasons a[href='/write?intent=offer']") |> Enum.to_list()
 
     for intent <- ["offer", "request"] do
       assert [_] =
                page
-               |> LazyHTML.query(".hero a[href='/thread?intent=#{intent}']")
+               |> LazyHTML.query(".hero a[href='/write?intent=#{intent}']")
                |> Enum.to_list()
     end
   end
