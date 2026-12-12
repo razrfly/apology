@@ -243,6 +243,14 @@
                 <button type="button" class="advance" id="copy-invite">Copy private link</button>
                 <button type="button" id="share-invite">Share…</button>
               </div>
+              <div id="sender-access" class="border-t pt-4" hidden>
+                <a id="return-link" class="font-semibold underline" rel="noreferrer">
+                  Check for replies →
+                </a>
+                <p>
+                  Bookmark this private return link for yourself. Anyone with it can act as you. It expires after 90 days.
+                </p>
+              </div>
               <a class="underline" href={~p"/write?intent=#{@intent}"}>Start another letter</a>
             </div>
             <button type="button" id="delivery-next" class="advance" disabled hidden></button>

@@ -113,8 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   community.append(destination('/accountability/change-org', 'How Change.org works'));
   writing.append(
-    destination('/thread?intent=offer', 'Write an apology'),
-    destination('/thread?intent=request', 'Request an apology')
+    destination('/write?intent=offer', 'Write an apology'),
+    destination('/write?intent=request', 'Request an apology')
   );
 
   const directory = document.createElement('section');

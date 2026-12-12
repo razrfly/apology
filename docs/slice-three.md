@@ -1,5 +1,7 @@
 # Slice 3 · Private delivery
 
+Historical rollout notes. The public writer now uses /write for new letters and requires LETTER_DELIVERY=enabled. Keep Thread for reading and replies. Roll back the public Worker and Phoenix together if reverting to guest creation.
+
 The **Mac mini** runs production. Use the Mac Studio to build the Docker image.
 The mini's service directory is `~/Services/apolojee-production`. The two
 Cloudflare Workers forward /write through the MINI binding to the mini's

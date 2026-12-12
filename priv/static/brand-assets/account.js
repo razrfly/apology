@@ -3,11 +3,10 @@
   if (!host) return
   const from = host.dataset.from
   const writer = document.getElementById("composer")
-  const thread = document.getElementById("create")
   const change = "apolojee.account-change"
   const pending = "apolojee.thread.pending"
   const intent = new URLSearchParams(location.search).get("intent") === "request" ? "request" : "offer"
-  const clean = {home: "/", letters: "/", writer: "/write?intent=" + intent, thread: "/thread?intent=" + intent}[from]
+  const clean = {home: "/", letters: "/", writer: "/write?intent=" + intent}[from]
 
   if (from === "home") {
     document.addEventListener("DOMContentLoaded", () => {
@@ -21,28 +20,12 @@
     } catch {}
   }
 
-  // Never carry private invitation fragments to the identity provider.
-  if (from === "thread") {
-    if (location.hash || location.pathname.includes("/card/")) return
-    try {
-      const draft = JSON.parse(sessionStorage.getItem(pending))
-      sessionStorage.removeItem(pending)
-      if (draft?.until > Date.now() && draft.fields.kind === intent) {
-        for (const field of ["sender_name", "recipient_name", "kind", "message", "card_theme"]) {
-          thread.elements[field].value = draft.fields[field]
-        }
-        thread.elements.share_name.checked = draft.fields.share_name === "yes"
-        thread.dispatchEvent(new Event("input"))
-      }
-    } catch {}
-  }
-
   function goBack() {
     document.body.hidden = true
     location.replace(clean)
   }
   window.addEventListener("storage", event => {
-    if (event.key !== change || location.hash && thread) return
+    if (event.key !== change) return
     if (event.newValue?.startsWith("out:")) clearDrafts()
     goBack()
   })
@@ -68,18 +51,9 @@
     const link = document.createElement("a")
     link.id = "account-login"
     link.textContent = "Sign in"
-    link.href = "/write/auth?intent=" + (writer ? intent + "&from=writer" : thread ? intent + "&from=thread" : from)
+    link.href = "/write/auth?intent=" + (writer ? intent + "&from=writer" : from)
     link.onclick = event => {
       if (writer && !window.dispatchEvent(new Event("account-signin", {cancelable:true}))) event.preventDefault()
-      if (thread) {
-        event.preventDefault()
-        if (location.hash || !thread.isConnected) return
-        const fields = Object.fromEntries(new FormData(thread))
-        try {
-          sessionStorage.setItem(pending, JSON.stringify({fields, until: Date.now() + 1800000}))
-          location.assign("/write/auth?intent=" + fields.kind + "&from=thread")
-        } catch { error("Allow tab storage to keep your draft while signing in.") }
-      }
     }
     host.replaceChildren(link)
   }

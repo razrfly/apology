@@ -5,7 +5,7 @@ defmodule ApologyWeb.ComposerController do
       when intent in ["offer", "request", "home", "letters"] do
     destination =
       case params["from"] do
-        "thread" when intent in ["offer", "request"] -> "/thread?intent=" <> intent
+        "thread" when intent in ["offer", "request"] -> "/write?intent=" <> intent
         "writer" when intent in ["offer", "request"] -> "/write?intent=" <> intent
         _ when intent == "home" -> "/"
         _ when intent == "letters" -> "/write?view=letters"

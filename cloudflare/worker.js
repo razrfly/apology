@@ -79,20 +79,13 @@ export default {
   if (Object.hasOwn(brandPages, path)) {
     u.pathname = '/branding/' + brandPages[path];
     const page = await env.ASSETS.fetch(new Request(u, req));
-    // Keep the existing live sender until authenticated sending is available.
-    if (path === '' && env.GUEST_COMPOSER !== 'enabled' && page.ok) {
-      return new HTMLRewriter()
-        .on('a[href^="/write?intent="]', {
-          element(link) {
-            link.setAttribute('href', link.getAttribute('href').replace('/write?', '/thread?'));
-          }
-        })
-        .on('.hero .fine', {
-          element(note) { note.setInnerContent('No account needed. Write your letter, then create a private link to share.'); }
-        })
-        .transform(page);
-    }
     return page;
+  }
+  if (path === '/thread' && ['GET', 'HEAD'].includes(req.method)) {
+    const intent = u.searchParams.get('intent');
+    if (['offer', 'request'].includes(intent)) {
+      return Response.redirect('https://apolojee.com/write?intent=' + intent, 302);
+    }
   }
   // The account session and CSRF token belong on the canonical origin only.
   if (/^\/write(?:\/(?:auth|session|resend|drafts\/[a-f0-9-]{36}))?$/.test(path)) {
@@ -127,15 +120,6 @@ export default {
           element(tag) { tag.append(metadata, {html: true}); }
         }).transform(response);
       }
-    }
-    const intent = u.searchParams.get('intent');
-    if (path === '/thread' && req.method === 'GET' && response.ok && ['offer', 'request'].includes(intent)) {
-      return new HTMLRewriter().on('#create select[name="kind"] option', {
-        element(option) {
-          if (option.getAttribute('value') === intent) option.setAttribute('selected', '');
-          else option.removeAttribute('selected');
-        }
-      }).transform(response);
     }
     return response;
   }

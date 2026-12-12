@@ -35,7 +35,15 @@ defmodule ApologyWeb.ThreadControllerTest do
 
   test "new page uses first-party Thread assets and carries no private data" do
     conn = get(build_conn(), "/thread")
-    assert html_response(conn, 200) =~ "Create private links"
+
+    for intent <- ~w(offer request) do
+      assert redirected_to(get(build_conn(), "/thread?intent=" <> intent)) ==
+               "/write?intent=" <> intent
+    end
+
+    doc = conn |> html_response(200) |> LazyHTML.from_document()
+    assert [] == Enum.to_list(LazyHTML.query(doc, "#create"))
+    assert [_] = Enum.to_list(LazyHTML.query(doc, "#view"))
     assert html_response(conn, 200) =~ ~s(src="/brand-assets/postscript.svg")
     assert get_resp_header(conn, "cache-control") == ["no-store"]
   end

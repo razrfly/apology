@@ -9,11 +9,11 @@ Start with the private operator guide at `~/.config/apolojee/deployment.md` on t
 | Public pages, branding, archive, writer CSS or JS | Public Worker in `cloudflare/`. Despite the name `apolojee-exchange-preview`, this serves **apolojee.com**. |
 | Writer templates, controllers, Clerk or PostgreSQL | Phoenix writer on the Mac mini. Build the image on the Mac Studio. Deploy matching public assets when needed. |
 | New Phoenix paths | Update the public Worker, `cloudflare/production-ingress/worker.js`, the origin proxy and Phoenix router together. |
-| Existing private exchanges | The homepage uses `/thread` on a separate Phoenix container. Legacy `/private.html` and `/api/exchange` use D1. Preserve existing links. |
+| Existing private exchanges | Use `/write` for creation. Keep `/thread#…` and `/thread/card/…` for existing and new conversations. Legacy `/private.html` and `/api/exchange` use D1. Preserve existing links. |
 
 A GitHub merge alone does not deploy. The live writer depends on both the public Worker and a running Phoenix release. A 200 from `/write` alone can be the static fallback.
 
-For delivery changes, also follow [Slice 3](slice-three.md). Preserve the current delivery configuration and secret key base. Check queue and webhook readiness before enabling delivery.
+For delivery changes, also follow [Slice 3](slice-three.md). The public writer requires LETTER_DELIVERY=enabled. Preserve the secret key base. Check queue and webhook readiness before enabling delivery.
 
 ## Release checklist
 
