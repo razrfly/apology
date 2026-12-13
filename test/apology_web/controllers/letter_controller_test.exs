@@ -1,4 +1,4 @@
-defmodule ApologyWeb.ThreadControllerTest do
+defmodule ApologyWeb.LetterControllerTest do
   use ApologyWeb.ConnCase, async: true
 
   alias Apology.Private

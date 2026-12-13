@@ -113,3 +113,9 @@ The switch defaults off. Keep the two releases of Phoenix and both Workers compa
 Reads check the original send time plus 168 hours. The hourly expiry sweep removes metadata and queues storage deletion atomically. The same database trigger queues final account deletions. A minute poll drains due jobs. Failed deletes back off up to 24 hours. Count overdue jobs without printing keys with
 `SELECT count(*), min(next_attempt_at) FROM pending_photo_deletions WHERE next_attempt_at <= now() AT TIME ZONE 'UTC';`
 Investigate sustained backlog or storage warnings. After restoring credentials call `Apology.Photos.sweep()` to process due work. Storage deletion can lag the access cutoff.
+
+### Reader compatibility checks
+
+Keep the public asset paths `/thread-assets/thread.js` and `/thread-assets/thread.css` stable across the Mini, proxy and Worker. These files implement the current LetterController reader. Both legacy PUT routes only return existing sender receipts. The local fixture route must remain absent in production.
+
+From the repo root with Wrangler’s Miniflare on NODE_PATH, run `node scripts/check_letter_preview.cjs`, `node scripts/check_photo_routes.cjs` and `node scripts/check_legacy_exchange.cjs`. The last check uses disposable local D1 data. Never exercise creation against live D1.
