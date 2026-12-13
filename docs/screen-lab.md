@@ -2,6 +2,20 @@
 
 Open a real Apolojee letter as Jeff, reply, and see the result as Cindy. The lab starts its own Phoenix endpoint and Chromium. It needs no running server, sign-in or mail provider. Use the [Mix task index](../README.md#mix-tasks) for a short reference.
 
+Screen Lab is the first reference for current application screens. The design index at `/brand` holds simulations and earlier studies, not the live reader.
+
+## Two ways to run it
+
+| | Guest launcher | Signed-in browser suite |
+| --- | --- | --- |
+| Command | `mix playground <scenario>`, plus `verify` and `capture` | `mix test test/screen_lab_accounts_test.exs --include screen_lab_browser` |
+| People | Jeff as a guest with the invitation. Cindy with the sender return link | Cindy, Jeff and a third person, each signed in to an account |
+| Covers | The reader, every reply path and both viewport sizes | Saving, My letters, account isolation, preferences, logout and reply emails |
+| Database | Isolated `apology_screen_lab` | Test database sandbox, rolled back afterwards |
+| Providers | None | None. An in-process substitute stands in for Clerk and mail stays in local Swoosh |
+
+Both are simulated provider checks. Neither loads the real Clerk widget or sends mail. Live testing uses a Clerk Development instance or an authorized production release. See [account and delivery tests](account-tests.md).
+
 ## Quick start
 
 Run from the root of a clean development checkout. Tested with Elixir 1.18.4, OTP 28, PostgreSQL 18.3, Node 23.11 and npm on macOS. Use Node 22 or newer and local PostgreSQL on 127.0.0.1 port 5432 with the development role from config/dev.exs and database creation privileges. Use a clean shell without provider credentials. Keep your normal .env file in place. The lab never needs its contents.
@@ -21,7 +35,7 @@ Dependency and Chromium installation require network access initially. The reade
 ## Fictional people and roles
 
 - **Jeff** is a guest recipient using the private invitation. No account is created.
-- **Cindy** uses the sender return link in a separate browser context. This demonstrates what the sender sees via that link. My letters, Clerk login and notification delivery require separate integration checks.
+- **Cindy** uses the sender return link in a separate browser context. This demonstrates what the sender sees via that link. My letters, sign-in and reply emails are covered by the [signed-in suite](#signed-in-replies-and-email).
 - A **scenario** is a named starting state. A **run** is one disposable exchange with fresh credentials. Launch opens it interactively. Capture renders the same reader headlessly. Reset ends that run and creates a new one.
 
 ## Scenario catalog
@@ -32,6 +46,19 @@ Dependency and Chromium installation require network access initially. The reade
 | `recipient.request` | Jeff reads Cindy’s request after a change of plans | Write an apology |
 
 The authoritative [catalog](../dev/screen_lab/catalog.ex) feeds list, launch, verify and capture. The two cases use the real reader, normal response validation and separate participant permissions.
+
+### Response paths
+
+Running verify on both scenarios covers all six initial responses and all three final answers, each checked in both views.
+
+| Scenario | Jeff’s response | Cindy’s final answer |
+| --- | --- | --- |
+| `recipient.read` | Accept | None. The exchange ends |
+| `recipient.read` | Accept and apologize back | None |
+| `recipient.read` | Decline | None |
+| `recipient.request` | Write an apology | None |
+| `recipient.request` | Decline | None |
+| `recipient.request` | Offer a conditional apology | Accept, decline or reply in her own words |
 
 ## Walkthroughs
 
@@ -49,7 +76,7 @@ mix playground capture recipient.read
 mix playground capture recipient.request
 ```
 
-Open the printed index path in your browser. Each `tmp/screen_lab/<scenario>/index.html` links to full-page PNGs at 390 × 844 and 1240 × 900 viewport sizes. Images may be taller than the viewport. The adjacent manifest records light theme, viewport dimensions, time, commit, local edits and pass/fail. A failed attempt marks prior output stale and keeps the previous pair. Run one capture at a time per scenario. The ignored files stay local. The expiry date rolls forward with each UTC creation date, so screenshots taken on different days may differ. The timestamp identifies the checkout capture, not a deployment.
+Open the printed index path in your browser. Each `tmp/screen_lab/<scenario>/index.html` names the scenario ID, role and viewport and links to full-page PNGs at 390 × 844 and 1240 × 900 viewport sizes. Run the same command again to refresh it. Images may be taller than the viewport. The adjacent manifest records scenario, role, light theme, viewport dimensions, time, commit, local edits and pass/fail. A failed attempt marks prior output stale and keeps the previous pair. Run one capture at a time per scenario. The ignored files stay local. The expiry date rolls forward with each UTC creation date, so screenshots taken on different days may differ. The timestamp identifies the checkout capture, not a deployment.
 
 ## Full task reference
 
@@ -80,7 +107,7 @@ Replace the scenario ID on any browser command. Default port 4198, valid range 1
 
 ## Tips for agents
 
-Run list, then verify both scenarios and capture the screen you changed. Check the actual outcome, not only that Chromium started. Run `node --test scripts/screen_lab/regression.test.cjs` after setup to check the CLI, browser lifecycle and network guard. Use mix precommit for the full Elixir suite. Production delivery and Clerk integration remain separate. For authenticated saves see [the existing mailbox check](../scripts/check_letters.cjs). For all six reply paths see [the HTTP-based recipient check](../scripts/check_recipient.cjs).
+Run list, then verify both scenarios and capture the screen you changed. Check the actual outcome, not only that Chromium started. Run `node --test scripts/screen_lab/regression.test.cjs` after setup to check the CLI, browser lifecycle and network guard. Use mix precommit for the full Elixir suite. For accounts run the [signed-in suite](#signed-in-replies-and-email). The real Clerk widget and live mail are outside the lab. See [account and delivery tests](account-tests.md). [The HTTP-based recipient check](../scripts/check_recipient.cjs) creates its fixtures through `PUT /api/thread/:id` and needs a server already running. Prefer verify.
 
 ### Add a scenario
 

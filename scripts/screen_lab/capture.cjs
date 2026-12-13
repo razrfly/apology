@@ -5,7 +5,7 @@ const {execFileSync} = require("node:child_process")
 
 async function capture(page, scenario, dir, checkNetwork) {
   const git = (...args) => execFileSync("git", args, {encoding:"utf8"}).trim()
-  const meta = {scenario:scenario.id, theme:"light", time:new Date().toISOString(),
+  const meta = {scenario:scenario.id, role:"guest", theme:"light", time:new Date().toISOString(),
     commit:git("rev-parse","HEAD"), dirty:!!git("status","--porcelain"), images:[]}
   const sizes = [[390,844],[1240,900]]
   await page.emulateMedia({reducedMotion:"reduce"})
@@ -28,8 +28,9 @@ async function capture(page, scenario, dir, checkNetwork) {
 <title>Screen Lab · ${scenario.title}</title>
 <style>body{background:#f6f7ee;color:#192016;font:16px system-ui;max-width:1180px;margin:5vh auto;padding:0 4vw}main{display:grid;grid-template-columns:1fr 2fr;gap:3vw}img{width:100%;border:1px solid #b6beae;border-radius:16px}a{color:inherit}strong{background:#d3ff44;padding:5px 10px;border-radius:8px}@media(max-width:720px){main{display:block}}</style>
 <strong>apolojee / Screen Lab</strong><h1>${scenario.title}</h1>
-<p>Jeff · Guest reader · Light · ${meta.time} · ${meta.commit.slice(0,10)}${meta.dirty?" (local edits)":""}</p>
-<main>${meta.images.map(i=>`<section><h2>${i.width} × ${i.height}</h2><a href="${i.file}"><img alt="Opened letter at ${i.width}px" src="${i.file}"></a></section>`).join("")}</main>`
+<p>Live capture · ${scenario.id} · Jeff · Guest reader · Light · ${meta.time} · ${meta.commit.slice(0,10)}${meta.dirty?" (local edits)":""}</p>
+<main>${meta.images.map(i=>`<section><h2>${i.width} × ${i.height}</h2><a href="${i.file}"><img alt="Opened letter at ${i.width}px" src="${i.file}"></a></section>`).join("")}</main>
+<p>Refresh with <code>mix playground capture ${scenario.id}</code>.</p>`
   fs.writeFileSync(path.join(dir,"manifest.json"), JSON.stringify({...meta,result:"passed"},null,2))
   fs.writeFileSync(path.join(dir,"index.html"),html)
 }

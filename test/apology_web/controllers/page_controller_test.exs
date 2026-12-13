@@ -15,6 +15,16 @@ defmodule ApologyWeb.PageControllerTest do
              LazyHTML.query(report, "main a[href='/accountability#change-org']") |> Enum.to_list()
   end
 
+  test "archived prototypes redirect to working design pages" do
+    for {legacy, target} <- [
+          {"/branding/thread.html", "/brand/mockups/thread"},
+          {"/branding/logo-studies.html", "/brand/logo/studies"}
+        ] do
+      assert redirected_to(get(build_conn(), legacy)) == target
+      assert html_response(get(build_conn(), target), 200)
+    end
+  end
+
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")
     page = conn |> html_response(200) |> LazyHTML.from_document()
