@@ -1,19 +1,34 @@
-# Apology
+# Apolojee
 
-To start your Phoenix server:
+Write or request a private apology. The other person reads it and replies. A Phoenix application behind a Cloudflare Worker.
 
-* Run `mix setup` to install and setup dependencies
-* Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
+## Where things are
 
-Now you can visit [`localhost:4005`](http://localhost:4005) from your browser.
+| Task | Current entry point |
+| --- | --- |
+| Write or request an apology | `/write?intent=offer` and `/write?intent=request` |
+| Open a private letter | `/letter/<token>` for both intents |
+| Sent and explicitly saved Received letters | `/write?view=letters` |
+| Accounts, storage and email | Clerk, PostgreSQL, Resend via the shared [LetterEmail](lib/apology/letter_email.ex) renderer |
+| Run real screens | Screen Lab in [docs/screen-lab.md](docs/screen-lab.md), including the opt-in signed-in test and local email previews |
+| Test accounts and delivery | [docs/account-tests.md](docs/account-tests.md) |
+| Deploy | `apolojee-deploy` on the configured deployment machine. Direct Mini build by default. Studio is a manual fallback. See [docs/deployment.md](docs/deployment.md) |
+| Launch status | [#44](https://github.com/razrfly/apology/issues/44) |
 
-See the [Apolojee production deployment guide](docs/deployment.md) for the Cloudflare and Phoenix release paths, verification and rollback.
+[AGENTS.md](AGENTS.md#where-things-are) is the detailed reference. It lists the files behind each flow and the [compatibility routes](AGENTS.md#compatibility-routes) that keep older links working.
+
+## Run it locally
+
+* Run `mix setup` to install and set up dependencies
+* Start the Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
+
+Now you can visit [`localhost:4005`](http://localhost:4005) from your browser. The homepage’s two writing actions open the writer at `/write`.
 
 ## Mix tasks
 
 ### Screen Lab
 
-For signed-in replies and local notification tests, see [Screen Lab’s account walkthrough](docs/screen-lab.md#signed-in-replies-and-email). The light and dark invitations and updates share one [email template](lib/apology/letter_email.ex).
+For signed-in replies and local notification tests, see [Screen Lab’s account walkthrough](docs/screen-lab.md#signed-in-replies-and-email) and [account and delivery tests](docs/account-tests.md). The light and dark invitations and updates share one [email template](lib/apology/letter_email.ex).
 
 Simulate an apology or request, switch between sender and guest, or capture both reader sizes. Follow [Screen Lab setup and walkthroughs](docs/screen-lab.md) for prerequisites and troubleshooting. From the project root in a clean development shell with local PostgreSQL:
 
@@ -51,58 +66,18 @@ Both IDs work with verify and capture. Type `sender`, `guest`, `reset` or `quit`
 | `mix assets.deploy` | Minify and digest release assets |
 | `mix precommit` | Compile with warnings as errors, unlock unused dependencies, format and test |
 
-## Learn more
+## Private letters
+
+Use [Screen Lab](docs/screen-lab.md) to open a local letter. Invitations use `/letter/<opaque-key>`. The sender return view and older participant links use `/thread#<uuid>.<participant-key>`. Invitations and return links grant access to their holder. Guest access ends at the original 90-day deadline or earlier revocation. Sent and explicitly saved Received entries survive expiry until deleted. The hourly sweep removes expired cards and unretained exchanges.
+
+The public Worker in `cloudflare/` serves the static pages and forwards the writer and reader to Phoenix. Its build runs `MIX_ENV=test mix composer.export` to render the writer templates and bundles into ignored static assets. The Worker also still owns the older D1 application at `/private.html`. See [compatibility routes](AGENTS.md#compatibility-routes) before changing any of these paths.
+
+Earlier designs live in the [design archive](docs/design/README.md). Earlier rollout notes live in [docs/archive](docs/archive).
+
+## Learn more about Phoenix
 
 * Official website: https://www.phoenixframework.org/
 * Guides: https://hexdocs.pm/phoenix/overview.html
 * Docs: https://hexdocs.pm/phoenix
 * Forum: https://elixirforum.com/c/phoenix-forum
 * Source: https://github.com/phoenixframework/phoenix
-
-## Private exchanges during the Phoenix migration
-
-Use [Screen Lab](docs/screen-lab.md) to open a local exchange. Current invitations use
-`/letter/<opaque-key>`. The sender return view and older participant links use
-`/thread#<uuid>.<participant-key>`. The browser sends the participant key in the Authorization header
-to `/api/thread/:id`. The API returns the authorized participant's role, available
-choices, conversation data, and rendered view. Invitations and return links grant
-access to their holder. Guest access ends at the original 90-day deadline or earlier revocation. Sent and explicitly
-saved Received entries survive expiry until deleted. The hourly sweep removes expired cards
-and unretained exchanges. See [the cutover guide](docs/deployment.md#private-invitations)
-for the seven-day transition from the old URL.
-
-The public MVP in `cloudflare/` still owns `/private.html`, its assets,
-and `/api/exchange/:id` on the apex, www, and workers.dev hosts. It stores those
-exchanges in D1. Phoenix stores new exchanges in Postgres. Never send a D1 link to
-the Phoenix API or copy its fragment into a server redirect.
-
-For a staged rollout, deploy Phoenix with Postgres on a separate HTTPS origin,
-run its migrations, and test a fresh invitation and return link there. Change the
-public site's new-exchange entry point only after verifying that origin. Keep the
-legacy hosts and routes available for at least 90 days after the last legacy
-creation. Keep the Phoenix origin available for links it issues even if new traffic
-is switched back.
-
-## Guest composer (Slice 1)
-
-Run Phoenix with the asset watchers and open the homepage. Its two writing
-actions select /write?intent=offer or /write?intent=request. Each intent has a
-separate sessionStorage draft. Only the step is saved in browser history.
-The guest fallback ends before sign-in. With Clerk enabled, [Slice 2](docs/slice-two.md)
-lets a verified writer save and edit private drafts. Delivery is a separate step.
-
-For the browser smoke test, make Playwright available on NODE_PATH, set BASE_URL
-to your local Phoenix origin and run `node scripts/check_composer.cjs`. Set
-CHROME_CHANNEL=chrome to use installed Chrome.
-
-The public Cloudflare Worker keeps homepage visitors on /thread by default.
-The Worker build runs `MIX_ENV=test mix composer.export` from the repository
-root with Mix dependencies installed. This renders the same two Phoenix
-templates and minified app bundles into ignored static assets without starting
-Postgres or exporting session data. The existing Thread origin is unchanged.
-Check /write and both /writer asset responses on staging.
-Set GUEST_COMPOSER=enabled on the Worker only for a review environment while
-sign-in and sending are unfinished. Removing that variable restores the old entry
-points. Existing /thread links and legacy D1 routes stay on their original backends.
-
-Production runs on the Mac mini. The Mac Studio builds Phoenix releases. See [private delivery](docs/slice-three.md) and [writer authentication](docs/slice-two.md).

@@ -1,5 +1,7 @@
 # Private MVP review · 12 December 2026
 
+> **Historical · archived 13 December 2026.** This review predates the shipped writer. It names #24 and #30 as authoritative and describes a homepage that routed to /thread. Neither is true now. Launch status lives in [#44](https://github.com/razrfly/apology/issues/44). Start from the [application map](../../AGENTS.md#where-things-are) instead.
+
 Scope is the local main checkout including pending edits. [#24](https://github.com/razrfly/apology/issues/24) governs launch and [#30](https://github.com/razrfly/apology/issues/30) governs walkthroughs. This is a source and local test audit. No live accounts, external mail, deployment or device behavior verified.
 
 **Start with the [flow index](https://apolojee.com/brand/mockups/flows)** or the same path on local Phoenix. Use fictional data. The review pages run a JavaScript simulation. The actual homepage routes to /thread, which writes to Postgres immediately on “Create private links”. Do not use real letters for review.
@@ -33,9 +35,9 @@ Review [email and chat examples](https://apolojee.com/brand/mockups/recipient-pr
 
 ## What Phoenix already does
 
-- [Review script](../priv/static/brand-assets/thread-review.js) resets to fixtures on reload. [Real client](../priv/static/thread-assets/thread.js) creates a UUID and participant key, calls PUT, offers two copyable links and renders changes. The two experiences do not share draft or login state.
-- [Private context](../lib/apology/private.ex) and [controller](../lib/apology_web/controllers/thread_controller.ex) implement creation retries, a creation quota, distinct holder roles, locked turns and a 90-day lifetime with hourly cleanup. Both role links currently grant access by possession. A verified sender account is absent.
-- [Tests](../test/apology_web/controllers/thread_controller_test.exs) exercise both kinds, conditional answers, retries, expiry, invalid input and quota. The full local suite passed 20 tests. It does not prove browser recovery, provider redirects, actual delivery or installation.
+- [Review script](../../priv/static/brand-assets/thread-review.js) resets to fixtures on reload. [Real client](../../priv/static/thread-assets/thread.js) creates a UUID and participant key, calls PUT, offers two copyable links and renders changes. The two experiences do not share draft or login state.
+- [Private context](../../lib/apology/private.ex) and [controller](../../lib/apology_web/controllers/thread_controller.ex) implement creation retries, a creation quota, distinct holder roles, locked turns and a 90-day lifetime with hourly cleanup. Both role links currently grant access by possession. A verified sender account is absent.
+- [Tests](../../test/apology_web/controllers/thread_controller_test.exs) exercise both kinds, conditional answers, retries, expiry, invalid input and quota. The full local suite passed 20 tests. It does not prove browser recovery, provider redirects, actual delivery or installation.
 
 ## Proposed data changes after walkthrough approval
 
@@ -54,7 +56,7 @@ Review [email and chat examples](https://apolojee.com/brand/mockups/recipient-pr
 1. Finish #30 first. Decide if this-tab recovery is sufficient, how Jeff returns after closing the tab (recommend a signed-in Sent list), whether to send a neutral reply notification, and what blocking means for an anonymous link. Keep neutral previews as the proposed default.
 2. Confirm whether a Clerk development instance exists. Configure email, Google, Facebook and Apple per #24, test return destinations in browser and installed mode. LinkedIn is outside current scope. No active Clerk integration was found in the checkout. Verify session on final creation, bind owner from server identity and recheck sender access. A callback only restores review. Authentication does not establish a display name’s truth.
 3. Implement a link-only vertical slice for both kinds, including recovery, expiry and blocking. Then add verified-domain Resend, signed delivery updates, retries and bounce correction. Test real Gmail and Apple Mail, WhatsApp and Messenger previews, scanner visits and signed-out opening. Keep letter, recipient and credentials out of public cards.
-4. Add install manifest, icons, standalone launch and offline fallback. Cache only public resources. Stage over HTTPS. Verify iPhone, Android and desktop. [Worker](../cloudflare/worker.js) forwards Thread to Phoenix. Follow the [migration plan](../README.md) for D1 links, preserving issuing origins through rollback and legacy hosts for at least 90 days after last legacy creation.
+4. Add install manifest, icons, standalone launch and offline fallback. Cache only public resources. Stage over HTTPS. Verify iPhone, Android and desktop. [Worker](../../cloudflare/worker.js) forwards Thread to Phoenix. Follow the [migration plan](../../README.md) for D1 links, preserving issuing origins through rollback and legacy hosts for at least 90 days after last legacy creation.
 
 ## Issue disposition
 

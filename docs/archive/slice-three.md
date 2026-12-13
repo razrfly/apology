@@ -1,5 +1,7 @@
 # Slice 3 · Private delivery
 
+> **Historical · archived 13 December 2026.** Rollout notes for the first delivery release, including a Studio build path that is now a manual fallback. Current delivery checks are in [account and delivery tests](../account-tests.md). Current release steps are in the [deployment guide](../deployment.md).
+
 Historical rollout notes. The public writer now uses /write for new letters and requires LETTER_DELIVERY=enabled. Keep Thread for reading and replies. Roll back the public Worker and Phoenix together if reverting to guest creation.
 
 The **Mac mini** runs production. Use the Mac Studio to build the Docker image.

@@ -37,5 +37,6 @@ html.direct-site body{background:var(--bg);color:var(--ink);font-family:system-u
 .direct-site .demo-legacy :is(.hero p,.path,.intro,.annotation,.phase){color:var(--quiet)}
 .direct-site .demo-legacy .swatch code{color:var(--ink)}.direct-site .demo-legacy .aj-sign img{filter:brightness(.2)}
 .direct-site .brandbook .inks img,.direct-site .brandbook .iconset img{background:#d3ff44;border-radius:3px}
+.direct-hub #mockups h3{font-size:19px;letter-spacing:-.02em;margin:34px 0 4px}.direct-hub #mockups .hub-note{color:var(--quiet);font-size:14px;margin:0 0 12px;max-width:68ch}.direct-hub #mockups .hub-note code{font-size:13px}
 .direct-site .hub-resources{display:flex;gap:16px;flex-wrap:wrap;padding-top:20px;font-size:14px}
 @media(max-width:520px){.direct-site .direct-private nav{gap:7px}.direct-site .direct-private .signature{font-size:23px}.direct-site .wrap nav div{flex-wrap:wrap;justify-content:flex-end;gap:6px 12px}.direct-site .wrap nav{gap:10px}}
