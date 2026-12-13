@@ -60,7 +60,6 @@ defmodule ApologyWeb.PageController do
   def brand_hub(conn, _params), do: brand_page(conn, "brand-hub.html")
   def brand_postscript(conn, _params), do: brand_page(conn, "brand-postscript.html")
   def brand_logo(conn, _params), do: brand_page(conn, "brand-logo.html")
-  def brand_thread(conn, _params), do: brand_page(conn, "brand-thread.html")
   def branding(conn, _params), do: redirect(conn, to: "/brand")
 
   defp brand_page(conn, filename) do

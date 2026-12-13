@@ -1,5 +1,7 @@
 # Slice 2 · Private saved drafts
 
+> **Historical · archived 13 December 2026.** Rollout notes for the first saved-draft release. Sending now ships and the homepage opens /write. Current account checks are in [account and delivery tests](../account-tests.md). Current release steps are in the [deployment guide](../deployment.md).
+
 Run Phoenix on localhost. Load the two test keys from your trusted, ignored .env file in the project root. Keep the secret on the server.
 
 ```sh

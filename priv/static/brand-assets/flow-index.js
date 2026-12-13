@@ -17,11 +17,20 @@ const groups = {
   'Sender · Response': {result:'Read response', decision:'Conditional apology', decisionDraft:'Write final answer', finalReview:'Review answer', resolved:'Recipient sees answer'},
   'Recovery': {expiredCode:'Expired code', denied:'Consent denied', popup:'Popup blocked', mismatch:'Switch account', signedOut:'Sign in again', offline:'Offline', timeout:'Check send status', replyTimeout:'Check reply status', expiredDraft:'Draft expired', invalid:'Invalid link', expired:'Expired link', revoked:'Revoked link', wrong:'Wrong account'}
 }
+// What each simulated group corresponds to in the live application.
+const status = {
+  'Sender · Write and preview': 'Simulation · Live at /write',
+  'Sender · Account': 'Simulation · Live with sign-in and My letters',
+  'Sender · Delivery': 'Simulation · Live for email and link',
+  'Recipient · Invitation and reply': 'Simulation · Reading and replies are live. Reporting and blocking are proposed.',
+  'Sender · Response': 'Simulation · Live in My letters',
+  'Recovery': 'Simulation · Recovery varies by screen. The offline screen is proposed.'
+}
 const inventory=document.querySelector('#inventory')
 for(const [title, stages] of Object.entries(groups)){
   const section=document.createElement('section')
   section.className='flow-row'
-  section.innerHTML='<h2>'+title+'</h2><p class="fine">Mockups · Awaiting review</p>'
+  section.innerHTML='<h2>'+title+'</h2><p class="fine">'+status[title]+'</p>'
   for(const [stage,label] of Object.entries(stages)){
     const row=document.createElement('div')
     row.className='screen-row'

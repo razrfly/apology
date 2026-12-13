@@ -19,6 +19,11 @@ const options = { compatibilityDate:"2026-01-25",
 const { convertV4MiniflareOptions } = require("miniflare")
 const worker = new Miniflare(convertV4MiniflareOptions ? convertV4MiniflareOptions(options) : options)
 async function verify() {
+  for (const [file, destination] of [["thread", "/brand/mockups/thread"], ["logo-studies", "/brand/logo/studies"]]) {
+    const response = await worker.dispatchFetch("https://apolojee.com/branding/" + file + ".html", {redirect:"manual"})
+    assert.equal(response.status, 301)
+    assert.equal(response.headers.get("location"), "https://apolojee.com" + destination)
+  }
   const opaque = "x".repeat(43)
   for (const method of ["GET","POST"]) {
     const old = await worker.dispatchFetch("https://apolojee.com/invite/"+opaque,{method})

@@ -1,8 +1,38 @@
-This is a web application written using the Phoenix web framework.
+This is a web application written using the Phoenix web framework. Apolojee lets someone write or request a private apology and lets the other person read and reply.
+
+## Where things are
+
+| Task | Current entry point | Edit here |
+| --- | --- | --- |
+| Write or request an apology | `/write?intent=offer` and `/write?intent=request` | [ComposerController](lib/apology_web/controllers/composer_controller.ex), [DraftController](lib/apology_web/controllers/draft_controller.ex), [composer templates](lib/apology_web/controllers/composer_html), [composer.js](assets/js/composer.js), [composer.css](assets/css/composer.css) |
+| Open a private letter | `/letter/<token>` for both intents | [ThreadController](lib/apology_web/controllers/thread_controller.ex), [reader templates](lib/apology_web/controllers/thread_html), [reader assets](priv/static/thread-assets), [Apology.Private](lib/apology/private.ex) |
+| Sent and explicitly saved Received letters | `/write?view=letters` | [letters template](lib/apology_web/controllers/composer_html/letters.html.heex), [Apology.Letters](lib/apology/letters.ex), [letters.js](priv/static/brand-assets/letters.js) |
+| Accounts, storage and email | Clerk, PostgreSQL, Resend via the shared LetterEmail renderer | [Apology.Clerk](lib/apology/clerk.ex), [Apology.Accounts](lib/apology/accounts.ex), [LetterEmail](lib/apology/letter_email.ex), [Delivery](lib/apology/delivery.ex), [ReplyNotice](lib/apology/reply_notice.ex) |
+| Public pages and design index | `/`, `/famous`, `/brand` | Static pages in [priv/static](priv/static) served by [PageController](lib/apology_web/controllers/page_controller.ex) and the [public Worker](cloudflare/worker.js) |
+| Run real screens | Screen Lab, including the opt-in signed-in test and local email previews | [docs/screen-lab.md](docs/screen-lab.md) |
+| Test accounts and delivery | Local checks with and without Clerk Development keys | [docs/account-tests.md](docs/account-tests.md) |
+| Deploy | `apolojee-deploy` on the configured deployment machine. Direct Mini build by default. Studio is a manual fallback. | [docs/deployment.md](docs/deployment.md) |
+| Launch status | [#44](https://github.com/razrfly/apology/issues/44) | Cleanup is tracked in [#69](https://github.com/razrfly/apology/issues/69) |
+
+The reader keeps its original internal name. `ThreadController`, `ThreadHTML`, `thread-assets` and `/api/thread` all serve current letters. The old Thread **writer** is retired. Files under [docs/archive](docs/archive) and [docs/design](docs/design) are history. Do not follow their instructions.
+
+### Compatibility routes
+
+The public Worker forwards private letter requests to Phoenix through `/thread`. It strips the token from the path and passes it in a private header. Keep all of the following working until [#69](https://github.com/razrfly/apology/issues/69) retires them.
+
+- `/thread?intent=offer` and `/thread?intent=request` redirect to the writer.
+- `/thread#<uuid>.<participant-key>` opens the sender return view and older participant links. The key lives in the fragment and the browser sends it in the Authorization header.
+- `/thread/card/<uuid>` and its `/image.png` serve chat previews.
+- `/thread-assets/*` serves the reader’s CSS, JavaScript and artwork.
+- `/api/thread/:id` handles read and reply for current letters.
+- `/invite/<token>` is a temporary alias for `/letter/<token>` with a fixed cutoff. See [the deployment guide](docs/deployment.md#old-invitation-alias).
+- `/private.html` and `/api/exchange/:id` belong to the older Cloudflare D1 application, which has its own lifecycle.
+
+Never move a fragment credential into a server redirect, a query string or a log. Never send a D1 link to the Phoenix API.
 
 ## Production deployment
 
-Before deploying or investigating hosting, read [docs/deployment.md](docs/deployment.md) and the private operator guide at `~/.config/apolojee/deployment.md`. The latter is shared across worktrees on the deployment Mac. Cloudflare serves the public site, the Mac Studio builds Phoenix images, and the Mac mini runs the production containers. Never commit the private guide or credentials.
+Before deploying or investigating hosting, read [docs/deployment.md](docs/deployment.md) and the private operator guide at `~/.config/apolojee/deployment.md`. The latter is shared across worktrees on the deployment Mac. Cloudflare serves the public site and the Mac mini builds and runs the production containers. Never commit the private guide or credentials.
 
 ## Development task index
 
@@ -10,7 +40,8 @@ Before deploying or investigating hosting, read [docs/deployment.md](docs/deploy
 | --- | --- |
 | Find Mix tasks | [README command tables](README.md#mix-tasks) and `mix help playground` after compilation |
 | Simulate an apology or request, switch roles, capture screenshots | [Screen Lab quick start](docs/screen-lab.md#quick-start) and [agent tips](docs/screen-lab.md#tips-for-agents) |
-| Verify account login, saving or provider delivery | [Clerk checks](docs/slice-two.md) and [delivery checks](docs/slice-three.md). Screen Lab uses guest and sender links only |
+| Verify account login, saving or email | [Account and delivery tests](docs/account-tests.md). The Screen Lab launcher uses guest and sender links only |
+| Find an earlier design | [Design archive](docs/design/README.md) and `/brand` |
 
 Keep the catalog, task help, README and walkthroughs in sync in the same PR when changing scenarios or commands. Use the isolated lab for fictional exchanges. Never use real invitations in captures.
 

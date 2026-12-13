@@ -40,3 +40,6 @@ npm-debug.log
 
 .env
 /scripts/screen_lab/node_modules/
+
+# macOS Finder metadata
+.DS_Store
