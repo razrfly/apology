@@ -3,7 +3,7 @@ const {guard} = require("./guard.cjs")
 const {openReader} = require("./reader.cjs")
 const assert = require("node:assert/strict")
 let stage = "setup"
-async function check({photo,tokens,base,id,invite,guestId,guestKey}) {
+async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
   const browser = await chromium.launch()
   let blocked = false
   try {
@@ -144,11 +144,24 @@ async function check({photo,tokens,base,id,invite,guestId,guestKey}) {
     stage = "review saved photo"
     await cindy.waitForSelector("#delivery-next")
     assert.equal(await cindy.locator("#photos-signin img").count(),1)
+    stage = "oversized photo stays local"
+    let sends = 0
+    cindy.on("request", req => {
+      if (req.method()==="POST" && new URL(req.url()).pathname.startsWith("/write/drafts/")) sends++
+    })
+    await cindy.setInputFiles("#photo-picker input",{...file,buffer:Buffer.from(oversized,"base64")})
+    await cindy.waitForFunction(()=>document.querySelector("#photo-error").textContent.includes("25 megapixels"))
+    await cindy.click("#delivery-next")
+    await cindy.waitForSelector("#without-photos")
+    assert.equal(sends,0)
+    await cindy.click('[aria-label="Remove photo 2"]')
     stage = "invalid photo and recovery"
     await cindy.setInputFiles("#photo-picker input",{...file,buffer:Buffer.from("invalid")})
     await cindy.click("#delivery-next")
     await cindy.waitForSelector("#without-photos")
-    assert.equal(await cindy.innerText("#delivery-next"),"Try again")
+    await cindy.waitForFunction(()=>document.querySelector("#delivery-next").textContent==="Try again")
+    assert.equal(sends,1)
+    assert.match(await cindy.innerText("#save-status"),/Check photo 2/)
     await cindy.click('[aria-label="Remove photo 2"]')
     await cindy.setInputFiles("#photo-picker input",[file,file])
     stage = "photo send"

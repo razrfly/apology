@@ -8,8 +8,14 @@ defmodule Apology.Photos.Limiter do
   def init(_), do: {:ok, {nil, %{}}}
 
   @impl true
-  def handle_call({owner, ip, size}, _, {previous, counts}) do
-    minute = div(System.monotonic_time(:second), 60)
+  def handle_call(request, _, state) do
+    minute = Integer.floor_div(System.monotonic_time(:second), 60)
+    {allowed, state} = admit(request, minute, state)
+    {:reply, allowed, state}
+  end
+
+  @doc false
+  def admit({owner, ip, size}, minute, {previous, counts}) do
     usage = if previous == minute, do: counts, else: %{}
     keys = [{:writer, owner}, {:ip, ip}]
 
@@ -32,6 +38,6 @@ defmodule Apology.Photos.Limiter do
         usage
       end
 
-    {:reply, allowed, {minute, updated}}
+    {allowed, {minute, updated}}
   end
 end

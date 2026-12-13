@@ -119,6 +119,12 @@ export default {
         return new Response(null, {status:413,headers})
       }
     }
+    // Overwrite any caller-supplied value before crossing the private binding.
+    if (req.method === "POST" && path.startsWith("/write/drafts/")) {
+      const forwarded = new Request(req)
+      forwarded.headers.set("X-Apolojee-Photo-IP", req.headers.get("CF-Connecting-IP") || "")
+      return env.PHOENIX.fetch(forwarded)
+    }
     const response = await env.PHOENIX.fetch(req);
     // Keep guest writing available while the existing Thread origin is upgraded.
     if (path !== '/write' || req.method !== 'GET' || response.status !== 404) return response;

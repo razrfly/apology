@@ -55,6 +55,7 @@ defmodule Apology.Photos do
             {:cont,
              [struct!(__MODULE__, Map.merge(meta, %{position: position, object_key: key})) | acc]}
           else
+            {:error, :invalid_photo} -> {:halt, {:error, {:invalid_photo, position}}}
             error -> {:halt, error}
           end
         end)
@@ -80,12 +81,13 @@ defmodule Apology.Photos do
   defp decode(file) do
     task = Task.Supervisor.async_nolink(Apology.PhotoTasks, Processor, :process, [file])
 
-    case Task.yield(task, 15_000) || Task.shutdown(task, :brutal_kill) do
-      {:ok, result} -> result
-      _ -> {:error, :invalid_photo}
-    end
+    Processor.await(task, 15_000)
   rescue
-    RuntimeError -> {:error, :limited}
+    error in RuntimeError ->
+      case error.message do
+        "reached the maximum number of tasks for this task supervisor" <> _ -> {:error, :limited}
+        _ -> reraise error, __STACKTRACE__
+      end
   end
 
   def attach(_, []), do: :ok
@@ -114,11 +116,13 @@ defmodule Apology.Photos do
     :ok
   end
 
+  def available_at?(deadline, instant), do: DateTime.after?(deadline, instant)
+
   def visible(%{photos_expire_at: nil}), do: nil
 
   def visible(exchange) do
     if enabled?() do
-      if DateTime.after?(exchange.photos_expire_at, DateTime.utc_now()) do
+      if available_at?(exchange.photos_expire_at, DateTime.utc_now()) do
         Repo.all(
           from(p in __MODULE__,
             where: p.exchange_id == ^exchange.id,
@@ -158,7 +162,7 @@ defmodule Apology.Photos do
       end
 
     with {:ok, {%{photos_expire_at: %DateTime{} = expiry}, _}} <- Private.fetch(id, credential),
-         true <- DateTime.after?(expiry, DateTime.utc_now()),
+         true <- available_at?(expiry, DateTime.utc_now()),
          %__MODULE__{} = photo <-
            Repo.get_by(__MODULE__, [exchange_id: id, position: position], log: false) do
       {:ok, photo}

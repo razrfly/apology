@@ -182,7 +182,10 @@ defmodule ApologyWeb.LetterHTML do
     <%= case @photos do %>
       <% :expired -> %>
         <p id="photos-expired">
-          Photos expired · {Date.to_iso8601(DateTime.to_date(@exchange.photos_expire_at))}
+          Photos expired ·
+          <time datetime={DateTime.to_iso8601(@exchange.photos_expire_at)}>
+            {Date.to_iso8601(DateTime.to_date(@exchange.photos_expire_at))}
+          </time>
         </p>
       <% [_|_] -> %>
         <div id="letter-photos" data-photos>
