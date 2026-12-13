@@ -199,7 +199,7 @@ defmodule ApologyWeb.LetterController do
       |> put_resp_header("x-robots-tag", "noindex, nofollow")
       |> put_resp_header(
         "content-security-policy",
-        "default-src 'self'; img-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+        "default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
       )
       |> put_resp_header("x-content-type-options", "nosniff")
 end

@@ -55,6 +55,15 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
     stage = "answer"
     await jeff.goto(link("received"))
     await jeff.getByText("Cindy accepted your condition",{exact:true}).waitFor()
+    stage = "Story picker in My letters"
+    for (const page of [cindy, jeff]) {
+      await page.click("#story-open")
+      await page.click("#story-reunion")
+      await page.waitForSelector("#story-share:enabled", {timeout:20000})
+      assert(await page.isVisible("#story-video"))
+      assert(await page.isVisible("#story-share:enabled"))
+      await page.click("#story-close")
+    }
     stage = "second device"
     const second = await login("jeff")
     await second.goto(link("received"))
