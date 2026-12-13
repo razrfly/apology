@@ -2,6 +2,14 @@ import {bindPhotos} from "/brand-assets/private-photos.js"
 import {bindReply} from "/brand-assets/reply.js"
 const mailbox = document.getElementById("mailbox")
 bindPhotos(mailbox)
+import("/brand-assets/story.js").then(({bindStory}) => bindStory(mailbox, params =>
+  fetch("/write", {
+    method:"POST", cache:"no-store",referrerPolicy:"no-referrer",
+    headers:{"Content-Type":"application/json","x-csrf-token":document.querySelector("meta[name=csrf-token]").content},
+    body:JSON.stringify({...params,action:"story_avatar",owner:document.body.dataset.owner,
+      box:document.body.dataset.box,letter:document.getElementById("reader").dataset.letter})
+  })
+))
 const layoutKey = "apolojee.letters.layout"
 const toggles = mailbox.querySelectorAll("[data-layout]")
 function layout(value) {

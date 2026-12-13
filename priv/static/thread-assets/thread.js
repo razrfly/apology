@@ -20,6 +20,13 @@ window.addEventListener("focus",refreshAccount)
 
 bindReply(view,status)
 let id, key, revision, pending = false;
+import("/brand-assets/story.js").then(({bindStory}) => bindStory(view, params =>
+  fetch("/api/thread/" + id, {
+    method:"POST", cache:"no-store", referrerPolicy:"no-referrer",
+    headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},
+    body:JSON.stringify({...params,action:"story_avatar"})
+  })
+))
 const refreshPhotos = bindPhotos(view,()=>key)
 async function request(method, body) {
   const response = await fetch("/api/thread/" + id, {method,cache:"no-store",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:body && JSON.stringify(body)});

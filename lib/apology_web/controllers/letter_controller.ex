@@ -119,6 +119,15 @@ defmodule ApologyWeb.LetterController do
   def show(conn, _params),
     do: result(conn, Private.fetch(conn.assigns.letter_id, conn.assigns.secret))
 
+  def respond(conn, %{"action" => "story_avatar"} = params),
+    do:
+      ApologyWeb.StoryAvatarController.request(
+        conn,
+        conn.assigns.letter_id,
+        conn.assigns.secret,
+        params
+      )
+
   def respond(conn, params),
     do: result(conn, Private.respond(conn.assigns.letter_id, conn.assigns.secret, params))
 

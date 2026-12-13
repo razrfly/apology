@@ -44,8 +44,12 @@ defmodule Apology.Letters do
       case Repo.update_all(membership, [set: [user_id: nil, deleted_at: DateTime.utc_now()]],
              log: false
            ) do
-        {1, _} -> :ok
-        _ -> Repo.rollback(:missing)
+        {1, _} ->
+          Apology.StoryAvatar.remove(id, role)
+          :ok
+
+        _ ->
+          Repo.rollback(:missing)
       end
     end)
   end

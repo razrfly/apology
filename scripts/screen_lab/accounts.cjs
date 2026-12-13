@@ -61,7 +61,13 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
       await page.click("#story-reunion")
       await page.waitForSelector("#story-share:enabled", {timeout:20000})
       assert(await page.isVisible("#story-video"))
-      assert(await page.isVisible("#story-share:enabled"))
+      await page.click("#avatar-edit")
+      await page.click("#avatar-2")
+      await page.click("#avatar-apply")
+      await page.waitForSelector("#avatar-editor", {state:"hidden"})
+      await page.click("#avatar-edit:enabled")
+      assert.equal(await page.getAttribute("#avatar-2","aria-pressed"),"true")
+      await page.click("#avatar-cancel")
       await page.click("#story-close")
     }
     stage = "second device"

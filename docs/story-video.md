@@ -17,6 +17,23 @@ NODE_PATH="$PWD/tmp/story-render/node_modules" node scripts/stories/render.cjs r
 
 [FFmpeg](https://ffmpeg.org/ffmpeg-formats.html#rawvideo) encodes the RGBA frames into 1080 × 1920 H.264, 30 fps, yuv420p with fast start. Review the full loop and commit the resulting video with the source. Refresh the thumbnail with `ffmpeg -ss 3.5 -i reunion.mp4 -vf scale=180:320 -frames:v 1 -y reunion.png` in the stories directory, substituting the style name. Use [Screen Lab](screen-lab.md#testing-story-cards) for playback and payload tests.
 
+## Reunion portraits
+
+The two rows of `thumbs.png` are four sender and four recipient designs from [DiceBear Thumbs](https://www.dicebear.com/styles/thumbs/) (CC0 1.0). Both readers select the same pair from 16 combinations using a hash of the exchange ID. A new exchange can have a different pair. No participant data goes to DiceBear. The thumbnail and MP4 draw the two portraits and heart over the plain animated background. The reader draws simple smiles if the sprite fails to load.
+
+To regenerate the sheet locally, use Node 22.18+, librsvg and ImageMagick 7.
+
+```sh
+npm install --prefix tmp/avatar74 --no-save @dicebear/core@11.2.0 @dicebear/styles@11.2.0
+NODE_PATH="$PWD/tmp/avatar74/node_modules" node scripts/stories/avatars.cjs
+```
+
+### Participant choices
+
+The Reunion editor changes only the authenticated sender or recipient slot for an accepted letter. Guest links are bearer credentials. Anyone with a link has that role’s permissions. The same choices appear in My Letters. Guests and signed-in participants use the existing thread and writer POST endpoints. Switching back to a preset replaces any saved photo.
+
+The original file remains in the browser. The editor masks the corners and sends a 480 × 480 JPEG only after approval. Phoenix checks dimensions, re-encodes without metadata and stores the crop in PostgreSQL for seven days. The hourly sweep removes expired or revoked records, and deleting a letter removes the participant’s choice. These crops are separate from private letter attachments and included in database backups. Opening Reunion fetches the pair. Before sharing a photo the reader checks that the current portraits still match. Previously saved files cannot be recalled.
+
 ## Sharing limits and alternatives
 
 - [Meta’s Reels publishing specs](https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api?entity=request-23987686-44282184-4e45-416a-97df-37f581b8679b) inform our export settings. They do not guarantee that a phone offers an Instagram target. The reader calls [Web Share](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share) with just one file after checking support for that file. If Instagram is missing, save to Photos or Gallery and select the clip inside Instagram. Add music in Instagram if desired.

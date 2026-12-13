@@ -101,7 +101,11 @@ defmodule ApologyWeb.LetterHTML do
         <button :if={@choices != []} id="reply-start" class="primary" data-panel="choices">
           Reply to {@other} →
         </button>
-        <.story_picker :if={accepted?(@exchange)} exchange={@exchange} />
+        <.story_picker
+          :if={Apology.StoryAvatar.accepted?(@exchange)}
+          exchange={@exchange}
+          role={@role}
+        />
         <button :if={!@inbox && !@sender} id="close-letter" class="quiet">Close letter</button>
         <details :if={@sender && !@inbox}>
           <summary>Your private links</summary>
@@ -168,18 +172,6 @@ defmodule ApologyWeb.LetterHTML do
     """
   end
 
-  defp accepted?(%{kind: "offer", response: %{"choice" => choice}}),
-    do: choice in ["accept", "reciprocal"]
-
-  defp accepted?(%{
-         kind: "request",
-         response: %{"choice" => "conditional"},
-         answer: %{"choice" => "agree"}
-       }),
-       do: true
-
-  defp accepted?(_), do: false
-
   defp first_name(name) do
     name |> String.split() |> List.first()
   end
@@ -195,7 +187,12 @@ defmodule ApologyWeb.LetterHTML do
 
     ~H"""
     <button id="story-open" type="button" aria-haspopup="dialog">Make a Story</button>
-    <dialog id="story-picker" aria-labelledby="story-title">
+    <dialog
+      id="story-picker"
+      aria-labelledby="story-title"
+      data-avatar-role={@role}
+      data-avatar-pair={:erlang.phash2(@exchange.id, 16)}
+    >
       <div class="story-heading">
         <h2 id="story-title">Make a Story</h2>
         <button type="button" id="story-close" autofocus>Close</button>
@@ -217,10 +214,74 @@ defmodule ApologyWeb.LetterHTML do
           <img alt="" width="45" height="80" referrerpolicy="no-referrer" />{name}
         </button>
       </div>
+      <button id="avatar-edit" type="button" hidden aria-haspopup="dialog">
+        Change my avatar
+      </button>
       <button id="story-share" type="button" disabled aria-describedby="story-status">
         <img src="/brand-assets/instagram.svg" alt="" width="22" height="22" /> Share to Instagram
       </button>
       <div role="status" id="story-status"></div>
+    </dialog>
+    <dialog id="avatar-editor" aria-labelledby="avatar-title">
+      <div class="avatar-heading">
+        <h2 id="avatar-title">Your Reunion avatar</h2>
+        <button id="avatar-cancel" type="button" autofocus>Cancel</button>
+      </div>
+      <p>
+        You’re {first_name(
+          if @role == :sender, do: @exchange.sender_name, else: @exchange.recipient_name
+        )} on the {if @role == :sender, do: "left", else: "right"}.
+      </p>
+      <canvas id="avatar-preview" width="480" height="480" aria-label="Your cropped portrait">
+      </canvas>
+      <div id="avatar-crop" hidden>
+        <.input
+          type="range"
+          id="avatar-zoom"
+          name="zoom"
+          label="Zoom"
+          min="1"
+          max="3"
+          step="0.05"
+          value="1"
+        />
+        <small>Drag the photo or use the arrow keys to position it.</small>
+      </div>
+      <div id="avatar-options" role="group" aria-label="DiceBear avatars">
+        <button
+          :for={i <- 0..3}
+          type="button"
+          id={"avatar-#{i}"}
+          data-preset={i}
+          aria-label={"DiceBear avatar #{i+1}"}
+        >
+          <canvas width="96" height="96"></canvas>
+        </button>
+      </div>
+      <.input
+        type="file"
+        id="avatar-file"
+        name="avatar"
+        accept="image/jpeg,image/png,image/webp"
+        hidden
+      />
+      <button type="button" id="avatar-upload">Upload a photo</button>
+      <div id="avatar-permission" hidden>
+        <.input
+          type="checkbox"
+          id="avatar-approve"
+          name="approve"
+          value={false}
+          label="I allow anyone with this letter link to use this photo in a shared video."
+        />
+        <small>Removing it later won’t change videos already saved.</small>
+      </div>
+      <p id="avatar-info">
+        Your choice appears for both people for 7 days, then returns to DiceBear.
+      </p>
+      <div id="avatar-error" role="alert"></div>
+      <button type="button" id="avatar-apply">Save avatar</button>
+      <button type="button" id="avatar-reset">Restore default</button>
     </dialog>
     """
   end

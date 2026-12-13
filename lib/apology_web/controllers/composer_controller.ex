@@ -73,6 +73,9 @@ defmodule ApologyWeb.ComposerController do
             _ -> send_resp(conn, 409, "")
           end
 
+        %{"action" => "story_avatar", "box" => box} when box in ["sent", "received"] ->
+          ApologyWeb.StoryAvatarController.request(conn, id, {:account, owner, box}, params)
+
         %{"action" => "reply", "box" => box} when box in ["sent", "received"] ->
           case Apology.Private.respond(id, {:account, owner, box}, params) do
             {:ok, _} -> send_resp(conn, 204, "")

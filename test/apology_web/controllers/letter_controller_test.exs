@@ -60,16 +60,59 @@ defmodule ApologyWeb.LetterControllerTest do
     accepted = send_reply(guest, path, "accept") |> json_response(200)
     reopened = get(client(sender), path) |> json_response(200)
 
-    for result <- [accepted, reopened] do
-      names =
+    pairs =
+      for result <- [accepted, reopened] do
+        names =
+          result["html"]
+          |> LazyHTML.from_fragment()
+          |> LazyHTML.query("#story-names")
+          |> LazyHTML.text()
+          |> String.trim()
+
+        assert names == "Ana-María & Renée"
+
         result["html"]
         |> LazyHTML.from_fragment()
-        |> LazyHTML.query("#story-names")
-        |> LazyHTML.text()
-        |> String.trim()
+        |> LazyHTML.query("#story-picker")
+        |> LazyHTML.attribute("data-avatar-pair")
+      end
 
-      assert names == "Ana-María & Renée"
+    assert [[pair], [pair]] = pairs
+    assert String.to_integer(pair) in 0..15
+  end
+
+  test "Reunion only lets each authorized participant update their own accepted-letter portrait" do
+    {path, sender, guest} = open_exchange("offer")
+
+    request = fn key, params ->
+      post(client(key), path, Map.put(params, :action, "story_avatar"))
     end
+
+    preset = %{operation: "preset", preset: 2, role: "sender"}
+    assert response(request.(guest, preset), 404)
+    assert json_response(send_reply(guest, path, "accept"), 200)
+    assert response(request.(token(), preset), 404)
+    assert response(request.(guest, %{preset | preset: 4}), 422)
+    assert json_response(request.(guest, preset), 200) == %{"recipient" => %{"preset" => 2}}
+
+    assert json_response(request.(sender, %{preset | preset: 0}), 200) ==
+             %{"recipient" => %{"preset" => 2}, "sender" => %{"preset" => 0}}
+
+    assert response(request.(guest, %{operation: "photo", portrait: "abc"}), 422)
+    assert response(request.(guest, %{operation: "photo", portrait: "abc", approved: true}), 422)
+
+    assert json_response(request.(sender, %{operation: "reset"}), 200) == %{
+             "recipient" => %{"preset" => 2}
+           }
+
+    assert json_response(request.(sender, %{operation: "read"}), 200) == %{
+             "recipient" => %{"preset" => 2}
+           }
+
+    Repo.update_all(Apology.StoryAvatar, set: [expires_at: DateTime.add(DateTime.utc_now(), -1)])
+    assert json_response(request.(guest, %{operation: "read"}), 200) == %{}
+    Apology.StoryAvatar.sweep()
+    refute Repo.exists?(Apology.StoryAvatar)
   end
 
   for {kind, choices} <- [

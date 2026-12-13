@@ -21,7 +21,7 @@ defmodule Mix.Tasks.Playground do
   Enter sender, guest, reset or quit in this terminal. Reset replaces this
   exchange. Quit removes it. Capture writes a local index and two images in
   tmp/screen_lab/<scenario>. Verify covers all reply paths, Story previews,
-  MP4 fallback downloads and simulated file sharing. Accept an apology in launch mode
+  participant avatar edits, MP4 fallback downloads and simulated file sharing. Accept an apology in launch mode
   to try Make a Story. Sharing stays inside the lab and downloads are temporary.
   Cleanup counts lab runs older than 24 hours.
   Only --apply deletes them. --port selects a free loopback port (default 4198).
