@@ -4,6 +4,16 @@ This is a web application written using the Phoenix web framework.
 
 Before deploying or investigating hosting, read [docs/deployment.md](docs/deployment.md) and the private operator guide at `~/.config/apolojee/deployment.md`. The latter is shared across worktrees on the deployment Mac. Cloudflare serves the public site, the Mac Studio builds Phoenix images, and the Mac mini runs the production containers. Never commit the private guide or credentials.
 
+## Development task index
+
+| Goal | Start here |
+| --- | --- |
+| Find Mix tasks | [README command tables](README.md#mix-tasks) and `mix help playground` after compilation |
+| Simulate an apology or request, switch roles, capture screenshots | [Screen Lab quick start](docs/screen-lab.md#quick-start) and [agent tips](docs/screen-lab.md#tips-for-agents) |
+| Verify account login, saving or provider delivery | [Clerk checks](docs/slice-two.md) and [delivery checks](docs/slice-three.md). Screen Lab uses guest and sender links only |
+
+Keep the catalog, task help, README and walkthroughs in sync in the same PR when changing scenarios or commands. Use the isolated lab for fictional exchanges. Never use real invitations in captures.
+
 ## Project guidelines
 
 - Use `mix precommit` alias when you are done with all changes and fix any pending issues

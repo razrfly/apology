@@ -1,0 +1,80 @@
+// The parent supplies private credentials only through a pipe. Never log browser URLs or errors.
+const {chromium} = require("playwright")
+const assert = require("node:assert/strict")
+const {createInterface} = require("node:readline")
+const {openReader} = require("./reader.cjs")
+const {guard, watchSession} = require("./guard.cjs")
+const {verify} = require("./verify.cjs")
+const {capture} = require("./capture.cjs")
+const lines = createInterface({input: process.stdin})
+const input = lines[Symbol.asyncIterator]()
+let stage = "reading launcher input"
+
+async function main() {
+  const {base, run, scenario, mode, iteration, stageDir} = JSON.parse((await input.next()).value)
+  stage = "starting Chromium (check the browser installation)"
+  const browser = await chromium.launch({headless: mode !== "launch"})
+  let external = false
+  let signalBlocked
+  const blocked = new Promise(resolve => { signalBlocked = resolve })
+  async function page() {
+    const context = await browser.newContext({baseURL: base, colorScheme: "light", serviceWorkers: "block"})
+    await guard(context, base, () => {
+      external = true
+      signalBlocked()
+    })
+    const p = await context.newPage()
+    p.setDefaultTimeout(7500)
+    return p
+  }
+
+  try {
+    stage = "opening the guest reader"
+    const guest = await page()
+    await openReader(guest, run.invite, scenario.message)
+    await guest.waitForSelector(scenario.ready)
+    assert.equal(await guest.locator(scenario.forbidden).count(), 0)
+    assert((await guest.innerText("#reader article")).includes(scenario.message.split("\n")[0]))
+    assert(!external)
+    let alex
+    async function sender() {
+      stage = "opening the sender return view"
+      if (!alex || alex.isClosed()) {
+        alex = await page()
+        await alex.goto("/thread#" + run.id + "." + run.secret)
+      } else await alex.reload()
+      await alex.waitForSelector("[role=log]")
+      assert.equal(await alex.locator("#reply-start").count(), 0)
+      assert.equal(await alex.locator("header small").innerText(), "Viewing as Alex")
+      await alex.bringToFront()
+      assert(!external)
+      return alex
+    }
+    if (mode === "capture") {
+      stage = "capturing the reader"
+      await capture(guest, scenario, stageDir, () => assert(!external))
+    } else if (mode === "verify") {
+      stage = "reviewing a reply"
+      if (await verify(guest, sender, scenario, run, iteration)) process.exitCode = 42
+    } else {
+      const closed = watchSession(browser, guest)
+      console.log("Sam’s guest reader is open.")
+      while (!guest.isClosed()) {
+        console.log("READY")
+        const {value} = await Promise.race([input.next(), closed, blocked]).then(result => result || {})
+        if (!value || value === "quit") break
+        if (value === "reset") { process.exitCode = 42; break }
+        if (value === "sender") await sender()
+        if (value === "guest") await guest.bringToFront()
+        assert(!external)
+      }
+    }
+    assert(!external)
+  } finally {
+    await browser.close()
+  }
+}
+main().catch(() => {
+  console.error("Screen Lab failed while " + stage + ".")
+  process.exitCode = 1
+}).finally(() => {lines.close(); process.stdin.destroy()})
