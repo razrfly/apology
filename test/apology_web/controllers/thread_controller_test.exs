@@ -25,7 +25,12 @@ defmodule ApologyWeb.ThreadControllerTest do
   defp open_exchange(kind) do
     key = token()
     path = "/api/thread/" <> Ecto.UUID.generate()
-    created = client(key) |> put(path, attrs(kind)) |> json_response(200)
+
+    created =
+      client(key)
+      |> put("/api/fixtures/letters/" <> Path.basename(path), attrs(kind))
+      |> json_response(200)
+
     {path, key, created["invite"]}
   end
 
@@ -117,12 +122,22 @@ defmodule ApologyWeb.ThreadControllerTest do
   end
 
   test "creation quota and invalid content" do
-    assert put(client(token()), "/api/thread/" <> Ecto.UUID.generate(), %{kind: "bad"})
+    assert put(client(token()), "/api/fixtures/letters/" <> Ecto.UUID.generate(), %{kind: "bad"})
            |> json_response(422)
 
     for _ <- 1..8, do: open_exchange("offer")
 
-    assert put(client(token()), "/api/thread/" <> Ecto.UUID.generate(), attrs("offer"))
+    assert put(client(token()), "/api/fixtures/letters/" <> Ecto.UUID.generate(), attrs("offer"))
            |> json_response(429)
+  end
+
+  test "legacy PUT cannot create letters and fixtures require loopback" do
+    id = Ecto.UUID.generate()
+    path = "/api/thread/" <> id
+    key = token()
+    assert json_response(put(client(key), path, attrs("offer")), 404)
+    remote = %{client(key) | remote_ip: {192, 0, 2, 1}}
+    assert json_response(put(remote, "/api/fixtures/letters/" <> id, attrs("offer")), 404)
+    assert json_response(get(client(key), path), 404)
   end
 end

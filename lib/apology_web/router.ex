@@ -14,6 +14,14 @@ defmodule ApologyWeb.Router do
     plug :fetch_session
   end
 
+  if Application.compile_env(:apology, :dev_routes, false) or
+       Application.compile_env(:apology, :invitation_test_routes, false) do
+    scope "/api/fixtures", ApologyWeb do
+      pipe_through :api
+      put "/letters/:id", ThreadController, :create_fixture, log: false
+    end
+  end
+
   scope "/api/thread", ApologyWeb do
     pipe_through :private_photo
     get "/:id/photos/:position", PhotoController, :show, log: false
@@ -85,7 +93,7 @@ defmodule ApologyWeb.Router do
 
   scope "/api/thread", ApologyWeb do
     pipe_through :api
-    put "/:id", ThreadController, :create, log: false
+    put "/:id", ThreadController, :retry, log: false
     get "/:id", ThreadController, :show, log: false
     post "/:id", ThreadController, :respond, log: false
   end

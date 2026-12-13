@@ -24,7 +24,9 @@ defmodule ApologyWeb.ShareCardTest do
       share_name: visible
     }
 
-    result = json_response(put(sender, api, attrs), 200)
+    result =
+      json_response(put(sender, "/api/fixtures/letters/" <> Path.basename(api), attrs), 200)
+
     card_id = result["card_id"]
     assert card_id != id
     assert json_response(put(sender, api, attrs), 200)["card_id"] == card_id

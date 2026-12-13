@@ -4,7 +4,7 @@ defmodule ApologyWeb.ThreadController do
   alias ApologyWeb.ThreadHTML
 
   plug :private_headers
-  plug :authenticate when action in [:create, :show, :respond]
+  plug :authenticate when action in [:retry, :create_fixture, :show, :respond]
 
   def index(conn, %{"intent" => intent}) when intent in ["offer", "request"],
     do: redirect(conn, to: ~p"/write?intent=#{intent}")
@@ -96,9 +96,20 @@ defmodule ApologyWeb.ThreadController do
     end
   end
 
-  def create(conn, %{"photos" => _}), do: send_resp(conn, 415, "")
+  def retry(conn, _) do
+    case Private.fetch(conn.assigns.thread_id, conn.assigns.secret) do
+      {:ok, {_, :sender}} = found -> result(conn, found)
+      _ -> result(conn, {:error, :missing})
+    end
+  end
 
-  def create(conn, params),
+  def create_fixture(%{remote_ip: ip} = conn, _)
+      when ip not in [{127, 0, 0, 1}, {0, 0, 0, 0, 0, 0, 0, 1}],
+      do: result(conn, {:error, :missing})
+
+  def create_fixture(conn, %{"photos" => _}), do: send_resp(conn, 415, "")
+
+  def create_fixture(conn, params),
     do:
       result(
         conn,
