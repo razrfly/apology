@@ -16,29 +16,41 @@
 </header>
 <main>
   <h1>How we protect your letter</h1>
-  <p class="lead">Anyone with a valid private link can read the letter. Apolojee can read it too. We don’t currently encrypt the letter text before saving it in our database.</p>
+  <p class="lead">Apolojee stores readable copies of account drafts, letters and replies. Anyone with a valid invitation can read the letter and respond.</p>
   <section class="letter-protection">
     <div>
-      <small>Planned protection</small>
-      <h2>Encryption at rest</h2>
-      <p>We plan to encrypt letters and replies before saving them. Someone with a copy of the database would need a separate key to read your words.</p>
+      <small>Planned · Not available yet</small>
+      <h2>A key you keep</h2>
+      <p>We’re planning an option that encrypts your names, letter and replies on your device before they reach us. You’d share the invitation yourself.</p>
       <a href="#key">Who holds the key? ↓</a>
     </div>
     <img src="/brand-assets/envelope-lime.png" alt="">
   </section>
   <div class="steps">
-    <section><small>01</small><h2>When you send</h2><p>We store your letter and create two links. Keep your return link private and share only the invitation.</p></section>
+    <section><small>01</small><h2>When you send</h2><p>Your letter appears in Sent. Share the invitation only with the intended recipient.</p></section>
     <section><small>02</small><h2>When they open it</h2><p>Our server checks the link and displays the letter. Forwarding the invitation gives someone else the same access.</p></section>
     <section><small>03</small><h2>After 90 days</h2><p>Guest links expire. Account holders keep sent and explicitly saved letters and replies until they delete them. Screenshots can still exist.</p></section>
   </div>
   <section class="questions" id="key">
     <h2>About the key</h2>
+      <details open>
+        <summary>Is my letter end-to-end encrypted?</summary>
+        <p>No. A private link controls who can open your letter. Our server still has the words. If you need a message that even the service can’t read, use an end-to-end encrypted chat today.</p>
+      </details>
+      <details>
+        <summary>What if the FBI asks for my apology?</summary>
+        <p>If legally required, we could have to provide stored letters and account records. Even with end-to-end encryption, details such as delivery addresses and timestamps could still be available.</p>
+      </details>
+      <details>
+        <summary>Who else can open the link?</summary>
+        <p>Anyone who gets it, including someone it’s forwarded to. Our email provider processes the invitation if we send it for you. A private preview hides your name and letter type from the preview, but the link still opens the letter.</p>
+      </details>
+      <details>
+        <summary>What happens after 90 days?</summary>
+        <p>Guest links expire. Your Sent copy and any copy saved in Received stay in the respective accounts until deleted. Deleting your copy closes the shared link. The other person can keep a saved copy.</p>
+      </details>
     <details><summary>Who can see attached photos?</summary><p>Cloudflare encrypts stored photos. Apolojee can process and display them, so they have no end-to-end encryption. Access ends seven days after sending.</p></details>
-    <details open><summary>Is this end-to-end encryption?</summary><p>No. With end-to-end encryption, only the participants’ devices hold the keys. Under our plan, Apolojee would hold the key and our server would decrypt the letter after checking the link.</p></details>
-    <details><summary>How would the technology work?</summary><p>We plan to use Cloak.Ecto in our Elixir application with AES-256-GCM. This encrypts the text and adds a check that detects changes to the encrypted data. We would store the key separately from the database.</p></details>
-    <details><summary>Which details would stay readable?</summary><p>Details used to deliver and manage letters, such as names, letter type and expiry dates, would remain readable to the service.</p></details>
-    <details><summary>What about writing feedback?</summary><p>We’re exploring optional feedback that runs on your device before you send. If you chose to save a critique, we would encrypt it separately and keep it out of the recipient’s view.</p></details>
-    <details><summary>What goes into an email?</summary><p>When you share just the invitation link, the letter stays on Apolojee. Anyone who can access that email can follow the link while it’s valid.</p></details>
+    <details><summary>How would the planned key work?</summary><p>The key would travel after the # in your link. Browsers leave that part out of requests to our server. Anyone with the full link could still read the letter. We couldn’t replace a lost key.</p></details>
   </section>
 </main>
 <footer><a href="/">Apolojee home</a><a href="/privacy">Read the privacy policy →</a></footer>

@@ -1,0 +1,90 @@
+@import url("./edition-tokens.css");
+
+* { box-sizing: border-box }
+:root[data-mode="light"] { --bg: #fcf8f0; --ink: #11110e; --line: #bbb7ad }
+body {
+  width: min(91%, 1320px);
+  margin: auto;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.125rem/1.53 system-ui, sans-serif;
+  letter-spacing: -.02em;
+}
+a, button { color: inherit; text-underline-offset: .2em }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+header, footer, nav, .logo { display: flex; align-items: center; gap: clamp(16px, 3vw, 42px) }
+header, footer { padding: 18px 0; justify-content: space-between; font-weight: 600 }
+header { border-bottom: 2px solid }
+header a { text-decoration: none }
+nav a:hover { text-decoration: underline }
+.logo { font-size: clamp(26px, 3vw, 42px); letter-spacing: -.048em; font-weight: 850; gap: 9px }
+.logo img { width: .88em; height: auto; border-radius: 20% }
+.write { background: var(--hi); color: var(--on); padding: 12px 21px; border-radius: 40px }
+.write:hover { background: var(--ink); color: var(--bg); text-decoration: none }
+h1, h2, p, figure { margin: 0 }
+h1, h2 { font-weight: 800; line-height: 1; letter-spacing: -.048em; text-wrap: balance }
+h1 { font-size: min(5.65vw, 82px) }
+h2 { font-size: clamp(38px, 4.65vw, 68px) }
+p { max-width: 62ch; text-wrap: pretty }
+p + p, p + a { margin-top: 1em }
+p + a { display: inline-block }
+#ads, .spread, .gallery > div {
+  display: grid;
+  grid-template-columns: 39fr 61fr;
+  column-gap: 4%;
+  padding: clamp(36px, 4vw, 64px) 0;
+}
+#ads { align-items: center; row-gap: 32px }
+#ads h1 { grid-column: 2; align-self: end }
+figure { grid-area: 1 / 1 / 3; text-align: center }
+figure img { display: block; width: 100%; height: auto; margin: auto }
+figcaption { font-size: clamp(22px, 2.45vw, 36px); font-weight: 800; line-height: 1.12; letter-spacing: -.036em; text-wrap: balance }
+mark { background: var(--hi); color: var(--on); padding: 0 .11em; font-size: 1.3em }
+figcaption a { display: block; margin-top: 16px; font-size: 16px; font-weight: 500; letter-spacing: -.02em }
+.comparison { align-self: start }
+table { width: 100%; border-collapse: collapse; font-size: clamp(17px, 1.72vw, 25px); letter-spacing: -.02em; text-align: left }
+th, td { padding: .44em .38em }
+thead { font-size: .88em; border-bottom: 2px solid; white-space: nowrap }
+tbody tr + tr { border-top: 1px solid var(--line) }
+tbody tr:last-child { background: var(--hi); color: var(--on); font-weight: 750 }
+.comparison p { margin-top: 24px; font-size: 1rem; color: var(--quiet) }
+.spread, footer { border-top: 2px solid }
+.lead { margin-top: 22px; max-width: 36ch }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 21px 0; cursor: pointer; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.25; font-weight: 650; letter-spacing: -.025em }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font-size: 1.25em; font-weight: 450 }
+details[open] summary::after { content: "−" }
+summary:hover { text-decoration: underline; text-underline-offset: .2em }
+details:first-child summary { padding-top: 0 }
+details + details { border-top: 1px solid var(--line) }
+details p { padding-bottom: 24px; color: var(--quiet) }
+small { display: inline-block; margin-bottom: 16px; background: var(--hi); color: var(--on); padding: 3px 9px; font-weight: 650 }
+footer { font-size: 1rem; flex-wrap: wrap }
+button { background: none; border: 0; padding: 12px 0; font: inherit; cursor: pointer }
+.gallery { padding: 48px 0 }
+.gallery p { margin-top: 24px }
+.gallery > div { grid-template-columns: 62fr 38fr }
+.gallery img { display: block; width: 100%; margin-top: 16px; outline: 1px solid var(--line) }
+@media (max-width: 850px) {
+  #ads, .spread, .gallery > div { grid-template-columns: 100%; gap: 28px }
+  #ads h1, figure { grid-area: auto }
+  h1 { font-size: 9.9vw }
+  figure { max-width: 380px; justify-self: center }
+  figure img { width: min(76vw, 345px) }
+  figcaption { font-size: 26px }
+  .lead { max-width: 60ch }
+  nav { font-size: 1rem }
+}
+@media (max-width: 600px) {
+  header { flex-wrap: wrap; gap: 8px; padding: 14px 0 }
+  nav { display: contents }
+  nav a:first-child, nav a:nth-child(2) { order: 2; width: 48%; padding: 6px 0 }
+  nav a:nth-child(2) { text-align: right }
+  .write { padding: 12px 15px }
+  table { font-size: 1rem; line-height: 1.25 }
+  th, td { padding: 12px 4px }
+  figcaption a { margin-top: 12px }
+  .comparison p { margin-top: 14px }
+  footer { gap: 12px }
+}
