@@ -1,0 +1,27 @@
+/* Only user-authored text preserves newlines. Layout whitespace stays collapsed. */
+#reader .exchange, .exchange, #recipient-page .exchange article {white-space:normal;overflow-wrap:anywhere}
+.exchange [hidden]{display:none!important}
+#mailbox .exchange h1,#recipient-page .exchange h1{font-size:clamp(28px,5vw,39px);line-height:1.09;letter-spacing:-.05em;margin:12px 0 16px}
+#reader .exchange header,#recipient-page .exchange header{padding:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#reader .exchange .message,#recipient-page .exchange .message{margin:18px 0 12px;width:auto;padding:0;border:0}
+.exchange small{display:block;font:550 14px/1.45 system-ui;color:var(--quiet);margin:0}
+#recipient-page .exchange .original,#reader .exchange .original{margin:16px 0;font:20px/1.5 Georgia,serif}
+.exchange p{margin:12px 0}
+#reader .exchange .words,#recipient-page .exchange .words,#recipient-page .exchange #review article,#reader .exchange #review article{white-space:pre-line;font:20px/1.5 Georgia,serif;margin:14px 0}
+.exchange .terms,.exchange .notice{border-top:1px solid var(--line);margin:16px 0;padding-top:14px}
+.exchange .notice,.exchange .next-step{font:15px/1.5 system-ui;color:var(--quiet)}
+.exchange details{border-block:1px solid var(--line);margin:12px 0}
+.exchange details+details{border-top:0;margin-top:-12px}
+#reader .exchange summary,#recipient-page .exchange summary{display:list-item;list-style:revert;background:none;padding:12px 0;color:var(--ink);font:600 16px/1.5 system-ui;cursor:pointer}
+#reader .exchange summary::-webkit-details-marker{display:inline}
+#reader .exchange #respond{display:block;margin:0}
+#reader .exchange button{display:block;border:0;font:600 16px/1.4 system-ui;color:var(--ink);width:100%;min-height:48px;cursor:pointer;background:none;border-radius:10px;padding:12px}
+#reader .exchange .primary{color:var(--on);background:var(--hi);margin-top:12px}
+#reader .exchange .choice{border:1px solid var(--line);text-align:left;margin:12px 0}
+#reader .exchange .choice:hover{border-color:var(--ink)}
+#reader .exchange .quiet{text-decoration:underline;font-size:14px}
+#reader .exchange .quiet:first-child{text-align:left;padding-left:0}
+#reader .exchange [tabindex="-1"]:focus{outline:none}
+#reader .exchange label{display:block;margin-top:12px}
+#recipient-page section:has(.exchange){padding:clamp(20px,4vw,36px)}
+#reply-status:empty{display:none}

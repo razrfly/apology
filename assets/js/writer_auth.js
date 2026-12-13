@@ -6,7 +6,8 @@ if (page) {
   const retry = document.getElementById("auth-retry")
   const target = "/write?intent=" + intent
   const callback = location.origin + "/write/auth?intent=" + intent +
-    (page.dataset.destination?.startsWith("/write?intent=") ? "&from=writer" : "")
+    (page.dataset.destination?.startsWith("/write?intent=") ? "&from=writer" : "") +
+    (intent === "letters" ? page.dataset.destination.slice("/write?view=letters".length) : "")
 
   function load(path, publishableKey) {
     return new Promise((resolve, reject) => {

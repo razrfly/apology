@@ -1,3 +1,4 @@
+import {bindReply} from "/brand-assets/reply.js"
 const view = document.querySelector("#view");
 const status = document.querySelector("#status");
 const savePanel = document.getElementById("save-invitation")
@@ -15,41 +16,7 @@ async function refreshAccount(){
 refreshAccount()
 window.addEventListener("focus",refreshAccount)
 
-function panel(name){
-  for(const node of view.querySelectorAll("#reader,#choices,#compose,#review"))node.hidden=node.id!==name
-  status.textContent=""
-  document.getElementById(name).focus()
-}
-view.addEventListener("click",event=>{
-  const button=event.target.closest("button")
-  if(!button || pending)return
-  if(button.id==="close-letter")return location.reload()
-  if(button.dataset.panel)return panel(button.dataset.panel)
-  const form=view.querySelector("#respond")
-  if(button.dataset.choice){
-    if(form.elements.choice.value!==button.dataset.choice){
-      form.reset()
-      form.elements.choice.value=button.dataset.choice
-    }
-    updateFields()
-    const title=button.querySelector("strong").textContent
-    document.getElementById("reply-title").textContent=title
-    document.getElementById("decision").textContent=title
-    panel("compose")
-  }
-  if(button.id==="review-reply"){
-    for(const field of form.querySelectorAll("textarea")){
-      field.setCustomValidity(field.required&&!field.value.trim()?"Please add a message.":"")
-      field.oninput=()=>field.setCustomValidity("")
-    }
-    if(!form.reportValidity())return
-    document.getElementById("review-note").textContent=form.elements.note.value.trim()
-    const condition=document.getElementById("review-condition")
-    condition.hidden=form.elements.condition.disabled
-    condition.querySelector("article").textContent=form.elements.condition.value.trim()
-    panel("review")
-  }
-})
+bindReply(view,status)
 let id, key, revision, pending = false;
 async function request(method, body) {
   const response = await fetch("/api/thread/" + id, {method,cache:"no-store",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:body && JSON.stringify(body)});
@@ -70,20 +37,9 @@ async function display(response){
       view.querySelector("#reader")?.focus()
     }
     if(data.invite){document.querySelector("#invite").value=data.invitation_url;document.querySelector("#return").value=location.href;}
-    updateFields();
+    view.querySelector("[data-letter-panel]")?.focus()
   }
 }
-function updateFields(){
-  const form=document.querySelector("#respond");
-  if(!form)return;
-  const choice=form.elements.choice.value, conditional=choice==="conditional";
-  form.elements.note.required=!["agree","disagree","accept","decline"].includes(choice);
-  document.querySelector("#prompt").textContent=conditional?"What I acknowledge":form.elements.note.required?"Your message":"Note (optional)";
-  document.querySelector("#condition").hidden=!conditional;
-  form.elements.condition.disabled=!conditional;
-  form.elements.condition.required=conditional;
-}
-view.addEventListener("change",updateFields);
 view.addEventListener("click",async e=>{
   if(!e.target.dataset.copy)return;
   const input=document.getElementById(e.target.dataset.copy);
@@ -96,7 +52,7 @@ view.addEventListener("submit",async e=>{
   pending=true;button.disabled=true;
   try{
     await request("POST",Object.fromEntries(new FormData(form)));
-    status.textContent="Response sent.";
+    status.textContent="";
   }catch(err){status.textContent=err.message;}finally{pending=false;button.disabled=false;}
 });
 // Only the browser can distinguish a bare /thread visit from a private fragment link.

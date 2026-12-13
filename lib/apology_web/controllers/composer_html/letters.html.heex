@@ -14,8 +14,9 @@
     </script>
     <script defer src="/brand-assets/account.js">
     </script>
-    <script defer src="/brand-assets/letters.js">
+    <script type="module" src="/brand-assets/letters.js">
     </script>
+    <link rel="stylesheet" href="/brand-assets/reply.css" />
   </head>
   <body id="letters-page" data-owner={@owner} data-box={@box}>
     <nav>
@@ -131,6 +132,13 @@
             Share, edit appearance or email again →
           </a>
         </section>
+      </div>
+      <div id="reply-preference">
+        <label>
+          <input id="reply-emails" type="checkbox" checked={@reply_emails} />
+          Email me when someone replies
+        </label>
+        <small role="status" id="preference-status"></small>
       </div>
     </main>
   </body>

@@ -61,8 +61,8 @@ Open the printed index path in your browser. Each `tmp/screen_lab/<scenario>/ind
 | `mix playground recipient.read` | Launch an apology and wait for terminal commands |
 | `mix playground recipient.request --port 4201` | Launch a request with an alternate server port |
 | `mix playground capture recipient.read` | Generate a local index and two images |
-| `mix playground verify recipient.read` | Exercise decline and reset, then accept, checking both views |
-| `mix playground verify recipient.request` | Exercise decline, apology and a conditional apology with a final answer, checking both views |
+| `mix playground verify recipient.read` | Exercise decline, accept and accept with a reciprocal apology in both views |
+| `mix playground verify recipient.request` | Exercise decline, apology and a conditional apology with each of the three final answers in both views |
 | `mix playground cleanup` | Count registered runs older than 24 hours without deleting them |
 | `mix playground cleanup --apply` | Delete only those old lab exchanges after reviewing the count |
 
@@ -85,3 +85,22 @@ Run list, then verify both scenarios and capture the screen you changed. Check t
 ### Add a scenario
 
 For example, to test long copy, duplicate the offer entry in the catalog under a new ID such as `recipient.long`, change its title and message and keep the offer kind. The common viewer and selectors apply to the opened reader. Add a test for its intended state. Run list, launch, verify and capture with the new ID. Inspect the narrow view for overflow. Update this guide and the command table in the same change. A different screen needs its own browser steps and assertions in scripts/screen_lab/run.cjs. Use ordinary application actions rather than injecting a mock page.
+
+## Signed-in replies and email
+
+After installing Screen Lab’s Chromium dependencies, run the following from the project root in a clean shell with local PostgreSQL.
+
+```sh
+mix test test/screen_lab_accounts_test.exs test/apology/reply_notice_test.exs --include screen_lab_browser
+MIX_ENV=test mix run --no-start scripts/preview_letters.exs
+```
+
+The first command starts a temporary loopback endpoint in the test database sandbox. Alex confirms a request. Sam opens and saves it, sends a conditional apology and reads Alex’s answer. A third account tries both links. The check covers preference changes, logout, and one local Swoosh email for each participant. ExUnit rolls back the fixtures. The browser test is opt-in. The queue tests run with ordinary `mix test` too.
+
+The test signs short-lived tokens with an ephemeral key and uses the existing session controller. An in-process Clerk substitute handles verification and revocation. No new login route, provider credentials or real emails are needed. This checks our session handling and the sign-in redirect, but skips the external Clerk widget. The second command writes six examples from the shared renderer to `tmp/letter-emails/index.html`.
+
+### Delivery behavior
+
+Apply the reply notices migration before starting the updated app. The existing `LETTER_DELIVERY=enabled` worker picks up committed replies. The author of the confirmed draft receives the first update. Only the account that explicitly saved the invitation can receive an update on the final answer. The invitation email address is never used for this purpose. Turn updates off in **My letters**.
+
+Each turn has one queue row and a stable Resend idempotency key. A temporary failure is retried up to five total attempts within 23 hours. Check `reply_notices.status` separately from the original invitation. A skipped row indicates that the delivery window closed or eligibility changed, including expiry, a changed address, opt-out or suppression. No private link or reply content belongs in this queue.

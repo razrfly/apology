@@ -2,7 +2,7 @@ defmodule Apology.LetterEmailTest do
   use ExUnit.Case, async: true
   import Swoosh.TestAssertions
 
-  for {style, bg} <- [lime: "#ffffff", dark: "#151617"],
+  for {style, bg} <- [lime: "#f6f7ee", dark: "#151617"],
       {kind, action} <- [
         apology: "Read the apology",
         request: "Read the request",
@@ -35,7 +35,13 @@ defmodule Apology.LetterEmailTest do
                "https://apolojee.com/brand-assets/" <> filename
              ]
 
-      assert LazyHTML.text(LazyHTML.query(doc, "h1")) =~ "<Alex>"
+      if unquote(kind) == :response do
+        refute email.text_body =~ "Alex"
+        refute email.html_body =~ "Alex"
+      else
+        assert LazyHTML.text(LazyHTML.query(doc, "h1")) =~ "<Alex>"
+      end
+
       assert LazyHTML.text(LazyHTML.query(doc, "a")) =~ unquote(action)
       assert LazyHTML.attribute(LazyHTML.query(doc, "a"), "href") == [url, url]
       assert {:ok, _} = Apology.Mailer.deliver(email)

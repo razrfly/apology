@@ -8,7 +8,7 @@ defmodule ApologyWeb.ComposerController do
         "thread" when intent in ["offer", "request"] -> "/write?intent=" <> intent
         "writer" when intent in ["offer", "request"] -> "/write?intent=" <> intent
         _ when intent == "home" -> "/"
-        _ when intent == "letters" -> "/write?view=letters"
+        _ when intent == "letters" -> "/write?view=letters" <> letter_query(params)
         _ -> nil
       end
 
@@ -32,6 +32,27 @@ defmodule ApologyWeb.ComposerController do
   end
 
   def auth(conn, _), do: redirect(conn, to: ~p"/")
+
+  defp letter_query(%{"box" => box, "letter" => id})
+       when box in ["sent", "received"] and is_binary(id) do
+    case Ecto.UUID.cast(id) do
+      {:ok, uuid} -> "&box=#{box}&letter=#{uuid}"
+      _ -> ""
+    end
+  end
+
+  defp letter_query(_), do: ""
+
+  def letter(conn, %{"action" => "reply_emails", "enabled" => enabled, "owner" => owner})
+      when is_boolean(enabled) do
+    with %{id: id} = user <- Apology.Clerk.current(get_session(conn, :writer)),
+         true <- owner == to_string(id) do
+      user |> Ecto.Changeset.change(reply_emails: enabled) |> Apology.Repo.update!(log: false)
+      send_resp(conn, 204, "")
+    else
+      _ -> send_resp(conn, 401, "")
+    end
+  end
 
   def letter(conn, params) do
     conn = put_resp_header(conn, "cache-control", "private, no-store")
@@ -77,10 +98,11 @@ defmodule ApologyWeb.ComposerController do
         conn
         |> put_root_layout(false)
         |> put_layout(false)
+        |> assign(:reply_emails, user.reply_emails)
         |> render(:letters, Apology.Letters.list(user.id, box, params["letter"]))
 
       true ->
-        redirect(conn, to: "/write/auth?intent=letters")
+        redirect(conn, to: "/write/auth?intent=letters" <> letter_query(params))
     end
   end
 

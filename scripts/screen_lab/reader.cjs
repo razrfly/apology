@@ -9,7 +9,7 @@ async function openReader(page, invite, message) {
   assert(await page.isVisible("[role=log]"))
   if (message) {
     assert.equal(await page.getAttribute("[role=log]", "aria-label"), "Viewing as Sam")
-    assert.equal(await page.locator("#reader article:first-child p").nth(1).textContent(), message)
+    assert.equal(await page.locator(".original p").nth(1).textContent(), message)
     assert.equal(await page.locator("#return, #invite").count(), 0)
   }
 }

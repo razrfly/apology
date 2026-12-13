@@ -1,11 +1,11 @@
 defmodule Apology.LetterEmail do
-  @moduledoc "Private exchange notifications. Pass a server-generated invitation or sender return URL."
+  @moduledoc "Private exchange notifications. Pass a server-generated invitation or account-scoped inbox URL."
   use Phoenix.Component
   import Swoosh.Email
 
   def build(kind, recipient, name, url, style \\ :lime)
       when style in [:lime, :dark] and is_binary(recipient) and
-             (is_binary(name) or (is_nil(name) and kind in [:apology, :request])) do
+             (is_binary(name) or (is_nil(name) and kind in [:apology, :request, :response])) do
     case URI.new(url) do
       {:ok, %URI{scheme: "https", host: host}} when is_binary(host) and host != "" -> :ok
       _ -> raise ArgumentError, "Expected an HTTPS letter link"
@@ -15,7 +15,7 @@ defmodule Apology.LetterEmail do
 
     warning =
       if kind == :response,
-        do: "Sign in with the account you used to send your letter.",
+        do: "Sign in to Apolojee to read it privately.",
         else: "Keep this link private. Anyone with it may be able to read the letter."
 
     assigns = %{
@@ -57,13 +57,13 @@ defmodule Apology.LetterEmail do
        "You can read what happened from their perspective. You decide whether to reply. No account needed.",
        "Read the request"}
 
-  defp copy(:response, name),
+  defp copy(:response, _name),
     do:
-      {"Your letter has a reply", "#{name} replied to your letter.",
-       "You can read the reply alongside your original letter in Apolojee.", "Read the reply"}
+      {"Your letter has a reply", "Your letter has a reply",
+       "When you’re ready, you can read it alongside your original letter.", "Read the reply"}
 
   defp theme(:lime),
-    do: %{bg: "#ffffff", ink: "#181b16", quiet: "#51594a", button: "#181b16", label: "#f6f7ee"}
+    do: %{bg: "#f6f7ee", ink: "#181b16", quiet: "#51594a", button: "#181b16", label: "#f6f7ee"}
 
   defp theme(:dark),
     do: %{bg: "#151617", ink: "#f4f4eb", quiet: "#bec1b9", button: "#d3ff44", label: "#162000"}
@@ -100,7 +100,7 @@ defmodule Apology.LetterEmail do
                       height="108"
                       style="display:block;margin:auto"
                     />
-                    <h1 style="margin:22px 0 16px;font-size:34px;line-height:38px;letter-spacing:-1.3px">
+                    <h1 style="margin:18px 0 12px;font-size:34px;line-height:38px;letter-spacing:-1.3px">
                       {@title}
                     </h1>
                     <p style="font-size:17px;line-height:26px;margin:0 auto 24px;max-width:375px">
@@ -112,7 +112,7 @@ defmodule Apology.LetterEmail do
                     >
                       {@action}
                     </a>
-                    <p style={"margin:24px auto 18px;font-size:14px;line-height:21px;color:#{@theme.quiet};max-width:345px"}>
+                    <p style={"margin:18px auto 14px;font-size:14px;line-height:21px;color:#{@theme.quiet};max-width:345px"}>
                       {@warning}<br />
                       <a style={"color:#{@theme.quiet};word-break:break-all"} href={@url}>{@url}</a>
                     </p>

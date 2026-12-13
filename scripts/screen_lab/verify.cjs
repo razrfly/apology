@@ -3,9 +3,9 @@ const {openReader} = require("./reader.cjs")
 
 async function verify(guest, sender, scenario, run, iteration) {
   const offer = scenario.kind === "offer"
-  const choice = iteration === 0 ? "decline" : iteration === 2 ? "conditional" : offer ? "accept" : "reply"
-  const title = {decline:"Declined", accept:"Accepted", reply:"Apology", conditional:"Conditional apology"}[choice]
-  const note = ["reply", "conditional"].includes(choice) ? "I am sorry I left you waiting." : ""
+  const choice = (offer ? ["decline","accept","reciprocal"] : ["decline","reply","conditional","conditional","conditional"])[iteration]
+  const title = {reciprocal:"Accepted and apologized back", decline:"Declined", accept:"Accepted", reply:"Apology", conditional:"Conditional apology"}[choice]
+  const note = ["reply", "conditional","reciprocal"].includes(choice) ? "I am sorry I left you waiting." : ""
   const condition = "Please call first."
   let writes = 0
   guest.on("request", r => {
@@ -27,8 +27,8 @@ async function verify(guest, sender, scenario, run, iteration) {
   assert.equal(writes, 0)
   const alex = await sender()
   assert.equal(await alex.locator("#respond, #reply-start").count(), 0)
-  assert.equal(await alex.locator(".message").count(), 1)
-  assert.equal((await alex.locator(".bubble").textContent()).trim(), scenario.message)
+  assert.equal(await alex.locator(".message").count(), 0)
+  assert.equal((await alex.locator(".original p").nth(1).textContent()).trim(), scenario.message)
   // Exercise an invalid turn using the actual sender context.
   const denied = await alex.request.post("/api/thread/" + run.id, {
     headers:{Authorization:"Bearer " + run.secret}, data:{choice:"accept"}
@@ -45,22 +45,36 @@ async function verify(guest, sender, scenario, run, iteration) {
   for (const [page, author] of [[guest,"You"], [alex,"Sam"]]) {
     const reply = page.locator(".message").last()
     assert.equal(await reply.locator("small").innerText(), author + " · " + title)
-    const bubble = await reply.locator(".bubble").textContent()
-    assert.equal(bubble.trim(), choice === "conditional" ? "What I acknowledge" + note + "What I need in return" + condition : note || title)
-    assert.equal(await page.locator("#reply-start").count(), 0)
+    if (note) assert.equal(await reply.locator(".words").first().innerText(), note)
+    if (choice==="conditional") assert.equal(await reply.locator(".terms .words").innerText(), condition)
+    assert.equal(await reply.locator("h1").innerText(), page===guest ? "You’ve replied to Alex" : {
+      reciprocal:"Sam accepted and apologized back", accept:"Sam accepted your apology", decline: offer ? "Sam declined your apology" : "Sam declined your request",
+      reply:"Sam sent you an apology", conditional:"Sam offered a conditional apology"
+    }[choice])
+    assert.equal(await page.locator("#reply-start").count(), page === alex && choice === "conditional" ? 1 : 0)
   }
   assert.equal(await guest.locator("#respond").count(), 0)
   assert.equal(await alex.locator("#respond").count(), choice === "conditional" ? 1 : 0)
+  if (choice === "decline") {
+    await alex.setViewportSize({width:390,height:844})
+    assert(!(await alex.isVisible(".original")))
+    assert((await alex.locator(".message").boundingBox()).height < 240)
+  }
   if (choice === "conditional") {
-    await alex.selectOption("#respond select", "agree")
-    await alex.click("#respond button")
-    await alex.waitForSelector(".message:nth-of-type(3)")
+    await alex.click("#reply-start")
+    const final = ["agree","disagree","own"][iteration-2]
+    await alex.click('[data-choice="' + final + '"]')
+    if(final==="own") await alex.fill("[name=note]", "Let’s talk tomorrow.")
+    await alex.click("#review-reply")
+    assert((await alex.innerText(".notice")).includes("No email"))
+    await alex.click("#review button[type=submit]")
+    await alex.waitForSelector("#respond",{state:"detached"})
     await openReader(guest, run.invite, scenario.message)
-    assert.equal(await guest.locator(".message small").last().innerText(), "Alex · Accepted the conditional apology")
+    assert.equal(await guest.locator(".message small").last().innerText(), "Alex · " + ["Accepted the conditional apology","Declined the conditional apology","Reply"][iteration-2])
     assert.equal(await alex.locator("#respond").count(), 0)
   }
   console.log("Verified " + choice + " as Sam and Alex.")
-  return iteration === 0 || (!offer && iteration === 1)
+  return iteration < (offer ? 2 : 4)
 }
 
 module.exports = {verify}

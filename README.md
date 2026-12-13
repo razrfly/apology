@@ -13,6 +13,8 @@ See the [Apolojee production deployment guide](docs/deployment.md) for the Cloud
 
 ### Screen Lab
 
+For signed-in replies and local notification tests, see [Screen Lab’s account walkthrough](docs/screen-lab.md#signed-in-replies-and-email). The light and dark invitations and updates share one [email template](lib/apology/letter_email.ex).
+
 Simulate an apology or request, switch between sender and guest, or capture both reader sizes. Follow [Screen Lab setup and walkthroughs](docs/screen-lab.md) for prerequisites and troubleshooting. From the project root in a clean development shell with local PostgreSQL:
 
 ```sh

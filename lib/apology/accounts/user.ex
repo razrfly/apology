@@ -10,6 +10,7 @@ defmodule Apology.Accounts.User do
     field :email, :string
     field :display_name, :string
     field :avatar_url, :string
+    field :reply_emails, :boolean, default: true
 
     has_many :initiatives, Apology.Campaigns.Initiative, foreign_key: :created_by_id
     has_many :signatures, Apology.Campaigns.Signature
