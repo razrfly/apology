@@ -94,7 +94,9 @@ defmodule Apology.Private do
            [_ | _] = choices <- choices(e, role),
            {:ok, reply} <- validate_response(attrs, choices) do
         field = if role == :recipient, do: :response, else: :answer
-        {Repo.update!(Ecto.Changeset.change(e, [{field, reply}]), log: false), role}
+        updated = Repo.update!(Ecto.Changeset.change(e, [{field, reply}]), log: false)
+        Apology.ReplyNotice.enqueue(updated, field)
+        {updated, role}
       else
         [] -> Repo.rollback(:conflict)
         {:error, reason} -> Repo.rollback(reason)

@@ -1,3 +1,4 @@
+import {bindReply} from "/brand-assets/reply.js"
 const mailbox = document.getElementById("mailbox")
 const layoutKey = "apolojee.letters.layout"
 const toggles = mailbox.querySelectorAll("[data-layout]")
@@ -15,21 +16,12 @@ document.addEventListener("click", event => { if (!menu.contains(event.target)) 
 document.addEventListener("keydown", event => { if (event.key === "Escape") menu.open = false })
 const form = document.getElementById("respond")
 if (form) {
-  const update = () => {
-    const choice = form.elements.choice.value
-    const conditional = choice === "conditional"
-    form.elements.note.required = !["agree","disagree","accept","decline"].includes(choice)
-    document.getElementById("prompt").textContent = conditional ? "What I acknowledge" : form.elements.note.required ? "Your message" : "Note (optional)"
-    document.getElementById("condition").hidden = !conditional
-    form.elements.condition.disabled = !conditional
-    form.elements.condition.required = conditional
-  }
-  form.onchange = update
-  update()
+  bindReply(document.getElementById("reader"),document.getElementById("reply-status"))
   form.onsubmit = async event => {
     event.preventDefault()
     const status = document.getElementById("reply-status")
-    const send = form.querySelector("button")
+    const send = form.querySelector("button[type=submit]")
+    if (send.disabled || form.querySelector("#review").hidden) return
     send.disabled = true
     try {
       const response = await fetch("/write", {method:"POST", headers:{
@@ -42,4 +34,20 @@ if (form) {
     } catch { status.textContent = "Couldn’t confirm your reply. Refresh before trying again." }
     send.disabled = false
   }
+}
+
+const preference = document.getElementById("reply-emails")
+preference.onchange = async () => {
+  const status = document.getElementById("preference-status")
+  preference.disabled = true
+  try {
+    const response = await fetch("/write", {method:"POST", headers:{
+      "Content-Type":"application/json","x-csrf-token":document.querySelector("meta[name=csrf-token]").content
+    }, body:JSON.stringify({action:"reply_emails",owner:document.body.dataset.owner,enabled:preference.checked})})
+    if(!response.ok) throw new Error()
+    status.textContent = "Saved."
+  } catch {
+    preference.checked = !preference.checked
+    status.textContent = "Couldn’t save. Refresh and try again."
+  } finally {preference.disabled = false}
 }

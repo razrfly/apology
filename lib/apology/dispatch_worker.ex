@@ -9,6 +9,7 @@ defmodule Apology.DispatchWorker do
 
   def handle_info(:tick, nil) do
     Apology.Delivery.dispatch()
+    Apology.ReplyNotice.dispatch()
     Process.send_after(self(), :tick, 1000)
     {:noreply, nil}
   end

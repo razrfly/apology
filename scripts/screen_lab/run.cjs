@@ -34,7 +34,7 @@ async function main() {
     await openReader(guest, run.invite, scenario.message)
     await guest.waitForSelector(scenario.ready)
     assert.equal(await guest.locator(scenario.forbidden).count(), 0)
-    assert((await guest.innerText("#reader article")).includes(scenario.message.split("\n")[0]))
+    assert((await guest.innerText("#reader .original")).includes(scenario.message.split("\n")[0]))
     assert(!external)
     let alex
     async function sender() {
@@ -44,7 +44,7 @@ async function main() {
         await alex.goto("/thread#" + run.id + "." + run.secret)
       } else await alex.reload()
       await alex.waitForSelector("[role=log]")
-      assert.equal(await alex.locator("#reply-start").count(), 0)
+      assert.equal(await alex.locator("#save-slot").count(), 0)
       assert.equal(await alex.locator("header small").innerText(), "Viewing as Alex")
       await alex.bringToFront()
       assert(!external)

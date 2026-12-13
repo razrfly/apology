@@ -94,3 +94,6 @@ summary:hover,#respond button:hover{background:#bced25}
 @media(max-width:355px){.tools b{display:none}#letters-page nav img{width:28px;height:28px}.tools{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.item{transition:none}.item[href]:hover{transform:none}}
 #reader #open-receipt{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+#reply-preference{border-top:1px solid var(--edge);margin-top:24px;padding-top:18px;color:var(--quiet)}
+#reply-preference label{cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+#reply-emails{width:18px;height:18px;accent-color:var(--ink)}

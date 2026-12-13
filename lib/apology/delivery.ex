@@ -16,9 +16,9 @@ defmodule Apology.Delivery do
       )
 
   defp secret(id), do: mac({:delivery, id}) |> Base.url_encode64(padding: false)
-  defp digest(address), do: mac({:suppression, String.downcase(String.trim(address))})
+  def digest(address), do: mac({:suppression, String.downcase(String.trim(address))})
 
-  defp blocked?(address) do
+  def blocked?(address) do
     Repo.exists?(
       from(s in "letter_suppressions", where: s.digest == type(^digest(address), :binary)),
       log: false
@@ -319,6 +319,10 @@ defmodule Apology.Delivery do
           Repo.one(
             from(x in Apology.PreviousMailing, where: x.provider_id == ^id, lock: "FOR UPDATE"),
             log: false
+          ) ||
+          Repo.one(
+            from(x in Apology.ReplyNotice, where: x.provider_id == ^id, lock: "FOR UPDATE"),
+            log: false
           )
 
       cond do
@@ -326,19 +330,23 @@ defmodule Apology.Delivery do
           :unknown
 
         type in @terminal ->
-          address =
+          hash =
             case d do
-              %Draft{} -> d.email
-              %Apology.PreviousMailing{} -> Repo.get!(Draft, d.draft_id, log: false).email
+              %Draft{} -> digest(d.email)
+              %Apology.PreviousMailing{} -> digest(Repo.get!(Draft, d.draft_id, log: false).email)
+              %Apology.ReplyNotice{} -> d.address_digest
             end
 
           Repo.query!(
             "INSERT INTO letter_suppressions (digest) VALUES ($1) ON CONFLICT DO NOTHING",
-            [digest(address)],
+            [hash],
             log: false
           )
 
           persist(d, status: type)
+
+        is_struct(d, Apology.ReplyNotice) and type in ~w(opened clicked) ->
+          :ok
 
         type == "opened" ->
           persist(d, opened: true)

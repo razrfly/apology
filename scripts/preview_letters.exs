@@ -7,14 +7,18 @@ cards =
       {kind, label, name} <- [
         {:apology, "Apology", "Alex"},
         {:request, "Request", "Sam"},
-        {:response, "Reply", "Morgan"}
+        {:response, "Reply", nil}
       ] do
     email =
       Apology.LetterEmail.build(
         kind,
         "demo@example.invalid",
         name,
-        "https://example.invalid/#{kind}/sample",
+        if(kind == :response,
+          do:
+            "https://example.invalid/write?view=letters&box=sent&letter=00000000-0000-4000-8000-000000000000",
+          else: "https://example.invalid/invite/sample"
+        ),
         style
       )
 
