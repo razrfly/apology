@@ -36,8 +36,8 @@ Review [email and chat examples](https://apolojee.com/brand/mockups/recipient-pr
 ## What Phoenix already does
 
 - [Review script](../../priv/static/brand-assets/thread-review.js) resets to fixtures on reload. [Real client](../../priv/static/thread-assets/thread.js) creates a UUID and participant key, calls PUT, offers two copyable links and renders changes. The two experiences do not share draft or login state.
-- [Private context](../../lib/apology/private.ex) and [controller](../../lib/apology_web/controllers/thread_controller.ex) implement creation retries, a creation quota, distinct holder roles, locked turns and a 90-day lifetime with hourly cleanup. Both role links currently grant access by possession. A verified sender account is absent.
-- [Tests](../../test/apology_web/controllers/thread_controller_test.exs) exercise both kinds, conditional answers, retries, expiry, invalid input and quota. The full local suite passed 20 tests. It does not prove browser recovery, provider redirects, actual delivery or installation.
+- [Private context](../../lib/apology/private.ex) and [controller](../../lib/apology_web/controllers/letter_controller.ex) implement creation retries, a creation quota, distinct holder roles, locked turns and a 90-day lifetime with hourly cleanup. Both role links currently grant access by possession. A verified sender account is absent.
+- [Tests](../../test/apology_web/controllers/letter_controller_test.exs) exercise both kinds, conditional answers, retries, expiry, invalid input and quota. The full local suite passed 20 tests. It does not prove browser recovery, provider redirects, actual delivery or installation.
 
 ## Proposed data changes after walkthrough approval
 

@@ -5,7 +5,7 @@ This is a web application written using the Phoenix web framework. Apolojee lets
 | Task | Current entry point | Edit here |
 | --- | --- | --- |
 | Write or request an apology | `/write?intent=offer` and `/write?intent=request` | [ComposerController](lib/apology_web/controllers/composer_controller.ex), [DraftController](lib/apology_web/controllers/draft_controller.ex), [composer templates](lib/apology_web/controllers/composer_html), [composer.js](assets/js/composer.js), [composer.css](assets/css/composer.css) |
-| Open a private letter | `/letter/<token>` for both intents | [ThreadController](lib/apology_web/controllers/thread_controller.ex), [reader templates](lib/apology_web/controllers/thread_html), [reader assets](priv/static/thread-assets), [Apology.Private](lib/apology/private.ex) |
+| Open a private letter | `/letter/<token>` for both intents | [LetterController](lib/apology_web/controllers/letter_controller.ex), [reader templates](lib/apology_web/controllers/letter_html), [reader assets](priv/static/thread-assets), [Apology.Private](lib/apology/private.ex) |
 | Sent and explicitly saved Received letters | `/write?view=letters` | [letters template](lib/apology_web/controllers/composer_html/letters.html.heex), [Apology.Letters](lib/apology/letters.ex), [letters.js](priv/static/brand-assets/letters.js) |
 | Accounts, storage and email | Clerk, PostgreSQL, Resend via the shared LetterEmail renderer | [Apology.Clerk](lib/apology/clerk.ex), [Apology.Accounts](lib/apology/accounts.ex), [LetterEmail](lib/apology/letter_email.ex), [Delivery](lib/apology/delivery.ex), [ReplyNotice](lib/apology/reply_notice.ex) |
 | Public pages and design index | `/`, `/famous`, `/brand` | Static pages in [priv/static](priv/static) served by [PageController](lib/apology_web/controllers/page_controller.ex) and the [public Worker](cloudflare/worker.js) |
@@ -14,7 +14,7 @@ This is a web application written using the Phoenix web framework. Apolojee lets
 | Deploy | `apolojee-deploy` on the configured deployment machine. Direct Mini build by default. Studio is a manual fallback. | [docs/deployment.md](docs/deployment.md) |
 | Launch status | [#44](https://github.com/razrfly/apology/issues/44) | Cleanup is tracked in [#69](https://github.com/razrfly/apology/issues/69) |
 
-The reader keeps its original internal name. `ThreadController`, `ThreadHTML`, `thread-assets` and `/api/thread` all serve current letters. The old Thread **writer** is retired. Files under [docs/archive](docs/archive) and [docs/design](docs/design) are history. Do not follow their instructions.
+Reader code lives in the letter modules. `LetterController`, `LetterHTML`, `thread-assets` and `/api/thread` all serve current letters. The old Thread **writer** is retired. Files under [docs/archive](docs/archive) and [docs/design](docs/design) are history. Do not follow their instructions.
 
 ### Compatibility routes
 
@@ -24,7 +24,7 @@ The public Worker forwards private letter requests to Phoenix through `/thread`.
 - `/thread#<uuid>.<participant-key>` opens the sender return view and older participant links. The key lives in the fragment and the browser sends it in the Authorization header.
 - `/thread/card/<uuid>` and its `/image.png` serve chat previews.
 - `/thread-assets/*` serves the reader’s CSS, JavaScript and artwork.
-- `/api/thread/:id` handles read and reply for current letters.
+- `/api/thread/:id` handles read and reply for current letters. Both legacy PUT endpoints only recover existing sender receipts. Use the writer or Screen Lab for new letters. Browser checks use loopback-only PUT /api/fixtures/letters/:id in development and tests.
 - `/invite/<token>` is a temporary alias for `/letter/<token>` with a fixed cutoff. See [the deployment guide](docs/deployment.md#old-invitation-alias).
 - `/private.html` and `/api/exchange/:id` belong to the older Cloudflare D1 application, which has its own lifecycle.
 

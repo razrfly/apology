@@ -168,13 +168,7 @@ export default {
    try{b=JSON.parse(raw)}catch{return error('Invalid request.',400)}
    if(!b||typeof b!=='object')return error('Invalid request.',400)
   }
-  if(req.method==='PUT'){
-   if(!['offer','request'].includes(b.kind)||![b.from,b.to].every(s=>valid(s,60))||!valid(b.message))return error('Enter both names and a message of up to 2,000 characters.',400);
-   if(!(await env.CREATES.limit({key:req.headers.get('CF-Connecting-IP')||'unknown'})).success)return error('Please wait a minute before starting another exchange.',429);
-   const recipient=await hash('apolojee-invite-v1/'+token);
-   const data={kind:b.kind,from:b.from.trim(),to:b.to.trim(),message:b.message.trim()};
-   await env.DB.prepare('INSERT OR IGNORE INTO exchanges VALUES (?,?,?,?,0,?)').bind(id,digest,await hash(recipient),Date.now()+90*86400000,JSON.stringify(data)).run()
-  }
+  // PUT can only recover an existing sender's receipt. Never extend expiry.
   const row=await env.DB.prepare('SELECT * FROM exchanges WHERE id=? AND expires>?').bind(id,Date.now()).first();
   const role=row?.sender_hash===digest?'sender':row?.recipient_hash===digest?'recipient':null;
   if(!role)return error('This private link is invalid or expired.',404);

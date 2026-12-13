@@ -1,6 +1,6 @@
-defmodule ApologyWeb.ThreadHTML do
+defmodule ApologyWeb.LetterHTML do
   use ApologyWeb, :html
-  embed_templates "thread_html/*"
+  embed_templates "letter_html/*"
 
   def label(key),
     do:
