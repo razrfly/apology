@@ -30,7 +30,7 @@ defmodule Mix.Tasks.Playground do
     if Mix.env() != :dev, do: Mix.raise("Use MIX_ENV=dev for Screen Lab.")
     {opts, words} = OptionParser.parse!(args, strict: [port: :integer, apply: :boolean])
     port = Keyword.get(opts, :port, 4198)
-    if port not in 1024..65535 or (opts[:apply] && words != ["cleanup"]), do: usage()
+    if opts[:apply] && words != ["cleanup"], do: usage()
 
     case words do
       ["list"] ->
@@ -71,8 +71,6 @@ defmodule Mix.Tasks.Playground do
   defp launch(mode, id, port) do
     scenario = Catalog.find(id) || usage()
 
-    Local.guard_env!()
-
     if mode == "capture" do
       dir = Path.expand("tmp/screen_lab/" <> id)
       ScreenLab.Output.publish(dir, fn stage -> execute(mode, scenario, port, stage) end)
@@ -83,6 +81,8 @@ defmodule Mix.Tasks.Playground do
   end
 
   defp execute(mode, scenario, port, stage) do
+    if port not in 1024..65535, do: Mix.raise("--port must be between 1024 and 65535.")
+    Local.guard_env!()
     node = System.find_executable("node") || Mix.raise("Install Node.js first.")
 
     unless File.exists?("scripts/screen_lab/node_modules/playwright/package.json"),
@@ -102,6 +102,17 @@ defmodule Mix.Tasks.Playground do
     )
   end
 
+  # No inherited debug channels or Node preload flags. Playwright protocol logs
+  # contain both bearer URLs and bypass the normal application logger.
+  defp browser_env do
+    keep =
+      ~w(PATH HOME USER LANG LC_ALL TMPDIR TMP TEMP DISPLAY XAUTHORITY WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_CACHE_HOME PLAYWRIGHT_BROWSERS_PATH)
+
+    for name <- Map.keys(System.get_env()),
+        name not in keep,
+        do: {String.to_charlist(name), false}
+  end
+
   defp session(node, opts, iteration) do
     run = Local.create(opts.scenario)
 
@@ -112,6 +123,7 @@ defmodule Mix.Tasks.Playground do
             :binary,
             :exit_status,
             {:line, 4096},
+            env: browser_env(),
             args: ["scripts/screen_lab/run.cjs"]
           ])
 

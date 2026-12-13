@@ -38,9 +38,9 @@ The authoritative [catalog](../dev/screen_lab/catalog.ex) feeds list, launch, ve
 ### Decline, inspect, reset and accept
 
 1. Launch `mix playground recipient.read`. Click **Reply to Alex**, **Decline**, then **Review reply**. **Decide later** returns without sending.
-2. Choose Decline again and confirm **Send to Alex**. Type `sender` and press Enter in the terminal. Check that Alex sees **Declined**. Returning to the sender reloads the exchange.
+2. Click **Reply to Alex** again, choose **Decline**, click **Review reply**, then confirm **Send to Alex**. Type `sender` and press Enter in the terminal. Check that Alex sees **Declined**. Returning to the sender reloads the exchange.
 3. Type `guest` to return to Sam. Type `reset` to close both windows and start with a fresh letter. Accept instead, confirm and type `sender`. Alex should see **Accepted**.
-4. Type `quit` for normal cleanup. Run `mix playground recipient.request` for a request. A written apology requires a message. For concurrent sessions use different ports and start a separate command per terminal.
+4. Type `quit` or close Sam’s window for cleanup. If you close only Alex’s window, type `sender` to reopen it. Run `mix playground recipient.request` for a request. A written apology requires a message. For concurrent sessions use different ports and start a separate command per terminal.
 
 ### Capture and inspect
 
@@ -49,7 +49,7 @@ mix playground capture recipient.read
 mix playground capture recipient.request
 ```
 
-Open the printed index path in your browser. Each `tmp/screen_lab/<scenario>/index.html` links to full-page PNGs at 390 × 844 and 1240 × 900 viewport sizes. Images may be taller than the viewport. The adjacent manifest records light theme, viewport dimensions, time, commit, local edits and pass/fail. A failed attempt marks prior output stale and keeps the previous pair. Run one capture at a time per scenario. The ignored files stay local. The timestamp identifies the checkout capture, not a deployment.
+Open the printed index path in your browser. Each `tmp/screen_lab/<scenario>/index.html` links to full-page PNGs at 390 × 844 and 1240 × 900 viewport sizes. Images may be taller than the viewport. The adjacent manifest records light theme, viewport dimensions, time, commit, local edits and pass/fail. A failed attempt marks prior output stale and keeps the previous pair. Run one capture at a time per scenario. The ignored files stay local. The expiry date rolls forward with each UTC creation date, so screenshots taken on different days may differ. The timestamp identifies the checkout capture, not a deployment.
 
 ## Full task reference
 
@@ -62,7 +62,7 @@ Open the printed index path in your browser. Each `tmp/screen_lab/<scenario>/ind
 | `mix playground recipient.request --port 4201` | Launch a request with an alternate server port |
 | `mix playground capture recipient.read` | Generate a local index and two images |
 | `mix playground verify recipient.read` | Exercise decline and reset, then accept, checking both views |
-| `mix playground verify recipient.request` | Exercise decline and reset, then apologize, checking both views |
+| `mix playground verify recipient.request` | Exercise decline, apology and a conditional apology with a final answer, checking both views |
 | `mix playground cleanup` | Count registered runs older than 24 hours without deleting them |
 | `mix playground cleanup --apply` | Delete only those old lab exchanges after reviewing the count |
 
@@ -80,7 +80,7 @@ Replace the scenario ID on any browser command. Default port 4198, valid range 1
 
 ## Tips for agents
 
-Run list, then verify both scenarios and capture the screen you changed. Check the actual outcome, not only that Chromium started. Use mix precommit for the full suite. Production delivery and Clerk integration remain separate. For authenticated saves see [the existing mailbox check](../scripts/check_letters.cjs). For all six reply paths see [the HTTP-based recipient check](../scripts/check_recipient.cjs).
+Run list, then verify both scenarios and capture the screen you changed. Check the actual outcome, not only that Chromium started. Run `node --test scripts/screen_lab/regression.test.cjs` after setup to check the CLI, browser lifecycle and network guard. Use mix precommit for the full Elixir suite. Production delivery and Clerk integration remain separate. For authenticated saves see [the existing mailbox check](../scripts/check_letters.cjs). For all six reply paths see [the HTTP-based recipient check](../scripts/check_recipient.cjs).
 
 ### Add a scenario
 
