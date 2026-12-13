@@ -57,7 +57,7 @@
 #story-picker .story-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0}
 #story-picker .story-options button{background:none;color:inherit;padding:5px 0;margin:0;font:600 12px/1.3 system-ui;border:2px solid transparent;border-radius:10px}
 #story-picker .story-options button[aria-pressed=true]{border-color:#56321b;background:#f6efdf}
-#story-picker .story-options img{display:block;width:min(80%,5.5dvh);height:auto;border-radius:4px;margin:0 auto 5px}
+#story-picker .story-options :is(img,canvas){display:block;width:min(80%,5.5dvh);height:auto;border-radius:4px;margin:0 auto 5px}
 #story-picker #story-status{margin:12px 0 0;min-height:2.8em}
 #story-picker :focus-visible{outline:3px solid #99501a;outline-offset:2px}
 #reader #story-open,#recipient-page #story-open{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:12px;margin:12px 0}
@@ -69,8 +69,35 @@
   #story-picker[open]{width:min(94vw,740px);display:grid;grid-template-columns:min(38dvh,310px) minmax(0,1fr);column-gap:28px;align-items:center;padding:24px}
   #story-video{grid-column:1;grid-row:1/6;width:100%;max-height:84dvh;object-fit:contain}
   #story-picker .story-heading,#story-picker p,#story-picker .story-options,#story-picker #story-share,#story-picker #story-status{grid-column:2}
-  #story-picker .story-options img{width:min(80%,7dvh)}
+  #story-picker .story-options :is(img,canvas){width:min(80%,7dvh)}
   #story-picker p,#story-picker #story-status{text-align:left}
 }
 #story-picker #story-share{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin:0;padding:12px;background:#56321b;color:white;border:0;border-radius:12px;font:650 16px system-ui}
 #story-picker #story-share img{width:22px;height:22px}
+
+#story-picker #avatar-edit,#avatar-editor #avatar-reset,#avatar-editor #avatar-cancel{border:0;background:none;color:#654127;margin:0;padding:5px;font:600 14px system-ui;text-decoration:underline;text-underline-offset:3px}
+#story-picker #avatar-edit{margin:-10px 0 6px}
+#avatar-editor{width:min(94vw,420px);max-height:94dvh;padding:20px 24px;margin:auto;border:0;border-radius:22px;background:#fffaf0;color:#392719;font:15px/1.45 system-ui;text-align:center;overflow:auto}
+#avatar-editor::backdrop{background:#21180ea6}
+#avatar-editor .avatar-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#avatar-editor #avatar-title{font:650 22px/1.1 system-ui;letter-spacing:-.04em;margin:0;color:inherit;text-align:left}
+#avatar-editor #avatar-cancel{width:auto;text-decoration:none}
+#avatar-editor p,#avatar-editor small{display:block;color:#624c37;font:14px/1.4 system-ui;margin:4px 0 14px}
+#avatar-preview{display:block;margin:auto;width:min(48%,21dvh);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px white,0 4px 20px #39271920;touch-action:none}
+#avatar-preview[tabindex="0"]{cursor:grab}
+#avatar-options{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+#avatar-options button{background:none;border:2px solid transparent;border-radius:50%;aspect-ratio:1;margin:0;padding:4px;min-height:0}
+#avatar-options button[aria-pressed=true]{border-color:#56321b}
+#avatar-options canvas{width:100%;height:auto;display:block;border-radius:50%}
+#avatar-editor #avatar-upload,#avatar-editor #avatar-apply{background:white;border:1px solid #d5c6af;border-radius:12px;padding:12px;color:#392719;font:600 15px system-ui;width:100%;margin:0 0 10px}
+#avatar-editor #avatar-apply{background:#56321b;color:white;border:0;margin:0}
+#avatar-editor label,#avatar-editor .label{display:flex;align-items:center;gap:10px;font:500 14px/1.4 system-ui;color:#392719;text-align:left;margin:12px 0 4px}
+#avatar-editor input{accent-color:#56321b;padding:0}
+#avatar-editor #avatar-approve{width:20px;height:20px;flex-shrink:0}
+#avatar-editor #avatar-zoom{flex:1}
+#avatar-editor #avatar-error{color:#a42d12;margin:8px 0}
+#avatar-editor button:disabled{opacity:.5}
+@media(min-width:740px) and (min-height:540px){
+  #story-picker:has(#avatar-edit:not([hidden])) #story-video{grid-row:1/7}
+  #story-picker #avatar-edit{grid-column:2}
+}

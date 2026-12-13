@@ -9,7 +9,7 @@ async function verify(guest, sender, scenario, run, iteration) {
   const condition = "Please call first."
   let writes = 0
   guest.on("request", r => {
-    if (r.method() === "POST" && r.url().includes("/api/thread/")) writes++
+    if (r.method() === "POST" && r.url().includes("/api/thread/") && r.postDataJSON().action !== "story_avatar") writes++
   })
   await guest.click("#reply-start")
   const choices = await guest.locator("[data-choice]").evaluateAll(nodes => nodes.map(n => n.dataset.choice))
@@ -42,6 +42,7 @@ async function verify(guest, sender, scenario, run, iteration) {
   const accepted = ["accept","reciprocal"].includes(choice)
   assert.equal(await guest.isVisible("#story-open"), accepted)
   if (choice === "accept") await require("./story.cjs").verifyStories(guest)
+  if (choice === "accept") await require("./story.cjs").verifyAvatars(guest, cindy)
   assert.equal(writes, 1)
   await openReader(guest, run.invite, scenario.message)
   await sender()

@@ -82,6 +82,25 @@ async function verifyVideos(page, picker) {
       [v.videoWidth,v.videoHeight,v.duration,v.loop,v.muted,v.paused,new URL(v.src).protocol]),
       [1080,1920,6,true,true,false,"blob:"])
     assert(await picker.evaluate(el => el.scrollWidth <= el.clientWidth))
+    if (id === "reunion") {
+      assert(await page.isVisible("#story-reunion canvas"))
+      assert(await page.locator("#story-video").evaluate(video => {
+        const canvas = document.createElement("canvas")
+        canvas.height = 384
+        const ctx = canvas.getContext("2d")
+        ctx.drawImage(video, 0, 0, 216, 384)
+        function face(x, warm) {
+          const pixels = ctx.getImageData(x, 120, 56, 48).data
+          let ink = 0, color = 0
+          for (let i=0; i<pixels.length; i+=4) {
+            if (pixels[i]+pixels[i+1]+pixels[i+2] < 150) ink++
+            if ((pixels[i]-pixels[i+2]) * (warm ? 1 : -1) > 60) color++
+          }
+          return ink > 15 && color > 1000
+        }
+        return face(38, true) && face(122, false)
+      }))
+    }
     const expected = await previewHash(page)
     const template = readFileSync("priv/static/brand-assets/stories/" + file)
     assert.notDeepEqual(expected, [...createHash("sha256").update(template).digest()])
@@ -109,4 +128,58 @@ async function verifyVideos(page, picker) {
   }
 }
 
-module.exports = {simulateSharing, verifyStories}
+async function verifyAvatars(guest, sender) {
+  async function edit(page, role) {
+    await page.click("#story-open")
+    await page.click("#story-reunion")
+    await page.click("#avatar-edit:enabled")
+    await page.waitForSelector("#avatar-editor[open]")
+    assert.equal(await page.getAttribute("#story-picker","data-avatar-role"), role)
+  }
+  async function save(page) {
+    const saved = page.waitForResponse(r => r.request().method() === "POST" &&
+      r.request().postDataJSON()?.operation === "photo")
+    await page.click("#avatar-apply")
+    const response = await saved
+    assert.equal(response.status(),200)
+    await page.waitForSelector("#avatar-editor", {state:"hidden"})
+    return response.json()
+  }
+  async function upload(page, file) {
+    await page.setInputFiles("#avatar-file", "priv/static/brand-assets/" + file)
+    await page.waitForSelector("#avatar-crop")
+    assert(await page.isDisabled("#avatar-apply"))
+    await page.focus("#avatar-zoom")
+    await page.keyboard.press("ArrowRight")
+    await page.check("#avatar-approve")
+    return save(page)
+  }
+  await edit(guest,"recipient")
+  await guest.setInputFiles("#avatar-file", {name:"broken.jpg", mimeType:"image/jpeg", buffer:Buffer.from("invalid")})
+  await guest.waitForSelector("#avatar-error:not(:empty)")
+  await guest.click("#avatar-1")
+  await guest.click("#avatar-apply")
+  await guest.waitForSelector("#avatar-editor", {state:"hidden"})
+  await guest.click("#avatar-edit:enabled")
+  assert.equal(await guest.getAttribute("#avatar-1","aria-pressed"),"true")
+  const first = await upload(guest,"demo-1.webp")
+  assert(first.recipient.photo && !first.sender)
+  await guest.click("#story-close")
+  await edit(sender,"sender")
+  const both = await upload(sender,"demo-2.webp")
+  assert(both.sender.photo && both.recipient.photo === first.recipient.photo)
+  await sender.waitForSelector("#story-share:enabled",{timeout:20000})
+  await sender.click("#story-share")
+  await sender.waitForFunction(() => window.storyShare?.name === "apolojee-reunion.mp4")
+  assert.deepEqual(await sender.evaluate(() => window.storyShare.hash), await previewHash(sender))
+  await sender.click("#avatar-edit")
+  await sender.click("#avatar-reset")
+  const reset = sender.waitForResponse(r => r.request().method() === "POST" && r.request().postDataJSON()?.operation === "reset")
+  await sender.click("#avatar-apply")
+  const remaining = await (await reset).json()
+  assert(!remaining.sender && remaining.recipient.photo === first.recipient.photo)
+  await sender.waitForSelector("#avatar-editor",{state:"hidden"})
+  await sender.click("#story-close")
+}
+
+module.exports = {simulateSharing, verifyStories, verifyAvatars}

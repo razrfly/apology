@@ -1,6 +1,8 @@
 import {Input, BufferSource, MP4, Output, Mp4OutputFormat, BufferTarget, Conversion}
   from "./vendor/mediabunny-1.66.7.js"
 
+import {drawReunion, portraits} from "./reunion.js"
+
 const colors = {halfway: "#7a1d10", reunion: "#213722", starlight: "#fff3cb", "fresh-start": "#233b93"}
 
 // The base animations leave a band above the wordmark for the two first names.
@@ -17,7 +19,8 @@ function signature(style, names) {
   return canvas
 }
 
-export async function renderStory(style, names, signal) {
+export async function renderStory(style, names, signal, pair = 0, photos = []) {
+  const sheet = style === "reunion" ? await portraits() : null
   const response = await fetch("/brand-assets/stories/" + style + ".mp4", {
     signal, referrerPolicy: "no-referrer"
   })
@@ -39,6 +42,7 @@ export async function renderStory(style, names, signal) {
         codec: "avc", bitrate: 4_000_000,
         process(sample) {
           sample.draw(ctx, 0, 0)
+          if (style === "reunion") drawReunion(ctx, sheet, pair, sample.timestamp, photos)
           ctx.drawImage(label, 0, 1440)
           return canvas
         }

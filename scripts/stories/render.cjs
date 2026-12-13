@@ -57,7 +57,7 @@ function star(x,y,r,color) {
     c.fill()
   })
 }
-function heart(x,y,size,angle,border=false) {
+function heart(x,y,size,angle) {
   group(x,y,angle,size,()=>{
     c.beginPath()
     c.moveTo(0,1)
@@ -65,11 +65,6 @@ function heart(x,y,size,angle,border=false) {
     c.bezierCurveTo(-.94,-1.14,-.27,-1.14,0,-.66)
     c.bezierCurveTo(.27,-1.14,.94,-1.14,1,-.48)
     c.bezierCurveTo(1.05,.1,.07,.75,0,1)
-    if (border) {
-      c.strokeStyle = "#ffffed"
-      c.lineWidth = .24
-      c.stroke()
-    }
     c.fillStyle = red
     c.fill()
   })
@@ -104,23 +99,7 @@ function reunion(t) {
       c.fillRect(-5,-12,10,24*cos(phase+tau*3*t))
     })
   }
-  for (const side of [-1,1]) {
-    const lean = pulse(2*t)
-    group(270+side*(111-15*lean),365+side*7*sin(2*tau*t),-side*(.06+.21*lean),1,()=>{
-      oval(0,0,116,116,"#ffffed")
-      oval(0,0,108,108,side<0?"#ff985b":"#a798fc")
-      const blink = Math.pow(pulse(2*t+side*.13),100)
-      for (const x of [-25,25]) oval(x,-17,8,14-12*blink,"#32201c")
-      c.lineWidth = 9
-      c.lineCap = "round"
-      c.strokeStyle = "#32201c"
-      c.beginPath()
-      c.moveTo(-44,16)
-      c.quadraticCurveTo(0,52+19*lean,44,16)
-      c.stroke()
-    })
-  }
-  heart(270,465,37+8*pulse(4*t),-.14,true)
+  // The reader adds DiceBear portraits and the heart above this layer.
   label("We’re",601,76,ink,"900","Helvetica Neue")
   label("good again.",675,76,ink,"900","Helvetica Neue")
   return ink
