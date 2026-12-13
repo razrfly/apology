@@ -36,19 +36,19 @@ async function main() {
     assert.equal(await guest.locator(scenario.forbidden).count(), 0)
     assert((await guest.innerText("#reader .original")).includes(scenario.message.split("\n")[0]))
     assert(!external)
-    let alex
+    let cindy
     async function sender() {
       stage = "opening the sender return view"
-      if (!alex || alex.isClosed()) {
-        alex = await page()
-        await alex.goto("/thread#" + run.id + "." + run.secret)
-      } else await alex.reload()
-      await alex.waitForSelector("[role=log]")
-      assert.equal(await alex.locator("#save-slot").count(), 0)
-      assert.equal(await alex.locator("header small").innerText(), "Viewing as Alex")
-      await alex.bringToFront()
+      if (!cindy || cindy.isClosed()) {
+        cindy = await page()
+        await cindy.goto("/thread#" + run.id + "." + run.secret)
+      } else await cindy.reload()
+      await cindy.waitForSelector("[role=log]")
+      assert.equal(await cindy.locator("#save-slot").count(), 0)
+      assert.equal(await cindy.locator("header small").innerText(), "Viewing as Cindy")
+      await cindy.bringToFront()
       assert(!external)
-      return alex
+      return cindy
     }
     if (mode === "capture") {
       stage = "capturing the reader"
@@ -58,7 +58,7 @@ async function main() {
       if (await verify(guest, sender, scenario, run, iteration)) process.exitCode = 42
     } else {
       const closed = watchSession(browser, guest)
-      console.log("Sam’s guest reader is open.")
+      console.log("Jeff’s guest reader is open.")
       while (!guest.isClosed()) {
         console.log("READY")
         const {value} = await Promise.race([input.next(), closed, blocked]).then(result => result || {})

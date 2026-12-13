@@ -17,8 +17,8 @@ defmodule ApologyWeb.ThreadControllerTest do
   defp attrs(kind),
     do: %{
       kind: kind,
-      sender_name: "Sam",
-      recipient_name: "Alex",
+      sender_name: "Jeff",
+      recipient_name: "Cindy",
       message: "Can we talk about yesterday?"
     }
 
@@ -54,61 +54,64 @@ defmodule ApologyWeb.ThreadControllerTest do
       ],
       choice <- choices do
     test "#{kind} to #{choice} is visible to both and closes the exchange" do
-      {path, sam, alex} = open_exchange(unquote(kind))
-      first = send_reply(alex, path, unquote(choice), "Message from Alex") |> json_response(200)
+      {path, jeff, cindy} = open_exchange(unquote(kind))
+      first = send_reply(cindy, path, unquote(choice), "Message from Cindy") |> json_response(200)
       assert first["revision"] == 1
       refute first["invite"]
-      assert first["html"] =~ "Viewing as Alex"
-      result = get(client(sam), path) |> json_response(200)
-      assert result["html"] =~ "Viewing as Sam"
-      assert result["html"] =~ "Message from Alex"
-      assert result["invite"] == alex
-      assert send_reply(alex, path, unquote(choice)) |> json_response(409)
-      assert send_reply(sam, path, "own", "another turn") |> json_response(409)
+      assert first["html"] =~ "Viewing as Cindy"
+      result = get(client(jeff), path) |> json_response(200)
+      assert result["html"] =~ "Viewing as Jeff"
+      assert result["html"] =~ "Message from Cindy"
+      assert result["invite"] == cindy
+      assert send_reply(cindy, path, unquote(choice)) |> json_response(409)
+      assert send_reply(jeff, path, "own", "another turn") |> json_response(409)
     end
   end
 
   for decision <- ~w(agree disagree own) do
     test "conditional reply and #{decision} persist across independent clients" do
-      {path, sam, alex} = open_exchange("request")
-      assert send_reply(sam, path, "conditional", "My part", "My condition") |> json_response(409)
-      assert send_reply(alex, path, "conditional", "My part", " ") |> json_response(422)
-      assert send_reply(alex, path, "accept") |> json_response(422)
+      {path, jeff, cindy} = open_exchange("request")
 
-      assert send_reply(alex, path, "conditional", "My part", "My condition")
+      assert send_reply(jeff, path, "conditional", "My part", "My condition")
+             |> json_response(409)
+
+      assert send_reply(cindy, path, "conditional", "My part", " ") |> json_response(422)
+      assert send_reply(cindy, path, "accept") |> json_response(422)
+
+      assert send_reply(cindy, path, "conditional", "My part", "My condition")
              |> json_response(200)
 
-      assert send_reply(alex, path, unquote(decision), "My answer") |> json_response(409)
-      assert send_reply(sam, path, unquote(decision), "My answer") |> json_response(200)
-      alex_page = get(client(alex), path) |> json_response(200)
-      assert alex_page["revision"] == 2
+      assert send_reply(cindy, path, unquote(decision), "My answer") |> json_response(409)
+      assert send_reply(jeff, path, unquote(decision), "My answer") |> json_response(200)
+      cindy_page = get(client(cindy), path) |> json_response(200)
+      assert cindy_page["revision"] == 2
 
       for message <- ["My part", "My condition", "My answer"],
-          do: assert(alex_page["html"] =~ message)
+          do: assert(cindy_page["html"] =~ message)
 
-      assert send_reply(sam, path, unquote(decision), "duplicate") |> json_response(409)
+      assert send_reply(jeff, path, unquote(decision), "duplicate") |> json_response(409)
     end
   end
 
   test "same-key creation retries are stable; other keys cannot claim an exchange" do
-    {path, sam, alex} = open_exchange("offer")
-    assert (put(client(sam), path, attrs("request")) |> json_response(200))["invite"] == alex
+    {path, jeff, cindy} = open_exchange("offer")
+    assert (put(client(jeff), path, attrs("request")) |> json_response(200))["invite"] == cindy
     assert put(client(token()), path, attrs("request")) |> json_response(404)
     assert get(client(token()), path) |> json_response(404)
     assert get(build_conn(), path) |> json_response(404)
-    assert put(client(alex), path, attrs("request")) |> json_response(404)
+    assert put(client(cindy), path, attrs("request")) |> json_response(404)
   end
 
   test "expired links are inaccessible before cleanup and then purged" do
-    {path, sam, alex} = open_exchange("request")
+    {path, jeff, cindy} = open_exchange("request")
     id = Path.basename(path)
 
     Repo.update_all(from(e in Exchange, where: e.id == ^id),
       set: [expires_at: DateTime.add(DateTime.utc_now(), -1, :second)]
     )
 
-    assert get(client(sam), path) |> json_response(404)
-    assert send_reply(alex, path, "decline") |> json_response(404)
+    assert get(client(jeff), path) |> json_response(404)
+    assert send_reply(cindy, path, "decline") |> json_response(404)
     Private.purge_expired()
     refute Repo.get(Exchange, id)
   end

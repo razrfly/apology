@@ -15,7 +15,7 @@ async function check(browser, width) {
   const key = randomBytes(32).toString("base64url")
   const response = await context.request.put("/api/thread/"+id,{
     headers:{Authorization:"Bearer "+key,Accept:"application/json"},
-    data:{sender_name:"Alex Morgan",recipient_name:"Sam",kind:"request",message:"I felt left out when the plans changed. Can we talk about what happened?"}
+    data:{sender_name:"Cindy Morgan",recipient_name:"Jeff",kind:"request",message:"I felt left out when the plans changed. Can we talk about what happened?"}
   })
   assert.equal(response.status(),200)
   const {invite} = await response.json()
@@ -32,7 +32,7 @@ async function check(browser, width) {
   await page.waitForSelector("#account-toggle")
   // Test receipt interactions without sending mail or enabling the development queue.
   const receiptPage = await context.newPage()
-  const draft = {id:randomUUID(),intent:"offer",revision:1,channel:"link",sender:"Sam",recipient:"Alex",message:"Sorry",status:"ready",email_version:0,link:"https://example.invalid/invite/"+"A".repeat(43)}
+  const draft = {id:randomUUID(),intent:"offer",revision:1,channel:"link",sender:"Jeff",recipient:"Cindy",message:"Sorry",status:"ready",email_version:0,link:"https://example.invalid/invite/"+"A".repeat(43)}
   let sends = 0
   await receiptPage.route("**/write/drafts/*",route=>{
     if(route.request().method()==="POST"){

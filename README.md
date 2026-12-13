@@ -30,8 +30,8 @@ mix playground recipient.read
 | `mix help playground` | Show examples, options and cleanup behavior |
 | `mix playground list` | List scenarios and starting roles |
 | `mix playground setup` | Create and migrate only the isolated lab database |
-| `mix playground recipient.read` | Open Alex’s apology as Sam |
-| `mix playground recipient.request` | Open Alex’s apology request as Sam |
+| `mix playground recipient.read` | Open Cindy’s apology as Jeff |
+| `mix playground recipient.request` | Open Cindy’s apology request as Jeff |
 | `mix playground verify recipient.read` | Check two outcomes as both participants headlessly |
 | `mix playground capture recipient.read` | Generate a mobile and desktop reader index under tmp/screen_lab |
 | `mix playground cleanup` | Count lab runs older than 24 hours. Add `--apply` to delete them |

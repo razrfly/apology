@@ -5,7 +5,7 @@ if (companion) companion.innerHTML = document.querySelector("#primary-phone").in
 const chapters = ["Write", "Open", "Reply", "Return"]
 const studies = {
   tilt: ["Say it<br><em>directly.</em>", "Write an apology to one person, or ask them to acknowledge something that hurt.", 0],
-  pair: ["Both sides<br>of <em>a letter.</em>", "Sam writes. Alex decides how to respond. Follow the same exchange from both phones.", 1],
+  pair: ["Both sides<br>of <em>a letter.</em>", "Jeff writes. Cindy decides how to respond. Follow the same exchange from both phones.", 1],
   guide: ["How a letter<br><em>travels.</em>", "Follow a private apology from the first draft to the reply. Choose a chapter to try it.", 0]
 }
 const reduced = matchMedia("(prefers-reduced-motion: reduce)")
@@ -20,10 +20,10 @@ function message(text) { return '<p class="message">'+escape(text)+'</p>' }
 function advance(label) { return '<button type="button" data-advance>'+label+' →</button>' }
 
   const screens = [
-    () => screen("Sam · Sample draft","Write an apology",'<label>Your message<textarea maxlength="2000">'+escape(draft)+'</textarea></label>'+advance("Preview as Alex")),
-    () => screen("Alex · Private invitation","An apology from Sam",message(draft)+advance("Respond")),
-    () => screen("Alex · Optional reply","Your response",'<label>Personal note<textarea maxlength="2000">'+escape(reply)+'</textarea></label>'+advance("Preview reply")),
-    () => screen("Sam · Return link","Alex replied",message(reply || "Alex acknowledged the letter.")+advance("Replay"))
+    () => screen("Jeff · Sample draft","Write an apology",'<label>Your message<textarea maxlength="2000">'+escape(draft)+'</textarea></label>'+advance("Preview as Cindy")),
+    () => screen("Cindy · Private invitation","An apology from Jeff",message(draft)+advance("Respond")),
+    () => screen("Cindy · Optional reply","Your response",'<label>Personal note<textarea maxlength="2000">'+escape(reply)+'</textarea></label>'+advance("Preview reply")),
+    () => screen("Jeff · Return link","Cindy replied",message(reply || "Cindy acknowledged the letter.")+advance("Replay"))
   ]
 const layers = screens.map(() => face.appendChild(document.createElement("section")))
 layers.forEach(layer => layer.className = "screen-layer")
@@ -35,7 +35,7 @@ function render() {
     layer.inert = !active
     layer.setAttribute("aria-hidden", String(!active))
   })
-  if (companion) companion.querySelector(".phone-content").innerHTML = screen("Sam · Sender","Your letter",message(draft)+'<p>'+ (step===3?"Reply received.":"Keep your return link.")+'</p>')
+  if (companion) companion.querySelector(".phone-content").innerHTML = screen("Jeff · Sender","Your letter",message(draft)+'<p>'+ (step===3?"Reply received.":"Keep your return link.")+'</p>')
   document.querySelectorAll(".guide-steps button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===step)))
 }
 function schedule() {

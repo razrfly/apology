@@ -52,20 +52,20 @@ if(comparing){
   document.querySelector('.journey-intro p').textContent='Choose a layout to try writing, previewing and editing the same letter.'
   document.querySelector('#journey').classList.add('compare-writing')
 }
-const paths = comparing ? [['Sam','Writing screen',[
+const paths = comparing ? [['Jeff','Writing screen',[
   ['compose','Letter','letter'],['compose','Simple form','simple'],['compose','Message first','message']
 ]]] : [
-  ['Sam', request ? 'Ask for an apology' : 'Make an apology', [
+  ['Jeff', request ? 'Ask for an apology' : 'Make an apology', [
     ['home','Choose a path'],['compose', request?'Explain what happened':'Write the apology'],
     ['preview',email?'Preview the email':'Preview the link'],['signin','Sign in to send'],
     ['verify','Verify by email'],['identity','Confirm your name'],['confirm','Review and send'],
     ...(email ? [['queued','Email queued'],['delivered','Email delivered']] : [['link','Share the link']])
   ]],
-  ['Alex','Read and respond',[
+  ['Cindy','Read and respond',[
     ['recipient','Open invitation'],['letter','Read and choose'],
     ['writing',request?'Write an apology':'Accept with a note'],['review','Review reply'],['receipt','Reply sent']
   ]],
-  ['Sam','See the response',[['result',request?'Read the apology':'Read the acceptance']]]
+  ['Jeff','See the response',[['result',request?'Read the apology':'Read the acceptance']]]
 ]
 const sizeScreens = new ResizeObserver(entries=>{
   for(const entry of entries){

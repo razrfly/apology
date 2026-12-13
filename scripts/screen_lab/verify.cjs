@@ -25,12 +25,12 @@ async function verify(guest, sender, scenario, run, iteration) {
   await guest.click("#review-reply")
   await guest.click("#review [data-panel=reader]")
   assert.equal(writes, 0)
-  const alex = await sender()
-  assert.equal(await alex.locator("#respond, #reply-start").count(), 0)
-  assert.equal(await alex.locator(".message").count(), 0)
-  assert.equal((await alex.locator(".original p").nth(1).textContent()).trim(), scenario.message)
+  const cindy = await sender()
+  assert.equal(await cindy.locator("#respond, #reply-start").count(), 0)
+  assert.equal(await cindy.locator(".message").count(), 0)
+  assert.equal((await cindy.locator(".original p").nth(1).textContent()).trim(), scenario.message)
   // Exercise an invalid turn using the actual sender context.
-  const denied = await alex.request.post("/api/thread/" + run.id, {
+  const denied = await cindy.request.post("/api/thread/" + run.id, {
     headers:{Authorization:"Bearer " + run.secret}, data:{choice:"accept"}
   })
   assert.equal(denied.status(), 409)
@@ -42,38 +42,38 @@ async function verify(guest, sender, scenario, run, iteration) {
   assert.equal(writes, 1)
   await openReader(guest, run.invite, scenario.message)
   await sender()
-  for (const [page, author] of [[guest,"You"], [alex,"Sam"]]) {
+  for (const [page, author] of [[guest,"You"], [cindy,"Jeff"]]) {
     const reply = page.locator(".message").last()
     assert.equal(await reply.locator("small").innerText(), author + " · " + title)
     if (note) assert.equal(await reply.locator(".words").first().innerText(), note)
     if (choice==="conditional") assert.equal(await reply.locator(".terms .words").innerText(), condition)
-    assert.equal(await reply.locator("h1").innerText(), page===guest ? "You’ve replied to Alex" : {
-      reciprocal:"Sam accepted and apologized back", accept:"Sam accepted your apology", decline: offer ? "Sam declined your apology" : "Sam declined your request",
-      reply:"Sam sent you an apology", conditional:"Sam offered a conditional apology"
+    assert.equal(await reply.locator("h1").innerText(), page===guest ? "You’ve replied to Cindy" : {
+      reciprocal:"Jeff accepted and apologized back", accept:"Jeff accepted your apology", decline: offer ? "Jeff declined your apology" : "Jeff declined your request",
+      reply:"Jeff sent you an apology", conditional:"Jeff offered a conditional apology"
     }[choice])
-    assert.equal(await page.locator("#reply-start").count(), page === alex && choice === "conditional" ? 1 : 0)
+    assert.equal(await page.locator("#reply-start").count(), page === cindy && choice === "conditional" ? 1 : 0)
   }
   assert.equal(await guest.locator("#respond").count(), 0)
-  assert.equal(await alex.locator("#respond").count(), choice === "conditional" ? 1 : 0)
+  assert.equal(await cindy.locator("#respond").count(), choice === "conditional" ? 1 : 0)
   if (choice === "decline") {
-    await alex.setViewportSize({width:390,height:844})
-    assert(!(await alex.isVisible(".original")))
-    assert((await alex.locator(".message").boundingBox()).height < 240)
+    await cindy.setViewportSize({width:390,height:844})
+    assert(!(await cindy.isVisible(".original")))
+    assert((await cindy.locator(".message").boundingBox()).height < 240)
   }
   if (choice === "conditional") {
-    await alex.click("#reply-start")
+    await cindy.click("#reply-start")
     const final = ["agree","disagree","own"][iteration-2]
-    await alex.click('[data-choice="' + final + '"]')
-    if(final==="own") await alex.fill("[name=note]", "Let’s talk tomorrow.")
-    await alex.click("#review-reply")
-    assert((await alex.innerText(".notice")).includes("No email"))
-    await alex.click("#review button[type=submit]")
-    await alex.waitForSelector("#respond",{state:"detached"})
+    await cindy.click('[data-choice="' + final + '"]')
+    if(final==="own") await cindy.fill("[name=note]", "Let’s talk tomorrow.")
+    await cindy.click("#review-reply")
+    assert((await cindy.innerText(".notice")).includes("No email"))
+    await cindy.click("#review button[type=submit]")
+    await cindy.waitForSelector("#respond",{state:"detached"})
     await openReader(guest, run.invite, scenario.message)
-    assert.equal(await guest.locator(".message small").last().innerText(), "Alex · " + ["Accepted the conditional apology","Declined the conditional apology","Reply"][iteration-2])
-    assert.equal(await alex.locator("#respond").count(), 0)
+    assert.equal(await guest.locator(".message small").last().innerText(), "Cindy · " + ["Accepted the conditional apology","Declined the conditional apology","Reply"][iteration-2])
+    assert.equal(await cindy.locator("#respond").count(), 0)
   }
-  console.log("Verified " + choice + " as Sam and Alex.")
+  console.log("Verified " + choice + " as Jeff and Cindy.")
   return iteration < (offer ? 2 : 4)
 }
 

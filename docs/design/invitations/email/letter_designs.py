@@ -61,8 +61,8 @@ small a{color:inherit;display:block;margin-top:5px;overflow-wrap:anywhere}
 @media(max-width:850px){.grid{grid-template-columns:1fr}main{max-width:550px}article{min-height:auto}.signal h3,.paper h3,h3{font-size:34px}nav a{padding:8px 10px}.tag{font-size:10px}}
 """
 for kind, title, body, action in [
-    ("Apology", "Alex sent you an apology.", "Read it whenever you’re ready. You can reply without an account, or leave it there.", "Read the apology"),
-    ("Request", "Sam asked for an apology.", "You can read what happened from their perspective. You decide whether to reply. No account needed.", "Read the request"),
+    ("Apology", "Cindy sent you an apology.", "Read it whenever you’re ready. You can reply without an account, or leave it there.", "Read the apology"),
+    ("Request", "Jeff asked for an apology.", "You can read what happened from their perspective. You decide whether to reply. No account needed.", "Read the request"),
     ("Reply", "Morgan replied to your letter.", "You can read the reply alongside your original letter in Apolojee.", "Read the reply"),
 ]:
     nav = "".join(f'<a {"aria-current=page" if k == kind else ""} href="design-{k}.html">{k}</a>' for k in ("Apology","Request","Reply"))

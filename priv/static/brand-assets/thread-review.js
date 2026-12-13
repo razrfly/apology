@@ -1,11 +1,11 @@
 
-const names=['Sam','Alex'];
+const names=['Jeff','Cindy'];
 const samples={request:'When you shared my news at dinner, I lost the chance to tell people myself. Could you acknowledge that?',offer:'I’m sorry I shared your news at dinner. It was yours to tell. Next time I’ll check with you first.'};
 const replies={request:[['reply','Write an apology'],['conditional','Offer a conditional apology'],['decline','Decline the request']],offer:[['accept','Accept the apology'],['reciprocal','Accept and apologize back'],['decline','Decline the apology']]};
 const labels={reply:'Apology',conditional:'Conditional apology',decline:'Declined',accept:'Accepted',reciprocal:'Accepted · Apology in return'};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const avatar=n=>'<span class="avatar av'+n+'">'+n[0]+'</span>';
-const shell=n=>{const other=n==='Sam'?'Alex':'Sam';return '<section class="stage" data-owner="'+n+'"><div class="caption">'+avatar(n)+n+'’s phone</div><article class="device" aria-label="'+n+'’s phone"><div class="glass"><div class="os" aria-hidden="true">9:41<i></i>5G ▰</div><div class="thread-sign"><span class="aj-sign"><img src="/brand-assets/postscript.svg" alt="" width="40" height="40">apolojee</span><small>Thread</small></div><header>'+avatar(other)+'<div><b>'+other+'</b><small>Private exchange · Viewing as '+n+'</small></div></header><div class="log" role="log" aria-label="Messages for '+n+'"></div><div class="panel"></div><div class="bottom"></div></div></article></section>'};
+const shell=n=>{const other=n==='Jeff'?'Cindy':'Jeff';return '<section class="stage" data-owner="'+n+'"><div class="caption">'+avatar(n)+n+'’s phone</div><article class="device" aria-label="'+n+'’s phone"><div class="glass"><div class="os" aria-hidden="true">9:41<i></i>5G ▰</div><div class="thread-sign"><span class="aj-sign"><img src="/brand-assets/postscript.svg" alt="" width="40" height="40">apolojee</span><small>Thread</small></div><header>'+avatar(other)+'<div><b>'+other+'</b><small>Private exchange · Viewing as '+n+'</small></div></header><div class="log" role="log" aria-label="Messages for '+n+'"></div><div class="panel"></div><div class="bottom"></div></div></article></section>'};
 document.querySelector('.pair').innerHTML=names.map(shell).join('');
 function perspective(n){document.querySelectorAll('[data-owner]').forEach(x=>x.hidden=x.dataset.owner!==n);document.querySelectorAll('[data-person]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.person===n)))}
 function message(m,n){return '<div class="msg '+(m.from===n?'mine':'')+'"><div class="tag">'+(m.from===n?'You':m.from)+' · '+m.label+'</div><div class="bubble">'+m.parts.map(([title,text])=>'<div class="part">'+(title?'<b>'+title+'</b>':'')+esc(text)+'</div>').join('')+'</div></div>'}
@@ -31,10 +31,10 @@ function fixture(stage){
   const returning=stage==='returning'
   const conditional=decisions.includes(stage)
   return {stage:blank?'compose':returning?'signin':stage,kind,returning,
-    sender:blank?'':'Sam',recipient:blank?'':'Alex',draft:blank?'':samples[kind],
+    sender:blank?'':'Jeff',recipient:blank?'':'Cindy',draft:blank?'':samples[kind],
     channel:['neutral','link','copied','dismissed','copyFailed'].includes(stage)?'link':
       ['queued','delivered','bounced'].includes(stage)?'email':kind==='offer'?'email':'link',
-    email:blank?'':'alex@example.com',neutral:stage==='neutral',provider:stage==='consent'?'Google':'Email',
+    email:blank?'':'cindy@example.com',neutral:stage==='neutral',provider:stage==='consent'?'Google':'Email',
     verified:stage==='confirm'||stage==='inbox'||delivery.includes(stage),
     choice:conditional?'conditional':kind==='offer'?'accept':'reply',
     note:kind==='offer'?'Thank you for saying that.':'I’m sorry I shared your news.',
@@ -105,7 +105,7 @@ function panel(){
     case 'delivered':return 'Delivered to '+esc(m.email)+open+later
     case 'link':case 'copied':case 'dismissed':case 'copyFailed':return copy({link:'Private link ready. Anyone with this link can open it.',copied:'Demo link copied.',dismissed:'Sharing cancelled. Your link is still ready.',copyFailed:'Copy failed. Select the sample link below.'}[m.stage])+'<p>example.invalid/letter</p>'+btn('copied','Simulate copy')+btn('dismissed','Dismiss share sheet')+open+later
     case 'tracking':return 'Waiting for an optional reply.'+open+btn('inbox','Sent letters')
-    case 'inbox':return '<strong>Sent letters</strong>'+btn('tracking','To Alex · Waiting','option')+btn('result','From Alex · Replied','option')+primary('new','Write another letter')+btn('logout','Sign out')
+    case 'inbox':return '<strong>Sent letters</strong>'+btn('tracking','To Cindy · Waiting','option')+btn('result','From Cindy · Replied','option')+primary('new','Write another letter')+btn('logout','Sign out')
     case 'recipient':return '<strong>'+headline+'</strong><p>No account needed. Anyone with this invitation can open it for 90 days.</p>'+primary('letter','Open letter')+btn('report','Report or block')
     case 'letter':return 'Reply only if you want to.'+replies[m.kind].map(([a,t])=>btn('choice-'+a,t,'option')).join('')+btn('later','Leave for now')+btn('report','Report or block')
     case 'later':return 'No response sent.'+primary('letter','Return to letter')
@@ -131,26 +131,26 @@ function answer(){
 }
 function render(){
   const recipient=recipientStages.includes(m.stage)
-  const actor=recipient?'Alex':'Sam'
+  const actor=recipient?'Cindy':'Jeff'
   const read=['letter','writing','review','receipt','answered','result','tracking',...decisions].includes(m.stage)
   const replied=['receipt','answered','result',...decisions].includes(m.stage)
   const messages=[]
-  if(read)messages.push({from:'Sam',label:m.kind==='request'?'Apology request':'Apology',parts:[['',m.draft]]})
-  if(replied)messages.push({from:'Alex',label:labels[m.choice],parts:[['',m.note],...(m.choice==='conditional'?[['Condition',m.condition]]:[])]})
-  if(m.stage==='resolved')messages.push({from:'Sam',label:'Answer',parts:[['',answer()]]})
+  if(read)messages.push({from:'Jeff',label:m.kind==='request'?'Apology request':'Apology',parts:[['',m.draft]]})
+  if(replied)messages.push({from:'Cindy',label:labels[m.choice],parts:[['',m.note],...(m.choice==='conditional'?[['Condition',m.condition]]:[])]})
+  if(m.stage==='resolved')messages.push({from:'Jeff',label:'Answer',parts:[['',answer()]]})
   for(const name of names){
     const stage=document.querySelector('[data-owner="'+name+'"]')
     const active=name===actor
     const log=stage.querySelector('.log')
     const controls=stage.querySelector('.panel')
-    const other=name==='Sam'?m.recipient:m.sender
+    const other=name==='Jeff'?m.recipient:m.sender
     stage.querySelector('header .avatar').textContent=terminal.includes(m.stage)?'–':other.trim().slice(0,1)||'?'
     stage.classList.toggle('composing',active&&m.stage==='compose')
     controls.classList.toggle('solo',!messages.length&&active)
     stage.querySelector('header b').textContent=terminal.includes(m.stage)?'Private letter':other||'Private letter'
-    const display=name==='Sam'?m.sender:m.recipient
-    stage.querySelector('header small').textContent=terminal.includes(m.stage)?'Private exchange':'Viewing as '+(display||(name==='Sam'?'sender':'recipient'))
-    const caption=(name==='Sam'?'Sender':'Recipient')+'’s phone'
+    const display=name==='Jeff'?m.sender:m.recipient
+    stage.querySelector('header small').textContent=terminal.includes(m.stage)?'Private exchange':'Viewing as '+(display||(name==='Jeff'?'sender':'recipient'))
+    const caption=(name==='Jeff'?'Sender':'Recipient')+'’s phone'
     document.querySelector('[data-person="'+name+'"]').textContent=caption
     stage.querySelector('.caption').textContent=caption
     stage.querySelector('.device').setAttribute('aria-label',caption)

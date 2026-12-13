@@ -17,7 +17,7 @@ defmodule Mix.Tasks.Playground do
       mix playground cleanup --apply
 
   List shows scenario IDs offline. Setup creates and migrates only the local
-  apology_screen_lab database. A scenario opens Sam's reader in Chromium.
+  apology_screen_lab database. A scenario opens Jeff's reader in Chromium.
   Enter sender, guest, reset or quit in this terminal. Reset replaces this
   exchange. Quit removes it. Capture writes a local index and two images in
   tmp/screen_lab/<scenario>. Verify exercises review, decline and a fresh

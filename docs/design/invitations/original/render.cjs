@@ -24,19 +24,19 @@ footer{position:absolute;bottom:0;left:0;right:0;padding:37px 70px;background:#d
 .D .logo{font-size:43px;letter-spacing:-2px}.D i{width:63px;height:63px}
 `
 const kinds=['apology','request']
-const titles=['Sam sent you an apology','Sam asked you for an apology']
+const titles=['Jeff sent you an apology','Jeff asked you for an apology']
 const labels=['A · Signal Direct','B · After dark','C · In my own words','D · Sealed letter']
 function card(v,k){
 const copy=[
- [`Sam sent you<br>an apology.`,`Sam asked you for<br>an apology.`],
- [`An apology<br>from Sam.`,`Sam is asking<br>for an apology.`],
+ [`Jeff sent you<br>an apology.`,`Jeff asked you for<br>an apology.`],
+ [`An apology<br>from Jeff.`,`Jeff is asking<br>for an apology.`],
  [`I wrote you<br><em>an apology.</em>`,`I’d like to ask for<br><em>an apology.</em>`],
- [`Sam wrote you<br>an apology.`,`Sam wrote to ask<br>for an apology.`]
+ [`Jeff wrote you<br>an apology.`,`Jeff wrote to ask<br>for an apology.`]
 ][v][k]
 return [
 `${logo}<h1>${copy}</h1><footer>Read the letter when you’re ready.</footer>`,
 `${logo}<img src="envelope-dark.png"><h1>${copy}</h1><p>Read in private. Reply if you want.</p>`,
-`${logo}<h1>${copy}</h1><p>From Sam</p>`,
+`${logo}<h1>${copy}</h1><p>From Jeff</p>`,
 `<img src="envelope-lime.png"><h1>${copy}</h1>${logo}`][v]
 }
 const letters="ABCD"

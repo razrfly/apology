@@ -15,14 +15,14 @@ defmodule Apology.LetterEmailTest do
         Apology.LetterEmail.build(
           unquote(kind),
           "test@example.org",
-          "<Alex>",
+          "<Cindy>",
           url,
           unquote(style)
         )
 
       assert email.from == {"Apolojee", "letters@apolojee.com"}
       assert email.to == [{"", "test@example.org"}]
-      refute email.subject =~ "Alex"
+      refute email.subject =~ "Cindy"
       assert email.text_body =~ unquote(action)
       assert email.text_body =~ url
       doc = LazyHTML.from_document(email.html_body)
@@ -36,10 +36,10 @@ defmodule Apology.LetterEmailTest do
              ]
 
       if unquote(kind) == :response do
-        refute email.text_body =~ "Alex"
-        refute email.html_body =~ "Alex"
+        refute email.text_body =~ "Cindy"
+        refute email.html_body =~ "Cindy"
       else
-        assert LazyHTML.text(LazyHTML.query(doc, "h1")) =~ "<Alex>"
+        assert LazyHTML.text(LazyHTML.query(doc, "h1")) =~ "<Cindy>"
       end
 
       assert LazyHTML.text(LazyHTML.query(doc, "a")) =~ unquote(action)

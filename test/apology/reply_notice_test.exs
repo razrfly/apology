@@ -12,8 +12,8 @@ defmodule Apology.ReplyNoticeTest do
 
     {:ok, _} =
       Draft.save(a.id, draft, %{
-        sender: "Alex",
-        recipient: "Sam",
+        sender: "Cindy",
+        recipient: "Jeff",
         intent: Map.get(context, :intent, "request"),
         channel: "link",
         message: "Can we talk?",
@@ -80,7 +80,15 @@ defmodule Apology.ReplyNoticeTest do
     assert first.text_body =~ "box=sent&letter=#{id}"
     assert first.html_body =~ "#151617"
 
-    for word <- ["Sam", "Alex", key, "Private words", "Call tomorrow", "conditional", "/invite/"] do
+    for word <- [
+          "Jeff",
+          "Cindy",
+          key,
+          "Private words",
+          "Call tomorrow",
+          "conditional",
+          "/invite/"
+        ] do
       refute first.html_body <> first.text_body <> first.subject =~ word
     end
 

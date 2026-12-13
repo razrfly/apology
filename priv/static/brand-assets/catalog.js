@@ -2,7 +2,7 @@ export const mockups = [
   {
     "slug": "thread",
     "title": "Thread",
-    "description": "Follow Sam and Alex through a request, a conditional apology, and a reply.",
+    "description": "Follow Jeff and Cindy through a request, a conditional apology, and a reply.",
     "url": "/brand/mockups/thread"
   },
   {

@@ -1,6 +1,6 @@
 # Screen Lab
 
-Open a real Apolojee letter as Sam, reply, and see the result as Alex. The lab starts its own Phoenix endpoint and Chromium. It needs no running server, sign-in or mail provider. Use the [Mix task index](../README.md#mix-tasks) for a short reference.
+Open a real Apolojee letter as Jeff, reply, and see the result as Cindy. The lab starts its own Phoenix endpoint and Chromium. It needs no running server, sign-in or mail provider. Use the [Mix task index](../README.md#mix-tasks) for a short reference.
 
 ## Quick start
 
@@ -16,20 +16,20 @@ mix playground setup
 mix playground recipient.read
 ```
 
-Dependency and Chromium installation require network access initially. The reader uses checked-in CSS, JavaScript and artwork. No writer asset build or production export is needed. Setup is repeatable and migrates only **apology_screen_lab**. The first launch opens a headed browser with Alex’s apology already open. Keep the terminal attached.
+Dependency and Chromium installation require network access initially. The reader uses checked-in CSS, JavaScript and artwork. No writer asset build or production export is needed. Setup is repeatable and migrates only **apology_screen_lab**. The first launch opens a headed browser with Cindy’s apology already open. Keep the terminal attached.
 
 ## Fictional people and roles
 
-- **Sam** is a guest recipient using the private invitation. No account is created.
-- **Alex** uses the sender return link in a separate browser context. This demonstrates what the sender sees via that link. My letters, Clerk login and notification delivery require separate integration checks.
+- **Jeff** is a guest recipient using the private invitation. No account is created.
+- **Cindy** uses the sender return link in a separate browser context. This demonstrates what the sender sees via that link. My letters, Clerk login and notification delivery require separate integration checks.
 - A **scenario** is a named starting state. A **run** is one disposable exchange with fresh credentials. Launch opens it interactively. Capture renders the same reader headlessly. Reset ends that run and creates a new one.
 
 ## Scenario catalog
 
 | ID | Starting view | Positive response in verify |
 | --- | --- | --- |
-| `recipient.read` | Sam reads Alex’s apology for missing a concert | Accept |
-| `recipient.request` | Sam reads Alex’s request after a change of plans | Write an apology |
+| `recipient.read` | Jeff reads Cindy’s apology for missing a concert | Accept |
+| `recipient.request` | Jeff reads Cindy’s request after a change of plans | Write an apology |
 
 The authoritative [catalog](../dev/screen_lab/catalog.ex) feeds list, launch, verify and capture. The two cases use the real reader, normal response validation and separate participant permissions.
 
@@ -37,10 +37,10 @@ The authoritative [catalog](../dev/screen_lab/catalog.ex) feeds list, launch, ve
 
 ### Decline, inspect, reset and accept
 
-1. Launch `mix playground recipient.read`. Click **Reply to Alex**, **Decline**, then **Review reply**. **Decide later** returns without sending.
-2. Click **Reply to Alex** again, choose **Decline**, click **Review reply**, then confirm **Send to Alex**. Type `sender` and press Enter in the terminal. Check that Alex sees **Declined**. Returning to the sender reloads the exchange.
-3. Type `guest` to return to Sam. Type `reset` to close both windows and start with a fresh letter. Accept instead, confirm and type `sender`. Alex should see **Accepted**.
-4. Type `quit` or close Sam’s window for cleanup. If you close only Alex’s window, type `sender` to reopen it. Run `mix playground recipient.request` for a request. A written apology requires a message. For concurrent sessions use different ports and start a separate command per terminal.
+1. Launch `mix playground recipient.read`. Click **Reply to Cindy**, **Decline**, then **Review reply**. **Decide later** returns without sending.
+2. Click **Reply to Cindy** again, choose **Decline**, click **Review reply**, then confirm **Send to Cindy**. Type `sender` and press Enter in the terminal. Check that Cindy sees **Declined**. Returning to the sender reloads the exchange.
+3. Type `guest` to return to Jeff. Type `reset` to close both windows and start with a fresh letter. Accept instead, confirm and type `sender`. Cindy should see **Accepted**.
+4. Type `quit` or close Jeff’s window for cleanup. If you close only Cindy’s window, type `sender` to reopen it. Run `mix playground recipient.request` for a request. A written apology requires a message. For concurrent sessions use different ports and start a separate command per terminal.
 
 ### Capture and inspect
 
@@ -95,7 +95,7 @@ mix test test/screen_lab_accounts_test.exs test/apology/reply_notice_test.exs --
 MIX_ENV=test mix run --no-start scripts/preview_letters.exs
 ```
 
-The first command starts a temporary loopback endpoint in the test database sandbox. Alex confirms a request. Sam opens and saves it, sends a conditional apology and reads Alex’s answer. A third account tries both links. The check covers preference changes, logout, and one local Swoosh email for each participant. ExUnit rolls back the fixtures. The browser test is opt-in. The queue tests run with ordinary `mix test` too.
+The first command starts a temporary loopback endpoint in the test database sandbox. Cindy confirms a request. Jeff opens and saves it, sends a conditional apology and reads Cindy’s answer. A third account tries both links. The check covers preference changes, logout, and one local Swoosh email for each participant. ExUnit rolls back the fixtures. The browser test is opt-in. The queue tests run with ordinary `mix test` too.
 
 The test signs short-lived tokens with an ephemeral key and uses the existing session controller. An in-process Clerk substitute handles verification and revocation. No new login route, provider credentials or real emails are needed. This checks our session handling and the sign-in redirect, but skips the external Clerk widget. The second command writes six examples from the shared renderer to `tmp/letter-emails/index.html`.
 

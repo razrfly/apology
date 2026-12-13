@@ -20,14 +20,14 @@ async function check({tokens,base,id,invite}) {
       assert.equal(res.status(),204)
       return page
     }
-    const alex = await login("alex"), sam = await login("sam"), other = await login("other")
+    const cindy = await login("cindy"), jeff = await login("jeff"), other = await login("other")
     const link = box => "/write?view=letters&box="+box+"&letter="+id
     stage = "save"
-    await openReader(sam,invite)
-    await sam.click("#save-start")
-    await sam.click("#save-confirm")
-    await sam.click("#saved-letter")
-    await sam.waitForSelector("#reader #reply-start")
+    await openReader(jeff,invite)
+    await jeff.click("#save-start")
+    await jeff.click("#save-confirm")
+    await jeff.click("#saved-letter")
+    await jeff.waitForSelector("#reader #reply-start")
     stage = "permissions"
     for(const box of ["sent","received"]){
       await other.goto(link(box))
@@ -49,25 +49,25 @@ async function check({tokens,base,id,invite}) {
       stage = choice+" result"
       await page.getByText(title,{exact:true}).waitFor()
     }
-    await reply(sam,"conditional","You’ve replied to Alex")
-    await alex.goto(link("sent"))
-    await reply(alex,"agree","You’ve answered Sam")
+    await reply(jeff,"conditional","You’ve replied to Cindy")
+    await cindy.goto(link("sent"))
+    await reply(cindy,"agree","You’ve answered Jeff")
     stage = "answer"
-    await sam.goto(link("received"))
-    await sam.getByText("Alex accepted your condition",{exact:true}).waitFor()
+    await jeff.goto(link("received"))
+    await jeff.getByText("Cindy accepted your condition",{exact:true}).waitFor()
     stage = "preference"
     for(const enabled of [false,true]){
-      await sam.locator("#reply-emails").setChecked(enabled)
-      await sam.waitForSelector("#reply-emails:enabled")
-      await sam.reload()
-      assert.equal(await sam.isChecked("#reply-emails"),enabled)
+      await jeff.locator("#reply-emails").setChecked(enabled)
+      await jeff.waitForSelector("#reply-emails:enabled")
+      await jeff.reload()
+      assert.equal(await jeff.isChecked("#reply-emails"),enabled)
     }
     stage = "logout"
-    const {csrf} = await (await sam.request.get("/write/session")).json()
-    assert.equal((await sam.request.delete("/write/session",{headers:{"x-csrf-token":csrf}})).status(),204)
-    const result = await sam.request.get(link("received"),{maxRedirects:0})
+    const {csrf} = await (await jeff.request.get("/write/session")).json()
+    assert.equal((await jeff.request.delete("/write/session",{headers:{"x-csrf-token":csrf}})).status(),204)
+    const result = await jeff.request.get(link("received"),{maxRedirects:0})
     assert(result.headers().location.includes(id))
-    assert.equal((await (await sam.request.get("/write/session")).json()).account,null)
+    assert.equal((await (await jeff.request.get("/write/session")).json()).account,null)
     assert(!blocked)
   } finally {await browser.close()}
 }

@@ -25,7 +25,7 @@ defmodule ScreenLab.Catalog do
       Enum.map(
         @scenarios,
         &Map.merge(&1, %{
-          viewer: "Sam (guest)",
+          viewer: "Jeff (guest)",
           ready: "#reader #reply-start",
           forbidden: "#return, #invite"
         })
@@ -40,8 +40,8 @@ defmodule ScreenLab.Catalog do
     attrs = %{
       kind: scenario.kind,
       message: scenario.message,
-      sender_name: "Alex",
-      recipient_name: "Sam",
+      sender_name: "Cindy",
+      recipient_name: "Jeff",
       card_theme: "light"
     }
 

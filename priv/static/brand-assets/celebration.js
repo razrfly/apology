@@ -2,11 +2,11 @@ export function artwork(photos = ["/brand-assets/demo-1.webp", "/brand-assets/de
   const pieces = Array.from({length: positions?.length ?? 34}, (_, i) =>
     `<i style="left:${positions?.[i][0] ?? (i*37)%99}%;top:${positions?.[i][1] ?? (i*53)%98}%;--angle:${i*71}deg;animation-delay:-${i*.37}s"></i>`
   ).join("")
-  return `<div class="reunion" role="img" aria-label="Sam and Alex. We’re good again.">
+  return `<div class="reunion" role="img" aria-label="Jeff and Cindy. We’re good again.">
     <div class="reunion-art">
       <div class="reunion-pair"><img alt="" src="${photos[0]}"><img alt="" src="${photos[1]}"></div>
       <div class="reunion-title">We’re<br>good again.</div>
-      <div class="reunion-names">Sam &amp; Alex</div>
+      <div class="reunion-names">Jeff &amp; Cindy</div>
       <div class="reunion-mark">apolojee</div>
       ${pieces}
     </div>

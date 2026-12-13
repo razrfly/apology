@@ -5,8 +5,8 @@ File.mkdir_p!(dir)
 cards =
   for style <- [:lime, :dark],
       {kind, label, name} <- [
-        {:apology, "Apology", "Alex"},
-        {:request, "Request", "Sam"},
+        {:apology, "Apology", "Cindy"},
+        {:request, "Request", "Jeff"},
         {:response, "Reply", nil}
       ] do
     email =

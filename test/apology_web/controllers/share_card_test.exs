@@ -16,7 +16,7 @@ defmodule ApologyWeb.ShareCardTest do
     sender = put_req_header(build_conn(), "authorization", "Bearer " <> key)
 
     attrs = %{
-      sender_name: "Sam & Co",
+      sender_name: "Jeff & Co",
       recipient_name: "Hidden recipient",
       message: "Private contents",
       kind: kind,
@@ -42,8 +42,8 @@ defmodule ApologyWeb.ShareCardTest do
     title =
       cond do
         !visible -> "A private letter for you."
-        kind == "offer" -> "Sam & Co sent you an apology."
-        true -> "Sam & Co asked you for an apology."
+        kind == "offer" -> "Jeff & Co sent you an apology."
+        true -> "Jeff & Co asked you for an apology."
       end
 
     assert meta.("title") == title

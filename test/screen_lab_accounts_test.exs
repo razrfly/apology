@@ -16,7 +16,7 @@ defmodule Apology.ScreenLabAccountsTest do
       Application.put_env(:apology, :delivery_enabled, enabled)
     end)
 
-    sessions = start_supervised!({Agent, fn -> MapSet.new(~w(alex sam other)) end})
+    sessions = start_supervised!({Agent, fn -> MapSet.new(~w(cindy jeff other)) end})
     Application.put_env(:apology, :delivery_enabled, true)
 
     Application.put_env(:apology, :clerk,
@@ -40,7 +40,7 @@ defmodule Apology.ScreenLabAccountsTest do
                 Agent.update(sessions, &MapSet.delete(&1, name))
                 %{}
 
-              ["v1", "users", "user_" <> name] when name in ~w(alex sam other) ->
+              ["v1", "users", "user_" <> name] when name in ~w(cindy jeff other) ->
                 %{
                   id: "user_" <> name,
                   primary_email_address_id: "primary",
@@ -60,7 +60,7 @@ defmodule Apology.ScreenLabAccountsTest do
     )
 
     tokens =
-      Map.new(~w(alex sam other), fn name ->
+      Map.new(~w(cindy jeff other), fn name ->
         now = System.system_time(:second)
 
         claims = %{
@@ -79,13 +79,13 @@ defmodule Apology.ScreenLabAccountsTest do
         {name, input <> "." <> encode(:public_key.sign(input, :sha256, key))}
       end)
 
-    {:ok, writer} = Clerk.login(tokens["alex"])
+    {:ok, writer} = Clerk.login(tokens["cindy"])
     draft = Ecto.UUID.generate()
 
     {:ok, _} =
       Draft.save(writer.id, draft, %{
-        sender: "Alex",
-        recipient: "Sam",
+        sender: "Cindy",
+        recipient: "Jeff",
         intent: "request",
         channel: "link",
         message: "Can we talk about yesterday?"
@@ -120,11 +120,11 @@ defmodule Apology.ScreenLabAccountsTest do
     )
 
     assert_receive {^browser, {:exit_status, 0}}, 45000
-    refute Agent.get(sessions, &MapSet.member?(&1, "sam"))
+    refute Agent.get(sessions, &MapSet.member?(&1, "jeff"))
     assert Application.fetch_env!(:apology, Apology.Mailer)[:adapter] == Swoosh.Adapters.Test
     for _ <- 1..3, do: ReplyNotice.dispatch()
-    assert_email_sent(to: "alex@example.invalid", subject: "Your letter has a reply")
-    assert_email_sent(to: "sam@example.invalid", subject: "Your letter has a reply")
+    assert_email_sent(to: "cindy@example.invalid", subject: "Your letter has a reply")
+    assert_email_sent(to: "jeff@example.invalid", subject: "Your letter has a reply")
     assert_no_email_sent()
   end
 

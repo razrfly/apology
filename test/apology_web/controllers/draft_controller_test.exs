@@ -4,8 +4,8 @@ defmodule ApologyWeb.DraftControllerTest do
 
   @letter %{
     intent: "offer",
-    sender: "Sam",
-    recipient: "Alex",
+    sender: "Jeff",
+    recipient: "Cindy",
     message: "Sorry",
     channel: "link",
     email: "discard@example.com"
@@ -127,7 +127,7 @@ defmodule ApologyWeb.DraftControllerTest do
                %{
                  kind: "request",
                  sender_name: "Pat",
-                 recipient_name: "Sam",
+                 recipient_name: "Jeff",
                  message: "Private example"
                },
                {127, 0, 0, 1}
@@ -360,19 +360,19 @@ defmodule ApologyWeb.DraftControllerTest do
           Map.merge(@letter, %{intent: unquote(intent), channel: "email", share_name: false})
 
         assert response(put(conn, path, %{draft: attrs}), 200)
-        assert %{"sender" => "Sam", "share_name" => false} = json_response(get(conn, path), 200)
+        assert %{"sender" => "Jeff", "share_name" => false} = json_response(get(conn, path), 200)
         %{"link" => url} = json_response(post(conn, path, %{revision: 1}), 200)
         assert {_, "A private letter for you."} = Apology.Private.preview(Path.basename(url))
         Apology.Delivery.dispatch()
         assert_received {:email, mail}
 
         for part <- [mail.subject, mail.html_body, mail.text_body] do
-          refute part =~ "Sam"
+          refute part =~ "Jeff"
           refute part =~ ~r/apology|request/i
           assert part =~ "A private letter for you"
         end
 
-        assert %{"exchange" => %{"sender_name" => "Sam", "message" => "Sorry"}} =
+        assert %{"exchange" => %{"sender_name" => "Jeff", "message" => "Sorry"}} =
                  json_response(post(build_conn(), URI.parse(url).path), 200)
       end
     end
@@ -408,7 +408,7 @@ defmodule ApologyWeb.DraftControllerTest do
       assert {^card, "A private letter for you."} = Apology.Private.preview(key)
       assert {"dark", nil} = Apology.ShareCard.fetch(card, true)
 
-      assert {:ok, {%{sender_name: "Sam", message: "Sorry"}, :recipient}} =
+      assert {:ok, {%{sender_name: "Jeff", message: "Sorry"}, :recipient}} =
                Apology.Private.open_invitation(key)
 
       assert response(post(conn, path, settings), 409)
@@ -434,7 +434,7 @@ defmodule ApologyWeb.DraftControllerTest do
       assert %{"role" => "recipient"} = json_response(post(build_conn(), "/invite/" <> key), 200)
       assert %{"link" => ^url} = json_response(get(conn, path), 200)
       assert {"dark", _} = Apology.ShareCard.fetch(id, true)
-      assert Apology.ShareCard.fetch(id, false) == "Sam sent you an apology."
+      assert Apology.ShareCard.fetch(id, false) == "Jeff sent you an apology."
     end
 
     test "confirmation requires a current session and reviewed revision and is idempotent", %{
@@ -492,7 +492,7 @@ defmodule ApologyWeb.DraftControllerTest do
       Apology.Delivery.dispatch()
       assert_received {:email, mail}
       assert mail.text_body =~ url
-      refute mail.text_body =~ "Sam"
+      refute mail.text_body =~ "Jeff"
 
       assert %{"link" => ^url} =
                json_response(
@@ -514,8 +514,8 @@ defmodule ApologyWeb.DraftControllerTest do
       Apology.Delivery.dispatch()
       assert_received {:email, second}
       assert second.text_body =~ url
-      assert second.text_body =~ "Sam sent you an apology."
-      assert second.html_body =~ "Sam sent you an apology."
+      assert second.text_body =~ "Jeff sent you an apology."
+      assert second.html_body =~ "Jeff sent you an apology."
       refute second.provider_options.idempotency_key == mail.provider_options.idempotency_key
       assert Repo.aggregate(Apology.PreviousMailing, :count) == 1
       assert Repo.aggregate(Apology.Private.Exchange, :count) == 1

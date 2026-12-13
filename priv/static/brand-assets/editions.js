@@ -1,18 +1,18 @@
 import { mockups } from './catalog.js';
 import { directions, settings, previewLink } from './edition-settings.js';
-const stages = ['Request','Conditional apology','Sam’s reply'];
+const stages = ['Request','Conditional apology','Jeff’s reply'];
 const conversation = [
-  {from:'Sam',text:'When our plans changed, I felt left out. Can we talk?'},
-  {from:'Alex',text:'I’m sorry I left you out. Could we talk privately?'},
-  {from:'Sam',text:'Yes. Thanks for hearing me. Let’s talk tonight.'}
+  {from:'Jeff',text:'When our plans changed, I felt left out. Can we talk?'},
+  {from:'Cindy',text:'I’m sorry I left you out. Could we talk privately?'},
+  {from:'Jeff',text:'Yes. Thanks for hearing me. Let’s talk tonight.'}
 ];
 const isHub = Boolean(document.querySelector('.direct-hub'));
 let {edition,mode} = settings();
 if (isHub) { edition='direct'; mode=document.documentElement.dataset.mode; }
-let person = 'Sam', stage = 1;
+let person = 'Jeff', stage = 1;
 const id = name => document.getElementById(name);
 function exchange() {
-  const other = person === 'Sam' ? 'Alex' : 'Sam';
+  const other = person === 'Jeff' ? 'Cindy' : 'Jeff';
   id('contact').textContent=other; id('avatar').textContent=other[0];
   document.querySelector('.messages').innerHTML=conversation.slice(0,stage+1).map((m,i)=>{
     const mine=m.from===person;
