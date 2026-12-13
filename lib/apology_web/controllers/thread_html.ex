@@ -186,30 +186,48 @@ defmodule ApologyWeb.ThreadHTML do
         </p>
       <% [_|_] -> %>
         <div id="letter-photos" data-photos>
-          <button type="button" id="reveal-photos" aria-controls="photo-gallery" aria-expanded="false">
-            Show {length(@photos)} {if length(@photos) == 1, do: "photo", else: "photos"}
-          </button>
-          Available until
-          <time datetime={DateTime.to_iso8601(@exchange.photos_expire_at)}>
-            {Date.to_iso8601(DateTime.to_date(@exchange.photos_expire_at))}
-          </time>
+          <div class="photo-row">
+            <strong>{length(@photos)} {if length(@photos) == 1, do: "photo", else: "photos"}</strong>
+            <button
+              type="button"
+              id="reveal-photos"
+              aria-controls="photo-gallery"
+              aria-expanded="false"
+            >
+              Show photos
+            </button>
+          </div>
           <div role="status"></div>
           <div id="photo-gallery" data-gallery hidden>
-            <figure :for={photo <- @photos}>
-              <img
-                data-source={~p"/api/thread/#{@exchange.id}/photos/#{photo.position}"}
-                alt={"Attached photo #{photo.position}"}
-              />
-              <figcaption>
-                <a
-                  href={"mailto:info@apolojee.com?subject=Report%20photo%20#{photo.id}"}
-                  rel="noreferrer"
-                >
-                  Report photo {photo.position}
-                </a>
-              </figcaption>
-            </figure>
+            <button
+              :for={photo <- @photos}
+              type="button"
+              disabled
+              aria-haspopup="dialog"
+              aria-label={"Enlarge photo #{photo.position}"}
+              data-report={"mailto:info@apolojee.com?subject=Report%20photo%20#{photo.id}"}
+            >
+              <img data-source={~p"/api/thread/#{@exchange.id}/photos/#{photo.position}"} alt="" />
+            </button>
           </div>
+          <div class="photo-expiry">
+            Photos expire
+            <time datetime={DateTime.to_iso8601(@exchange.photos_expire_at)}>
+              {Date.to_iso8601(DateTime.to_date(@exchange.photos_expire_at))}
+            </time>
+          </div>
+          <dialog id="photo-viewer" aria-labelledby="photo-counter">
+            <div class="photo-row">
+              <strong id="photo-counter" aria-live="polite"></strong>
+              <button type="button" id="photo-close" autofocus>Close ×</button>
+            </div>
+            <img alt="" />
+            <div class="photo-row">
+              <button type="button" id="photo-prev">← Previous</button>
+              <a rel="noreferrer">Report photo</a>
+              <button type="button" id="photo-next">Next →</button>
+            </div>
+          </dialog>
         </div>
       <% _ -> %>
     <% end %>

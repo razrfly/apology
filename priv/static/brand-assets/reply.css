@@ -26,10 +26,23 @@
 #recipient-page section:has(.exchange){padding:clamp(20px,4vw,36px)}
 #reply-status:empty{display:none}
 
-[data-photos]{margin-block:18px;border:1px solid var(--line);border-radius:14px;padding:14px;font:500 14px/1.5 system-ui;overflow-wrap:anywhere}
-[data-photos] time{font-weight:650}
-#reader [data-photos] button{background:var(--ink);color:var(--surface);font-weight:650;width:100%;margin-bottom:8px;min-height:44px;border-radius:10px;transition:opacity .15s}
-#reader [data-photos] button:hover{opacity:.85}
-[data-gallery] img{width:100%;max-height:70vh;object-fit:contain;border-radius:9px;margin-top:12px}
-[data-gallery] a{display:inline-block;font-size:13px;text-decoration:underline;padding:8px 0}
-[data-photos] [hidden]{display:none!important}
+#letter-photos{margin:20px 0;font:14px/1.45 system-ui}
+#letter-photos [hidden]{display:none!important}
+#letter-photos .photo-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#letter-photos .photo-expiry{color:var(--quiet)}
+#reader #letter-photos button{width:auto;margin:0;padding:0;min-height:44px;background:none;border:0;color:inherit;font:500 14px system-ui}
+#reader #letter-photos #reveal-photos,#photo-viewer a{text-decoration:underline;text-underline-offset:3px}
+#photo-gallery{display:flex;gap:10px;margin-bottom:10px}
+#reader #photo-gallery button{width:min(30%,104px);aspect-ratio:1;overflow:hidden;border-radius:12px;cursor:zoom-in;background:var(--line)}
+#photo-gallery img{display:block;width:100%;height:100%;object-fit:cover;outline:1px solid #0001;outline-offset:-1px;border-radius:inherit}
+#photo-gallery button:disabled img{visibility:hidden}
+#photo-viewer{position:fixed;inset:0;margin:auto;background:#191a18;color:white;border:0;border-radius:20px;padding:8px 14px;width:min(94vw,660px);font:14px/1.4 system-ui}
+#photo-viewer::backdrop{background:#10120fc9}
+#photo-viewer img{display:block;width:100%;max-height:68dvh;object-fit:contain;border-radius:10px}
+#reader #photo-viewer a{color:white;font-size:14px}
+#reader #photo-viewer button:disabled{opacity:.4;cursor:default}
+#reader #photo-viewer button:enabled:hover{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+  #photo-gallery img{transition:transform .18s}
+  #photo-gallery button:enabled:hover img{transform:scale(1.05)}
+}
