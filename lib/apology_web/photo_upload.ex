@@ -39,7 +39,7 @@ defmodule ApologyWeb.PhotoUpload do
            Apology.Repo.exists?(Apology.Draft |> Ecto.Query.where(id: ^uuid, user_id: ^owner),
              log: false
            ),
-         :ok <- admit(owner, conn.remote_ip, size),
+         :ok <- admit(owner, client_ip(conn), size),
          parsed <- Plug.Parsers.call(conn, @multipart) do
       parsed
     else
@@ -81,6 +81,17 @@ defmodule ApologyWeb.PhotoUpload do
   end
 
   defp request_size(_), do: {:error, :too_large}
+
+  # Only the production Worker can reach the private ingress.
+  defp client_ip(conn) do
+    with true <- Application.fetch_env!(:apology, :photos)[:private_ingress],
+         [ip] when byte_size(ip) in 2..45 <- get_req_header(conn, "x-apolojee-photo-ip"),
+         {:ok, address} <- :inet.parse_strict_address(String.to_charlist(ip)) do
+      address
+    else
+      _ -> conn.remote_ip
+    end
+  end
 
   defp admit(owner, ip, size) do
     if Apology.Photos.Limiter.allow?(owner, ip, size), do: :ok, else: {:error, :limited}

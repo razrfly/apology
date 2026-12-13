@@ -87,13 +87,29 @@ defmodule ApologyWeb.DraftController do
       end
 
     case result do
-      {:ok, receipt} -> json(conn, receipt)
-      {:error, :changed} -> send_resp(conn, 409, "")
-      {:error, :limited} -> send_resp(conn, 429, "")
-      {:error, :blocked} -> send_resp(conn, 422, "")
-      {:error, :invalid_photo} -> send_resp(conn, 415, "")
-      {:error, reason} when reason in [:storage, :not_configured] -> send_resp(conn, 503, "")
-      _ -> send_resp(conn, 404, "")
+      {:ok, receipt} ->
+        json(conn, receipt)
+
+      {:error, :changed} ->
+        send_resp(conn, 409, "")
+
+      {:error, :limited} ->
+        send_resp(conn, 429, "")
+
+      {:error, :blocked} ->
+        send_resp(conn, 422, "")
+
+      {:error, {:invalid_photo, position}} ->
+        conn |> put_status(415) |> json(%{photo: position})
+
+      {:error, :invalid_photo} ->
+        send_resp(conn, 415, "")
+
+      {:error, reason} when reason in [:storage, :not_configured, :processing_failed] ->
+        send_resp(conn, 503, "")
+
+      _ ->
+        send_resp(conn, 404, "")
     end
   end
 

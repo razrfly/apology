@@ -346,6 +346,46 @@ defmodule ApologyWeb.DraftControllerTest do
       :ok
     end
 
+    test "three full-size originals fit the authenticated multipart route", %{
+      writer: writer,
+      path: path
+    } do
+      start_supervised!(Apology.PhotoStore)
+      Apology.PhotoStore.enable(ApologyWeb.Endpoint.url())
+      conn = init_test_session(build_conn(), writer: writer)
+      assert response(put(conn, path, %{draft: %{@letter | intent: "request"}}), 200)
+      # Pad a valid PNG with a private ancillary chunk and its checksum.
+      png = Vix.Vips.Operation.black!(20, 30) |> Vix.Vips.Operation.pngsave_buffer!()
+      <<header::binary-size(33), rest::binary>> = png
+      size = 10_000_000 - byte_size(png) - 12
+      chunk = "paDd" <> :binary.copy(<<0>>, size)
+      full = <<header::binary, size::32, chunk::binary, :erlang.crc32(chunk)::32, rest::binary>>
+      assert byte_size(full) == 10_000_000
+
+      part = [
+        "--sep\r\ncontent-disposition: form-data; name=\"photos[]\"; filename=\"photo\"\r\ncontent-type: image/png\r\n\r\n",
+        full,
+        "\r\n"
+      ]
+
+      body =
+        IO.iodata_to_binary([
+          "--sep\r\ncontent-disposition: form-data; name=\"revision\"\r\n\r\n1\r\n",
+          List.duplicate(part, 3),
+          "--sep--\r\n"
+        ])
+
+      result =
+        conn
+        |> put_req_header("content-type", "multipart/form-data; boundary=sep")
+        |> put_req_header("content-length", to_string(byte_size(body)))
+        |> put_req_header("origin", ApologyWeb.Endpoint.url())
+        |> post(path, body)
+
+      assert response(result, 200)
+      assert Repo.aggregate(Apology.Photos, :count) == 3
+    end
+
     test "multipart send, authenticated reads, revocation and cleanup", %{
       writer: writer,
       path: path
@@ -398,6 +438,23 @@ defmodule ApologyWeb.DraftControllerTest do
       assert ["private, no-store"] == get_resp_header(res, "cache-control")
       assert ["nosniff"] == get_resp_header(res, "x-content-type-options")
       assert response(get(conn, url), 200) == jpeg
+      opts = Application.fetch_env!(:apology, :photos)
+      Application.put_env(:apology, :photos, enabled: false)
+      assert response(get(conn, url), 404)
+      assert response(get(guest, url), 404)
+      assert is_nil(Photos.visible(Repo.get!(Apology.Private.Exchange, id)))
+
+      assert [] ==
+               get(conn, "/write?intent=offer")
+               |> html_response(200)
+               |> LazyHTML.from_document()
+               |> LazyHTML.query("#photo-picker")
+               |> Enum.to_list()
+
+      assert response(upload.(conn), 503)
+      Application.put_env(:apology, :photos, opts)
+      for _ <- 1..8, do: Apology.Photos.Limiter.allow?(writer.id, {127, 0, 0, 1}, 1)
+      assert response(upload.(conn), 429)
 
       {:ok, user} =
         Accounts.create_user(%{clerk_id: "user_recipient", email: "guest@example.com"})

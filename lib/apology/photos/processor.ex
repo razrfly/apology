@@ -2,6 +2,13 @@ defmodule Apology.Photos.Processor do
   @moduledoc "Decode only static JPEG, PNG and WebP. Never persist the input."
   alias Vix.Vips.{Image, Operation}
 
+  def await(task, timeout) do
+    case Task.yield(task, timeout) || Task.shutdown(task, :brutal_kill) do
+      {:ok, result} -> result
+      _ -> {:error, :processing_failed}
+    end
+  end
+
   def process(%Plug.Upload{path: path, content_type: mime}) do
     with {:ok, %{size: size}} when size in 1..10_000_000 <- File.stat(path),
          {:ok, input} <- File.read(path),
@@ -11,7 +18,8 @@ defmodule Apology.Photos.Processor do
          {:ok, {rotated, _}} <- Operation.autorot(image),
          {:ok, small} <-
            Operation.thumbnail_image(rotated, 1600, height: 1600, size: :VIPS_SIZE_DOWN),
-         {:ok, bytes} <- encode(small, [84, 72, 55, 38]) do
+         {:ok, converted} <- srgb(small),
+         {:ok, bytes} <- encode(converted, [84, 72, 55, 38]) do
       {:ok, %{width: Image.width(small), height: Image.height(small), bytes: byte_size(bytes)},
        bytes}
     else
@@ -23,8 +31,19 @@ defmodule Apology.Photos.Processor do
 
   def process(_), do: {:error, :invalid_photo}
 
-  defp load(<<255, 216, 255, _::binary>> = data, "image/jpeg"),
-    do: Operation.jpegload_buffer(data, fail_on: :VIPS_FAIL_ON_WARNING)
+  defp srgb(image) do
+    case Image.header_value(image, "icc-profile-data") do
+      {:ok, _} -> Operation.icc_transform(image, "srgb", embedded: true)
+      _ -> Operation.colourspace(image, :VIPS_INTERPRETATION_sRGB)
+    end
+  end
+
+  defp load(<<255, 216, 255, _::binary>> = data, "image/jpeg") do
+    # Some decoders recover a partial frame even with fail_on enabled.
+    if binary_part(data, byte_size(data) - 2, 2) == <<255, 217>> do
+      Operation.jpegload_buffer(data, fail_on: :VIPS_FAIL_ON_WARNING)
+    end
+  end
 
   defp load(<<137, "PNG\r\n", 26, 10, chunks::binary>> = data, "image/png") do
     if static_png?(chunks), do: Operation.pngload_buffer(data, fail_on: :VIPS_FAIL_ON_WARNING)

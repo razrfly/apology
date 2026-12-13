@@ -478,6 +478,13 @@ function startComposer(root) {
     lock(true)
     const status = byId("save-status")
     const uploading = photos?.selected()
+    if (uploading && !await photos.validSize()) {
+      status.textContent = "Check your selected photos before sending."
+      photos.failed(confirmDelivery)
+      lock(false)
+      return
+    }
+    let rejected
     status.textContent = uploading ? "Preparing and uploading photos…" : "Confirming…"
     try {
       const headers = {"x-csrf-token":csrf}
@@ -486,7 +493,8 @@ function startComposer(root) {
         method:"POST", headers, body: uploading ? photos.request(revision) : JSON.stringify({revision})
       })
       if (response.ok) return receipt(await response.json())
-      const errors = {401:"Sign in again before sending.",409:"This draft changed. Refresh and review it again.",422:"We can’t deliver to this address.",429:"Please wait a minute and try again."}
+      if (response.status === 415) rejected = (await response.json().catch(() => ({}))).photo
+      const errors = {401:uploading ? "Sign in again and reselect your photos before sending." : "Sign in again before sending.",409:"This draft changed. Refresh and review it again.",422:"We can’t deliver to this address.",429:"Please wait a minute and try again."}
       if (errors[response.status]) return void (status.textContent = errors[response.status])
       throw new Error(String(response.status))
     } catch (error) {
@@ -499,7 +507,7 @@ function startComposer(root) {
         if (draft.revision !== revision) throw new Error()
         if (uploading && ["413","415","503"].includes(error.message)) {
           status.textContent = error.message === "415"
-            ? "Check your photos. Choose still JPEG, PNG or WebP files up to 25 megapixels, or take a screenshot."
+            ? (rejected ? "Check photo " + rejected + ". " : "Check your photos. ") + "Choose a still JPEG, PNG or WebP up to 25 megapixels, or take a screenshot."
             : "Photo upload failed. Try again or send without photos."
           byId("delivery-next").textContent = "Try again"
           photos.failed(confirmDelivery)

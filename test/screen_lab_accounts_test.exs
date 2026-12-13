@@ -129,6 +129,10 @@ defmodule Apology.ScreenLabAccountsTest do
       browser,
       Jason.encode!(%{
         base: "http://127.0.0.1:#{port}",
+        oversized:
+          Vix.Vips.Operation.black!(5001, 5000)
+          |> Vix.Vips.Operation.pngsave_buffer!()
+          |> Base.encode64(),
         photo:
           Vix.Vips.Operation.black!(32, 24)
           |> Vix.Vips.Operation.pngsave_buffer!()
@@ -143,6 +147,7 @@ defmodule Apology.ScreenLabAccountsTest do
 
     receive do
       {^browser, {:exit_status, 0}} -> :ok
+      {^browser, {:exit_status, code}} -> flunk("Browser runner exited with status #{code}")
       {^browser, {:data, stage}} -> flunk("Browser failed at " <> stage)
     after
       45000 -> flunk("Browser timed out")

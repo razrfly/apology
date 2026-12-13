@@ -4,6 +4,8 @@ export function bindPhotos(view, credential) {
   let concealed = false
   function refresh() {
     cleanup()
+    const expired = view.querySelector("#photos-expired time")
+    if (expired) expired.textContent = new Date(expired.dateTime).toLocaleString(undefined, {dateStyle:"medium",timeStyle:"short"})
     const block = view.querySelector("#photo-viewer")?.closest("[data-photos]")
     if (!block) return
     const time = block.querySelector("time")

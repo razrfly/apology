@@ -9,7 +9,19 @@ export function photoPicker(root) {
   let items = []
   let replacing = null
 
+  function oversized() {
+    return Array.from(replace.querySelectorAll("img")).findIndex(image =>
+      image.naturalWidth * image.naturalHeight > 25000000)
+  }
+
+  function checkSize() {
+    const index = oversized()
+    if (index >= 0) error.textContent = "Photo " + (index + 1) + " exceeds 25 megapixels. Replace it with a smaller image or a screenshot."
+    return index < 0
+  }
+
   function remove(index) {
+    error.textContent = ""
     URL.revokeObjectURL(items[index].url)
     items.splice(index, 1)
     render()
@@ -28,10 +40,11 @@ export function photoPicker(root) {
     add.disabled = items.length >= 3
     root.querySelector("#photo-count").textContent = items.length + " of 3"
     root.querySelector("#photo-privacy").hidden = !items.length
-    if (!items.length) without.hidden = true
+    without.hidden = true
     items.forEach(({url}, i) => {
       const tile = document.createElement("div")
       const image = new Image()
+      image.onload = checkSize
       image.src = url
       image.alt = "Photo " + (i+1)
       const change = button("Replace", () => { replacing = i; picker.click() })
@@ -79,6 +92,11 @@ export function photoPicker(root) {
       if (slot) slot.append(root)
     },
     selected: () => items.length > 0,
+    async validSize() {
+      // Let the server decide format support if the browser cannot preview a file.
+      await Promise.allSettled(Array.from(replace.querySelectorAll("img"), image => image.decode()))
+      return checkSize()
+    },
     request(revision) {
       const body = new FormData()
       body.append("revision", String(revision))

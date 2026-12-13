@@ -65,6 +65,118 @@ defmodule Apology.PhotosTest do
     end
   end
 
+  test "cutoff excludes the exact instant" do
+    deadline = ~U[2026-12-20 12:00:00.000000Z]
+    assert Photos.available_at?(deadline, DateTime.add(deadline, -1, :microsecond))
+    refute Photos.available_at?(deadline, deadline)
+    refute Photos.available_at?(deadline, DateTime.add(deadline, 1, :microsecond))
+  end
+
+  test "writer and IP budgets have independent counts, byte limits and window resets" do
+    alias Apology.Photos.Limiter
+    initial = {nil, %{}}
+
+    full =
+      Enum.reduce(1..3, initial, fn _, state ->
+        {true, next} = Limiter.admit({1, :a, 32_000_000}, 10, state)
+        next
+      end)
+
+    assert {false, ^full} = Limiter.admit({1, :b, 1}, 10, full)
+    assert {true, _} = Limiter.admit({2, :a, 1}, 10, full)
+    assert {true, _} = Limiter.admit({1, :a, 1}, 11, full)
+
+    counted =
+      Enum.reduce(1..60, initial, fn n, state ->
+        {true, next} = Limiter.admit({div(n - 1, 8), :a, 1}, 10, state)
+        next
+      end)
+
+    assert {false, _} = Limiter.admit({0, :b, 1}, 10, counted)
+    assert {false, _} = Limiter.admit({99, :a, 1}, 10, counted)
+    assert {true, _} = Limiter.admit({99, :b, 1}, 10, counted)
+  end
+
+  test "truncated JPEGs are rejected and profiled JPEGs are converted and stripped", %{
+    upload: file
+  } do
+    img = Operation.black!(30, 20, bands: 3)
+    jpeg = Operation.jpegsave_buffer!(img, profile: "srgb")
+    assert jpeg =~ "ICC_PROFILE"
+    file = %{file | content_type: "image/jpeg"}
+    File.write!(file.path, jpeg)
+    assert {:ok, _, result} = Processor.process(file)
+    refute result =~ "ICC_PROFILE"
+    File.write!(file.path, binary_part(jpeg, 0, byte_size(jpeg) - 2))
+    assert {:error, :invalid_photo} = Processor.process(file)
+  end
+
+  test "account deletion queues final object cleanup", %{upload: file, owner: owner, draft: id} do
+    {:ok, _} = Photos.confirm(owner, id, 1, [file])
+    assert map_size(PhotoStore.objects()) == 1
+    Repo.delete!(Accounts.get_user!(owner))
+    assert Repo.all(Photos) == []
+    assert Repo.exists?("pending_photo_deletions")
+    Photos.drain()
+    assert PhotoStore.objects() == %{}
+  end
+
+  test "replays never extend photo access and day 90 retains the account text", %{
+    upload: file,
+    owner: owner,
+    draft: id
+  } do
+    {:ok, receipt} = Photos.confirm(owner, id, 1, [file])
+    eid = Repo.get!(Draft, id).exchange_id
+    key = Path.basename(receipt.link)
+    {:ok, {letter, _}} = Private.fetch(eid, key)
+    {:ok, _} = Photos.fetch(eid, 1, key)
+    {:ok, ^receipt} = Photos.confirm(owner, id, 1, [file])
+    assert Repo.get!(Private.Exchange, eid).photos_expire_at == letter.photos_expire_at
+    {:ok, _} = Private.respond(eid, key, %{"choice" => "decline"})
+    now = DateTime.utc_now()
+
+    Repo.get!(Private.Exchange, eid)
+    |> Ecto.Changeset.change(
+      created_at: DateTime.add(now, -90, :day),
+      photos_expire_at: DateTime.add(now, -83, :day),
+      expires_at: now
+    )
+    |> Repo.update!()
+
+    Private.purge_expired()
+    Photos.sweep()
+    assert {:error, :missing} = Private.fetch(eid, key)
+    assert {:ok, {kept, _}} = Private.fetch(eid, {:account, owner, "sent"})
+    assert kept.response["choice"] == "decline"
+    assert Photos.visible(kept) == :expired
+    assert PhotoStore.objects() == %{}
+  end
+
+  test "a stalled decoder is stopped and reported as a processing failure" do
+    task = Task.Supervisor.async_nolink(Apology.PhotoTasks, fn -> Process.sleep(:infinity) end)
+    assert {:error, :processing_failed} = Processor.await(task, 0)
+    refute Process.alive?(task.pid)
+  end
+
+  test "saturated decoder pool preserves the draft and returns limited", %{
+    upload: file,
+    owner: owner,
+    draft: id
+  } do
+    tasks =
+      for _ <- 1..2,
+          do: Task.Supervisor.async_nolink(Apology.PhotoTasks, fn -> Process.sleep(:infinity) end)
+
+    try do
+      assert {:error, :limited} = Photos.confirm(owner, id, 1, [file])
+      assert is_nil(Repo.get!(Draft, id).exchange_id)
+      assert PhotoStore.objects() == %{}
+    after
+      for task <- tasks, do: Task.shutdown(task, :brutal_kill)
+    end
+  end
+
   test "concurrent confirmations keep one receipt and one object", %{
     upload: file,
     owner: owner,

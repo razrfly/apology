@@ -203,6 +203,7 @@ if config_env() == :prod and System.get_env("LETTER_DELIVERY") == "enabled" do
 end
 
 config :apology, :photos,
+  private_ingress: config_env() == :prod,
   enabled: System.get_env("PHOTOS_ENABLED") == "true",
   bucket: System.get_env("R2_PHOTOS_BUCKET"),
   account: System.get_env("R2_ACCOUNT_ID"),

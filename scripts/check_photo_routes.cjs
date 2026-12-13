@@ -30,7 +30,10 @@ async function verify() {
   const req = new Request(url,{method:"POST",body})
   const bytes = await req.arrayBuffer()
   req.headers.set("content-length",String(bytes.byteLength))
+  req.headers.set("CF-Connecting-IP","192.0.2.1")
+  req.headers.set("X-Apolojee-Photo-IP","192.0.2.2")
   const forwarded = await send(new Request(url,{method:"POST",body:bytes,headers:req.headers}))
+  assert.equal(forwarded.headers.get("X-Apolojee-Photo-IP"),"192.0.2.1")
   assert.equal((await forwarded.arrayBuffer()).byteLength,bytes.byteLength)
   for(const size of [null,"32000001"]) {
     if(size) req.headers.set("content-length",size)

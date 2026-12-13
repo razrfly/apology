@@ -3,8 +3,8 @@ defmodule Apology.Private.Expiry do
   def start_link(_), do: GenServer.start_link(__MODULE__, nil, name: __MODULE__)
 
   def init(nil) do
-    Process.send_after(self(), :purge, :timer.hours(1))
-    Process.send_after(self(), :drain_photos, :timer.minutes(1))
+    Process.send_after(self(), :purge, :timer.minutes(1))
+    Process.send_after(self(), :drain_photos, :timer.minutes(2))
     {:ok, nil}
   end
 
