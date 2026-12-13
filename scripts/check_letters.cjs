@@ -13,7 +13,7 @@ async function check(browser, width) {
   const {randomUUID,randomBytes} = require("node:crypto")
   const id = randomUUID()
   const key = randomBytes(32).toString("base64url")
-  const response = await context.request.put("/api/thread/"+id,{
+  const response = await context.request.put("/api/fixtures/letters/"+id,{
     headers:{Authorization:"Bearer "+key,Accept:"application/json"},
     data:{sender_name:"Cindy Morgan",recipient_name:"Jeff",kind:"request",message:"I felt left out when the plans changed. Can we talk about what happened?"}
   })

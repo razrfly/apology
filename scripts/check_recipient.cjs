@@ -7,7 +7,7 @@ async function test(browser,kind,choice,width){
   const context=await browser.newContext({baseURL:"http://localhost:"+(process.env.PORT||4198),viewport:{width,height:820}})
   const p=await context.newPage()
   p.setDefaultTimeout(4500)
-  const response=await context.request.put("/api/thread/"+randomUUID(),{
+  const response=await context.request.put("/api/fixtures/letters/"+randomUUID(),{
     headers:{Authorization:"Bearer "+randomBytes(32).toString("base64url"),Accept:"application/json"},
     data:{sender_name:"Jeff",recipient_name:"Cindy",kind,message:"I missed our call. I wanted to talk about it."}
   })

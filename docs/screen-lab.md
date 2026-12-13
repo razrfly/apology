@@ -30,7 +30,7 @@ mix playground setup
 mix playground recipient.read
 ```
 
-Dependency and Chromium installation require network access initially. The reader uses checked-in CSS, JavaScript and artwork. No writer asset build or production export is needed. Setup is repeatable and migrates only **apology_screen_lab**. The first launch opens a headed browser with Cindy’s apology already open. Keep the terminal attached.
+Dependency and Chromium installation require network access initially. The reader uses checked-in CSS, JavaScript and artwork. The guest launcher needs no writer build. The signed-in suite below also exercises the photo writer. Setup is repeatable and migrates only **apology_screen_lab**. The first launch opens a headed browser with Cindy’s apology already open. Keep the terminal attached.
 
 ## Fictional people and roles
 
@@ -118,11 +118,12 @@ For example, to test long copy, duplicate the offer entry in the catalog under a
 After installing Screen Lab’s Chromium dependencies, run the following from the project root in a clean shell with local PostgreSQL.
 
 ```sh
+mix assets.build
 mix test test/screen_lab_accounts_test.exs test/apology/reply_notice_test.exs --include screen_lab_browser
 MIX_ENV=test mix run --no-start scripts/preview_letters.exs
 ```
 
-The first command starts a temporary loopback endpoint in the test database sandbox. Cindy confirms a request. Jeff opens and saves it, sends a conditional apology and reads Cindy’s answer. A third account tries both links. The check covers preference changes, logout, and one local Swoosh email for each participant. ExUnit rolls back the fixtures. The browser test is opt-in. The queue tests run with ordinary `mix test` too.
+The build refreshes the writer assets. The test command starts a temporary loopback endpoint in the test database sandbox. Cindy confirms a request. Jeff opens and saves it, sends a conditional apology and reads Cindy’s answer. A third account tries both links. The check covers preference changes, logout, and one local Swoosh email for each participant. ExUnit rolls back the fixtures. The browser test is opt-in. The queue tests run with ordinary `mix test` too.
 
 The test signs short-lived tokens with an ephemeral key and uses the existing session controller. An in-process Clerk substitute handles verification and revocation. No new login route, provider credentials or real emails are needed. This checks our session handling and the sign-in redirect, but skips the external Clerk widget. The second command writes six examples from the shared renderer to `tmp/letter-emails/index.html`.
 

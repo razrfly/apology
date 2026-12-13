@@ -1,10 +1,10 @@
-defmodule ApologyWeb.ThreadController do
+defmodule ApologyWeb.LetterController do
   use ApologyWeb, :controller
   alias Apology.Private
-  alias ApologyWeb.ThreadHTML
+  alias ApologyWeb.LetterHTML
 
   plug :private_headers
-  plug :authenticate when action in [:create, :show, :respond]
+  plug :authenticate when action in [:retry, :create_fixture, :show, :respond]
 
   def index(conn, %{"intent" => intent}) when intent in ["offer", "request"],
     do: redirect(conn, to: ~p"/write?intent=#{intent}")
@@ -96,20 +96,31 @@ defmodule ApologyWeb.ThreadController do
     end
   end
 
-  def create(conn, %{"photos" => _}), do: send_resp(conn, 415, "")
+  def retry(conn, _) do
+    case Private.fetch(conn.assigns.letter_id, conn.assigns.secret) do
+      {:ok, {_, :sender}} = found -> result(conn, found)
+      _ -> result(conn, {:error, :missing})
+    end
+  end
 
-  def create(conn, params),
+  def create_fixture(%{remote_ip: ip} = conn, _)
+      when ip not in [{127, 0, 0, 1}, {0, 0, 0, 0, 0, 0, 0, 1}],
+      do: result(conn, {:error, :missing})
+
+  def create_fixture(conn, %{"photos" => _}), do: send_resp(conn, 415, "")
+
+  def create_fixture(conn, params),
     do:
       result(
         conn,
-        Private.create(conn.assigns.thread_id, conn.assigns.secret, params, conn.remote_ip)
+        Private.create(conn.assigns.letter_id, conn.assigns.secret, params, conn.remote_ip)
       )
 
   def show(conn, _params),
-    do: result(conn, Private.fetch(conn.assigns.thread_id, conn.assigns.secret))
+    do: result(conn, Private.fetch(conn.assigns.letter_id, conn.assigns.secret))
 
   def respond(conn, params),
-    do: result(conn, Private.respond(conn.assigns.thread_id, conn.assigns.secret, params))
+    do: result(conn, Private.respond(conn.assigns.letter_id, conn.assigns.secret, params))
 
   defp result(conn, {:ok, {exchange, role}}) do
     revision =
@@ -120,7 +131,7 @@ defmodule ApologyWeb.ThreadController do
       end
 
     fragment =
-      Phoenix.Template.render_to_string(ThreadHTML, "conversation", "html", %{
+      Phoenix.Template.render_to_string(LetterHTML, "conversation", "html", %{
         exchange: exchange,
         role: role,
         choices: Private.choices(exchange, role)
@@ -174,7 +185,7 @@ defmodule ApologyWeb.ThreadController do
     with {:ok, id} <- Ecto.UUID.cast(conn.path_params["id"]),
          ["Bearer " <> key] <- get_req_header(conn, "authorization"),
          true <- byte_size(key) == 43 and Regex.match?(~r/\A[A-Za-z0-9_-]+\z/, key) do
-      conn |> assign(:thread_id, id) |> assign(:secret, key)
+      conn |> assign(:letter_id, id) |> assign(:secret, key)
     else
       _ -> conn |> result({:error, :missing}) |> halt()
     end

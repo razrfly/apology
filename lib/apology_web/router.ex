@@ -14,6 +14,14 @@ defmodule ApologyWeb.Router do
     plug :fetch_session
   end
 
+  if Application.compile_env(:apology, :dev_routes, false) or
+       Application.compile_env(:apology, :invitation_test_routes, false) do
+    scope "/api/fixtures", ApologyWeb do
+      pipe_through :api
+      put "/letters/:id", LetterController, :create_fixture, log: false
+    end
+  end
+
   scope "/api/thread", ApologyWeb do
     pipe_through :private_photo
     get "/:id/photos/:position", PhotoController, :show, log: false
@@ -69,25 +77,25 @@ defmodule ApologyWeb.Router do
   end
 
   scope "/", ApologyWeb do
-    get "/thread/card/:id/image.png", ThreadController, :image, log: false
-    get "/thread/card/:id", ThreadController, :card, log: false
-    get "/thread", ThreadController, :index, log: false
-    post "/thread", ThreadController, :open, log: false
+    get "/thread/card/:id/image.png", LetterController, :image, log: false
+    get "/thread/card/:id", LetterController, :card, log: false
+    get "/thread", LetterController, :index, log: false
+    post "/thread", LetterController, :open, log: false
 
     if Application.compile_env(:apology, :dev_routes, false) or
          Application.compile_env(:apology, :invitation_test_routes, false) do
-      get "/letter/:invitation", ThreadController, :index, log: false
-      post "/letter/:invitation", ThreadController, :open, log: false
-      get "/invite/:invitation", ThreadController, :index, log: false
-      post "/invite/:invitation", ThreadController, :open, log: false
+      get "/letter/:invitation", LetterController, :index, log: false
+      post "/letter/:invitation", LetterController, :open, log: false
+      get "/invite/:invitation", LetterController, :index, log: false
+      post "/invite/:invitation", LetterController, :open, log: false
     end
   end
 
   scope "/api/thread", ApologyWeb do
     pipe_through :api
-    put "/:id", ThreadController, :create, log: false
-    get "/:id", ThreadController, :show, log: false
-    post "/:id", ThreadController, :respond, log: false
+    put "/:id", LetterController, :retry, log: false
+    get "/:id", LetterController, :show, log: false
+    post "/:id", LetterController, :respond, log: false
   end
 
   # Other scopes may use custom stacks.
