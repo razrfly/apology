@@ -39,3 +39,4 @@ npm-debug.log
 /assets/vendor/oatmeal/
 
 .env
+/scripts/screen_lab/node_modules/

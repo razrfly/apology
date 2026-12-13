@@ -1,0 +1,87 @@
+# Screen Lab
+
+Open a real Apolojee letter as Sam, reply, and see the result as Alex. The lab starts its own Phoenix endpoint and Chromium. It needs no running server, sign-in or mail provider. Use the [Mix task index](../README.md#mix-tasks) for a short reference.
+
+## Quick start
+
+Run from the root of a clean development checkout. Tested with Elixir 1.18.4, OTP 28, PostgreSQL 18.3, Node 23.11 and npm on macOS. Use Node 22 or newer and local PostgreSQL on 127.0.0.1 port 5432 with the development role from config/dev.exs and database creation privileges. Use a clean shell without provider credentials. Keep your normal .env file in place. The lab never needs its contents.
+
+```sh
+mix deps.get
+mix compile
+(cd scripts/screen_lab && npm ci && npx playwright install chromium)
+mix help playground
+mix playground list
+mix playground setup
+mix playground recipient.read
+```
+
+Dependency and Chromium installation require network access initially. The reader uses checked-in CSS, JavaScript and artwork. No writer asset build or production export is needed. Setup is repeatable and migrates only **apology_screen_lab**. The first launch opens a headed browser with Alex’s apology already open. Keep the terminal attached.
+
+## Fictional people and roles
+
+- **Sam** is a guest recipient using the private invitation. No account is created.
+- **Alex** uses the sender return link in a separate browser context. This demonstrates what the sender sees via that link. My letters, Clerk login and notification delivery require separate integration checks.
+- A **scenario** is a named starting state. A **run** is one disposable exchange with fresh credentials. Launch opens it interactively. Capture renders the same reader headlessly. Reset ends that run and creates a new one.
+
+## Scenario catalog
+
+| ID | Starting view | Positive response in verify |
+| --- | --- | --- |
+| `recipient.read` | Sam reads Alex’s apology for missing a concert | Accept |
+| `recipient.request` | Sam reads Alex’s request after a change of plans | Write an apology |
+
+The authoritative [catalog](../dev/screen_lab/catalog.ex) feeds list, launch, verify and capture. The two cases use the real reader, normal response validation and separate participant permissions.
+
+## Walkthroughs
+
+### Decline, inspect, reset and accept
+
+1. Launch `mix playground recipient.read`. Click **Reply to Alex**, **Decline**, then **Review reply**. **Decide later** returns without sending.
+2. Choose Decline again and confirm **Send to Alex**. Type `sender` and press Enter in the terminal. Check that Alex sees **Declined**. Returning to the sender reloads the exchange.
+3. Type `guest` to return to Sam. Type `reset` to close both windows and start with a fresh letter. Accept instead, confirm and type `sender`. Alex should see **Accepted**.
+4. Type `quit` for normal cleanup. Run `mix playground recipient.request` for a request. A written apology requires a message. For concurrent sessions use different ports and start a separate command per terminal.
+
+### Capture and inspect
+
+```sh
+mix playground capture recipient.read
+mix playground capture recipient.request
+```
+
+Open the printed index path in your browser. Each `tmp/screen_lab/<scenario>/index.html` links to full-page PNGs at 390 × 844 and 1240 × 900 viewport sizes. Images may be taller than the viewport. The adjacent manifest records light theme, viewport dimensions, time, commit, local edits and pass/fail. A failed attempt marks prior output stale and keeps the previous pair. Run one capture at a time per scenario. The ignored files stay local. The timestamp identifies the checkout capture, not a deployment.
+
+## Full task reference
+
+| Command | Result |
+| --- | --- |
+| `mix help playground` | Offline CLI help after compilation |
+| `mix playground list` | Catalog IDs and starting roles without a database |
+| `mix playground setup` | Create or migrate the isolated database and its lab-only cleanup table |
+| `mix playground recipient.read` | Launch an apology and wait for terminal commands |
+| `mix playground recipient.request --port 4201` | Launch a request with an alternate server port |
+| `mix playground capture recipient.read` | Generate a local index and two images |
+| `mix playground verify recipient.read` | Exercise decline and reset, then accept, checking both views |
+| `mix playground verify recipient.request` | Exercise decline and reset, then apologize, checking both views |
+| `mix playground cleanup` | Count registered runs older than 24 hours without deleting them |
+| `mix playground cleanup --apply` | Delete only those old lab exchanges after reviewing the count |
+
+Replace the scenario ID on any browser command. Default port 4198, valid range 1024–65535. No secrets go in command arguments. Keep private links out of logs and screenshots. Production builds omit the dev tasks. The lab starts the Repo and, when needed, the endpoint, telemetry and PubSub without starting the delivery or expiry workers. A local run uses its own creation bucket. Normal HTTP quotas are unchanged.
+
+## Troubleshooting
+
+- **Unknown task** — use the checkout containing dev/playground.ex with MIX_ENV=dev. Run mix deps.get and mix compile before requesting help.
+- **Unsafe environment** — start a clean shell without DATABASE_URL, PGHOST, PGHOSTADDR, PGSERVICE, Clerk keys, Resend keys or webhook secret. Keep RESEND_LIVE and LETTER_DELIVERY unset. The lab requires the local mail adapter. Do not copy production credentials.
+- **Database missing** — check local PostgreSQL and run mix playground setup. Never use mix ecto.reset to reset a scenario.
+- **Port occupied** — use --port 4201 or another free loopback port. The launcher will not reuse an existing server.
+- **Chromium missing** — repeat the npm installation in Quick start. Headed launch needs a desktop. Use verify or capture on a headless machine.
+- **Interrupted session** — use quit normally. After a crash, inspect cleanup before applying it. Apply also affects any lab sessions left open over 24 hours.
+- **Capture failed** — inspect the terminal step, fix the dependency or screen and rerun. Check manifest status before using an older image.
+
+## Tips for agents
+
+Run list, then verify both scenarios and capture the screen you changed. Check the actual outcome, not only that Chromium started. Use mix precommit for the full suite. Production delivery and Clerk integration remain separate. For authenticated saves see [the existing mailbox check](../scripts/check_letters.cjs). For all six reply paths see [the HTTP-based recipient check](../scripts/check_recipient.cjs).
+
+### Add a scenario
+
+For example, to test long copy, duplicate the offer entry in the catalog under a new ID such as `recipient.long`, change its title and message and keep the offer kind. The common viewer and selectors apply to the opened reader. Add a test for its intended state. Run list, launch, verify and capture with the new ID. Inspect the narrow view for overflow. Update this guide and the command table in the same change. A different screen needs its own browser steps and assertions in scripts/screen_lab/run.cjs. Use ordinary application actions rather than injecting a mock page.

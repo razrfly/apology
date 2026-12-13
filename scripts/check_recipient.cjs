@@ -1,3 +1,4 @@
+const {openReader}=require("./screen_lab/reader.cjs")
 const {chromium}=require("playwright")
 const assert=require("node:assert/strict")
 const {randomUUID,randomBytes}=require("node:crypto")
@@ -14,11 +15,7 @@ async function test(browser,kind,choice,width){
   const {invite}=await response.json()
   let writes=0
   p.on("request",r=>{if(r.method()==="POST"&&r.url().includes("/api/thread/"))writes++})
-  await p.goto("/invite/"+invite)
-  assert(!await p.isVisible("#reader"))
-  await p.click("#open-letter")
-  await p.waitForSelector("#save-start")
-  assert(await p.isVisible("[role=log]"))
+  await openReader(p,invite)
   await p.click("#reply-start")
   assert.equal(await p.locator(".choice").count(),3)
   await p.click('[data-choice="'+choice+'"]')

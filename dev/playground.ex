@@ -1,0 +1,169 @@
+defmodule Mix.Tasks.Playground do
+  use Mix.Task
+  alias ScreenLab.{Catalog, Local}
+  @shortdoc "Launch or capture a fictional two-person letter on loopback"
+  @moduledoc """
+  Run a dev-only Screen Lab session from the repository root.
+
+  ## Usage and examples
+
+      mix playground list
+      mix playground setup
+      mix playground recipient.read
+      mix playground recipient.request --port 4201
+      mix playground capture recipient.read
+      mix playground verify recipient.request
+      mix playground cleanup
+      mix playground cleanup --apply
+
+  List shows scenario IDs offline. Setup creates and migrates only the local
+  apology_screen_lab database. A scenario opens Sam's reader in Chromium.
+  Enter sender, guest, reset or quit in this terminal. Reset replaces this
+  exchange. Quit removes it. Capture writes a local index and two images in
+  tmp/screen_lab/<scenario>. Verify exercises review, decline and a fresh
+  positive reply headlessly. Cleanup counts lab runs older than 24 hours.
+  Only --apply deletes them. --port selects a free loopback port (default 4198).
+  Use a clean shell without database overrides, delivery or provider credentials.
+  For missing dependencies or setup errors see docs/screen-lab.md.
+  """
+  def run(args) do
+    if Mix.env() != :dev, do: Mix.raise("Use MIX_ENV=dev for Screen Lab.")
+    {opts, words} = OptionParser.parse!(args, strict: [port: :integer, apply: :boolean])
+    port = Keyword.get(opts, :port, 4198)
+    if port not in 1024..65535 or (opts[:apply] && words != ["cleanup"]), do: usage()
+
+    case words do
+      ["list"] ->
+        for s <- Catalog.all(), do: IO.puts("#{s.id}  #{s.title} — #{s.viewer}")
+
+      ["setup"] ->
+        start(:setup, port)
+        IO.puts("apology_screen_lab ready")
+
+      ["cleanup"] ->
+        start(:cleanup, port)
+        apply? = Keyword.get(opts, :apply, false)
+
+        IO.puts(
+          "#{Local.cleanup(apply?)} stale runs #{if apply?, do: "removed", else: "found (dry run)"}"
+        )
+
+      [id] ->
+        launch("launch", id, port)
+
+      [mode, id] when mode in ["capture", "verify"] ->
+        launch(mode, id, port)
+
+      _ ->
+        usage()
+    end
+  end
+
+  defp usage,
+    do: Mix.raise("Use mix playground list or mix help playground for supported commands.")
+
+  defp start(mode, port) do
+    Local.guard_env!()
+    Mix.Task.run("app.config")
+    Local.start(mode, port)
+  end
+
+  defp launch(mode, id, port) do
+    scenario = Catalog.find(id) || usage()
+
+    Local.guard_env!()
+
+    if mode == "capture" do
+      dir = Path.expand("tmp/screen_lab/" <> id)
+      ScreenLab.Output.publish(dir, fn stage -> execute(mode, scenario, port, stage) end)
+      IO.puts("Open " <> Path.join(dir, "index.html"))
+    else
+      execute(mode, scenario, port, nil)
+    end
+  end
+
+  defp execute(mode, scenario, port, stage) do
+    node = System.find_executable("node") || Mix.raise("Install Node.js first.")
+
+    unless File.exists?("scripts/screen_lab/node_modules/playwright/package.json"),
+      do: Mix.raise("Run npm ci in scripts/screen_lab first.")
+
+    case :gen_tcp.listen(port, [:binary, reuseaddr: true, ip: {127, 0, 0, 1}]) do
+      {:ok, socket} -> :gen_tcp.close(socket)
+      _ -> Mix.raise("Port #{port} unavailable. Choose another with --port.")
+    end
+
+    start(:server, port)
+
+    session(
+      node,
+      %{stageDir: stage, mode: mode, scenario: scenario, base: "http://127.0.0.1:#{port}"},
+      0
+    )
+  end
+
+  defp session(node, opts, iteration) do
+    run = Local.create(opts.scenario)
+
+    action =
+      try do
+        child =
+          Port.open({:spawn_executable, node}, [
+            :binary,
+            :exit_status,
+            {:line, 4096},
+            args: ["scripts/screen_lab/run.cjs"]
+          ])
+
+        Port.command(child, [
+          Jason.encode!(Map.merge(opts, %{run: run, iteration: iteration})),
+          "\n"
+        ])
+
+        listen(child, opts.mode)
+      after
+        Catalog.remove(run.id)
+      end
+
+    if action == :reset, do: session(node, opts, iteration + 1)
+  end
+
+  defp listen(child, mode) do
+    receive do
+      {^child, {:data, {:eol, "READY"}}} when mode == "launch" ->
+        input = Task.async(fn -> IO.gets("Enter sender / guest / reset / quit > ") end)
+
+        receive do
+          {ref, line} when ref == input.ref ->
+            Process.demonitor(ref, [:flush])
+            command = if is_binary(line), do: String.trim(line), else: "quit"
+
+            Port.command(child, [
+              if(command in ~w(sender guest reset quit), do: command, else: "help"),
+              "\n"
+            ])
+
+            listen(child, mode)
+
+          {^child, {:exit_status, status}} ->
+            Task.shutdown(input, :brutal_kill)
+            finish(status)
+        end
+
+      {^child, {:data, {:eol, msg}}} ->
+        IO.puts(msg)
+        listen(child, mode)
+
+      {^child, {:exit_status, status}} ->
+        finish(status)
+    after
+      60000 ->
+        Port.close(child)
+        Mix.raise("Screen Lab timed out.")
+    end
+  end
+
+  defp finish(0), do: :ok
+  defp finish(42), do: :reset
+  defp finish(_), do: Mix.raise("Screen Lab browser failed. See docs/screen-lab.md.")
+end
