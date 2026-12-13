@@ -1,5 +1,7 @@
+import {bindPhotos} from "/brand-assets/private-photos.js"
 import {bindReply} from "/brand-assets/reply.js"
 const mailbox = document.getElementById("mailbox")
+bindPhotos(mailbox)
 const layoutKey = "apolojee.letters.layout"
 const toggles = mailbox.querySelectorAll("[data-layout]")
 function layout(value) {

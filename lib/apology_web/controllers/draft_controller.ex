@@ -5,6 +5,9 @@ defmodule ApologyWeb.DraftController do
   plug :private_response
   plug :authenticate when action in [:show, :save, :confirm]
 
+  plug :parse_photos when action == :confirm
+  defp parse_photos(conn, opts), do: ApologyWeb.PhotoUpload.parse(conn, opts)
+
   defp private_response(conn, _) do
     conn = put_resp_header(conn, "cache-control", "private, no-store")
     if Clerk.public(), do: conn, else: conn |> send_resp(404, "") |> halt()
@@ -64,6 +67,12 @@ defmodule ApologyWeb.DraftController do
   def confirm(conn, %{"id" => id}) do
     result =
       case conn.body_params do
+        _ when conn.private.photo_upload ->
+          ApologyWeb.PhotoUpload.confirm(conn, id)
+
+        %{"photos" => _} ->
+          {:error, :invalid_photo}
+
         %{"action" => "appearance"} = attrs ->
           Apology.Delivery.appearance(conn.assigns.writer_id, id, attrs)
 
@@ -82,6 +91,8 @@ defmodule ApologyWeb.DraftController do
       {:error, :changed} -> send_resp(conn, 409, "")
       {:error, :limited} -> send_resp(conn, 429, "")
       {:error, :blocked} -> send_resp(conn, 422, "")
+      {:error, :invalid_photo} -> send_resp(conn, 415, "")
+      {:error, reason} when reason in [:storage, :not_configured] -> send_resp(conn, 503, "")
       _ -> send_resp(conn, 404, "")
     end
   end

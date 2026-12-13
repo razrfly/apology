@@ -201,3 +201,10 @@ if config_env() == :prod and System.get_env("LETTER_DELIVERY") == "enabled" do
     if String.trim(System.fetch_env!(name)) == "", do: raise("Missing #{name}")
   end
 end
+
+config :apology, :photos,
+  enabled: System.get_env("PHOTOS_ENABLED") == "true",
+  bucket: System.get_env("R2_PHOTOS_BUCKET"),
+  account: System.get_env("R2_ACCOUNT_ID"),
+  access_key_id: System.get_env("R2_PHOTOS_ACCESS_KEY_ID"),
+  secret_access_key: System.get_env("R2_PHOTOS_SECRET_ACCESS_KEY")

@@ -282,3 +282,16 @@ html.composer {
   #composer #edit-appearance small {order:3;flex-basis:100%;padding-left:29px}
   #edit-appearance span:last-child {margin-left:auto}
 }
+
+#photo-picker{border:1px dashed var(--line);border-radius:16px;padding:12px 16px;background:var(--surface);font-size:14px}
+#composer #photo-picker button{font-weight:620;padding:6px 0;text-underline-offset:3px}
+#composer #photo-picker button:hover{text-decoration:underline}
+#composer #photo-picker p{font-size:13px;line-height:1.45;color:var(--quiet);margin-top:5px}
+#composer #photo-picker #photo-error:not(:empty){color:light-dark(#98200f,#ffb8a5)}
+#photo-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#photo-list:not(:empty){margin:12px 0}
+#photo-list img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+#photo-list button{display:block;width:100%;font-size:12px}
+#composer #photo-picker #add-photos{display:flex;align-items:center;gap:6px;min-height:40px}
+#photo-picker .fieldset{display:none!important}
+#composer #photo-picker #add-photos:disabled{opacity:.55;cursor:default}

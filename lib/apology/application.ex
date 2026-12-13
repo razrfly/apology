@@ -4,12 +4,19 @@ defmodule Apology.Application do
   @moduledoc false
 
   use Application
+  require Logger
 
   @impl true
   def start(_type, _args) do
+    if Application.fetch_env!(:apology, :photos)[:enabled] && !Apology.Photos.enabled?() do
+      Logger.error("Photos disabled because R2 credentials are incomplete")
+    end
+
     children = [
       ApologyWeb.Telemetry,
       Apology.Repo,
+      Apology.Photos.Limiter,
+      {Task.Supervisor, name: Apology.PhotoTasks, max_children: 2},
       Apology.Private.Expiry,
       Apology.DispatchWorker,
       {DNSCluster, query: Application.get_env(:apology, :dns_cluster_query) || :ignore},

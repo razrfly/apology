@@ -3,7 +3,7 @@ const {guard} = require("./guard.cjs")
 const {openReader} = require("./reader.cjs")
 const assert = require("node:assert/strict")
 let stage = "setup"
-async function check({tokens,base,id,invite,guestId,guestKey}) {
+async function check({photo,tokens,base,id,invite,guestId,guestKey}) {
   const browser = await chromium.launch()
   let blocked = false
   try {
@@ -126,6 +126,54 @@ async function check({tokens,base,id,invite,guestId,guestKey}) {
     await other.click("#confirm-delete")
     await other.waitForURL("**/write?view=letters&box=received")
     assert.equal(await other.locator(".item").count(),0)
+    stage = "photo writer"
+    await cindy.goto("/write?intent=offer")
+    await cindy.fill("#letter_recipient","Jeff")
+    await cindy.click("#continue")
+    await cindy.fill("#letter_sender","Cindy")
+    await cindy.fill("#letter_message","Sorry about the dishes.")
+    stage = "photo picker"
+    const file = {name:"test.png",mimeType:"image/png",buffer:Buffer.from(photo,"base64")}
+    await cindy.setInputFiles("#photo-picker input",[file,file])
+    await cindy.click('[aria-label="Remove photo 1"]')
+    await cindy.click("#preview-letter")
+    assert.equal(await cindy.locator("#photos-preview img").count(),1)
+    await cindy.click("#choose-delivery")
+    stage = "photo draft"
+    await cindy.click("#ready")
+    stage = "review saved photo"
+    await cindy.waitForSelector("#delivery-next")
+    assert.equal(await cindy.locator("#photos-signin img").count(),1)
+    stage = "invalid photo and recovery"
+    await cindy.setInputFiles("#photo-picker input",{...file,buffer:Buffer.from("invalid")})
+    await cindy.click("#delivery-next")
+    await cindy.waitForSelector("#without-photos")
+    assert.equal(await cindy.innerText("#delivery-next"),"Try again")
+    await cindy.click('[aria-label="Remove photo 2"]')
+    stage = "photo send"
+    await cindy.click("#delivery-next")
+    await cindy.waitForFunction(()=>document.querySelector("#private-url")?.textContent.includes("/letter/"))
+    const key = (await cindy.textContent("#private-url")).split("/").pop()
+    stage = "guest photo"
+    await openReader(guest,key)
+    async function reveal(page) {
+      const image = page.locator("[data-gallery] img")
+      assert.equal(await image.getAttribute("src"),null)
+      await page.click("[data-photos] button")
+      await page.waitForFunction(()=>document.querySelector("[data-gallery] img")?.naturalWidth===32)
+      assert.match(await page.getAttribute("[data-gallery] a","href"),/^mailto:info@apolojee.com\?subject=Report%20photo%20[a-f0-9-]{36}$/)
+      await page.click("[data-photos] button")
+      assert.equal(await image.getAttribute("src"),null)
+    }
+    await reveal(guest)
+    stage = "saved photo"
+    await jeff.setViewportSize({width:1280,height:900})
+    await openReader(jeff,key)
+    await jeff.click("#save-start")
+    await jeff.click("#save-confirm")
+    await jeff.click("#saved-letter")
+    await jeff.waitForSelector("#reader")
+    await reveal(jeff)
     stage = "logout"
     const {csrf} = await (await jeff.request.get("/write/session")).json()
     assert.equal((await jeff.request.delete("/write/session",{headers:{"x-csrf-token":csrf}})).status(),204)

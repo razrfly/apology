@@ -97,6 +97,7 @@ defmodule ApologyWeb.ThreadHTML do
             <.original exchange={@exchange} />
           <% end %>
         </div>
+        <.private_photos photos={Apology.Photos.visible(@exchange)} exchange={@exchange} />
         <button :if={@choices != []} id="reply-start" class="primary" data-panel="choices">
           Reply to {@other} →
         </button>
@@ -175,6 +176,45 @@ defmodule ApologyWeb.ThreadHTML do
   defp description("agree"), do: "Agree to the condition, with or without a note."
   defp description("disagree"), do: "Say no to the condition. A note is optional."
   defp description("own"), do: "Write a final answer without accepting or declining."
+
+  defp private_photos(assigns) do
+    ~H"""
+    <%= case @photos do %>
+      <% :expired -> %>
+        <p id="photos-expired">
+          Photos expired · {Date.to_iso8601(DateTime.to_date(@exchange.photos_expire_at))}
+        </p>
+      <% [_|_] -> %>
+        <div id="letter-photos" data-photos>
+          <button type="button" id="reveal-photos" aria-controls="photo-gallery" aria-expanded="false">
+            Show {length(@photos)} {if length(@photos) == 1, do: "photo", else: "photos"}
+          </button>
+          Available until
+          <time datetime={DateTime.to_iso8601(@exchange.photos_expire_at)}>
+            {Date.to_iso8601(DateTime.to_date(@exchange.photos_expire_at))}
+          </time>
+          <div role="status"></div>
+          <div id="photo-gallery" data-gallery hidden>
+            <figure :for={photo <- @photos}>
+              <img
+                data-source={~p"/api/thread/#{@exchange.id}/photos/#{photo.position}"}
+                alt={"Attached photo #{photo.position}"}
+              />
+              <figcaption>
+                <a
+                  href={"mailto:info@apolojee.com?subject=Report%20photo%20#{photo.id}"}
+                  rel="noreferrer"
+                >
+                  Report photo {photo.position}
+                </a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      <% _ -> %>
+    <% end %>
+    """
+  end
 
   defp original(assigns) do
     ~H"""

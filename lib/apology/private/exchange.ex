@@ -12,6 +12,7 @@ defmodule Apology.Private.Exchange do
     field :sender_hash, :binary, redact: true
     field :recipient_hash, :binary, redact: true
     field :creation_bucket, :binary, redact: true
+    field :photos_expire_at, :utc_datetime_usec
     field :expires_at, :utc_datetime_usec
     field :kind, :string
     field :sender_name, :string, redact: true

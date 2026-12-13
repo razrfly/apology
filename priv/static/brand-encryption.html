@@ -33,6 +33,7 @@
   </div>
   <section class="questions" id="key">
     <h2>About the key</h2>
+    <details><summary>Who can see attached photos?</summary><p>Cloudflare encrypts stored photos. Apolojee can process and display them, so they have no end-to-end encryption. Access ends seven days after sending.</p></details>
     <details open><summary>Is this end-to-end encryption?</summary><p>No. With end-to-end encryption, only the participants’ devices hold the keys. Under our plan, Apolojee would hold the key and our server would decrypt the letter after checking the link.</p></details>
     <details><summary>How would the technology work?</summary><p>We plan to use Cloak.Ecto in our Elixir application with AES-256-GCM. This encrypts the text and adds a check that detects changes to the encrypted data. We would store the key separately from the database.</p></details>
     <details><summary>Which details would stay readable?</summary><p>Details used to deliver and manage letters, such as names, letter type and expiry dates, would remain readable to the service.</p></details>

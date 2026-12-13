@@ -110,6 +110,13 @@ export default {
       if (req.method !== 'GET') return new Response(null, {status: 404});
       return Response.redirect('https://apolojee.com' + u.pathname + u.search, 302);
     }
+    if (req.method === "POST" && path.startsWith("/write/drafts/") &&
+        /^multipart\/form-data/i.test(req.headers.get("content-type") || "")) {
+      const length = Number(req.headers.get("content-length"))
+      if (!Number.isSafeInteger(length) || length < 1 || length > 32000000) {
+        return new Response(null, {status:413,headers})
+      }
+    }
     const response = await env.PHOENIX.fetch(req);
     // Keep guest writing available while the existing Thread origin is upgraded.
     if (path !== '/write' || req.method !== 'GET' || response.status !== 404) return response;

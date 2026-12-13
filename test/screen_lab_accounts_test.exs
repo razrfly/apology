@@ -22,7 +22,7 @@ defmodule Apology.ScreenLabAccountsTest do
     Application.put_env(:apology, :clerk,
       public: "test",
       secret: "test",
-      static_writer: true,
+      static_writer: false,
       issuer: "https://example.test",
       origin: "http://localhost",
       options: [
@@ -109,6 +109,9 @@ defmodule Apology.ScreenLabAccountsTest do
     server = start_supervised!({Bandit, plug: ApologyWeb.Endpoint, ip: {127, 0, 0, 1}, port: 0})
     {:ok, {_, port}} = ThousandIsland.listener_info(server)
 
+    start_supervised!(Apology.PhotoStore)
+    Apology.PhotoStore.enable("http://127.0.0.1:#{port}")
+
     env =
       for key <- Map.keys(System.get_env()),
           key not in ~w(PATH HOME USER LANG LC_ALL TMPDIR TMP TEMP XDG_CACHE_HOME PLAYWRIGHT_BROWSERS_PATH),
@@ -126,6 +129,10 @@ defmodule Apology.ScreenLabAccountsTest do
       browser,
       Jason.encode!(%{
         base: "http://127.0.0.1:#{port}",
+        photo:
+          Vix.Vips.Operation.black!(32, 24)
+          |> Vix.Vips.Operation.pngsave_buffer!()
+          |> Base.encode64(),
         tokens: tokens,
         guestId: guest_id,
         guestKey: Path.basename(guest.link),
@@ -134,7 +141,13 @@ defmodule Apology.ScreenLabAccountsTest do
       }) <> "\n"
     )
 
-    assert_receive {^browser, {:exit_status, 0}}, 45000
+    receive do
+      {^browser, {:exit_status, 0}} -> :ok
+      {^browser, {:data, stage}} -> flunk("Browser failed at " <> stage)
+    after
+      45000 -> flunk("Browser timed out")
+    end
+
     refute Agent.get(sessions, &MapSet.member?(&1, "jeff"))
     assert Application.fetch_env!(:apology, Apology.Mailer)[:adapter] == Swoosh.Adapters.Test
     for _ <- 1..3, do: ReplyNotice.dispatch()

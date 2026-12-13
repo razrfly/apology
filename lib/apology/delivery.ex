@@ -190,7 +190,7 @@ defmodule Apology.Delivery do
 
   def appearance(_, _, _), do: {:error, :blocked}
 
-  def confirm(owner, id, revision) do
+  def confirm(owner, id, revision, photos \\ []) do
     with true <- enabled?(), {:ok, uuid} <- Ecto.UUID.cast(id) do
       Repo.transaction(fn ->
         draft =
@@ -204,7 +204,7 @@ defmodule Apology.Delivery do
           draft.revision != revision -> Repo.rollback(:changed)
           draft.exchange_id -> receipt(draft)
           draft.channel == "email" and blocked?(draft.email) -> Repo.rollback(:blocked)
-          true -> issue(draft)
+          true -> issue(draft, photos)
         end
       end)
     else
@@ -212,7 +212,7 @@ defmodule Apology.Delivery do
     end
   end
 
-  defp issue(draft) do
+  defp issue(draft, photos) do
     id = Ecto.UUID.generate()
 
     attrs = %{
@@ -225,7 +225,8 @@ defmodule Apology.Delivery do
     }
 
     case Private.create(id, secret(id), attrs, {:writer, draft.user_id}) do
-      {:ok, _} ->
+      {:ok, {exchange, :sender}} ->
+        Apology.Photos.attach(exchange, photos)
         Private.Participant.add(id, "sender", draft.user_id)
         email = draft.channel == "email"
 

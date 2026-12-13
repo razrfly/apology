@@ -184,6 +184,12 @@ defmodule ApologyWeb.CoreComponents do
     |> input()
   end
 
+  def input(%{type: "file"} = assigns) do
+    ~H"""
+    <input type="file" id={@id} name={@name} multiple={@multiple} class={@class} {@rest} />
+    """
+  end
+
   def input(%{type: "checkbox"} = assigns) do
     assigns =
       assign_new(assigns, :checked, fn ->

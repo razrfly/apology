@@ -1,3 +1,4 @@
+import {bindPhotos} from "/brand-assets/private-photos.js"
 import {bindReply} from "/brand-assets/reply.js"
 const sharedPath = /^\/(letter|invite)\//.test(location.pathname)
 const view = document.querySelector("#view");
@@ -19,6 +20,7 @@ window.addEventListener("focus",refreshAccount)
 
 bindReply(view,status)
 let id, key, revision, pending = false;
+const refreshPhotos = bindPhotos(view,()=>key)
 async function request(method, body) {
   const response = await fetch("/api/thread/" + id, {method,cache:"no-store",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:body && JSON.stringify(body)});
   await display(response);
@@ -27,6 +29,7 @@ async function display(response){
   if(response.status === 404){
     revision = undefined
     view.replaceChildren()
+    refreshPhotos()
     const saved = document.createElement("a")
     saved.href = "/write?view=letters"
     saved.textContent = "Open My letters"
@@ -39,6 +42,7 @@ async function display(response){
     id=data.exchange.id;
     revision=data.revision;
     view.innerHTML=data.html;
+    refreshPhotos()
     if(data.role==="recipient"){
       view.querySelector("#save-slot")?.append(savePanel)
       savePanel.hidden=false

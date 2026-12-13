@@ -131,6 +131,30 @@
             />
             <small id="count" class="self-end">0 / 2,000</small>
           </div>
+          <div :if={assigns[:signed_in] && Apology.Photos.enabled?()} id="photos-write">
+            <section id="photo-picker" aria-label="Optional photos">
+              <.input
+                type="file"
+                field={@form[:photos]}
+                multiple
+                accept="image/jpeg,image/png,image/webp"
+                class="hidden"
+              />
+              <div class="flex items-center justify-between gap-2">
+                <button id="add-photos" type="button">
+                  <.icon name="hero-photo" class="size-5" /> Add photos
+                </button>
+                <span id="photo-count">0 of 3</span>
+              </div>
+              <p>JPEG, PNG or WebP · 10 MB each</p>
+              <div id="photo-list"></div>
+              <p id="photo-privacy" hidden>
+                Photos stay in this tab until you send. Photos expire 7 days after sending. Anyone with the link can save a copy.
+              </p>
+              <p id="photo-error" role="alert"></p>
+              <button id="without-photos" type="button" hidden>Send without photos</button>
+            </section>
+          </div>
           <div class="sign-letter">
             <div id="signature-entry">
               <.input
@@ -160,6 +184,7 @@
             <button type="button" id="edit" data-step="write">Edit {@noun}</button>
             <button type="button" id="change-recipient" data-step="name">Change recipient</button>
           </div>
+          <div :if={assigns[:signed_in] && Apology.Photos.enabled?()} id="photos-preview"></div>
           <button type="submit" class="advance" id="choose-delivery">
             Choose delivery <.icon name="hero-arrow-right" />
           </button>
@@ -253,6 +278,7 @@
               <div data-body class="whitespace-pre-wrap"></div>
               <div data-sender></div>
             </article>
+            <div :if={assigns[:signed_in] && Apology.Photos.enabled?()} id="photos-signin"></div>
             <div id="receipt" hidden>
               <div id="sent-card" role="img" hidden></div>
               <div id="appearance-panel" hidden>

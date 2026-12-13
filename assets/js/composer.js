@@ -1,3 +1,4 @@
+import {photoPicker} from "./photo_picker"
 import { updateShareSample } from "../../priv/static/brand-assets/share-sample.js"
 // Keep guest content in tab storage until the writer signs in and saves.
 const composer = document.getElementById("composer")
@@ -7,6 +8,7 @@ function startComposer(root) {
   try { document.documentElement.dataset.mode = localStorage.getItem("apolojee.appearance") || "" } catch {}
   const byId = id => document.getElementById(id)
   const form = byId("letter")
+  const photos = photoPicker(byId("photo-picker"))
   const steps = ["name", "write", "preview", "delivery", "signin"]
   const fields = ["recipient", "message", "sender", "email"].map(key => byId("letter_" + key))
   const [recipient, message, sender, email] = fields
@@ -75,6 +77,7 @@ function startComposer(root) {
     try { sessionStorage.removeItem(key) } catch { storageError() }
     byId("clear-dialog").close()
     byId("extend").hidden = true
+    photos?.clear()
     form.reset()
     for (const field of fields) field.setCustomValidity("")
     show("name")
@@ -135,6 +138,7 @@ function startComposer(root) {
     byId("summary-channel").textContent = email.disabled ? "Private link" : "Email"
     byId("count").textContent = message.value.length + " / 2,000"
     renderSave()
+    photos?.show(step, persisted)
     if (focus) {
       byId(step).querySelector("h1").focus({preventScroll:true})
       window.scrollTo(0, 0)
@@ -281,7 +285,10 @@ function startComposer(root) {
         return
       }
       if (!response.ok) throw new Error()
-      location.replace(base + "&draft=" + draftId)
+      if (photos?.selected()) {
+        history.replaceState({}, "", base + "&draft=" + draftId)
+        await restoreDraft(draftId)
+      } else location.replace(base + "&draft=" + draftId)
     } catch {
       byId("save-status").textContent = "Couldn’t save. Review your letter or try again."
     } finally { lock(false) }
@@ -378,6 +385,8 @@ function startComposer(root) {
   }
 
   function receipt(result) {
+    photos?.clear()
+    photos?.show("sent",false)
     completed = true
     if (byId("sent-state")) {
       root.querySelector("footer").hidden = true
@@ -468,16 +477,37 @@ function startComposer(root) {
     if (!persisted || !canSend || busy || completed) return
     lock(true)
     const status = byId("save-status")
-    status.textContent = "Confirming…"
+    const uploading = photos?.selected()
+    status.textContent = uploading ? "Preparing and uploading photos…" : "Confirming…"
     try {
+      const headers = {"x-csrf-token":csrf}
+      if (!uploading) headers["content-type"] = "application/json"
       const response = await fetch("/write/drafts/" + draftId, {
-        method:"POST", headers:{"content-type":"application/json","x-csrf-token":csrf},
-        body: JSON.stringify({revision})
+        method:"POST", headers, body: uploading ? photos.request(revision) : JSON.stringify({revision})
       })
       if (response.ok) return receipt(await response.json())
       const errors = {401:"Sign in again before sending.",409:"This draft changed. Refresh and review it again.",422:"We can’t deliver to this address.",429:"Please wait a minute and try again."}
-      status.textContent = errors[response.status] || "Refresh this page to check delivery before retrying."
-    } catch { status.textContent = "Connection lost. Refresh this page to check delivery before retrying." }
+      if (errors[response.status]) return void (status.textContent = errors[response.status])
+      throw new Error(String(response.status))
+    } catch (error) {
+      status.textContent = "Checking delivery…"
+      try {
+        const check = await fetch("/write/drafts/" + draftId, {cache:"no-store"})
+        if (!check.ok) throw new Error()
+        const draft = await check.json()
+        if (draft.status) return receipt(draft)
+        if (draft.revision !== revision) throw new Error()
+        if (uploading && ["413","415","503"].includes(error.message)) {
+          status.textContent = error.message === "415"
+            ? "Check your photos. Choose still JPEG, PNG or WebP files up to 25 megapixels, or take a screenshot."
+            : "Photo upload failed. Try again or send without photos."
+          byId("delivery-next").textContent = "Try again"
+          photos.failed(confirmDelivery)
+        } else status.textContent = "Delivery isn’t confirmed. Retry to check the same letter."
+      } catch {
+        status.textContent = "Couldn’t verify delivery. Refresh this page before trying again."
+      }
+    }
     finally { lock(false) }
   }
 

@@ -45,7 +45,7 @@ defmodule ApologyWeb.Endpoint do
 
   plug ApologyWeb.ResendHook
 
-  plug Plug.Parsers,
+  plug ApologyWeb.PhotoUpload,
     parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],
     json_decoder: Phoenix.json_library()

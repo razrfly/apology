@@ -346,6 +346,74 @@ defmodule ApologyWeb.DraftControllerTest do
       :ok
     end
 
+    test "multipart send, authenticated reads, revocation and cleanup", %{
+      writer: writer,
+      path: path
+    } do
+      alias Apology.{PhotoStore, Photos, Letters}
+      start_supervised!(PhotoStore)
+      PhotoStore.enable(ApologyWeb.Endpoint.url())
+      conn = init_test_session(build_conn(), writer: writer)
+      assert response(put(conn, path, %{draft: @letter}), 200)
+      png = Vix.Vips.Operation.black!(2000, 1000) |> Vix.Vips.Operation.pngsave_buffer!()
+
+      body =
+        "--sep\r\ncontent-disposition: form-data; name=\"revision\"\r\n\r\n1\r\n--sep\r\ncontent-disposition: form-data; name=\"photos[]\"; filename=\"photo\"\r\ncontent-type: image/png\r\n\r\n" <>
+          png <> "\r\n--sep--\r\n"
+
+      upload = fn c ->
+        c
+        |> put_req_header("content-type", "multipart/form-data; boundary=sep")
+        |> put_req_header("content-length", to_string(byte_size(body)))
+        |> put_req_header("origin", ApologyWeb.Endpoint.url())
+        |> post(path, body)
+      end
+
+      assert response(upload.(build_conn()), 401)
+
+      for size <- [nil, "32000001"] do
+        raw =
+          conn
+          |> put_req_header("content-type", "multipart/form-data; boundary=sep")
+          |> put_req_header("origin", ApologyWeb.Endpoint.url())
+
+        raw = if size, do: put_req_header(raw, "content-length", size), else: raw
+        assert response(post(raw, path, body), 413)
+      end
+
+      PhotoStore.fail(:put)
+      assert response(upload.(conn), 503)
+      assert is_nil(Repo.get!(Draft, Path.basename(path)).exchange_id)
+      PhotoStore.fail(nil)
+      result = json_response(upload.(conn), 200)
+      assert result == json_response(upload.(conn), 200)
+      key = Path.basename(result["link"])
+      [%{exchange_id: id, width: 1600, height: 800}] = Repo.all(Photos)
+      [<<255, 216, _::binary>> = jpeg] = Map.values(PhotoStore.objects())
+      url = "/api/thread/#{id}/photos/1"
+      assert response(get(build_conn(), url), 404)
+      guest = put_req_header(build_conn(), "authorization", "Bearer " <> key)
+      res = get(guest, url)
+      assert response(res, 200) == jpeg
+      assert ["private, no-store"] == get_resp_header(res, "cache-control")
+      assert ["nosniff"] == get_resp_header(res, "x-content-type-options")
+      assert response(get(conn, url), 200) == jpeg
+
+      {:ok, user} =
+        Accounts.create_user(%{clerk_id: "user_recipient", email: "guest@example.com"})
+
+      assert :missing == Photos.fetch(id, 1, {:user, user.id})
+      assert :ok == Letters.save(user.id, id, key)
+      assert {:ok, _} = Letters.delete(writer.id, id, "sent")
+      assert response(get(guest, url), 404)
+      assert response(get(conn, url), 404)
+      assert {:ok, ^jpeg} = Photos.fetch(id, 1, {:user, user.id})
+      assert {:ok, _} = Letters.delete(user.id, id, "received")
+      assert Repo.all(Photos) == []
+      Photos.drain()
+      assert PhotoStore.objects() == %{}
+    end
+
     test "old anonymous tabs must review before sending", %{writer: writer, path: path} do
       conn = init_test_session(build_conn(), writer: writer)
       assert response(put(conn, path, %{draft: Map.put(@letter, :anonymous, true)}), 422)

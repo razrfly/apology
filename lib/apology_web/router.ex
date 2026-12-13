@@ -10,6 +10,15 @@ defmodule ApologyWeb.Router do
     plug :put_secure_browser_headers
   end
 
+  pipeline :private_photo do
+    plug :fetch_session
+  end
+
+  scope "/api/thread", ApologyWeb do
+    pipe_through :private_photo
+    get "/:id/photos/:position", PhotoController, :show, log: false
+  end
+
   pipeline :api do
     plug :accepts, ["json"]
   end
