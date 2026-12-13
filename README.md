@@ -47,7 +47,8 @@ mix playground recipient.read
 | `mix playground setup` | Create and migrate only the isolated lab database |
 | `mix playground recipient.read` | Open Cindy’s apology as Jeff |
 | `mix playground recipient.request` | Open Cindy’s apology request as Jeff |
-| `mix playground verify recipient.read` | Check two outcomes as both participants headlessly |
+| `mix playground verify recipient.read` | Check all offer outcomes, [animated Story previews](docs/story-video.md), MP4 fallback downloads and simulated sharing |
+| `mix playground verify recipient.request` | Check all request outcomes and the accepted conditional Story flow |
 | `mix playground capture recipient.read` | Generate a mobile and desktop reader index under tmp/screen_lab |
 | `mix playground cleanup` | Count lab runs older than 24 hours. Add `--apply` to delete them |
 

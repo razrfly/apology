@@ -101,6 +101,7 @@ defmodule ApologyWeb.LetterHTML do
         <button :if={@choices != []} id="reply-start" class="primary" data-panel="choices">
           Reply to {@other} →
         </button>
+        <.story_picker :if={accepted?(@exchange)} exchange={@exchange} />
         <button :if={!@inbox && !@sender} id="close-letter" class="quiet">Close letter</button>
         <details :if={@sender && !@inbox}>
           <summary>Your private links</summary>
@@ -164,6 +165,63 @@ defmodule ApologyWeb.LetterHTML do
         </div>
       </form>
     </div>
+    """
+  end
+
+  defp accepted?(%{kind: "offer", response: %{"choice" => choice}}),
+    do: choice in ["accept", "reciprocal"]
+
+  defp accepted?(%{
+         kind: "request",
+         response: %{"choice" => "conditional"},
+         answer: %{"choice" => "agree"}
+       }),
+       do: true
+
+  defp accepted?(_), do: false
+
+  defp first_name(name) do
+    name |> String.split() |> List.first()
+  end
+
+  defp story_picker(assigns) do
+    assigns =
+      assign(assigns, :cards, [
+        {"halfway", "Halfway", "We met halfway."},
+        {"reunion", "Reunion", "We’re good again."},
+        {"starlight", "Starlight", "We talked. We listened."},
+        {"fresh-start", "Fresh start", "Here’s to a fresh start."}
+      ])
+
+    ~H"""
+    <button id="story-open" type="button" aria-haspopup="dialog">Make a Story</button>
+    <dialog id="story-picker" aria-labelledby="story-title">
+      <div class="story-heading">
+        <h2 id="story-title">Make a Story</h2>
+        <button type="button" id="story-close" autofocus>Close</button>
+      </div>
+      <p>
+        The video includes <strong id="story-names">{first_name(@exchange.sender_name)} &amp; {first_name(@exchange.recipient_name)}</strong>.
+        Check that you both want to share it.
+      </p>
+      <video id="story-video" muted loop playsinline controls width="1080" height="1920"></video>
+      <div class="story-options" role="group" aria-label="Story styles">
+        <button
+          :for={{id, name, caption} <- @cards}
+          type="button"
+          id={"story-#{id}"}
+          data-card={id}
+          data-caption={caption}
+          aria-pressed="false"
+        >
+          <img alt="" width="45" height="80" referrerpolicy="no-referrer" />{name}
+        </button>
+      </div>
+      <button id="story-share" type="button" disabled aria-describedby="story-status">
+        <img src="/brand-assets/instagram.svg" alt="" width="22" height="22" /> Share to Instagram
+      </button>
+      <div role="status" id="story-status"></div>
+    </dialog>
     """
   end
 

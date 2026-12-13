@@ -39,10 +39,14 @@ async function verify(guest, sender, scenario, run, iteration) {
   await select()
   await guest.click("#review button[type=submit]")
   await guest.waitForSelector("#reader .message")
+  const accepted = ["accept","reciprocal"].includes(choice)
+  assert.equal(await guest.isVisible("#story-open"), accepted)
+  if (choice === "accept") await require("./story.cjs").verifyStories(guest)
   assert.equal(writes, 1)
   await openReader(guest, run.invite, scenario.message)
   await sender()
   for (const [page, author] of [[guest,"You"], [cindy,"Jeff"]]) {
+    assert.equal(await page.isVisible("#story-open"), accepted)
     const reply = page.locator(".message").last()
     assert.equal(await reply.locator("small").innerText(), author + " · " + title)
     if (note) assert.equal(await reply.locator(".words").first().innerText(), note)
@@ -70,6 +74,8 @@ async function verify(guest, sender, scenario, run, iteration) {
     await cindy.click("#review button[type=submit]")
     await cindy.waitForSelector("#respond",{state:"detached"})
     await openReader(guest, run.invite, scenario.message)
+    for (const page of [guest,cindy]) assert.equal(await page.isVisible("#story-open"), final === "agree")
+    if (final === "agree") await require("./story.cjs").verifyStories(cindy)
     assert.equal(await guest.locator(".message small").last().innerText(), "Cindy · " + ["Accepted the conditional apology","Declined the conditional apology","Reply"][iteration-2])
     assert.equal(await cindy.locator("#respond").count(), 0)
   }

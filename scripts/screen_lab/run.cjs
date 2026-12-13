@@ -23,7 +23,19 @@ async function main() {
       external = true
       signalBlocked()
     })
+    await context.addInitScript(require("./story.cjs").simulateSharing, mode === "launch")
     const p = await context.newPage()
+    if (mode === "launch") {
+      p.on("download", async download => {
+        if (!/^apolojee-(halfway|reunion|starlight|fresh-start)\.mp4$/.test(download.suggestedFilename())) return
+        if (await download.failure() === null) {
+          await p.evaluate(() => {
+            const status = document.getElementById("story-status")
+            if (status) status.textContent = "Screen Lab downloaded this file to temporary storage. It will be removed when you quit."
+          }).catch(() => {})
+        }
+      })
+    }
     p.setDefaultTimeout(7500)
     return p
   }

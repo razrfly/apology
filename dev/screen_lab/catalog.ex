@@ -27,7 +27,7 @@ defmodule ScreenLab.Catalog do
         &Map.merge(&1, %{
           viewer: "Jeff (guest)",
           ready: "#reader #reply-start",
-          forbidden: "#return, #invite"
+          forbidden: "#return, #invite, #story-open"
         })
       )
 

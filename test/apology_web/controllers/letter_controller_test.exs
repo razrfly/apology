@@ -22,13 +22,13 @@ defmodule ApologyWeb.LetterControllerTest do
       message: "Can we talk about yesterday?"
     }
 
-  defp open_exchange(kind) do
+  defp open_exchange(kind, names \\ %{}) do
     key = token()
     path = "/api/thread/" <> Ecto.UUID.generate()
 
     created =
       client(key)
-      |> put("/api/fixtures/letters/" <> Path.basename(path), attrs(kind))
+      |> put("/api/fixtures/letters/" <> Path.basename(path), Map.merge(attrs(kind), names))
       |> json_response(200)
 
     {path, key, created["invite"]}
@@ -51,6 +51,25 @@ defmodule ApologyWeb.LetterControllerTest do
     assert [_] = Enum.to_list(LazyHTML.query(doc, "#view"))
     assert html_response(conn, 200) =~ ~s(src="/brand-assets/postscript.svg")
     assert get_resp_header(conn, "cache-control") == ["no-store"]
+  end
+
+  test "Story names use only the first word in sender order for both participants" do
+    {path, sender, guest} =
+      open_exchange("offer", %{sender_name: "Ana-María López", recipient_name: "Renée O’Neil"})
+
+    accepted = send_reply(guest, path, "accept") |> json_response(200)
+    reopened = get(client(sender), path) |> json_response(200)
+
+    for result <- [accepted, reopened] do
+      names =
+        result["html"]
+        |> LazyHTML.from_fragment()
+        |> LazyHTML.query("#story-names")
+        |> LazyHTML.text()
+        |> String.trim()
+
+      assert names == "Ana-María & Renée"
+    end
   end
 
   for {kind, choices} <- [

@@ -16,6 +16,14 @@ Screen Lab is the first reference for current application screens. The design in
 
 Both are simulated provider checks. Neither loads the real Clerk widget or sends mail. Live testing uses a Clerk Development instance or an authorized production release. See [account and delivery tests](account-tests.md).
 
+## Testing Story cards
+
+Run the setup below once. Launch `mix playground recipient.read`, choose **Reply to Cindy**, accept the apology and confirm. Choose **Make a Story** after the reply appears. Switch between Halfway, Reunion, Starlight and Fresh start. Check that **Cindy & Jeff** appears above the wordmark on every style. Each personalized video loops silently for six seconds. Reduced motion starts playback paused. **Share to Instagram** shows a local confirmation with the MP4 filename. No external app opens. Close the picker and type `sender` to try the other view.
+
+Accepting and apologizing back also unlocks the picker. For `recipient.request`, send a conditional apology as Jeff, then type `sender` and accept the condition as Cindy. An ordinary written reply, pending condition or decline should have no Story action.
+
+Run `mix playground verify recipient.read` and `mix playground verify recipient.request` for both paths. The lab compares each simulated video share and fallback download against the personalized preview, checks dimensions, playback, duration, looping and reduced motion and tests cancellation, sharing errors and save-only fallback. Real Instagram availability and the OS share sheet require separate device testing with fictional letters.
+
 ## Quick start
 
 Run from the root of a clean development checkout. Tested with Elixir 1.18.4, OTP 28, PostgreSQL 18.3, Node 23.11 and npm on macOS. Use Node 22 or newer and local PostgreSQL on 127.0.0.1 port 5432 with the development role from config/dev.exs and database creation privileges. Use a clean shell without provider credentials. Keep your normal .env file in place. The lab never needs its contents.
