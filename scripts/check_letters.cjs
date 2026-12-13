@@ -20,7 +20,7 @@ async function check(browser, width) {
   assert.equal(response.status(),200)
   const {invite} = await response.json()
   const guest = await context.newPage()
-  await guest.goto("/invite/"+invite)
+  await guest.goto("/letter/"+invite)
   assert.equal(await guest.isVisible("[role=log]"),false)
   await guest.click("#open-letter")
   await guest.click("#save-start")
@@ -32,7 +32,7 @@ async function check(browser, width) {
   await page.waitForSelector("#account-toggle")
   // Test receipt interactions without sending mail or enabling the development queue.
   const receiptPage = await context.newPage()
-  const draft = {id:randomUUID(),intent:"offer",revision:1,channel:"link",sender:"Jeff",recipient:"Cindy",message:"Sorry",status:"ready",email_version:0,link:"https://example.invalid/invite/"+"A".repeat(43)}
+  const draft = {id:randomUUID(),intent:"offer",revision:1,channel:"link",sender:"Jeff",recipient:"Cindy",message:"Sorry",status:"ready",email_version:0,link:"https://example.invalid/letter/"+"A".repeat(43)}
   let sends = 0
   await receiptPage.route("**/write/drafts/*",route=>{
     if(route.request().method()==="POST"){

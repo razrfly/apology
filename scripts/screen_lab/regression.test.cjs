@@ -13,7 +13,7 @@ function lab(args, env = {}, status = 0) {
     encoding:"utf8", timeout:60000, env:{...process.env,...env}
   })
   const log = r.stdout + r.stderr
-  assert(!/\/invite\/[\w-]{43}|\/thread#[\w-]{36}\.[\w-]{43}|Bearer [\w-]{43}/i.test(log), "Sensitive browser output")
+  assert(!/\/(?:invite|letter)\/[\w-]{43}|\/thread#[\w-]{36}\.[\w-]{43}|Bearer [\w-]{43}/i.test(log), "Sensitive browser output")
   assert.equal(r.status, status)
   return log
 }

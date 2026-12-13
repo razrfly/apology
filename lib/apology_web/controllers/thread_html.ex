@@ -52,7 +52,6 @@ defmodule ApologyWeb.ThreadHTML do
           <strong :if={!@sender && !@latest}>
             {if @exchange.kind == "offer", do: "An apology", else: "A request"} from {@other}
           </strong>
-          <div :if={!@sender && !@inbox} id="save-slot"></div>
         </header>
         <div role="log" aria-label={"Viewing as #{@me}"}>
           <%= if @latest do %>
@@ -66,7 +65,7 @@ defmodule ApologyWeb.ThreadHTML do
                 <p class="words">{@latest["condition"]}</p>
               </div>
             </div>
-            <p :if={@choices == []} class="next-step">
+            <p :if={@choices == [] && !@inbox} class="next-step">
               {cond do
                 @latest["choice"] == "conditional" ->
                   "#{@other} can answer your condition. Check back here for a reply."
@@ -75,7 +74,7 @@ defmodule ApologyWeb.ThreadHTML do
                   "#{@other} can now read your reply. There’s nothing else you need to do."
 
                 true ->
-                  "This exchange is complete."
+                  "No further reply is needed."
               end}
             </p>
             <details :if={@exchange.answer}>
@@ -85,7 +84,9 @@ defmodule ApologyWeb.ThreadHTML do
               <p class="words">{@exchange.response["condition"]}</p>
             </details>
           <% else %>
-            <h1 :if={@sender}>Waiting for {@other}’s reply</h1>
+            <h1 :if={@sender}>
+              {if @inbox, do: "To #{@other}", else: "Waiting for #{@other}’s reply"}
+            </h1>
           <% end %>
           <%= if @latest || @sender do %>
             <details>
@@ -103,13 +104,16 @@ defmodule ApologyWeb.ThreadHTML do
         <details :if={@sender && !@inbox}>
           <summary>Your private links</summary>
           <label>Share with {@other}<input id="invite" readonly /></label>
-          <button data-copy="invite">Copy invitation</button>
+          <button data-copy="invite">Copy private link</button>
           <label>Keep for yourself<input id="return" readonly /></label>
           <button data-copy="return">Copy my return link</button>
         </details>
+        <div :if={!@sender && !@inbox} id="save-slot"></div>
         <footer :if={!@inbox}>
           <span :if={!@sender}>Anyone with this link can read the exchange.</span>
-          Links expire {Date.to_iso8601(DateTime.to_date(@exchange.expires_at))}.
+          <span :if={@sender}>
+            Links expire {Date.to_iso8601(DateTime.to_date(@exchange.expires_at))}.
+          </span>
         </footer>
       </div>
       <div :if={@choices != []} id="choices" tabindex="-1" hidden>
@@ -148,7 +152,7 @@ defmodule ApologyWeb.ThreadHTML do
             <article></article>
           </div>
           <p class="notice">
-            <%= if @sender && is_nil(@exchange.saved_by_id) do %>
+            <%= if @sender && is_nil(Apology.Private.Participant.owner(@exchange.id, "recipient")) do %>
               {@other} can check the original invitation for your answer. No email will be sent.
             <% else %>
               {@other} can read your reply here. If they have an account linked to this letter and email updates enabled, we’ll send a notice without names, your decision or your message.

@@ -14,10 +14,13 @@ defmodule ApologyWeb.ThreadController do
       nil ->
         page(conn)
 
+      :unavailable ->
+        unavailable(conn)
+
       key ->
         case Private.preview(key) do
           nil ->
-            conn |> put_status(404) |> assign(:unavailable, true) |> page()
+            unavailable(conn)
 
           {card_id, title} ->
             image =
@@ -37,11 +40,26 @@ defmodule ApologyWeb.ThreadController do
   def open(conn, _) do
     case invitation(conn) do
       nil -> result(conn, {:error, :missing})
+      :unavailable -> result(conn, {:error, :missing})
       key -> result(conn, Private.open_invitation(key))
     end
   end
 
+  defp unavailable(conn), do: conn |> put_status(404) |> assign(:unavailable, true) |> page()
+
   defp invitation(conn) do
+    legacy =
+      String.starts_with?(conn.request_path, "/invite/") or
+        get_req_header(conn, "x-apolojee-legacy") == ["1"]
+
+    cutoff = Application.get_env(:apology, :invite_cutoff)
+
+    if legacy and (is_nil(cutoff) or not DateTime.before?(DateTime.utc_now(), cutoff)),
+      do: :unavailable,
+      else: invitation_key(conn)
+  end
+
+  defp invitation_key(conn) do
     key =
       conn.path_params["invitation"] || List.first(get_req_header(conn, "x-apolojee-invitation"))
 

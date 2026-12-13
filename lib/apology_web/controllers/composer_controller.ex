@@ -61,6 +61,12 @@ defmodule ApologyWeb.ComposerController do
          true <- params["owner"] == to_string(owner),
          {:ok, id} <- Ecto.UUID.cast(params["letter"]) do
       case params do
+        %{"action" => "delete", "box" => box} when box in ["sent", "received"] ->
+          case Apology.Letters.delete(owner, id, box) do
+            {:ok, :ok} -> send_resp(conn, 204, "")
+            _ -> send_resp(conn, 404, "")
+          end
+
         %{"action" => "save", "key" => key} ->
           case Apology.Letters.save(owner, id, key) do
             :ok -> send_resp(conn, 204, "")

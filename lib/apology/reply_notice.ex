@@ -19,16 +19,9 @@ defmodule Apology.ReplyNotice do
 
   defp now, do: DateTime.utc_now(:second)
 
-  # The writer owns the draft. The other participant must have explicitly
-  # saved the exchange. A delivery address alone never identifies an account.
   defp target(exchange, box) do
-    owner =
-      if box == "received",
-        do: exchange.saved_by_id,
-        else:
-          Repo.one(from(d in Draft, where: d.exchange_id == ^exchange.id, select: d.user_id),
-            log: false
-          )
+    role = if box == "received", do: "recipient", else: "sender"
+    owner = Apology.Private.Participant.owner(exchange.id, role)
 
     with id when is_integer(id) <- owner,
          %User{reply_emails: true, email: address, clerk_id: sub} = user <-
@@ -109,7 +102,7 @@ defmodule Apology.ReplyNotice do
   defp attempt(job, time, deliver) do
     with true <- job.attempts <= 5 and DateTime.diff(time, job.inserted_at) < 82_800,
          %Exchange{} = e <- Repo.get(Exchange, job.exchange_id, log: false),
-         :gt <- DateTime.compare(e.expires_at, DateTime.utc_now()),
+         nil <- e.revoked_at,
          %User{} = user <- target(e, job.box),
          true <- user.id == job.user_id and Delivery.digest(user.email) == job.address_digest do
       origin = Application.get_env(:apology, :letter_origin, ApologyWeb.Endpoint.url())

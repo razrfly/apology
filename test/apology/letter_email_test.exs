@@ -4,8 +4,8 @@ defmodule Apology.LetterEmailTest do
 
   for {style, bg} <- [lime: "#f6f7ee", dark: "#151617"],
       {kind, action} <- [
-        apology: "Read the apology",
-        request: "Read the request",
+        apology: "Open letter",
+        request: "Open letter",
         response: "Read the reply"
       ] do
     test "#{style} #{kind} renders both formats and delivers to one address" do

@@ -34,7 +34,10 @@ button, select, summary { min-height: 44px; }
 #recipient-page #view :is(.quiet,#save-start){background:none;border:0;padding:4px;text-decoration:underline;font-size:14px;margin:0}
 #recipient-page #view :is(#choices,#compose,#review) .quiet:first-child{width:auto;margin-bottom:14px;padding-left:0}
 #recipient-page #reader header{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
-#save-slot{margin-left:auto;max-width:100%}
+#save-slot{max-width:100%;margin-top:16px;padding:14px 16px;background:color-mix(in srgb,currentColor 5%,transparent);border-radius:14px}
+#recipient-page #save-slot p{font:inherit;margin:0 0 6px}
+#recipient-page #save-slot #guest-deadline{font-weight:650;text-wrap:pretty}
+#recipient-page #save-slot #save-start{display:inline-block;width:auto;text-align:left;padding:6px 0;text-underline-offset:3px}
 #recipient-page #save-invitation{padding:0;border:0;margin:0;font-size:14px}
 #recipient-page article{font:clamp(20px,3vw,23px)/1.52 Georgia,serif;white-space:pre-line;margin:28px 0}
 #recipient-page footer{line-height:1.5;text-align:center;border-top:1px solid var(--line);padding-top:16px}

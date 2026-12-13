@@ -27,7 +27,7 @@ async function check(browser,width,privatePreview) {
         draft.share_name=body.share_name
         draft.revision++
       } else {
-        Object.assign(draft,{link:"https://example.invalid/invite/demo",return_link:"/write?view=letters",email_version:0,status:privatePreview?"delivered":"ready"})
+        Object.assign(draft,{link:"https://example.invalid/letter/demo",return_link:"/write?view=letters",email_version:0,status:privatePreview?"delivered":"ready"})
       }
     }
     await route.fulfill({json:draft})

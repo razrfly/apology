@@ -21,9 +21,19 @@ const worker = new Miniflare(convertV4MiniflareOptions ? convertV4MiniflareOptio
 async function verify() {
   const opaque = "x".repeat(43)
   for (const method of ["GET","POST"]) {
-    const response = await worker.dispatchFetch("https://apolojee.com/invite/"+opaque+"?source=test",{method})
+    const old = await worker.dispatchFetch("https://apolojee.com/invite/"+opaque,{method})
+    assert.equal(old.status,404)
+    const response = await worker.dispatchFetch("https://apolojee.com/letter/"+opaque+"?source=test",{method})
     assert.equal(await response.text(),method+" https://apolojee.com/thread "+opaque)
   }
+  const graceOptions = {...options, bindings:{INVITE_CUTOFF_UTC:"2099-01-01T00:00:00Z"}}
+  const grace = new Miniflare(convertV4MiniflareOptions ? convertV4MiniflareOptions(graceOptions) : graceOptions)
+  try {
+    for (const method of ["GET","POST"]) {
+      const result = await grace.dispatchFetch("https://apolojee.com/invite/"+opaque,{method})
+      assert.equal(await result.text(),method+" https://apolojee.com/thread "+opaque)
+    }
+  } finally { await grace.dispose() }
   for (const extension of ["", "/image.png"]) {
     const response = await worker.dispatchFetch("https://apolojee.com/thread/card/11111111-2222-4333-8444-555555555555" + extension)
     assert.equal(await response.text(), "per-invitation")

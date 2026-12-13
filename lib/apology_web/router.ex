@@ -66,6 +66,8 @@ defmodule ApologyWeb.Router do
 
     if Application.compile_env(:apology, :dev_routes, false) or
          Application.compile_env(:apology, :invitation_test_routes, false) do
+      get "/letter/:invitation", ThreadController, :index, log: false
+      post "/letter/:invitation", ThreadController, :open, log: false
       get "/invite/:invitation", ThreadController, :index, log: false
       post "/invite/:invitation", ThreadController, :open, log: false
     end

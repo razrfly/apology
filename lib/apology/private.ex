@@ -1,7 +1,7 @@
 defmodule Apology.Private do
   @moduledoc "Private link authorization and turn-taking for Thread."
   import Ecto.Query
-  alias Apology.Private.Exchange
+  alias Apology.Private.{Exchange, Participant}
   alias Apology.Repo
 
   def invite(secret),
@@ -42,6 +42,7 @@ defmodule Apology.Private do
                 sender_hash: digest(secret),
                 recipient_hash: digest(invite(secret)),
                 creation_bucket: bucket,
+                created_at: now,
                 expires_at: DateTime.add(now, 90, :day)
               },
               attrs
@@ -79,18 +80,19 @@ defmodule Apology.Private do
 
   defp invitation(key) do
     from e in Exchange,
-      where: e.recipient_hash == ^digest(key) and e.expires_at > ^DateTime.utc_now()
+      where:
+        is_nil(e.revoked_at) and e.recipient_hash == ^digest(key) and
+          e.expires_at > ^DateTime.utc_now()
   end
 
   def fetch(id, secret) do
-    e = Repo.one(active(id), log: false)
-    authorize(e, secret)
+    authorize(Repo.get(Exchange, id, log: false), secret)
   end
 
   def respond(id, secret, attrs) do
     Repo.transaction(fn ->
       with {:ok, {e, role}} <-
-             authorize(Repo.one(lock(active(id), "FOR UPDATE"), log: false), secret),
+             authorize(lock_exchange(id), secret),
            [_ | _] = choices <- choices(e, role),
            {:ok, reply} <- validate_response(attrs, choices) do
         field = if role == :recipient, do: :response, else: :answer
@@ -104,16 +106,28 @@ defmodule Apology.Private do
     end)
   end
 
-  def choices(%Exchange{response: nil, kind: "request"}, :recipient),
+  def guest_open?(e),
+    do: is_nil(e.revoked_at) and DateTime.after?(e.expires_at, DateTime.utc_now())
+
+  def choices(e, role) do
+    if guest_open?(e) or
+         (is_nil(e.revoked_at) and
+            Repo.aggregate(from(p in Participant.active(), where: p.exchange_id == ^e.id), :count) ==
+              2),
+       do: available(e, role),
+       else: []
+  end
+
+  defp available(%Exchange{response: nil, kind: "request"}, :recipient),
     do: ~w(reply conditional decline)
 
-  def choices(%Exchange{response: nil, kind: "offer"}, :recipient),
+  defp available(%Exchange{response: nil, kind: "offer"}, :recipient),
     do: ~w(accept reciprocal decline)
 
-  def choices(%Exchange{response: %{"choice" => "conditional"}, answer: nil}, :sender),
+  defp available(%Exchange{response: %{"choice" => "conditional"}, answer: nil}, :sender),
     do: ~w(agree disagree own)
 
-  def choices(_, _), do: []
+  defp available(_, _), do: []
 
   defp validate_response(attrs, choices) do
     choice = attrs["choice"]
@@ -137,32 +151,58 @@ defmodule Apology.Private do
     end
   end
 
-  defp active(id),
-    do: from(e in Exchange, where: e.id == ^id and e.expires_at > ^DateTime.utc_now())
+  def lock_exchange(id) do
+    Repo.one(from(e in Exchange, where: e.id == ^id, lock: "FOR UPDATE"), log: false)
+  end
 
   defp authorize(nil, _), do: {:error, :missing}
 
-  defp authorize(e, {:account, owner, "received"})
-       when is_integer(owner) and e.saved_by_id == owner,
-       do: {:ok, {e, :recipient}}
+  defp authorize(e, {:account, owner, box})
+       when is_integer(owner) and box in ["sent", "received"] do
+    role = if box == "sent", do: :sender, else: :recipient
 
-  defp authorize(e, {:account, owner, "sent"}) do
-    if Apology.Letters.sent?(owner, e.id), do: {:ok, {e, :sender}}, else: {:error, :missing}
+    if Participant.owner(e.id, Atom.to_string(role)) == owner,
+      do: {:ok, {e, role}},
+      else: {:error, :missing}
   end
 
-  defp authorize(_, {:account, _, _}), do: {:error, :missing}
-
-  defp authorize(e, secret) do
+  defp authorize(e, secret) when is_binary(secret) do
     h = digest(secret)
 
     cond do
+      not guest_open?(e) -> {:error, :missing}
       Plug.Crypto.secure_compare(e.sender_hash, h) -> {:ok, {e, :sender}}
       Plug.Crypto.secure_compare(e.recipient_hash, h) -> {:ok, {e, :recipient}}
       true -> {:error, :missing}
     end
   end
 
-  def purge_expired,
-    do:
-      Repo.delete_all(from(e in Exchange, where: e.expires_at <= ^DateTime.utc_now()), log: false)
+  defp authorize(_, _), do: {:error, :missing}
+
+  def purge_expired do
+    expired =
+      from e in Exchange, where: e.expires_at <= ^DateTime.utc_now() or not is_nil(e.revoked_at)
+
+    Repo.update_all(
+      from(e in expired,
+        where:
+          not is_nil(e.card_id) or not is_nil(e.card_png) or
+            not is_nil(e.card_theme) or not is_nil(e.card_title)
+      ),
+      [set: [card_id: nil, card_title: nil, card_theme: nil, card_png: nil]],
+      log: false
+    )
+
+    retained = from p in Participant.active(), select: p.exchange_id
+    unclaimed = from e in expired, where: e.id not in subquery(retained)
+
+    # A recipient may be committing a save just as the deadline passes.
+    # Skip in-flight saves and recheck ownership under lock in a fresh statement.
+    Repo.transaction(fn ->
+      ids =
+        Repo.all(from(e in unclaimed, select: e.id, lock: "FOR UPDATE SKIP LOCKED"), log: false)
+
+      Repo.delete_all(from(e in unclaimed, where: e.id in ^ids), log: false)
+    end)
+  end
 end

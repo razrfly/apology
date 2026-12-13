@@ -168,7 +168,9 @@ defmodule ApologyWeb.DraftControllerTest do
     assert response(post(conn, "/write", %{reply | box: "sent"}), 409)
     assert response(post(conn, "/write", reply), 204)
     assert response(post(conn, "/write", reply), 409)
-    assert %{rows: [%{status: "Replied"}]} = Apology.Letters.list(writer.id, "received", nil)
+
+    assert %{rows: [%{status: "You apologized"}]} =
+             Apology.Letters.list(writer.id, "received", nil)
 
     Repo.get!(Apology.Private.Exchange, id)
     |> Ecto.Changeset.change(expires_at: DateTime.add(DateTime.utc_now(), -10))
@@ -176,7 +178,7 @@ defmodule ApologyWeb.DraftControllerTest do
 
     assert response(post(conn, "/write", save), 409)
 
-    assert %{rows: [%{status: "Expired"}], detail: nil} =
+    assert %{rows: [%{status: "You apologized"}], detail: %{role: :recipient}} =
              Apology.Letters.list(writer.id, "received", id)
   end
 
@@ -426,12 +428,12 @@ defmodule ApologyWeb.DraftControllerTest do
                json_response(get(conn, path), 200)
 
       %{"link" => url} = json_response(post(conn, path, %{revision: 1}), 200)
-      assert %URI{path: "/invite/" <> key, fragment: nil} = URI.parse(url)
+      assert %URI{path: "/letter/" <> key, fragment: nil} = URI.parse(url)
       {id, _} = Apology.Private.preview(key)
-      preview = html_response(get(build_conn(), "/invite/" <> key), 200)
+      preview = html_response(get(build_conn(), "/letter/" <> key), 200)
       refute preview =~ "Sorry"
       assert preview =~ "open-letter"
-      assert %{"role" => "recipient"} = json_response(post(build_conn(), "/invite/" <> key), 200)
+      assert %{"role" => "recipient"} = json_response(post(build_conn(), "/letter/" <> key), 200)
       assert %{"link" => ^url} = json_response(get(conn, path), 200)
       assert {"dark", _} = Apology.ShareCard.fetch(id, true)
       assert Apology.ShareCard.fetch(id, false) == "Jeff sent you an apology."
@@ -468,7 +470,10 @@ defmodule ApologyWeb.DraftControllerTest do
       assert :unavailable = Apology.Letters.save(writer.id, id, secret)
       assert %{detail: nil} = Apology.Letters.list(writer.id + 1, "sent", id)
       assert {:ok, _} = Apology.Private.respond(id, secret, %{"choice" => "accept"})
-      assert %{rows: [%{status: "Complete"}]} = Apology.Letters.list(writer.id, "sent", id)
+
+      assert %{rows: [%{status: "They accepted your apology"}]} =
+               Apology.Letters.list(writer.id, "sent", id)
+
       assert URI.decode_query(URI.parse(result["return_link"]).query)["letter"] == id
       assert result == json_response(post(conn, path, %{revision: 2}), 200)
       assert response(put(conn, path, %{draft: @letter}), 404)
@@ -539,7 +544,7 @@ defmodule ApologyWeb.DraftControllerTest do
       Apology.Delivery.dispatch()
       assert_received {:email, mail}
       assert mail.html_body =~ "https://apolojee.com/brand-assets/envelope-dark.png"
-      assert mail.text_body =~ "https://example.invalid/invite/"
+      assert mail.text_body =~ "https://example.invalid/letter/"
       refute mail.text_body =~ sender_url
       refute mail.html_body =~ sender_url
       assert mail.provider_options.idempotency_key

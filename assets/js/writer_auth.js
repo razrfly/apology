@@ -5,7 +5,9 @@ if (page) {
   const status = document.getElementById("auth-status")
   const retry = document.getElementById("auth-retry")
   const target = "/write?intent=" + intent
+  const saving = intent === "letters" && new URLSearchParams(location.search).get("from") === "save"
   const callback = location.origin + "/write/auth?intent=" + intent +
+    (saving ? "&from=save" : "") +
     (page.dataset.destination?.startsWith("/write?intent=") ? "&from=writer" : "") +
     (intent === "letters" ? page.dataset.destination.slice("/write?view=letters".length) : "")
 
@@ -44,6 +46,13 @@ if (page) {
     }})
     if (!response.ok) throw new Error()
     try { localStorage.setItem("apolojee.account-change", crypto.randomUUID()) } catch {}
+    if (saving) {
+      // The private address stays in the original tab, away from the auth provider.
+      status.hidden = false
+      status.textContent = "Signed in. Return to the letter tab to confirm your save."
+      window.close()
+      return
+    }
     location.replace(page.dataset.destination || target + "&resume=1")
   }
 

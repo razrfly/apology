@@ -51,3 +51,36 @@ preference.onchange = async () => {
     status.textContent = "Couldn’t save. Refresh and try again."
   } finally {preference.disabled = false}
 }
+
+for (const time of document.querySelectorAll("time[data-local]")) {
+  time.textContent = new Date(time.dateTime).toLocaleString(undefined, {dateStyle:"medium", timeStyle:"short"})
+}
+
+const dialog = document.getElementById("delete-dialog")
+if (dialog) {
+  const confirm = document.getElementById("confirm-delete")
+  const cancel = document.getElementById("cancel-delete")
+  const error = document.getElementById("delete-error")
+  document.getElementById("delete-letter").onclick = () => {
+    error.textContent = ""
+    dialog.showModal()
+  }
+  cancel.onclick = () => dialog.close()
+  dialog.oncancel = event => { if (confirm.disabled) event.preventDefault() }
+  confirm.onclick = async () => {
+    const {owner, box} = document.body.dataset
+    confirm.disabled = cancel.disabled = true
+    try {
+      const response = await fetch("/write", {
+        method:"POST", headers:{"Content-Type":"application/json",
+          "x-csrf-token":document.querySelector("meta[name=csrf-token]").content},
+        body:JSON.stringify({action:"delete", owner, box, letter:document.getElementById("reader").dataset.letter})
+      })
+      if (response.status !== 204) throw new Error()
+      location.replace("/write?view=letters&box=" + box)
+    } catch {
+      error.textContent = "Couldn’t confirm deletion. Refresh or try again."
+      confirm.disabled = cancel.disabled = false
+    }
+  }
+}

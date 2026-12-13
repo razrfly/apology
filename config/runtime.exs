@@ -16,6 +16,11 @@ import Config
 #
 # Alternatively, you can use `mix phx.gen.release` to generate a `bin/server`
 # script that automatically sets the env var above.
+if cutoff = System.get_env("INVITE_CUTOFF_UTC") do
+  {:ok, instant, 0} = DateTime.from_iso8601(cutoff)
+  config :apology, :invite_cutoff, instant
+end
+
 if System.get_env("PHX_SERVER") do
   config :apology, ApologyWeb.Endpoint, server: true
 end

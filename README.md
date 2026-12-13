@@ -62,11 +62,14 @@ Both IDs work with verify and capture. Type `sender`, `guest`, `reset` or `quit`
 ## Private exchanges during the Phoenix migration
 
 Use [Screen Lab](docs/screen-lab.md) to open a local exchange. Current invitations use
-`/invite/<opaque-key>`. The sender return view and older participant links use
+`/letter/<opaque-key>`. The sender return view and older participant links use
 `/thread#<uuid>.<participant-key>`. The browser sends the participant key in the Authorization header
 to `/api/thread/:id`. The API returns the authorized participant's role, available
 choices, conversation data, and rendered view. Invitations and return links grant
-access to their holder. Expired records are immediately unreadable and are pruned hourly.
+access to their holder. Guest access ends at the original 90-day deadline or earlier revocation. Sent and explicitly
+saved Received entries survive expiry until deleted. The hourly sweep removes expired cards
+and unretained exchanges. See [the cutover guide](docs/deployment.md#private-invitations)
+for the seven-day transition from the old URL.
 
 The public MVP in `cloudflare/` still owns `/private.html`, its assets,
 and `/api/exchange/:id` on the apex, www, and workers.dev hosts. It stores those

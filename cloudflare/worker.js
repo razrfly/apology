@@ -9,16 +9,21 @@ export default {
  async fetch(req,env){
   const u=new URL(req.url);
   // Strip the private path before origin routing. Never use a preview ID as an invitation.
-  if (u.pathname.startsWith('/invite/')) {
-    const match = /^\/invite\/([A-Za-z0-9_-]{43})\/?$/.exec(u.pathname);
+  const legacy = u.pathname.startsWith('/invite/');
+  if (legacy || u.pathname.startsWith('/letter/')) {
+    if (legacy && !(Date.now() < Date.parse(env.INVITE_CUTOFF_UTC))) {
+      return new Response('This link is no longer available. Check My letters if you saved it, or ask the sender for a new link.', {status:404,headers});
+    }
+    const match = /^\/(?:letter|invite)\/([A-Za-z0-9_-]{43})\/?$/.exec(u.pathname);
     if (!match || !['GET','HEAD','POST'].includes(req.method)) {
       return new Response('This invitation is incomplete. Ask the sender to copy it again from My letters.', {
         status:404, headers:{'Cache-Control':'no-store','Referrer-Policy':'no-referrer'}
       });
     }
     const target = new URL('/thread',u.origin);
-    const headers = new Headers({'X-Apolojee-Invitation':match[1]});
-    return env.PHOENIX.fetch(new Request(target,{method:req.method,headers}));
+    const forwarded = new Headers({'X-Apolojee-Invitation':match[1]});
+    if (legacy) forwarded.set('X-Apolojee-Legacy', '1');
+    return env.PHOENIX.fetch(new Request(target,{method:req.method,headers:forwarded}));
   }
   const path = u.pathname.replace(/\/$/, '');
   if (/^\/famous-apologies(?:\/[a-z-]+)?$/.test(path)) {

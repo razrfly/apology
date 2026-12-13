@@ -3,7 +3,7 @@ const {guard} = require("./guard.cjs")
 const {openReader} = require("./reader.cjs")
 const assert = require("node:assert/strict")
 let stage = "setup"
-async function check({tokens,base,id,invite}) {
+async function check({tokens,base,id,invite,guestId,guestKey}) {
   const browser = await chromium.launch()
   let blocked = false
   try {
@@ -55,6 +55,38 @@ async function check({tokens,base,id,invite}) {
     stage = "answer"
     await jeff.goto(link("received"))
     await jeff.getByText("Cindy accepted your condition",{exact:true}).waitFor()
+    stage = "second device"
+    const second = await login("jeff")
+    await second.goto(link("received"))
+    await second.getByText("Cindy accepted your condition",{exact:true}).waitFor()
+    for (const width of [320,390,1240]) {
+      await second.setViewportSize({width,height:844})
+      assert(await second.evaluate(()=>document.documentElement.scrollWidth <= innerWidth))
+    }
+    await second.context().close()
+    stage = "private sign-in and explicit save"
+    const returning = await browser.newContext({baseURL:base,serviceWorkers:"block"})
+    await guard(returning,base,()=>{blocked=true})
+    const beforeLogin = await returning.newPage()
+    beforeLogin.setDefaultTimeout(4500)
+    await openReader(beforeLogin,guestKey)
+    await beforeLogin.click("#save-start")
+    const signInPath = await beforeLogin.getAttribute("#save-login","href")
+    assert.equal(signInPath,"/write/auth?intent=letters&from=save")
+    const auth = await returning.request.get(signInPath)
+    const token = (await auth.text()).match(/name="csrf-token" content="([^"]+)"/)[1]
+    assert.equal((await returning.request.post("/write/session",{headers:{authorization:"Bearer "+tokens.other,"x-csrf-token":token}})).status(),204)
+    await beforeLogin.click("#save-start")
+    await beforeLogin.waitForSelector("#save-confirm")
+    const received = "/write?view=letters&box=received&letter="+guestId
+    const receipt = await returning.newPage()
+    await receipt.goto(received)
+    assert.equal(await receipt.locator("#reader").count(),0)
+    await beforeLogin.click("#save-confirm")
+    await beforeLogin.waitForSelector("#saved-letter")
+    await receipt.reload()
+    await receipt.waitForSelector("#reader")
+    await returning.close()
     stage = "preference"
     for(const enabled of [false,true]){
       await jeff.locator("#reply-emails").setChecked(enabled)
@@ -62,6 +94,38 @@ async function check({tokens,base,id,invite}) {
       await jeff.reload()
       assert.equal(await jeff.isChecked("#reply-emails"),enabled)
     }
+    stage = "guest reads and declines without saving"
+    const context = await browser.newContext({baseURL:base,serviceWorkers:"block",viewport:{width:320,height:820}})
+    await guard(context,base,()=>{blocked=true})
+    const guest = await context.newPage()
+    guest.setDefaultTimeout(4500)
+    await openReader(guest,guestKey)
+    assert.match(await guest.innerText("#guest-deadline"),/expires/)
+    await guest.click("#save-start")
+    await guest.waitForSelector("#save-login")
+    assert.equal(await guest.isVisible("#save-confirm"),false)
+    await reply(guest,"decline","You’ve replied to Cindy")
+    stage = "declined outcome and delete"
+    await cindy.goto("/write?view=letters&box=sent&letter="+guestId)
+    assert.equal(await cindy.innerText("#letter-outcome"),"They declined your apology")
+    await cindy.click("#delete-letter")
+    await cindy.click("#cancel-delete")
+    assert(await cindy.isVisible("#reader"))
+    await cindy.click("#delete-letter")
+    await cindy.click("#confirm-delete")
+    await cindy.waitForURL("**/write?view=letters&box=sent")
+    assert.equal(await cindy.locator(".item").count(),1)
+    assert.equal((await guest.goto("/letter/"+guestKey)).status(),404)
+    assert.equal(await guest.locator("#open-letter").count(),0)
+    stage = "remaining recipient retains read-only history"
+    await other.goto(received)
+    await other.waitForSelector("#reader")
+    assert.equal(await other.innerText("#letter-outcome"),"You declined their apology")
+    assert.equal(await other.locator("#reply-start").count(),0)
+    await other.click("#delete-letter")
+    await other.click("#confirm-delete")
+    await other.waitForURL("**/write?view=letters&box=received")
+    assert.equal(await other.locator(".item").count(),0)
     stage = "logout"
     const {csrf} = await (await jeff.request.get("/write/session")).json()
     assert.equal((await jeff.request.delete("/write/session",{headers:{"x-csrf-token":csrf}})).status(),204)

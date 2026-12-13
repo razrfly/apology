@@ -17,7 +17,7 @@ async function capture(page, scenario, dir, checkNetwork) {
       await Promise.all([...document.images].map(img => img.decode()))
     })
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    assert(!/\/invite\/|\/thread#|[A-Za-z0-9_-]{43}/.test(await page.innerText("body")))
+    assert(!/\/(?:invite|letter)\/|\/thread#|[A-Za-z0-9_-]{43}/.test(await page.innerText("body")))
     checkNetwork()
     const file = width + ".png"
     await page.screenshot({path:path.join(dir,file),type:"png",fullPage:true,animations:"disabled"})

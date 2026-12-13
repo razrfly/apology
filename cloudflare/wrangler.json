@@ -33,6 +33,7 @@
       "/how-it-works",
       "/write",
       "/write/*",
+      "/letter/*",
       "/invite/*",
       "/thread",
       "/thread/*",

@@ -93,6 +93,19 @@ defmodule Apology.ScreenLabAccountsTest do
 
     {:ok, receipt} = Delivery.confirm(writer.id, draft, 1)
     id = Repo.get!(Draft, draft).exchange_id
+    second = Ecto.UUID.generate()
+
+    {:ok, _} =
+      Draft.save(writer.id, second, %{
+        sender: "Cindy",
+        recipient: "Guest",
+        intent: "offer",
+        channel: "link",
+        message: "I am sorry."
+      })
+
+    {:ok, guest} = Delivery.confirm(writer.id, second, 1)
+    guest_id = Repo.get!(Draft, second).exchange_id
     server = start_supervised!({Bandit, plug: ApologyWeb.Endpoint, ip: {127, 0, 0, 1}, port: 0})
     {:ok, {_, port}} = ThousandIsland.listener_info(server)
 
@@ -114,6 +127,8 @@ defmodule Apology.ScreenLabAccountsTest do
       Jason.encode!(%{
         base: "http://127.0.0.1:#{port}",
         tokens: tokens,
+        guestId: guest_id,
+        guestKey: Path.basename(guest.link),
         id: id,
         invite: Path.basename(receipt.link)
       }) <> "\n"

@@ -49,13 +49,13 @@ defmodule Apology.LetterEmail do
     do:
       {"A private letter for you", "#{name} sent you an apology.",
        "Read it whenever you’re ready. You can reply without an account, or leave it there.",
-       "Read the apology"}
+       "Open letter"}
 
   defp copy(:request, name),
     do:
       {"A private letter for you", "#{name} asked for an apology.",
        "You can read what happened from their perspective. You decide whether to reply. No account needed.",
-       "Read the request"}
+       "Open letter"}
 
   defp copy(:response, _name),
     do:

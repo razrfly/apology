@@ -3,7 +3,8 @@ defmodule Apology.Private.Exchange do
   import Ecto.Changeset
   @primary_key {:id, :binary_id, autogenerate: false}
   schema "private_exchanges" do
-    field :saved_by_id, :id
+    field :created_at, :utc_datetime_usec
+    field :revoked_at, :utc_datetime_usec
     field :card_id, :binary_id
     field :card_title, :string, redact: true
     field :card_theme, :string

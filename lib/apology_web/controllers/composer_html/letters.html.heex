@@ -79,8 +79,7 @@
           <a
             :for={row <- @rows}
             class={["item", @detail && @selected == row.id && "selected"]}
-            href={unless row.expired, do: ~p"/write?view=letters&box=#{@box}&letter=#{row.id}"}
-            aria-disabled={if row.expired, do: "true"}
+            href={~p"/write?view=letters&box=#{@box}&letter=#{row.id}"}
             aria-current={if @selected == row.id, do: "page"}
           >
             <i class={["env", row.kind == "request" && "ask"]}>
@@ -100,10 +99,7 @@
               <strong>{row.name}</strong>
             </span>
             <span class="bottom">
-              <span class={["state", row.tone]}>{row.status}</span><span
-                :if={!row.expired}
-                aria-hidden="true"
-              >→</span>
+              <span class={["state", row.tone]}>{row.status}</span><span aria-hidden="true">→</span>
             </span>
           </a>
         </div>
@@ -112,11 +108,25 @@
             <a href={~p"/write?view=letters&box=#{@box}"}>← All letters</a>
             <time>
               {Calendar.strftime(
-                Date.add(DateTime.to_date(@detail.exchange.expires_at), -90),
+                DateTime.to_date(@detail.exchange.created_at),
                 "%b %-d, %Y"
               )}
             </time>
           </div>
+          <p id="letter-outcome">{@detail.status}</p>
+          <p id="link-state">
+            <%= cond do %>
+              <% @detail.exchange.revoked_at -> %>
+                Shared link closed
+              <% Apology.Private.guest_open?(@detail.exchange) -> %>
+                Shared link expires
+                <time data-local datetime={DateTime.to_iso8601(@detail.exchange.expires_at)}>
+                  {Date.to_iso8601(DateTime.to_date(@detail.exchange.expires_at))}
+                </time>
+              <% true -> %>
+                Shared link expired
+            <% end %>
+          </p>
           <ApologyWeb.ThreadHTML.participant
             exchange={@detail.exchange}
             role={@detail.role}
@@ -131,6 +141,16 @@
           >
             Share, edit appearance or email again →
           </a>
+          <button type="button" id="delete-letter">Delete from My letters…</button>
+          <dialog id="delete-dialog" aria-labelledby="delete-title">
+            <h2 id="delete-title">Delete from My letters?</h2>
+            <p>
+              This permanently removes your copy, closes the shared link and ends replies. The other person keeps any copy already saved.
+            </p>
+            <p role="alert" id="delete-error"></p>
+            <button type="button" id="cancel-delete" autofocus>Cancel</button>
+            <button type="button" id="confirm-delete">Delete from My letters</button>
+          </dialog>
         </section>
       </div>
       <div id="reply-preference">

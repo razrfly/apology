@@ -1,4 +1,5 @@
 import {bindReply} from "/brand-assets/reply.js"
+const sharedPath = /^\/(letter|invite)\//.test(location.pathname)
 const view = document.querySelector("#view");
 const status = document.querySelector("#status");
 const savePanel = document.getElementById("save-invitation")
@@ -23,6 +24,15 @@ async function request(method, body) {
   await display(response);
 }
 async function display(response){
+  if(response.status === 404){
+    revision = undefined
+    view.replaceChildren()
+    const saved = document.createElement("a")
+    saved.href = "/write?view=letters"
+    saved.textContent = "Open My letters"
+    view.append("This link is no longer available. If you saved it, ", saved)
+    throw new Error("Ask the sender for a new link.")
+  }
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || "Unable to open the exchange.");
   if (revision === undefined || data.revision > revision) {
@@ -32,8 +42,13 @@ async function display(response){
     if(data.role==="recipient"){
       view.querySelector("#save-slot")?.append(savePanel)
       savePanel.hidden=false
+      const deadline = new Date(data.exchange.expires_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"})
+      document.getElementById("guest-deadline").textContent = "This link expires on " + deadline + "."
+      if (!info.textContent) info.textContent = accountLink.textContent === "My letters"
+        ? "Save this letter before then to keep it and its replies."
+        : "To keep this letter and its replies, create an account or sign in and save it before then."
       const close=view.querySelector("#close-letter")
-      if(close)close.hidden=!location.pathname.startsWith("/invite/")
+      if(close)close.hidden=!sharedPath
       view.querySelector("#reader")?.focus()
     }
     if(data.invite){document.querySelector("#invite").value=data.invitation_url;document.querySelector("#return").value=location.href;}
@@ -59,7 +74,7 @@ view.addEventListener("submit",async e=>{
 if(!location.hash && /^\/thread\/?$/.test(location.pathname)){
   location.replace("/write?intent=offer");
 }
-if(location.pathname.startsWith("/invite/")){
+if(sharedPath){
   const open=document.querySelector("#open-letter");
   if(open)open.onclick=async()=>{
     open.disabled=true;
@@ -96,12 +111,12 @@ async function checkAccount() {
     const {account,csrf} = await session.json()
     signIn.hidden = !!account
     if(!account){
-      info.textContent = "Sign in, then come back here to confirm. You can also reply without saving."
+      info.textContent = "Create an account or sign in, then return to this tab to save the letter before the link expires."
       saveStart.textContent = "Check sign-in"
       return
     }
     saveStart.hidden = true
-    info.textContent = "Save this invitation to " + account.email + "? Only save letters intended for you."
+    info.textContent = "Save to " + account.email + " to keep this letter and replies after the link expires."
     confirmSave.hidden = false
     confirmSave.onclick = async () => {
       confirmSave.disabled = true
@@ -111,12 +126,12 @@ async function checkAccount() {
         if(response.status===401) return checkAccount()
         if(!response.ok) throw new Error()
         confirmSave.hidden = true
-        info.textContent = "Saved to My letters."
+        info.textContent = "Saved in My letters → Received. You can read it there until you delete it."
         const link = document.getElementById("saved-letter")
         link.href = "/write?view=letters&box=received&letter=" + id
         link.hidden = false
       } catch {
-        info.textContent = "This invitation couldn’t be saved to this account. You can still use the original link."
+        info.textContent = "This letter couldn’t be saved to this account. Check the link and try again."
         confirmSave.hidden = true
         saveStart.hidden = false
       } finally { confirmSave.disabled = false }
@@ -134,6 +149,6 @@ if(saveStart) {
     document.getElementById("saved-letter").hidden=true
     saveStart.hidden=false
     saveStart.textContent="Save to My letters"
-    if(!signIn.hidden)checkAccount()
+    if (id && !savePanel.hidden) checkAccount()
   })
 }

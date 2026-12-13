@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict")
 
 async function openReader(page, invite, message) {
-  await page.goto("/invite/" + invite)
+  await page.goto("/letter/" + invite)
   assert.equal(await page.locator("#reader, #return, #invite, [role=log]").count(), 0)
   if (message) assert(!(await page.content()).includes(message.split("\n")[0]))
   await page.click("#open-letter")

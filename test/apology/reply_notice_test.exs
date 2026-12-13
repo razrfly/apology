@@ -87,7 +87,8 @@ defmodule Apology.ReplyNoticeTest do
           "Private words",
           "Call tomorrow",
           "conditional",
-          "/invite/"
+          "/invite/",
+          "/letter/"
         ] do
       refute first.html_body <> first.text_body <> first.subject =~ word
     end
@@ -134,7 +135,7 @@ defmodule Apology.ReplyNoticeTest do
     assert Repo.one!(Draft).status == before
   end
 
-  for change <- [:expired, :opt_out, :address_changed, :blocked] do
+  for change <- [:revoked, :opt_out, :address_changed, :blocked] do
     test "rechecks #{change} before sending", %{a: a, id: id, key: key} do
       assert {:ok, _} = Private.respond(id, key, %{"choice" => "decline"})
 
@@ -144,9 +145,9 @@ defmodule Apology.ReplyNoticeTest do
             Delivery.digest(a.email)
           ])
 
-        :expired ->
+        :revoked ->
           Repo.update_all(Private.Exchange,
-            set: [expires_at: DateTime.add(DateTime.utc_now(:second), -10)]
+            set: [revoked_at: DateTime.utc_now()]
           )
 
         :opt_out ->

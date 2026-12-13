@@ -47,7 +47,9 @@
           <%= cond do %>
             <% assigns[:unavailable] -> %>
               <h1>Letter unavailable</h1>
-              <p>This invitation has expired or is incomplete. Ask the sender for a new link.</p>
+              <p>
+                This link is no longer available. If you saved the letter, <a href="/write?view=letters">open My letters</a>. Otherwise, ask the sender for a new link.
+              </p>
             <% assigns[:invitation] -> %>
               <div id="sealed">
                 <picture>
@@ -70,19 +72,20 @@
           </noscript>
         </div>
         <div id="save-invitation" hidden>
-          <button type="button" id="save-start">Save to My letters</button>
+          <p id="guest-deadline"></p>
           <p id="save-info" role="status"></p>
+          <button type="button" id="save-start">Save to My letters</button>
           <a
             hidden
             id="save-login"
-            href="/write/auth?intent=letters"
+            href="/write/auth?intent=letters&from=save"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Sign in to save
+            Create account or sign in
           </a>
-          <button type="button" id="save-confirm" hidden>Confirm save</button>
-          <a id="saved-letter" hidden>Open in My letters →</a>
+          <button type="button" id="save-confirm" hidden>Save to My letters</button>
+          <a id="saved-letter" hidden>View in My letters →</a>
         </div>
         <p id="status" role="status"></p>
       </section>

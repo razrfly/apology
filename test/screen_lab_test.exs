@@ -36,7 +36,7 @@ defmodule ScreenLabTest do
       assert {:error, :missing} = Private.fetch(run.id, other.secret)
       assert {:error, :conflict} = Private.respond(run.id, run.secret, %{"choice" => "accept"})
       assert {1, nil} = Catalog.remove(run.id)
-      assert html_response(get(conn, "/invite/" <> run.invite), 404) =~ "Letter unavailable"
+      assert html_response(get(conn, "/letter/" <> run.invite), 404) =~ "Letter unavailable"
     end
 
     assert {:ok, {_, :recipient}} = Private.open_invitation(other.invite)

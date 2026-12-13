@@ -38,7 +38,10 @@ defmodule Apology.ShareCard do
 
   def fetch(id, image?) do
     with {:ok, uuid} <- Ecto.UUID.cast(id) do
-      query = from e in Exchange, where: e.card_id == ^uuid and e.expires_at > ^DateTime.utc_now()
+      query =
+        from e in Exchange,
+          where:
+            e.card_id == ^uuid and is_nil(e.revoked_at) and e.expires_at > ^DateTime.utc_now()
 
       query =
         if image?,

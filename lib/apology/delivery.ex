@@ -26,7 +26,7 @@ defmodule Apology.Delivery do
   end
 
   def invitation_url(key) do
-    Application.get_env(:apology, :letter_origin, ApologyWeb.Endpoint.url()) <> "/invite/" <> key
+    Application.get_env(:apology, :letter_origin, ApologyWeb.Endpoint.url()) <> "/letter/" <> key
   end
 
   defp link(draft), do: draft.exchange_id |> secret() |> Private.invite() |> invitation_url()
@@ -56,7 +56,8 @@ defmodule Apology.Delivery do
   defp active?(id),
     do:
       Repo.exists?(
-        from e in Private.Exchange, where: e.id == ^id and e.expires_at > ^DateTime.utc_now()
+        from e in Private.Exchange,
+          where: e.id == ^id and is_nil(e.revoked_at) and e.expires_at > ^DateTime.utc_now()
       )
 
   # The version is the sender's last reviewed delivery. A replay cannot enqueue a second email.
@@ -153,7 +154,9 @@ defmodule Apology.Delivery do
         exchange =
           Repo.one(
             from(e in Private.Exchange,
-              where: e.id == ^draft.exchange_id and e.expires_at > ^DateTime.utc_now(),
+              where:
+                e.id == ^draft.exchange_id and is_nil(e.revoked_at) and
+                  e.expires_at > ^DateTime.utc_now(),
               select_merge: %{card_png: e.card_png},
               lock: "FOR UPDATE"
             ),
@@ -223,6 +226,7 @@ defmodule Apology.Delivery do
 
     case Private.create(id, secret(id), attrs, {:writer, draft.user_id}) do
       {:ok, _} ->
+        Private.Participant.add(id, "sender", draft.user_id)
         email = draft.channel == "email"
 
         draft
