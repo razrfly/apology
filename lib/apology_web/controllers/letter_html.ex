@@ -107,6 +107,9 @@ defmodule ApologyWeb.LetterHTML do
           role={@role}
         />
         <button :if={!@inbox && !@sender} id="close-letter" class="quiet">Close letter</button>
+        <button :if={@sender && !@inbox} type="button" id="share-invite" hidden>
+          Share private link with {@other}
+        </button>
         <details :if={@sender && !@inbox}>
           <summary>Your private links</summary>
           <label>Share with {@other}<input id="invite" readonly /></label>
@@ -217,9 +220,14 @@ defmodule ApologyWeb.LetterHTML do
       <button id="avatar-edit" type="button" hidden aria-haspopup="dialog">
         Change my avatar
       </button>
-      <button id="story-share" type="button" disabled aria-describedby="story-status">
-        <img src="/brand-assets/instagram.svg" alt="" width="22" height="22" /> Share to Instagram
-      </button>
+      <div class="story-actions">
+        <button id="story-share" type="button" disabled aria-describedby="story-status">
+          <.icon name="hero-share" class="size-5" />Share video
+        </button>
+        <button id="story-save" type="button" disabled aria-describedby="story-status">
+          Save video
+        </button>
+      </div>
       <div role="status" id="story-status"></div>
     </dialog>
     <dialog id="avatar-editor" aria-labelledby="avatar-title">

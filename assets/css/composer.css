@@ -224,7 +224,6 @@ html.composer {
 #composer #receipt {display:grid;gap:18px;overflow-wrap:anywhere}
 #composer #link-actions {display:grid;gap:14px}
 #composer #private-url {font-size:14px;padding:12px;border:1px solid var(--line);border-radius:8px}
-#composer #share-invite {min-height:44px}
 
 /* Signature choices and the sent invitation */
 #signature-entry {flex:1;min-width:0}
@@ -269,7 +268,7 @@ html.composer {
 #composer #sent-state,#composer #sender-access :is(button,a),#sent-links a {display:flex;align-items:center;gap:9px}
 #composer #sent-state {font-size:14px}
 #composer #link-actions .sent-actions {display:grid;gap:4px}
-#composer #link-actions #share-invite {border:none;text-decoration:underline;text-underline-offset:4px}
+#composer #link-actions [hidden] {display:none}
 #composer #private-url {background:var(--bg);padding:14px}
 #composer #sender-access :is(button,a) {width:100%;text-align:left;flex-wrap:wrap}
 #composer #edit-appearance {color:var(--quiet);font-size:15px}

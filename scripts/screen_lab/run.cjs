@@ -18,7 +18,10 @@ async function main() {
   let signalBlocked
   const blocked = new Promise(resolve => { signalBlocked = resolve })
   async function page() {
-    const context = await browser.newContext({baseURL: base, colorScheme: "light", serviceWorkers: "block"})
+    const context = await browser.newContext({
+      baseURL: base, colorScheme: "light", serviceWorkers: "block",
+      isMobile: mode === "verify", hasTouch: mode === "verify"
+    })
     await guard(context, base, () => {
       external = true
       signalBlocked()

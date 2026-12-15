@@ -68,12 +68,15 @@
 @media(min-width:740px) and (min-height:540px){
   #story-picker[open]{width:min(94vw,740px);display:grid;grid-template-columns:min(38dvh,310px) minmax(0,1fr);column-gap:28px;align-items:center;padding:24px}
   #story-video{grid-column:1;grid-row:1/6;width:100%;max-height:84dvh;object-fit:contain}
-  #story-picker .story-heading,#story-picker p,#story-picker .story-options,#story-picker #story-share,#story-picker #story-status{grid-column:2}
+  #story-picker .story-heading,#story-picker p,#story-picker .story-options,#story-picker .story-actions,#story-picker #story-status{grid-column:2}
   #story-picker .story-options :is(img,canvas){width:min(80%,7dvh)}
   #story-picker p,#story-picker #story-status{text-align:left}
 }
-#story-picker #story-share{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin:0;padding:12px;background:#56321b;color:white;border:0;border-radius:12px;font:650 16px system-ui}
-#story-picker #story-share img{width:22px;height:22px}
+#story-picker .story-actions{display:flex;gap:8px;flex-wrap:wrap}
+#story-picker .story-actions button{flex:1 0 116px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:0;padding:10px 4px;background:#56321b;color:white;border:1px solid #56321b;border-radius:12px;font:650 15px system-ui}
+#story-picker .story-actions button[hidden]{display:none}
+#story-picker #story-share:not([hidden]) + #story-save{color:#56321b;background:transparent}
+#story-picker .story-actions button:disabled{opacity:.55}
 
 #story-picker #avatar-edit,#avatar-editor #avatar-reset,#avatar-editor #avatar-cancel{border:0;background:none;color:#654127;margin:0;padding:5px;font:600 14px system-ui;text-decoration:underline;text-underline-offset:3px}
 #story-picker #avatar-edit{margin:-10px 0 6px}

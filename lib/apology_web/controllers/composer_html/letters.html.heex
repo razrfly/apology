@@ -133,6 +133,15 @@
             inbox={true}
           />
           <p role="status" id="reply-status"></p>
+          <button
+            :if={@detail.invitation}
+            type="button"
+            id="share-invite"
+            data-invitation={@detail.invitation}
+            hidden
+          >
+            Share private link
+          </button>
           <a
             :if={@detail.receipt}
             id="open-receipt"

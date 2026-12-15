@@ -11,9 +11,16 @@ function simulateSharing(interactive) {
     return url
   }
   Object.defineProperties(navigator, {
-    canShare: {value: data => !window.noFileShare && data.files?.[0]?.type === "video/mp4"},
+    canShare: {value: data => data.url ? !window.noLinkShare : !window.noFileShare && data.files?.[0]?.type === "video/mp4"},
     share: {value: async data => {
       if (window.shareError) throw new DOMException("Simulated", window.shareError)
+      if (data.url) {
+        const invite = document.querySelector("#invite")?.value || document.querySelector("#private-url")?.textContent || document.querySelector("#share-invite")?.dataset.invitation
+        window.inviteOnly = Object.keys(data).length === 1 && data.url === invite &&
+          new URL(data.url).pathname.startsWith("/letter/") && !new URL(data.url).hash
+        if (interactive) alert("Screen Lab received the invitation. Nothing was sent.")
+        return
+      }
       const [file] = data.files
       const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer())
       window.storyShare = {keys:Object.keys(data), count:data.files.length, name:file.name,
@@ -29,25 +36,30 @@ async function verifyStories(page) {
   await page.click("#story-open")
   const picker = page.locator("#story-picker")
   assert(await page.isVisible("#story-video"))
-  assert.equal(await page.innerText("#story-share"), "Share to Instagram")
+  assert.equal(await page.innerText("#story-share"), "Share video")
   await verifyVideos(page, picker)
+  await verifyDownload(page, "fresh-start.mp4")
   const status = page.locator("#story-status")
   const before = await status.innerText()
   await page.evaluate(() => { window.shareError = "AbortError" })
-  await page.click("#story-share")
+  await page.tap("#story-share")
   assert.equal(await status.innerText(), before)
   await page.evaluate(() => { window.shareError = "NotAllowedError" })
-  await page.click("#story-share")
-  assert.match(await status.innerText(), /Tap again/)
+  await page.tap("#story-share")
+  assert.match(await status.innerText(), /Try again/)
+  await page.evaluate(() => { window.shareError = null; window.storyShare = null })
+  await page.tap("#story-share")
+  await page.waitForFunction(() => window.storyShare)
   await verifyDownload(page, "fresh-start.mp4")
   await page.keyboard.press("Escape")
   assert(await picker.isHidden())
   await page.evaluate(() => { window.noFileShare = true })
   await page.emulateMedia({reducedMotion:"reduce"})
   await page.click("#story-open")
-  await page.waitForSelector("#story-share:enabled")
+  await page.waitForSelector("#story-save:enabled")
+  assert(await page.isHidden("#story-share"))
   assert(await page.locator("#story-video").evaluate(v => v.paused))
-  assert.match(await status.innerText(), /downloads the video/)
+  assert.match(await status.innerText(), /Save the video/)
   await verifyDownload(page, "halfway.mp4")
   await page.click("#story-close")
   assert(await picker.isHidden())
@@ -63,7 +75,7 @@ async function previewHash(page) {
 
 async function verifyDownload(page, file) {
   const download = page.waitForEvent("download")
-  await page.click("#story-share")
+  await page.tap("#story-save")
   const saved = await download
   assert.equal(saved.suggestedFilename(), "apolojee-" + file)
   assert.deepEqual([...createHash("sha256").update(readFileSync(await saved.path())).digest()], await previewHash(page))
@@ -120,7 +132,7 @@ async function verifyVideos(page, picker) {
     }))
     const name = "apolojee-" + file
     await page.evaluate(() => { window.storyShare = null })
-    await page.click("#story-share")
+    await page.tap("#story-share")
     await page.waitForFunction(() => window.storyShare)
     assert.deepEqual(await page.evaluate(() => window.storyShare), {
       keys:["files"], count:1, name, hash:expected
@@ -169,7 +181,15 @@ async function verifyAvatars(guest, sender) {
   const both = await upload(sender,"demo-2.webp")
   assert(both.sender.photo && both.recipient.photo === first.recipient.photo)
   await sender.waitForSelector("#story-share:enabled",{timeout:20000})
-  await sender.click("#story-share")
+  // Simulate transient activation expiring during the permission request.
+  await sender.evaluate(() => Object.defineProperty(navigator, "userActivation", {
+    configurable:true, value:{isActive:false}
+  }).userActivation.isActive)
+  await sender.tap("#story-share")
+  await sender.waitForFunction(() => document.querySelector("#story-status").textContent.includes("Tap Share video again"))
+  assert(await sender.evaluate(() => !window.storyShare))
+  await sender.evaluate(() => delete navigator.userActivation)
+  await sender.tap("#story-share")
   await sender.waitForFunction(() => window.storyShare?.name === "apolojee-reunion.mp4")
   assert.deepEqual(await sender.evaluate(() => window.storyShare.hash), await previewHash(sender))
   await sender.click("#avatar-edit")

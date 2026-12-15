@@ -1,3 +1,4 @@
+import {bindInviteShare} from "/brand-assets/share-invite.js"
 import {bindPhotos} from "/brand-assets/private-photos.js"
 import {bindReply} from "/brand-assets/reply.js"
 const sharedPath = /^\/(letter|invite)\//.test(location.pathname)
@@ -46,7 +47,12 @@ async function display(response){
       if(close)close.hidden=!sharedPath
       view.querySelector("#reader")?.focus()
     }
-    if(data.invite){document.querySelector("#invite").value=data.invitation_url;document.querySelector("#return").value=location.href;}
+    if (data.invite) {
+      view.querySelector("#invite").value = data.invitation_url
+      view.querySelector("#return").value = location.href
+      const share = view.querySelector("#share-invite")
+      if (share) bindInviteShare(share, data.invitation_url, status)
+    }
     view.querySelector("[data-letter-panel]")?.focus()
   }
 }

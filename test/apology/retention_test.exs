@@ -48,6 +48,20 @@ defmodule Apology.RetentionTest do
     )
   end
 
+  test "only an active sent detail exposes the original invitation", %{
+    a: a,
+    b: b,
+    id: id,
+    key: key
+  } do
+    assert :ok = Letters.save(b, id, key)
+    assert Letters.list(a, "sent", id).detail.invitation == Delivery.invitation_url(key)
+    refute Letters.list(b, "received", id).detail.invitation
+    refute Letters.list(b, "sent", id).detail
+    expire(id)
+    refute Letters.list(a, "sent", id).detail.invitation
+  end
+
   test "a sender keeps history without granting the guest or another account access", %{
     a: a,
     b: b,

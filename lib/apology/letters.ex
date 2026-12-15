@@ -105,7 +105,7 @@ defmodule Apology.Letters do
             Repo.one(
               from d in Draft,
                 where: d.user_id == ^owner and d.exchange_id == ^selected,
-                select: d.id
+                select: struct(d, [:id, :exchange_id])
             )
           end
 
@@ -113,7 +113,8 @@ defmodule Apology.Letters do
           exchange: exchange,
           role: role,
           choices: Private.choices(exchange, role),
-          receipt: receipt,
+          receipt: receipt && receipt.id,
+          invitation: receipt && Apology.Delivery.draft_link(receipt),
           status: status
         }
       else
