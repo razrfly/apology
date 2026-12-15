@@ -59,7 +59,12 @@ defmodule ApologyWeb.CampaignController do
 
     cond do
       CampaignSession.lab?() ->
-        render(conn, :login, page_title: "Campaign lab", to: to, form: to_form(%{}, as: :account))
+        render(conn, :login,
+          page_title: "Campaign lab",
+          to: to,
+          slug: if(to == "sign", do: params["slug"]),
+          form: to_form(%{}, as: :account)
+        )
 
       Apology.Clerk.public() ->
         conn

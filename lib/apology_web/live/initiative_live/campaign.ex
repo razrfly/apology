@@ -55,11 +55,22 @@ defmodule ApologyWeb.InitiativeLive.Campaign do
      assign(socket, identity: nil, user: nil, signed: false, error: nil, form: blank_form())}
   end
 
-  def handle_info(event, socket)
-      when event in [:campaign_changed, :check_publication, :support_changed] do
+  def handle_info(:campaign_changed, socket) do
+    %{id: id, slug: slug} = socket.assigns.initiative
+
+    case Campaigns.get_initiative_by_slug(slug) do
+      {:ok, %{id: ^id} = updated} ->
+        {:noreply, assign(socket, initiative: updated, page_title: updated.title)}
+
+      _ ->
+        {:noreply, redirect(socket, to: "/campaigns")}
+    end
+  end
+
+  def handle_info(event, socket) when event in [:check_publication, :support_changed] do
     if event == :check_publication, do: Process.send_after(self(), :check_publication, 30_000)
 
-    if event == :campaign_changed or not Campaigns.published?(socket.assigns.initiative.slug) do
+    if not Campaigns.published?(socket.assigns.initiative.slug) do
       {:noreply, redirect(socket, to: "/campaigns")}
     else
       {:noreply, if(event == :support_changed, do: refresh(socket), else: socket)}

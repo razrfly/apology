@@ -96,6 +96,12 @@ defmodule ApologyWeb.CampaignAccountTest do
     assert Campaigns.get_signature_count(row.id) == 1
   end
 
+  test "a public edit refreshes the open campaign in place", %{conn: conn, campaign: row} do
+    {:ok, view, _} = live(conn, "/i/reviewed")
+    {:ok, _} = Campaigns.update_initiative(row, %{tagline: "Revised request"})
+    assert has_element?(view, ".poster p", "Revised request")
+  end
+
   test "unpublishing closes active views and hides direct routes", %{conn: conn, campaign: row} do
     {:ok, view, _} = live(conn, "/i/reviewed")
     {:ok, _} = Campaigns.update_initiative(row, %{status: "paused"})

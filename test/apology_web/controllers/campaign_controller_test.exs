@@ -9,6 +9,22 @@ defmodule ApologyWeb.CampaignControllerTest do
     {recycle(login), user}
   end
 
+  test "lab sign-in keeps the selected public campaign", %{conn: conn} do
+    Repo.insert!(%Initiative{
+      slug: "second",
+      title: "Second",
+      status: "active",
+      visibility: "public"
+    })
+
+    page = get(conn, "/campaigns/sign-in?slug=second")
+    form = html_response(page, 200) |> LazyHTML.from_document() |> LazyHTML.query("#demo-login")
+    assert [slug] = form |> LazyHTML.query("input[name=slug]") |> LazyHTML.attribute("value")
+    assert [to] = form |> LazyHTML.query("input[name=to]") |> LazyHTML.attribute("value")
+    login = post(recycle(page), "/i/anthropic/login", %{to: to, slug: slug})
+    assert redirected_to(login) == "/i/second#sign"
+  end
+
   test "only an owner can read, edit or remove a private draft" do
     {a, alice} = demo()
     {b, bob} = demo()
