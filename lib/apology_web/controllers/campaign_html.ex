@@ -2,10 +2,10 @@ defmodule ApologyWeb.CampaignHTML do
   use ApologyWeb, :html
   embed_templates "campaign_html/*"
 
-  defp masthead(assigns) do
+  def masthead(assigns) do
     ~H"""
-    <header class="campaign-head">
-      <a class="word" href="/"><img src="/brand-assets/postscript.svg" alt="" />apolojee</a>
+    <header class="site-header campaign-head">
+      <ApologyWeb.SiteHeader.logo />
       <a href="/campaigns">Campaigns</a>
       <a href="/campaigns/drafts">My drafts</a>
     </header>

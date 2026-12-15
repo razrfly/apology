@@ -36,7 +36,17 @@ defmodule ScreenLab.Local do
       do: raise("Run Screen Lab in its own Mix process.")
 
     Logger.configure(level: :error)
-    Application.put_env(:apology, Repo, config())
+
+    if mode == :campaign do
+      if System.get_env("CAMPAIGN_CLERK") == "1",
+        do: raise("Disable CAMPAIGN_CLERK for Screen Lab.")
+
+      Application.put_env(:apology, :campaign_lab, true)
+      Application.put_env(:apology, :campaigns_enabled, true)
+      Application.put_env(:apology, Repo, Keyword.put(config(), :pool, Ecto.Adapters.SQL.Sandbox))
+    else
+      Application.put_env(:apology, Repo, config())
+    end
 
     endpoint =
       Application.fetch_env!(:apology, Endpoint)
@@ -81,9 +91,14 @@ defmodule ScreenLab.Local do
         do: raise("Run mix playground setup first.")
 
       if mode != :cleanup do
+        extra =
+          if mode == :campaign,
+            do: [ApologyWeb.CampaignLabSessions, Apology.Campaigns.Beta],
+            else: []
+
         {:ok, _} =
           Supervisor.start_link(
-            [ApologyWeb.Telemetry, {Phoenix.PubSub, name: Apology.PubSub}, Endpoint],
+            extra ++ [ApologyWeb.Telemetry, {Phoenix.PubSub, name: Apology.PubSub}, Endpoint],
             strategy: :one_for_one
           )
       end

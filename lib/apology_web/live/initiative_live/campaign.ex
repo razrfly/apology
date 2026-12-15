@@ -20,6 +20,8 @@ defmodule ApologyWeb.InitiativeLive.Campaign do
          socket
          |> assign(
            initiative: initiative,
+           poster: Campaigns.Artwork.poster(initiative),
+           goal: goal(initiative.signature_goal),
            page_title: initiative.title,
            identity: identity,
            user: CampaignSession.user(identity),
@@ -34,6 +36,9 @@ defmodule ApologyWeb.InitiativeLive.Campaign do
         {:ok, redirect(socket, to: "/campaigns")}
     end
   end
+
+  defp goal(n) when is_integer(n) and n > 0, do: n
+  defp goal(_), do: nil
 
   defp blank_form, do: to_form(%{"is_anonymous" => "true"}, as: :signature)
 
@@ -60,7 +65,13 @@ defmodule ApologyWeb.InitiativeLive.Campaign do
 
     case Campaigns.get_initiative_by_slug(slug) do
       {:ok, %{id: ^id} = updated} ->
-        {:noreply, assign(socket, initiative: updated, page_title: updated.title)}
+        {:noreply,
+         assign(socket,
+           initiative: updated,
+           poster: Campaigns.Artwork.poster(updated),
+           goal: goal(updated.signature_goal),
+           page_title: updated.title
+         )}
 
       _ ->
         {:noreply, redirect(socket, to: "/campaigns")}

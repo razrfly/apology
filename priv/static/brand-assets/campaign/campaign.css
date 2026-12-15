@@ -1,18 +1,15 @@
 * { box-sizing:border-box }
-body { margin:auto; width:min(1160px,92%); background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+body { margin:auto; width:min(1168px,92vw,100vw - 32px); background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
 a { color:inherit; text-underline-offset:4px }
 a:hover { background:var(--hi) }
 header, .word, nav, .row { display:flex; align-items:center }
-header { height:80px; gap:20px; font-size:14px; font-weight:550 }
+header { font-size:14px; font-weight:550 }
 header a, nav a { text-decoration:none }
-header span { border-left:1px solid var(--line); padding-left:20px; margin-right:auto }
-.word { font: bold 30px Georgia,serif; letter-spacing:-.07em; gap:6px; margin-right:0 }
-.word img { width:36px; border-radius:7px; background:var(--hi) }
 small { display:block; font-size:13px; color:var(--quiet) }
 header small { padding:4px 10px; border:1px solid var(--line); border-radius:5px }
 .poster { background:var(--hi); position:relative; border-radius:16px; padding:clamp(32px,4vw,60px); overflow:hidden }
-.poster div { width:63%; position:relative; z-index:1 }
-.poster img { position:absolute; top:0; right:0; height:100%; width:41%; object-fit:contain; object-position:top }
+.poster div { width:61%; position:relative; z-index:1 }
+.poster img { position:absolute; top:0; right:0; height:100%; width:39%; object-fit:contain; object-position:top }
 .label { font:600 13px ui-monospace,monospace; text-transform:uppercase; letter-spacing:.08em }
 h1 { font-size:clamp(55px,6.35vw,84px); line-height:.97; font-weight:730; letter-spacing:-.059em; margin:24px 0; text-wrap:balance }
 .poster p { margin:0; font-size:clamp(18px,1.65vw,22px); max-width:42ch; letter-spacing:-.025em; text-wrap:pretty }
@@ -51,17 +48,14 @@ input:not([type=checkbox]),textarea { display:block; margin:6px 0 16px; width:10
 @media(max-width:850px) {
   .columns { display:flex; flex-direction:column; gap:24px; margin:24px 0 }
   aside,article { position:static; width:100% }
-  .poster div { width:67% }
-  .poster img { width:37% }
+  .poster div { width:65% }
+  .poster img { width:35% }
   nav { justify-content:space-between; font-size:14px; gap:8px }
 }
 @media(max-width:620px) {
-  header { gap:10px; height:64px }
-  header span { display:none }
-  .word { margin-right:auto; font-size:25px }
   .poster { padding:22px; display:flex; flex-direction:column; align-items:center }
   .poster div { width:100% }
-  .poster img { position:static; order:-1; width:160px; margin-top:-22px }
+  .poster img { position:static; order:-1; width:160px; max-height:172px; margin-top:-22px }
   .label { font-size:11px }
   h1 { font-size:clamp(39px,10.9vw,56px); margin:12px 0 16px }
   #letter { font-size:19px }
@@ -77,7 +71,7 @@ input:not([type=checkbox]),textarea { display:block; margin:6px 0 16px; width:10
 }
 [data-phx-main]:not(.phx-connected) #signature { pointer-events:none; opacity:.65 }
 .campaign-head .word { margin-right:auto }
-.campaign-head { border-bottom:1px solid var(--line) }
+.site-header.campaign-head { width:100%; border-bottom:0; flex-wrap:wrap }
 .desk { max-width:720px; margin:clamp(28px,5vw,68px) auto 96px }
 .desk h1 { font-size:clamp(40px,6vw,66px); margin:16px 0 24px }
 .desk .notice { padding:14px 18px; border-left:4px solid var(--hi); background:var(--surface); margin-bottom:28px }
@@ -100,9 +94,14 @@ input:not([type=checkbox]),textarea { display:block; margin:6px 0 16px; width:10
 #sign .create { display:block; text-align:center; margin-top:18px }
 @media(max-width:620px) {
   .campaign-head { font-size:13px }
-  .campaign-head .word { font-size:22px }
-  .campaign-head .word img { width:28px }
+  .site-header.campaign-head { column-gap:8px; padding-block:6px }
   .desk .entry { flex-direction:column; align-items:flex-start; gap:8px }
 }
-.poster:not(:has(img)) div { width:100% }
 .poster h1, .poster p, article { overflow-wrap:anywhere }
+@media(max-width:360px) {
+  .site-header.campaign-head { font-size:12px; column-gap:6px }
+}
+.poster img[hidden] { display:none }
+.poster:not(:has(img:not([hidden]))) div { width:100% }
+.art-credit { display:block; text-align:right; margin-top:6px; overflow-wrap:anywhere }
+#sign :focus-visible, .campaign-head :focus-visible { outline:3px solid currentColor; outline-offset:3px }

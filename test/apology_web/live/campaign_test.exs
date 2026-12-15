@@ -69,6 +69,29 @@ defmodule ApologyWeb.CampaignTest do
     assert Campaigns.get_signature_count(campaign.id) == 1
   end
 
+  test "concurrent signatures count once even with different names", %{campaign: row, user: user} do
+    results =
+      ["June", "May"]
+      |> Task.async_stream(fn name ->
+        Support.sign(row.id, user, %{display_name: name, is_anonymous: false})
+      end)
+      |> Enum.to_list()
+
+    assert Enum.count(results, &match?({:ok, {:ok, _}}, &1)) == 1
+    assert Enum.count(results, &match?({:ok, {:error, %Ecto.Changeset{}}}, &1)) == 1
+    assert Campaigns.get_signature_count(row.id) == 1
+  end
+
+  test "invalid goals hide progress without hiding signatures", %{conn: conn, campaign: row} do
+    {:ok, view, _} = live(conn, "/i/anthropic")
+
+    for value <- [nil, 0, -1] do
+      {:ok, _} = Campaigns.update_initiative(row, %{signature_goal: value})
+      refute has_element?(view, "progress")
+      assert has_element?(view, "#count", "0")
+    end
+  end
+
   test "rejects invalid names and closed campaigns", %{
     campaign: campaign,
     user: user

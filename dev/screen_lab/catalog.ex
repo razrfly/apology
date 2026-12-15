@@ -22,14 +22,15 @@ defmodule ScreenLab.Catalog do
   ]
   def all,
     do:
-      Enum.map(
-        @scenarios,
-        &Map.merge(&1, %{
-          viewer: "Jeff (guest)",
-          ready: "#reader #reply-start",
-          forbidden: "#return, #invite, #story-open"
-        })
-      )
+      [%{id: "campaign.dario", title: "Dario campaign", viewer: "Supporter and spectator"}] ++
+        Enum.map(
+          @scenarios,
+          &Map.merge(&1, %{
+            viewer: "Jeff (guest)",
+            ready: "#reader #reply-start",
+            forbidden: "#return, #invite, #story-open"
+          })
+        )
 
   def find(id), do: Enum.find(all(), &(&1.id == id))
 

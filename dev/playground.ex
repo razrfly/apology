@@ -1,7 +1,7 @@
 defmodule Mix.Tasks.Playground do
   use Mix.Task
   alias ScreenLab.{Catalog, Local}
-  @shortdoc "Launch or capture a fictional two-person letter on loopback"
+  @shortdoc "Launch or capture a fictional letter or campaign on loopback"
   @moduledoc """
   Run a dev-only Screen Lab session from the repository root.
 
@@ -9,6 +9,9 @@ defmodule Mix.Tasks.Playground do
 
       mix playground list
       mix playground setup
+      mix playground campaign.dario
+      mix playground verify campaign.dario
+      mix playground capture campaign.dario
       mix playground recipient.read
       mix playground recipient.request --port 4201
       mix playground capture recipient.read
@@ -16,8 +19,12 @@ defmodule Mix.Tasks.Playground do
       mix playground cleanup
       mix playground cleanup --apply
 
+  Campaigns open two separate profiles. Use sign, name Alex, withdraw, switch,
+  batch 9, pause, resume, reset, art or quit. Campaign changes roll back on exit.
+  Type art for import syntax. See docs/screen-lab.md for rights and image limits.
+
   List shows scenario IDs offline. Setup creates and migrates only the local
-  apology_screen_lab database. A scenario opens Jeff's reader in Chromium.
+  apology_screen_lab database. A letter opens Jeff's reader in Chromium.
   Enter sender, guest, reset or quit in this terminal. Reset replaces this
   exchange. Quit removes it. Capture writes a local index and two images in
   tmp/screen_lab/<scenario>. Verify covers all reply paths, Story previews,
@@ -95,7 +102,10 @@ defmodule Mix.Tasks.Playground do
       _ -> Mix.raise("Port #{port} unavailable. Choose another with --port.")
     end
 
-    start(:server, port)
+    if scenario.id == "campaign.dario" and not File.regular?("priv/static/assets/js/app.js"),
+      do: Mix.raise("Run mix assets.setup and mix assets.build for the campaign LiveView first.")
+
+    start(if(scenario.id == "campaign.dario", do: :campaign, else: :server), port)
 
     session(
       node,
@@ -113,6 +123,10 @@ defmodule Mix.Tasks.Playground do
     for name <- Map.keys(System.get_env()),
         name not in keep,
         do: {String.to_charlist(name), false}
+  end
+
+  defp session(node, %{scenario: %{id: "campaign.dario"}} = opts, _) do
+    ScreenLab.Campaign.run(node, opts, browser_env())
   end
 
   defp session(node, opts, iteration) do
