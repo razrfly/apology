@@ -33,6 +33,9 @@ defmodule ApologyWeb.DraftControllerTest do
         "/v1/sessions/sess_test" ->
           Req.Test.json(conn, %{id: "sess_test", user_id: "user_test", status: "active"})
 
+        "/v1/sessions/sess_unavailable" ->
+          send_resp(conn, 503, "")
+
         "/v1/sessions/sess_test/revoke" ->
           Req.Test.json(conn, %{})
 
@@ -74,6 +77,39 @@ defmodule ApologyWeb.DraftControllerTest do
         ] do
       page = conn |> get(path) |> html_response(200) |> LazyHTML.from_document()
       assert [_] = page |> LazyHTML.query("#account[data-from='#{from}']") |> Enum.to_list()
+    end
+  end
+
+  test "failed session checks are distinct from guests", %{writer: writer} do
+    conn = init_test_session(build_conn(), writer: %{writer | sid: "sess_unavailable"})
+    assert response(get(conn, "/write/session"), 503) == ""
+
+    for path <- ["/write?view=letters", "/write?intent=request"] do
+      assert html_response(get(conn, path), 503) =~ "Try again"
+    end
+  end
+
+  test "only verified writers receive a signature, preserving multiword given names", %{
+    writer: writer
+  } do
+    Repo.get!(Accounts.User, writer.id)
+    |> Ecto.Changeset.change(display_name: "Mary Jane Smith")
+    |> Repo.update!()
+
+    for {session, expected} <- [
+          {writer, ["Mary"]},
+          {Map.put(writer, :first_name, "Mary Jane"), ["Mary Jane"]},
+          {nil, []},
+          {%{writer | sid: "expired"}, []}
+        ] do
+      page =
+        build_conn()
+        |> init_test_session(writer: session)
+        |> get("/write?intent=offer")
+        |> html_response(200)
+        |> LazyHTML.from_document()
+
+      assert LazyHTML.attribute(LazyHTML.query(page, "#composer"), "data-signature") == expected
     end
   end
 
@@ -196,6 +232,47 @@ defmodule ApologyWeb.DraftControllerTest do
              ),
              401
            )
+  end
+
+  test "only an explicit successful save for the current account remembers a signature", %{
+    writer: writer,
+    path: path
+  } do
+    conn = init_test_session(build_conn(), writer: Map.put(writer, :first_name, "Profile"))
+
+    request = %{
+      draft: %{@letter | sender: "  Jay Lee  "},
+      owner: to_string(writer.id),
+      remember_signature: true
+    }
+
+    save = fn params ->
+      conn
+      |> put_req_header("content-type", "application/json")
+      |> put(path, Jason.encode!(params))
+    end
+
+    assert response(save.(%{request | owner: "different"}), 404)
+    assert response(save.(%{request | draft: %{@letter | sender: "   "}}), 422)
+
+    assert response(
+             save.(%{request | draft: %{@letter | sender: String.duplicate("x", 61)}}),
+             422
+           )
+
+    assert Accounts.get_user!(writer.id).preferred_signature == nil
+    assert Repo.all(Draft) == []
+
+    assert response(save.(request), 200)
+    assert Accounts.get_user!(writer.id).preferred_signature == "Jay Lee"
+    assert response(save.(%{request | draft: @letter, remember_signature: false}), 200)
+    assert Accounts.get_user!(writer.id).preferred_signature == "Jay Lee"
+    assert json_response(get(conn, path), 200)["sender"] == "Jeff"
+
+    page = get(conn, "/write?intent=request") |> html_response(200) |> LazyHTML.from_document()
+    assert LazyHTML.attribute(LazyHTML.query(page, "#composer"), "data-signature") == ["Jay Lee"]
+    assert response(save.(%{request | draft: @letter}), 200)
+    assert Accounts.get_user!(writer.id).preferred_signature == "Jeff"
   end
 
   test "saves once, restores, edits and signs out", %{writer: writer, path: path} do

@@ -7,27 +7,91 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
   const browser = await chromium.launch()
   let blocked = false
   try {
-    async function login(name) {
+    async function login(name, draft = false) {
       stage = "sign-in page"
       const context = await browser.newContext({baseURL:base,serviceWorkers:"block",viewport:{width:390,height:844}})
       await guard(context,base,()=>{blocked=true})
       const page = await context.newPage()
       page.setDefaultTimeout(4500)
+      if (draft) {
+        stage = "guest draft before sign-in"
+        await page.goto("/write?intent=request")
+        await page.waitForSelector("#account-login")
+        await page.fill("#letter_recipient","Cindy")
+        await page.click("#continue")
+        await page.fill("#letter_message","Can we talk?")
+        assert.equal(await page.inputValue("#letter_sender"),"")
+      }
       const auth = await page.request.get("/write/auth?intent=letters")
       const csrf = (await auth.text()).match(/name="csrf-token" content="([^"]+)"/)[1]
       stage = "session"
       const res = await page.request.post("/write/session",{headers:{authorization:"Bearer "+tokens[name],"x-csrf-token":csrf}})
       assert.equal(res.status(),204)
+      if (draft) {
+        stage = "resume guest draft on tab focus"
+        await page.evaluate(()=>window.dispatchEvent(new Event("focus")))
+        await page.waitForSelector("#account-toggle")
+        assert.equal(await page.inputValue("#letter_sender"),"Jeff")
+        assert.equal(await page.inputValue("#letter_recipient"),"Cindy")
+        assert.equal(await page.inputValue("#letter_message"),"Can we talk?")
+      }
       return page
     }
-    const cindy = await login("cindy"), jeff = await login("jeff"), other = await login("other")
+    const cindy = await login("cindy"), jeff = await login("jeff",true), other = await login("other")
     const link = box => "/write?view=letters&box="+box+"&letter="+id
+    stage = "signed-in signature and account menu"
+    await cindy.route("**/write/session", route=>route.fulfill({status:503}), {times:1})
+    await cindy.goto("/")
+    await cindy.getByText("Retry account").click()
+    await cindy.waitForSelector("#account-toggle")
+    assert.equal(await cindy.textContent("#account-toggle strong"),"Cindy")
+    assert(await cindy.isVisible("#account-toggle strong"))
+    assert(await cindy.evaluate(()=>document.documentElement.scrollWidth <= innerWidth))
+    await cindy.goto("/write?intent=request")
+    assert.equal(await cindy.inputValue("#letter_sender"),"Cindy")
+    await cindy.fill("#letter_recipient","Jeff")
+    await cindy.click("#continue")
+    await cindy.fill("#letter_sender","C")
+    await cindy.reload()
+    assert.equal(await cindy.inputValue("#letter_sender"),"C")
+    await cindy.fill("#letter_message","Can we talk?")
+    await cindy.click("#preview-letter")
+    assert.equal(await cindy.textContent("#signature"),"C")
+    await cindy.click("#back")
+    await cindy.fill("#letter_sender","")
+    await cindy.reload()
+    assert.equal(await cindy.inputValue("#letter_sender"),"")
+    await other.goto("/write?intent=offer")
+    assert.equal(await other.inputValue("#letter_sender"),"")
+    stage = "email-only account remembers an opted-in signature"
+    await other.fill("#letter_recipient","Robin")
+    await other.click("#continue")
+    await other.fill("#letter_message","Sorry about yesterday.")
+    await other.fill("#letter_sender","A. Lee")
+    await other.check("#remember-signature")
+    await other.reload()
+    assert(await other.isChecked("#remember-signature"))
+    assert(await other.evaluate(()=>document.documentElement.scrollWidth <= innerWidth))
+    await other.click("#preview-letter")
+    await other.click("#choose-delivery")
+    await other.click("#ready")
+    await other.waitForSelector("#saved-preview")
+    const freshWriter = await login("other")
+    await freshWriter.goto("/write?intent=request")
+    assert.equal(await freshWriter.inputValue("#letter_sender"),"A. Lee")
+    assert.equal(await freshWriter.isChecked("#remember-signature"),false)
+    await freshWriter.context().close()
     stage = "save"
     await openReader(jeff,invite)
+    await jeff.waitForSelector("#account-toggle")
+    assert.equal(await jeff.textContent("#account-toggle strong"),"Jeff")
+    assert(await jeff.evaluate(()=>document.documentElement.scrollWidth <= innerWidth))
     await jeff.click("#save-start")
     await jeff.click("#save-confirm")
     await jeff.click("#saved-letter")
     await jeff.waitForSelector("#reader #reply-start")
+    await jeff.waitForSelector("#account-toggle")
+    assert(await jeff.evaluate(()=>document.documentElement.scrollWidth <= innerWidth))
     stage = "permissions"
     for(const box of ["sent","received"]){
       await other.goto(link(box))
@@ -145,7 +209,7 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
     await cindy.goto("/write?intent=offer")
     await cindy.fill("#letter_recipient","Jeff")
     await cindy.click("#continue")
-    await cindy.fill("#letter_sender","Cindy")
+    assert.equal(await cindy.inputValue("#letter_sender"),"Cindy")
     await cindy.fill("#letter_message","Sorry about the dishes.")
     stage = "photo picker"
     const file = {name:"test.png",mimeType:"image/png",buffer:Buffer.from(photo,"base64")}
@@ -224,9 +288,23 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
     await jeff.click("#saved-letter")
     await jeff.waitForSelector("#reader")
     await thumbnails(jeff)
-    stage = "logout"
-    const {csrf} = await (await jeff.request.get("/write/session")).json()
-    assert.equal((await jeff.request.delete("/write/session",{headers:{"x-csrf-token":csrf}})).status(),204)
+    stage = "reader sign-out clears a second tab’s draft"
+    const writer = await jeff.context().newPage()
+    writer.setDefaultTimeout(4500)
+    await writer.goto("/write?intent=offer")
+    await writer.fill("#letter_recipient","Private draft")
+    await writer.click("#continue")
+    assert.equal(await writer.inputValue("#letter_sender"),"Jeff")
+    await openReader(jeff,key)
+    await jeff.click("#account-toggle")
+    await jeff.click("#logout")
+    await jeff.waitForSelector("#account-login")
+    assert(await jeff.isVisible(".original"))
+    await writer.waitForSelector("#account-login")
+    assert.equal(await writer.inputValue("#letter_sender"),"")
+    assert.equal(await writer.inputValue("#letter_recipient"),"")
+    await writer.goBack()
+    assert(!await writer.isVisible("#account-toggle"))
     const result = await jeff.request.get(link("received"),{maxRedirects:0})
     assert(result.headers().location.includes(id))
     assert.equal((await (await jeff.request.get("/write/session")).json()).account,null)

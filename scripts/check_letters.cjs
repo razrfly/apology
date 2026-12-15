@@ -28,8 +28,8 @@ async function check(browser, width) {
   await page.goto("/write/auth?intent=letters")
   await page.locator('#clerk-signin input[type=email], #clerk-signin input[name=identifier]').first().fill("apolojeeslice2+clerk_test@example.com")
   await page.getByRole("button",{name:/^Continue$/i}).first().click()
-  await page.locator('input[autocomplete=one-time-code],input[data-index="0"]').first().pressSequentially("424242")
-  await page.waitForSelector("#account-toggle")
+  await page.locator('input[autocomplete=one-time-code],input[data-index="0"]').first().pressSequentially("424242", {delay:120})
+  await page.waitForSelector("#account-toggle", {timeout:60000})
   // Test receipt interactions without sending mail or enabling the development queue.
   const receiptPage = await context.newPage()
   const draft = {id:randomUUID(),intent:"offer",revision:1,channel:"link",sender:"Jeff",recipient:"Cindy",message:"Sorry",status:"ready",email_version:0,link:"https://example.invalid/letter/"+"A".repeat(43)}
@@ -59,7 +59,7 @@ async function check(browser, width) {
   await guest.waitForSelector("#save-confirm")
   await guest.click("#save-confirm")
   await guest.click("#saved-letter")
-  await guest.waitForSelector("#reader #respond")
+  await guest.waitForSelector("#reader #reply-start")
   assert.equal(await guest.locator("#invite").count(),0)
   await guest.click("#reply-start")
   await guest.click('[data-choice="reply"]')

@@ -24,17 +24,34 @@ defmodule Apology.Clerk do
              on_conflict: {:replace, [:email, :display_name, :updated_at]},
              returning: true
            ) do
-      {:ok, %{id: user.id, sid: sid, sub: sub}}
+      {:ok,
+       %{id: user.id, sid: sid, sub: sub, first_name: String.trim(profile["first_name"] || "")}}
     else
       _ -> :error
     end
   end
 
-  def current(%{id: id, sid: sid, sub: sub}) do
-    if active?(sid, sub), do: Repo.get_by(User, id: id, clerk_id: sub)
+  def current(writer) do
+    case lookup(writer) do
+      {:ok, user} -> user
+      :error -> nil
+    end
   end
 
-  def current(_), do: nil
+  def lookup(%{id: id, sid: sid, sub: sub}) do
+    case get("/sessions/" <> sid) do
+      {:ok, %{"status" => "active", "user_id" => ^sub, "id" => ^sid}} ->
+        {:ok, Repo.get_by(User, id: id, clerk_id: sub)}
+
+      :error ->
+        :error
+
+      _ ->
+        {:ok, nil}
+    end
+  end
+
+  def lookup(_), do: {:ok, nil}
 
   def active?(sid, sub) do
     match?(
@@ -58,6 +75,7 @@ defmodule Apology.Clerk do
 
     case Req.request(opts ++ Keyword.get(config(), :options, [])) do
       {:ok, %{status: 200, body: body}} -> {:ok, body}
+      {:ok, %{status: 404}} when method == :get -> :missing
       _ -> :error
     end
   end

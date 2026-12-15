@@ -9,6 +9,7 @@ defmodule Apology.Accounts.User do
     field :clerk_id, :string
     field :email, :string
     field :display_name, :string
+    field :preferred_signature, :string, redact: true
     field :avatar_url, :string
     field :reply_emails, :boolean, default: true
 

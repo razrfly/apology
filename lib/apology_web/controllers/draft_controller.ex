@@ -23,11 +23,14 @@ defmodule ApologyWeb.DraftController do
   end
 
   def session(conn, _) do
-    case Clerk.current(get_session(conn, :writer)) do
-      nil ->
+    case Clerk.lookup(get_session(conn, :writer)) do
+      :error ->
+        send_resp(conn, 503, "")
+
+      {:ok, nil} ->
         json(conn, %{account: nil})
 
-      user ->
+      {:ok, user} ->
         json(conn, %{
           account: %{id: user.id, name: user.display_name, email: user.email},
           csrf: get_csrf_token()
@@ -114,7 +117,24 @@ defmodule ApologyWeb.DraftController do
   end
 
   def save(conn, %{"id" => id}) do
-    case Draft.save(conn.assigns.writer_id, id, conn.body_params["draft"]) do
+    owner = conn.assigns.writer_id
+    draft = conn.body_params["draft"]
+
+    result =
+      case conn.body_params do
+        %{"remember_signature" => true, "owner" => expected} when is_binary(expected) ->
+          if expected == to_string(owner),
+            do: Draft.save_and_remember_signature(owner, id, draft),
+            else: :missing
+
+        %{"remember_signature" => true} ->
+          :invalid
+
+        _ ->
+          Draft.save(owner, id, draft)
+      end
+
+    case result do
       {:ok, uuid} -> json(conn, %{id: uuid})
       :invalid -> send_resp(conn, 422, "")
       :missing -> send_resp(conn, 404, "")

@@ -5,8 +5,9 @@
 #account #account-login{background:var(--ink);color:var(--bg);padding-inline:16px}
 #account #account-login:hover{background:#d3ff44;color:#151617}
 #account #account-toggle{padding:0 5px}
-#account-toggle span{display:grid;place-items:center;width:34px;height:34px;background:#d3ff44;color:#151617;border-radius:50%;font:650 13px system-ui}
-#account-toggle strong{max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#account .account-preview{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 5px}
+#account :is(#account-toggle,.account-preview) span{display:grid;place-items:center;width:34px;height:34px;background:#d3ff44;color:#151617;border-radius:50%;font:650 13px system-ui}
+#account :is(#account-toggle,.account-preview) strong{max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #account-toggle:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 3px 4px 1px}
 #account-toggle[aria-expanded=true]:after{transform:rotate(225deg);margin-block:4px 0}
 #account-panel,#account [role=alert]{position:absolute;top:calc(100% + 8px);right:0;width:min(244px,82vw);padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #0002;overflow-wrap:anywhere;white-space:normal}
@@ -22,7 +23,8 @@
 #letters-page main{max-width:500px;margin:12vh auto;line-height:1.55}
 #letters-page h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.07em;margin:0}
 #letters-page main a{color:inherit;font-weight:650}
-@media(max-width:1200px){#account-toggle strong{display:none}}
+@media(max-width:480px){#account :is(#account-toggle,.account-preview) strong{max-width:60px}}
+@media(max-width:374px){#account :is(#account-toggle,.account-preview) strong{display:none}}
 @media(max-width:660px){
  #writer-bar:has(#account)>span,.direct-private nav:has(#account:not(:empty))>b{display:none}
  #account #account-login{padding-inline:10px}

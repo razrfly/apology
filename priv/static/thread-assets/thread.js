@@ -4,20 +4,6 @@ const sharedPath = /^\/(letter|invite)\//.test(location.pathname)
 const view = document.querySelector("#view");
 const status = document.querySelector("#status");
 const savePanel = document.getElementById("save-invitation")
-const accountLink = document.getElementById("account-link")
-async function refreshAccount(){
-  if(!accountLink)return
-  try {
-    const response = await fetch("/write/session",{cache:"no-store",referrerPolicy:"no-referrer"})
-    if(!response.ok)return
-    const {account} = await response.json()
-    accountLink.href = account ? "/write?view=letters" : "/write/auth?intent=letters"
-    accountLink.textContent = account ? "My letters" : "Sign in"
-  } catch { /* Reading does not depend on sign-in. */ }
-}
-refreshAccount()
-window.addEventListener("focus",refreshAccount)
-
 bindReply(view,status)
 let id, key, revision, pending = false;
 import("/brand-assets/story.js").then(({bindStory}) => bindStory(view, params =>
@@ -55,9 +41,7 @@ async function display(response){
       savePanel.hidden=false
       const deadline = new Date(data.exchange.expires_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"})
       document.getElementById("guest-deadline").textContent = "This link expires on " + deadline + "."
-      if (!info.textContent) info.textContent = accountLink.textContent === "My letters"
-        ? "Save this letter before then to keep it and its replies."
-        : "To keep this letter and its replies, create an account or sign in and save it before then."
+      if (!info.textContent) info.textContent = "Save this letter before then to keep it and its replies."
       const close=view.querySelector("#close-letter")
       if(close)close.hidden=!sharedPath
       view.querySelector("#reader")?.focus()
@@ -153,8 +137,9 @@ async function checkAccount() {
 if(saveStart) {
   saveStart.onclick = checkAccount
   window.addEventListener("focus",()=>{if(!signIn.hidden) checkAccount()})
-  window.addEventListener("storage",event=>{
-    if(event.key!=="apolojee.account-change") return
+  window.addEventListener("reader-account-change",()=>{
+    if (confirmSave.hidden && signIn.hidden && !saveStart.hidden) return
+    signIn.hidden=true
     info.textContent=""
     confirmSave.hidden=true
     document.getElementById("saved-letter").hidden=true

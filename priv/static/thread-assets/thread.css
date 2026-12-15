@@ -22,7 +22,6 @@ button, select, summary { min-height: 44px; }
 #recipient-page main{max-width:1152px;padding:0 16px 48px}
 #recipient-page nav{margin:0 auto clamp(20px,5vw,60px);padding:16px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;letter-spacing:normal}
 #recipient-page nav b{position:absolute;left:50%;transform:translateX(-50%)}
-#account-link{color:inherit;font-size:14px;text-decoration:none}
 #recipient-page section{max-width:620px;margin:auto;padding:clamp(20px,5vw,48px);border-radius:24px;overflow-wrap:anywhere}
 #recipient-page h1{font-size:clamp(34px,6vw,48px);letter-spacing:-.06em;line-height:1.04}
 #recipient-page #sealed{padding:10px 0}

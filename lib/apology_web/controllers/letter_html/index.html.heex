@@ -24,6 +24,9 @@
     <script src="/brand-assets/appearance.js">
     </script>
     <link rel="stylesheet" href="/brand-assets/reply.css" />
+    <link rel="stylesheet" href="/brand-assets/account.css" />
+    <script defer src="/brand-assets/account.js">
+    </script>
   </head>
   <body class="direct-private" id="recipient-page">
     <main>
@@ -33,14 +36,7 @@
         </span>
         <b>Private letter</b>
         <appearance-switch></appearance-switch>
-        <a
-          id="account-link"
-          href="/write/auth?intent=letters"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Sign in
-        </a>
+        <div id="account" data-from="reader"></div>
       </nav>
       <section>
         <div id="view">

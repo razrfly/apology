@@ -11,6 +11,24 @@ defmodule ApologyWeb.ComposerHTML do
     }
   end
 
+  defp account(assigns) do
+    assigns =
+      assign(
+        assigns,
+        :parts,
+        String.split((assigns.user && assigns.user.display_name) || "Account")
+      )
+
+    ~H"""
+    <div id="account" data-from={@from}>
+      <span :if={@user} class="account-preview">
+        <span>{Enum.map_join(Enum.take(@parts, 2), &String.first/1) |> String.upcase()}</span>
+        <strong>{List.first(@parts) || "Account"}</strong>
+      </span>
+    </div>
+    """
+  end
+
   attr :type, :string, required: true
 
   defp letterhead(assigns) do

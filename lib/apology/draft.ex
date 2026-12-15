@@ -37,6 +37,28 @@ defmodule Apology.Draft do
     end
   end
 
+  def save_and_remember_signature(user_id, id, attrs) do
+    case Repo.transaction(fn ->
+           case save(user_id, id, attrs) do
+             {:ok, uuid} ->
+               # Only use the validated signature from this writer’s successful save.
+               user = Apology.Accounts.get_user!(user_id)
+
+               user
+               |> change(preferred_signature: String.trim(attrs["sender"]))
+               |> Repo.update!(log: false)
+
+               uuid
+
+             reason ->
+               Repo.rollback(reason)
+           end
+         end) do
+      {:ok, uuid} -> {:ok, uuid}
+      {:error, reason} -> reason
+    end
+  end
+
   # Old browser tabs must review the new signature policy before saving.
   def save(_, _, %{"anonymous" => true}), do: :invalid
 

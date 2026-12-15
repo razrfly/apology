@@ -45,7 +45,7 @@ NODE_PATH="$PWD/tmp/check/node_modules" node scripts/check_account.cjs
 NODE_PATH="$PWD/tmp/check/node_modules" node scripts/check_letters.cjs
 ```
 
-These create or reuse a synthetic Clerk Development user and write sample drafts on each run. `check_writer.cjs` exercises returning-user email verification, cancellation, refresh, editing and logout at phone and desktop widths. First registration and social consent need a manual walkthrough.
+These create or reuse a synthetic Clerk Development user and write sample drafts on each run. `check_writer.cjs` exercises returning-user email verification, cancellation, refresh, editing and logout at phone and desktop widths. The email-only writer check opts into remembering a signature on an offer, signs out and signs back in for a request. It verifies a one-off signature leaves the saved preference intact. First registration and social consent need a manual walkthrough.
 
 ### Manual walkthrough
 

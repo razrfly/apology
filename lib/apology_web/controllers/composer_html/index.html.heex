@@ -25,7 +25,7 @@
       <span class="flex items-center gap-2">
         <.icon name="hero-lock-closed" class="size-4" /> Private letter
       </span>
-      <div :if={assigns[:auth_enabled]} id="account" data-from="writer"></div>
+      <.account :if={assigns[:auth_enabled]} from="writer" user={assigns[:account_user]} />
     </header>
     <section
       :if={assigns[:restoring]}
@@ -46,6 +46,7 @@
       data-delivery={if assigns[:auth_enabled] && Apology.Delivery.enabled?(), do: "enabled"}
       data-auth={if assigns[:auth_enabled], do: "enabled"}
       data-owner={assigns[:owner]}
+      data-signature={assigns[:signature]}
       data-signed={if assigns[:signed_in], do: "yes"}
       data-intent={@intent}
     >
@@ -164,6 +165,15 @@
                 required
                 maxlength="60"
                 class="entry"
+              />
+              <.input
+                :if={assigns[:auth_enabled]}
+                field={@form[:remember_signature]}
+                type="checkbox"
+                id="remember-signature"
+                class="remember-signature"
+                label="Remember this signature for future letters"
+                autocomplete="off"
               />
             </div>
             <button type="submit" class="advance" id="preview-letter">

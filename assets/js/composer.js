@@ -21,6 +21,17 @@ function startComposer(root) {
   }
   const key = "apolojee.guest." + root.dataset.intent
   const lifetime = 30 * 60 * 1000
+  const remember = byId("remember-signature")
+  let signatureEdited = false
+
+  function suggestSignature() {
+    const name = root.dataset.signature
+    if (!signatureEdited && !sender.value && name && name.length <= sender.maxLength) {
+      sender.value = name
+      validate(sender)
+    }
+  }
+
   let step = "name"
   let trail = history.state?.trail || []
   let deadline
@@ -61,7 +72,7 @@ function startComposer(root) {
       byId("extend").hidden = true
     }
     schedule(Date.now() + lifetime)
-    const draft = {owner: root.dataset.owner, step, draftId, deadline, share_name: form.elements.visibility.value === "personal", email_style: form.elements.email_style.value, channel: form.elements.channel.value}
+    const draft = {rememberSignature: remember?.checked, signatureEdited, owner: root.dataset.owner, step, draftId, deadline, share_name: form.elements.visibility.value === "personal", email_style: form.elements.email_style.value, channel: form.elements.channel.value}
     for (const field of fields) draft[field.id] = field.value
     try {
       sessionStorage.setItem(key, JSON.stringify(draft))
@@ -79,6 +90,8 @@ function startComposer(root) {
     byId("extend").hidden = true
     photos?.clear()
     form.reset()
+    signatureEdited = false
+    suggestSignature()
     for (const field of fields) field.setCustomValidity("")
     show("name")
     trail = []
@@ -165,6 +178,7 @@ function startComposer(root) {
   })
   form.addEventListener("input", event => {
     if (completed || checkExpiry()) return
+    if (event.target === sender) signatureEdited = true
     validate(event.target)
     if (["channel","visibility"].includes(event.target.name)) delivery()
     byId("count").textContent = message.value.length + " / 2,000"
@@ -276,7 +290,7 @@ function startComposer(root) {
         sender: sender.value, message: message.value, email: email.disabled ? null : email.value}
       const response = await fetch("/write/drafts/" + draftId, {
         method:"PUT", headers:{"content-type":"application/json","x-csrf-token":csrf},
-        body: JSON.stringify({draft}),
+        body: JSON.stringify({draft, owner: root.dataset.owner, remember_signature: remember?.checked === true}),
       })
       if (response.status === 401) {
         byId("save-letter").textContent = "Sign in again"
@@ -285,6 +299,7 @@ function startComposer(root) {
         return
       }
       if (!response.ok) throw new Error()
+      if (remember) remember.checked = false
       if (photos?.selected()) {
         history.replaceState({}, "", base + "&draft=" + draftId)
         await restoreDraft(draftId)
@@ -551,13 +566,22 @@ function startComposer(root) {
     form.elements.email_style.value = saved.email_style || "lime"
     byId("email-method").checked = saved.channel === "email"
     byId("link-method").checked = saved.channel !== "email"
+    if (remember) remember.checked = saved.rememberSignature === true
+    signatureEdited = saved.signatureEdited === true
+    suggestSignature()
     draftId = saved.draftId
+    if (root.dataset.owner && !saved.owner) {
+      // Bind the restored guest draft before a subsequent account switch.
+      saved.owner = root.dataset.owner
+      try { sessionStorage.setItem(key, JSON.stringify(saved)) } catch { storageError() }
+    }
     schedule(saved.deadline)
     show(enabled && params.has("cancel") ? "delivery" : saved.step, false)
     if (enabled && params.has("cancel")) save()
   } else if (saved) {
     clear("Your draft expired. You can start again.")
   } else {
+    suggestSignature()
     show("name", false)
   }
   history.replaceState({step, trail}, "")

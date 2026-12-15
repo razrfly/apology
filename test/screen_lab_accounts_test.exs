@@ -43,6 +43,8 @@ defmodule Apology.ScreenLabAccountsTest do
               ["v1", "users", "user_" <> name] when name in ~w(cindy jeff other) ->
                 %{
                   id: "user_" <> name,
+                  first_name: if(name != "other", do: String.capitalize(name)),
+                  last_name: if(name != "other", do: "Example"),
                   primary_email_address_id: "primary",
                   email_addresses: [
                     %{

@@ -232,6 +232,8 @@ html.composer {
 
 /* Signature choices and the sent invitation */
 #signature-entry {flex:1;min-width:0}
+#signature-entry .label:has(.remember-signature) {display:flex;align-items:center;gap:9px;min-height:44px;white-space:normal;cursor:pointer;font:500 14px/1.35 system-ui;color:var(--ink)}
+#signature-entry .remember-signature {flex:none;width:18px;height:18px;accent-color:var(--ink);cursor:pointer}
 #composer .identity-options,#composer .sent-actions {display:flex;gap:12px;flex-wrap:wrap}
 #composer .identity-options {margin-block:10px}
 #composer .invitation-privacy {margin-bottom:18px}

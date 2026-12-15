@@ -1,6 +1,25 @@
 defmodule ApologyWeb.ComposerController do
   use ApologyWeb, :controller
 
+  plug :load_account when action == :index
+
+  defp load_account(conn, _) do
+    case Apology.Clerk.lookup(get_session(conn, :writer)) do
+      {:ok, user} ->
+        assign(conn, :account_user, user)
+
+      :error ->
+        # A guest render would discard the signed-in writer’s tab draft.
+        conn
+        |> put_resp_header("cache-control", "private, no-store")
+        |> put_status(:service_unavailable)
+        |> put_root_layout(false)
+        |> put_layout(false)
+        |> render(:account_unavailable)
+        |> halt()
+    end
+  end
+
   def auth(conn, %{"intent" => intent} = params)
       when intent in ["offer", "request", "home", "letters"] do
     destination =
@@ -101,7 +120,7 @@ defmodule ApologyWeb.ComposerController do
       !Apology.Clerk.public() ->
         redirect(conn, to: "/")
 
-      user = Apology.Clerk.current(get_session(conn, :writer)) ->
+      user = conn.assigns.account_user ->
         box = if params["box"] == "sent", do: "sent", else: "received"
 
         conn
@@ -116,9 +135,20 @@ defmodule ApologyWeb.ComposerController do
   end
 
   def index(conn, %{"intent" => intent}) when intent in ["offer", "request"] do
-    user = Apology.Clerk.current(get_session(conn, :writer))
+    writer = get_session(conn, :writer)
+    user = conn.assigns.account_user
+
+    signature =
+      if user do
+        # Older sessions predate the separate given name.
+        user.preferred_signature ||
+          Map.get_lazy(writer, :first_name, fn ->
+            List.first(String.split(user.display_name || ""))
+          end)
+      end
 
     conn
+    |> assign(:signature, signature)
     |> put_root_layout(false)
     |> put_layout(false)
     |> put_resp_header("cache-control", "private, no-store")
