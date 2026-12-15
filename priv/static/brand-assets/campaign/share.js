@@ -1,3 +1,11 @@
+// Handle both cached failures before deferred scripts and LiveView replacements.
+function checkArtwork(image) {
+  if (image.matches?.(".poster img") && image.complete) image.hidden = !image.naturalWidth
+}
+document.addEventListener("error", event => checkArtwork(event.target), true)
+document.addEventListener("load", event => checkArtwork(event.target), true)
+document.querySelectorAll(".poster img").forEach(checkArtwork)
+
 document.addEventListener("click", async event => {
   if (event.target.id !== "share") return
   const link = location.origin + location.pathname

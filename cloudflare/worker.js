@@ -108,7 +108,7 @@ export default {
     }
   }
   // Public campaign reads and owner-only drafts always go through Phoenix.
-  if (/^\/(?:i\/[a-z0-9-]+|campaigns(?:\/(?:new|sign-in|return|drafts(?:\/draft-[a-f0-9-]{36})?))?|live\/(?:websocket|longpoll))$/.test(path)) {
+  if (/^\/(?:i\/[a-z0-9-]+(?:\/art\/[a-f0-9-]{36}\/(?:small|large))?|campaigns(?:\/(?:new|sign-in|return|drafts(?:\/draft-[a-f0-9-]{36})?))?|live\/(?:websocket|longpoll))$/.test(path)) {
     if (u.hostname !== 'apolojee.com') return new Response(null, {status:404,headers});
     return env.PHOENIX.fetch(req);
   }

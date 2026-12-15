@@ -109,6 +109,7 @@ defmodule ApologyWeb.Router do
       post "/i/anthropic/logout", CampaignLabController, :logout, log: false
     end
 
+    get "/i/:slug/art/:version/:size", CampaignController, :artwork
     get "/campaigns", CampaignController, :index
     get "/campaigns/sign-in", CampaignController, :login, log: false
     get "/campaigns/return", CampaignController, :resume, log: false

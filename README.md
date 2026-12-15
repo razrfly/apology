@@ -26,6 +26,10 @@ Now you can visit [`localhost:4005`](http://localhost:4005) from your browser. T
 
 ## Local public campaign
 
+For a disposable Dario campaign, run `mix playground setup` once after migrations, then `mix playground campaign.dario`. Try `batch 9`, `name Alex`, `withdraw`, `switch`, `sign` and `quit`. See [the walkthrough](docs/screen-lab.md#dario-campaign) for artwork and capture controls. This run starts at zero and rolls back on exit.
+
+### Persistent demo
+
 The [design study](docs/mockups/anthropic/index.html) is also under Screens at `/brand/mockups/anthropic`. Its sample activity resets on reload. For the Phoenix version, use a development shell with local PostgreSQL and the project dependencies installed.
 
 ```sh
@@ -70,6 +74,9 @@ mix playground recipient.read
 | `mix help playground` | Show examples, options and cleanup behavior |
 | `mix playground list` | List scenarios and starting roles |
 | `mix playground setup` | Create and migrate only the isolated lab database |
+| `mix playground campaign.dario` | Open the Dario letter with two independent browser profiles |
+| `mix playground verify campaign.dario` | Exercise live signing, withdrawal, goal transitions, privacy and the recent wall |
+| `mix playground capture campaign.dario` | Save the verified milestone and layout gallery under tmp/screen_lab/campaign.dario |
 | `mix playground recipient.read` | Open Cindy’s apology as Jeff |
 | `mix playground recipient.request` | Open Cindy’s apology request as Jeff |
 | `mix playground verify recipient.read` | Check all offer outcomes, [animated Story previews](docs/story-video.md), Reunion avatar changes, MP4 fallback downloads and simulated sharing |

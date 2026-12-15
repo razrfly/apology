@@ -9,17 +9,9 @@ defmodule Apology.Photos.Processor do
     end
   end
 
-  def process(%Plug.Upload{path: path, content_type: mime}) do
-    with {:ok, %{size: size}} when size in 1..10_000_000 <- File.stat(path),
-         {:ok, input} <- File.read(path),
-         {:ok, {image, _}} <- load(input, mime),
-         true <- Image.width(image) * Image.height(image) <= 25_000_000,
-         false <- match?({:ok, n} when n > 1, Image.header_value(image, "n-pages")),
-         {:ok, {rotated, _}} <- Operation.autorot(image),
-         {:ok, small} <-
-           Operation.thumbnail_image(rotated, 1600, height: 1600, size: :VIPS_SIZE_DOWN),
-         {:ok, converted} <- srgb(small),
-         {:ok, bytes} <- encode(converted, [84, 72, 55, 38]) do
+  def process(%Plug.Upload{} = file) do
+    with {:ok, small} <- decode(file),
+         {:ok, bytes} <- encode(small, [84, 72, 55, 38]) do
       {:ok, %{width: Image.width(small), height: Image.height(small), bytes: byte_size(bytes)},
        bytes}
     else
@@ -30,6 +22,26 @@ defmodule Apology.Photos.Processor do
   end
 
   def process(_), do: {:error, :invalid_photo}
+
+  def decode(%Plug.Upload{path: path, content_type: mime}) do
+    with {:ok, %{size: size}} when size in 1..10_000_000 <- File.stat(path),
+         {:ok, input} <- File.read(path),
+         {:ok, {image, _}} <- load(input, mime),
+         true <- Image.width(image) * Image.height(image) <= 25_000_000,
+         false <- match?({:ok, n} when n > 1, Image.header_value(image, "n-pages")),
+         {:ok, {rotated, _}} <- Operation.autorot(image),
+         {:ok, small} <-
+           Operation.thumbnail_image(rotated, 1600, height: 1600, size: :VIPS_SIZE_DOWN),
+         {:ok, converted} <- srgb(small) do
+      {:ok, converted}
+    else
+      _ -> {:error, :invalid_photo}
+    end
+  rescue
+    _ -> {:error, :invalid_photo}
+  end
+
+  def decode(_), do: {:error, :invalid_photo}
 
   defp srgb(image) do
     case Image.header_value(image, "icc-profile-data") do

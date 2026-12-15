@@ -35,6 +35,15 @@ defmodule ApologyWeb.CampaignController do
     end
   end
 
+  def artwork(conn, %{"slug" => slug, "version" => version, "size" => size}) do
+    with key when not is_nil(key) <- %{"small" => :small, "large" => :large}[size],
+         bytes when is_binary(bytes) <- Campaigns.Artwork.read(slug, version, key) do
+      conn |> put_resp_content_type("image/webp", nil) |> send_resp(200, bytes)
+    else
+      _ -> send_resp(conn, 404, "")
+    end
+  end
+
   def index(conn, _) do
     render(conn, :index,
       page_title: "Public campaigns",

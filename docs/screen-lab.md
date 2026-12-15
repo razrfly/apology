@@ -16,6 +16,33 @@ Screen Lab is the first reference for current application screens. The design in
 
 Both are simulated provider checks. Neither loads the real Clerk widget or sends mail. Live testing uses a Clerk Development instance or an authorized production release. See [account and delivery tests](account-tests.md).
 
+## Dario campaign
+
+Follow the quick start below, including the Playwright install. On a fresh checkout run `mix assets.setup` and `mix assets.build` to provide the LiveView JavaScript bundle. Run `mix playground setup` again after migrations. Start `mix playground campaign.dario` in a clean development shell. The two Chromium profiles and any additional browser at the printed loopback address share a temporary campaign in `apology_screen_lab`. Use fictional details only. One Dario session runs at a time. The separate [persistent demo](../README.md#persistent-demo) keeps its two example signatures.
+
+Use the page directly or enter one command per line in the launch terminal. Scroll the second profile to **Supporters** to watch the wall change.
+
+| Command | Result |
+| --- | --- |
+| `batch 9` | Add nine fictional readers. The goal is ten. |
+| `name Alex River` | Sign with a public name as the selected profile. |
+| `withdraw` | Remove that profile’s signature and go below the goal. |
+| `sign` | Sign anonymously. Each account contributes at most one signature. |
+| `switch` | Bring the other profile forward and control it. |
+| `pause`, `resume` | Unpublish the example and reopen it with support intact. |
+| `reset` | Reopen the example with zero signatures. |
+| `quit` | Close both profiles and roll back all changes for this run. |
+
+Batches accept 1 through 10,001. Up to 100 readers sign through the support context. Larger batches insert fixture rows in bulk and notify viewers once. Individual signatures always use the real browser controls. Use `mix playground verify campaign.dario` for the two-profile regression run or `mix playground capture campaign.dario` to also write a local gallery at `tmp/screen_lab/campaign.dario/index.html`. The latter covers the goal, the 50-person wall boundary, 10,001 signatures and seven layout widths.
+
+### Preview staff artwork
+
+In the launch terminal enter `art path/to/file.png | Studio credit | Short description | rights confirmed` only for an asset you have permission to publish. Leave the description between pipes empty for decorative art. Use `art remove` to return to the original claw. The operator command is local to this run. There is no public upload endpoint. Draft owners cannot attach artwork or change publication.
+
+Use a square transparent PNG or WebP with the subject in the central 80%. JPEG is also accepted. Images fit without cropping. Static files are limited to 10 MB and 25 megapixels. Only metadata-stripped WebP variants up to 480 and 1200 pixels per side, each at most 1 MB, are stored in the campaign artwork table. Replacement invalidates the previous URL. Removal, unpublishing or disabling campaigns prevents further public reads. The built-in SVG is the only approved static fallback. Broken or missing artwork frees the full text column.
+
+Before release, decide who manages persistent imports, retention and rights records. Review social cards separately with a wide preview and verify zoom, contrast, keyboard focus and actual screen reader announcements with assistive technology.
+
 ## Testing Story cards
 
 Run the setup below once. Launch `mix playground recipient.read`, choose **Reply to Cindy**, accept the apology and confirm. Choose **Make a Story** after the reply appears. Switch between Halfway, Reunion, Starlight and Fresh start. Check that **Cindy & Jeff** appears above the wordmark on every style. Each personalized video loops silently for six seconds. Reduced motion starts playback paused. **Share video** shows a local confirmation with the MP4 filename. No external app opens. Close the picker and type `sender` to try the other view.

@@ -1,9 +1,5 @@
 <Layouts.app flash={@flash} campaign={true}>
-  <header class="campaign-head">
-    <a class="word" href="/"><img src="/brand-assets/postscript.svg" alt="" />apolojee</a>
-    <a href="/campaigns">Campaigns</a>
-    <a href="/campaigns/drafts">My drafts</a>
-  </header>
+  <ApologyWeb.CampaignHTML.masthead />
   <main>
     <section class="poster">
       <div>
@@ -11,20 +7,31 @@
         <h1>{@initiative.title}</h1>
         <p>{@initiative.tagline}</p>
       </div>
-      <img :if={@initiative.image_url} src={@initiative.image_url} alt="" />
+      <img
+        :if={@poster}
+        id={"poster-" <> @poster.version}
+        phx-update="ignore"
+        src={@poster.src}
+        srcset={if @poster.small, do: "#{@poster.small} 480w, #{@poster.src} 1200w"}
+        sizes="(max-width:620px) 160px, 39vw"
+        alt={@poster.alt}
+      />
     </section>
+    <small :if={@poster && @poster.credit} class="art-credit">{@poster.credit}</small>
     <div class="columns">
       <aside id="sign">
-        <div class="row" aria-live="polite">
-          <strong><span id="count">{@count}</span> signatures</strong>
-          <span>{@initiative.signature_goal} goal</span>
+        <div class="row" aria-live="polite" aria-atomic="true">
+          <strong>
+            <span id="count">{@count}</span> {if @count == 1, do: "signature", else: "signatures"}
+          </strong>
+          <span :if={@goal}>{@goal} goal</span>
         </div>
-        <progress aria-label="Signatures" max={@initiative.signature_goal} value={@count}>
+        <progress :if={@goal} aria-label="Signatures" max={@goal} value={min(@count, @goal)}>
         </progress>
-        <p :if={@count < @initiative.signature_goal}>
-          {@initiative.signature_goal - @count} more to reach the next milestone.
+        <p :if={@goal && @count < @goal}>
+          {@goal - @count} more to reach the next milestone.
         </p>
-        <p :if={@count >= @initiative.signature_goal}>We reached our goal. You can still sign.</p>
+        <p :if={@goal && @count >= @goal}>We reached our goal. You can still sign.</p>
         <%= cond do %>
           <% !@user and @lab -> %>
             <.form for={@account_form} id="login" action="/i/anthropic/login">
@@ -81,7 +88,7 @@
           <input id="fallback" hidden readonly aria-label="Local link" />
         </div>
         <small :if={@lab}>
-          Local only. Use fictional details. Signatures stay in the lab database until removed. No email is sent.
+          Local only. Use fictional details. No email is sent.
         </small>
         <a class="create" href="/campaigns/new">Create a campaign</a>
         <.form
