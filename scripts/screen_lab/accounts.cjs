@@ -22,7 +22,7 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
     }
     async function login(name, draft = false) {
       stage = "sign-in page"
-      const context = await browser.newContext({baseURL:base,serviceWorkers:"block",viewport:{width:390,height:844}})
+      const context = await browser.newContext({baseURL:base,serviceWorkers:"block",hasTouch:true,isMobile:true,viewport:{width:390,height:844}})
       await guard(context,base,()=>{blocked=true})
       const page = await context.newPage()
       page.setDefaultTimeout(4500)
@@ -142,7 +142,7 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
     for (const page of [cindy, jeff]) {
       await page.click("#story-open")
       await page.click("#story-reunion")
-      await page.waitForSelector("#story-share:enabled", {timeout:20000})
+      await page.waitForSelector("#story-save:enabled", {timeout:20000})
       assert(await page.isVisible("#story-video"))
       await page.click("#avatar-edit")
       await page.click("#avatar-2")
@@ -225,6 +225,7 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
     await other.waitForURL("**/write?view=letters&box=received")
     assert.equal(await other.locator(".item").count(),0)
     stage = "photo writer"
+    await cindy.addInitScript(require("./story.cjs").simulateSharing, false)
     await cindy.goto("/write?intent=offer")
     await cindy.fill("#letter_recipient","Jeff")
     await cindy.click("#continue")
@@ -265,7 +266,24 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
     stage = "photo send"
     await cindy.click("#delivery-next")
     await cindy.waitForFunction(()=>document.querySelector("#private-url")?.textContent.includes("/letter/"))
+    stage = "share only the invitation from the mobile receipt"
+    await cindy.setViewportSize({width:320,height:740})
+    await cindy.evaluate(() => { window.shareError = "NotAllowedError" })
+    await cindy.tap("#share-invite")
+    assert.match(await cindy.innerText("#copy-status"), /copy the private link/)
+    await cindy.evaluate(() => { window.shareError = null })
+    await cindy.tap("#share-invite")
+    assert.equal(await cindy.evaluate(() => window.inviteOnly), true)
+    assert(await cindy.isVisible("#copy-invite"))
     const key = (await cindy.textContent("#private-url")).split("/").pop()
+    stage = "same invitation in Sent"
+    const sent = await cindy.getAttribute("#return-link","href")
+    const receiptUrl = new URL(sent,base)
+    await cindy.goto(receiptUrl.pathname + receiptUrl.search)
+    stage = "share from Sent"
+    await cindy.tap("#share-invite")
+    assert(await cindy.evaluate(key => window.inviteOnly &&
+      new URL(document.querySelector("#share-invite").dataset.invitation).pathname === "/letter/"+key, key))
     stage = "guest photo"
     await openReader(guest,key)
     async function thumbnails(page) {
@@ -306,6 +324,7 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
     await jeff.click("#save-confirm")
     await jeff.click("#saved-letter")
     await jeff.waitForSelector("#reader")
+    assert.equal(await jeff.locator("#share-invite").count(),0)
     await thumbnails(jeff)
     stage = "reader sign-out clears a second tab’s draft"
     const writer = await jeff.context().newPage()

@@ -1,3 +1,4 @@
+import {bindInviteShare} from "../../priv/static/brand-assets/share-invite.js"
 import {photoPicker} from "./photo_picker"
 import { updateShareSample } from "../../priv/static/brand-assets/share-sample.js"
 // Keep guest content in tab storage until the writer signs in and saves.
@@ -481,11 +482,9 @@ function startComposer(root) {
         status.textContent = "Link copied."
       } catch { byId("private-url").hidden = false; status.textContent = "Select the link above and copy it manually." }
     }
-    byId("share-invite").hidden = !navigator.share
-    byId("share-invite").onclick = async () => {
-      try { await navigator.share({url: result.link}) }
-      catch (error) { status.textContent = error.name === "AbortError" ? "Sharing cancelled." : "Copy the link to share it." }
-    }
+    const share = byId("share-invite")
+    bindInviteShare(share, result.link, status)
+    byId("copy-invite").classList.toggle("advance", share.hidden)
   }
 
   async function confirmDelivery() {

@@ -18,7 +18,7 @@ Both are simulated provider checks. Neither loads the real Clerk widget or sends
 
 ## Testing Story cards
 
-Run the setup below once. Launch `mix playground recipient.read`, choose **Reply to Cindy**, accept the apology and confirm. Choose **Make a Story** after the reply appears. Switch between Halfway, Reunion, Starlight and Fresh start. Check that **Cindy & Jeff** appears above the wordmark on every style. Each personalized video loops silently for six seconds. Reduced motion starts playback paused. **Share to Instagram** shows a local confirmation with the MP4 filename. No external app opens. Close the picker and type `sender` to try the other view.
+Run the setup below once. Launch `mix playground recipient.read`, choose **Reply to Cindy**, accept the apology and confirm. Choose **Make a Story** after the reply appears. Switch between Halfway, Reunion, Starlight and Fresh start. Check that **Cindy & Jeff** appears above the wordmark on every style. Each personalized video loops silently for six seconds. Reduced motion starts playback paused. **Share video** shows a local confirmation with the MP4 filename. No external app opens. Close the picker and type `sender` to try the other view.
 
 In **Reunion**, choose **Change my avatar**. Jeff controls the right portrait. Choose one of four DiceBear faces or upload a fictional JPEG, PNG or WebP such as `priv/static/brand-assets/demo-2.webp`. Drag to position, adjust zoom, then confirm permission and save. Use `sender` to open Cindy’s view and repeat on the left with `demo-1.webp`. Return to Reunion to see both. **Restore default** followed by **Restore DiceBear avatar** removes just your choice. Use `mix playground setup` again if the lab database predates the avatar migration.
 

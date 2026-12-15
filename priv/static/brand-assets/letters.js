@@ -1,6 +1,11 @@
+import {bindInviteShare} from "/brand-assets/share-invite.js"
 import {bindPhotos} from "/brand-assets/private-photos.js"
 import {bindReply} from "/brand-assets/reply.js"
 const mailbox = document.getElementById("mailbox")
+const shareInvite = mailbox.querySelector("#share-invite")
+if (shareInvite) {
+  bindInviteShare(shareInvite, shareInvite.dataset.invitation, mailbox.querySelector("#reply-status"))
+}
 bindPhotos(mailbox)
 import("/brand-assets/story.js").then(({bindStory}) => bindStory(mailbox, params =>
   fetch("/write", {

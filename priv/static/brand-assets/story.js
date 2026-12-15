@@ -19,7 +19,7 @@ function openStory(request) {
   const video = picker.querySelector("#story-video")
   const share = picker.querySelector("#story-share")
   const status = picker.querySelector("#story-status")
-  const fallback = "This downloads the video. Save it to Photos, then open it in Instagram."
+  const save = picker.querySelector("#story-save")
   const names = picker.querySelector("#story-names").textContent.trim()
   const defaults = Number(picker.dataset.avatarPair ?? 0)
   const edit = picker.querySelector("#avatar-edit")
@@ -45,7 +45,7 @@ function openStory(request) {
     video.load()
     if (previewUrl) URL.revokeObjectURL(previewUrl)
     previewUrl = null
-    share.onclick = null
+    share.onclick = save.onclick = null
   }
 
   async function select(card) {
@@ -56,7 +56,7 @@ function openStory(request) {
     pending = new AbortController()
     const {signal} = pending
     for (const option of cards) option.setAttribute("aria-pressed", String(card === option))
-    share.disabled = true
+    share.disabled = save.disabled = true
     status.textContent = "Adding your first names…"
     video.setAttribute("aria-label", card.dataset.caption + " " + names)
     video.poster = card.querySelector("img").src
@@ -91,13 +91,17 @@ function openStory(request) {
       video.play().catch(() => {}) // Native controls remain available.
     }
 
-    share.disabled = false
     const payload = {files: [file]}
+    share.hidden = !navigator.share || !navigator.canShare?.(payload)
+    share.disabled = save.disabled = false
+    const hint = share.hidden
+      ? "Save the video to your photos, then choose it in Instagram Stories."
+      : "Choose Instagram, then Stories if available. If it’s missing, save the video and import it in Instagram."
+    status.textContent = hint
     async function unchanged() {
-      if (!isReunion || !state.photos.some(Boolean)) return true
       try {
         const latest = await avatars()
-        if (signal.aborted) return false
+        if (signal.aborted || !picker.open) return false
         if (["sender","recipient"].every(role => latest[role]?.photo === values[role]?.photo)) return true
         select(card)
       } catch {
@@ -105,30 +109,48 @@ function openStory(request) {
       }
       return false
     }
-    function offerDownload(message) {
-      status.textContent = message
-      share.onclick = async () => {
-        if (!await unchanged()) return
-        const link = document.createElement("a")
-        link.href = previewUrl
-        link.download = file.name
-        link.click()
-      }
-    }
-    if (!navigator.share || !navigator.canShare?.(payload)) return offerDownload(fallback)
-    status.textContent = "Choose Instagram in the share sheet, then Story or Reel if available."
-    share.onclick = async () => {
-      share.disabled = true
+    // Keep the native call in the tap handler unless a portrait requires a fresh check.
+    let confirmedUntil = 0
+    async function exportVideo(native) {
+      if (save.disabled || signal.aborted) return
+      share.disabled = save.disabled = true
+      const previous = status.textContent
+      status.textContent = hint
       try {
-        if (await unchanged()) await navigator.share(payload)
+        const confirmed = native && performance.now() < confirmedUntil
+        confirmedUntil = 0
+        if (isReunion && state.photos.some(Boolean) && !confirmed) {
+          status.textContent = "Checking photo permissions…"
+          if (!await unchanged()) return
+          if (native && navigator.userActivation?.isActive === false) {
+            // One fresh tap for this exact preview after a slow permission check.
+            confirmedUntil = performance.now() + 3000
+            status.textContent = "Photos confirmed. Tap Share video again."
+            return
+          }
+          status.textContent = hint
+        }
+        if (native) {
+          await navigator.share(payload)
+        } else {
+          const link = document.createElement("a")
+          link.href = previewUrl
+          link.download = file.name
+          link.click()
+          status.textContent = "Open the saved video in Instagram Stories. If it’s in Files, save it to Photos first."
+        }
       } catch (error) {
-        if (!signal.aborted && error.name !== "AbortError") {
-          offerDownload("Sharing failed. Tap again to download the video for Instagram.")
+        if (signal.aborted) return
+        if (error.name === "AbortError") status.textContent = previous
+        else {
+          status.textContent = native ? "Couldn’t share. Try again or save the video." : "Couldn’t save the video. Try again."
         }
       } finally {
-        if (!signal.aborted) share.disabled = false
+        if (!signal.aborted) share.disabled = save.disabled = false
       }
     }
+    share.onclick = () => exportVideo(true)
+    save.onclick = () => exportVideo(false)
   }
 
   for (const card of cards) {

@@ -29,7 +29,9 @@ defmodule Apology.Delivery do
     Application.get_env(:apology, :letter_origin, ApologyWeb.Endpoint.url()) <> "/letter/" <> key
   end
 
-  defp link(draft), do: draft.exchange_id |> secret() |> Private.invite() |> invitation_url()
+  def draft_link(%Draft{exchange_id: id}) when is_binary(id) do
+    id |> secret() |> Private.invite() |> invitation_url()
+  end
 
   def receipt(%{exchange_id: nil}), do: %{}
 
@@ -40,7 +42,7 @@ defmodule Apology.Delivery do
     if active?(id) do
       %{
         status: if(draft.status == "pending", do: "queued", else: draft.status),
-        link: link(draft),
+        link: draft_link(draft),
         revision: draft.revision,
         email_style: draft.email_style,
         share_name: draft.share_name,
@@ -295,7 +297,13 @@ defmodule Apology.Delivery do
       "letter-" <> d.exchange_id <> if(d.email_version == 0, do: "", else: "-#{d.email_version}")
 
     mail =
-      Apology.LetterEmail.build(kind, d.email, if(d.share_name, do: d.sender), link(d), style)
+      Apology.LetterEmail.build(
+        kind,
+        d.email,
+        if(d.share_name, do: d.sender),
+        draft_link(d),
+        style
+      )
       |> Swoosh.Email.put_provider_option(:idempotency_key, provider_key)
 
     fields =
