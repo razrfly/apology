@@ -6,19 +6,29 @@ defmodule ApologyWeb.Endpoint do
   # Set :encryption_salt if you would also like to encrypt it.
   @session_options [
     store: :cookie,
-    key:
-      if(Application.compile_env(:apology, :campaign_lab, false) and Mix.env() == :dev,
-        do: "_apology_campaign_lab",
-        else: "_apology_key"
-      ),
+    key: "_apology_key",
     signing_salt: "VhwxxgvN",
     secure: Mix.env() == :prod,
     same_site: "Lax"
   ]
 
+  # Both HTTP and LiveView must read the same cookie when switching local labs.
+  if Mix.env() == :dev do
+    def session_options do
+      if Application.get_env(:apology, :campaign_lab, false),
+        do: Keyword.put(@session_options, :key, "_apology_campaign_lab"),
+        else: @session_options
+    end
+
+    defp dev_session(conn, _), do: Plug.Session.call(conn, Plug.Session.init(session_options()))
+    @socket_session {__MODULE__, :session_options, []}
+  else
+    @socket_session @session_options
+  end
+
   socket "/live", Phoenix.LiveView.Socket,
-    websocket: [connect_info: [session: @session_options]],
-    longpoll: [connect_info: [session: @session_options]]
+    websocket: [connect_info: [session: @socket_session]],
+    longpoll: [connect_info: [session: @socket_session]]
 
   # Serve at "/" the static files from "priv/static" directory.
   #
@@ -56,6 +66,12 @@ defmodule ApologyWeb.Endpoint do
 
   plug Plug.MethodOverride
   plug Plug.Head
-  plug Plug.Session, @session_options
+
+  if Mix.env() == :dev do
+    plug :dev_session
+  else
+    plug Plug.Session, @session_options
+  end
+
   plug ApologyWeb.Router
 end

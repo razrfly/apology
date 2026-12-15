@@ -103,7 +103,8 @@ defmodule ApologyWeb.Router do
   scope "/", ApologyWeb do
     pipe_through [:browser, :campaigns]
 
-    if Application.compile_env(:apology, :campaign_lab, false) do
+    if Application.compile_env(:apology, :dev_routes, false) or
+         Application.compile_env(:apology, :invitation_test_routes, false) do
       post "/i/anthropic/login", CampaignLabController, :login, log: false
       post "/i/anthropic/logout", CampaignLabController, :logout, log: false
     end

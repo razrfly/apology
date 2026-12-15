@@ -1,9 +1,9 @@
 defmodule ApologyWeb.CampaignSession do
   @moduledoc "Use the existing verified writer session. Only the isolated lab can use demo identities."
-  @lab_build Application.compile_env(:apology, :campaign_lab, false)
+  @lab_build Mix.env() in [:dev, :test]
   def lab?,
     do:
-      @lab_build and
+      @lab_build and Application.get_env(:apology, :campaign_lab, false) and
         not Application.get_env(:apology, :campaign_clerk, false)
 
   def identity(%{"writer" => %{} = writer}), do: {:clerk, writer}
