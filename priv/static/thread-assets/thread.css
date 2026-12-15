@@ -4,8 +4,6 @@
 
 /* Postscript ink and paper are shared by both participant views. */
 nav { background: #f1d39c; color: #56321b; padding: 12px 16px; border-radius: 15px; }
-.signature { display: inline-flex; align-items: center; gap: 7px; font: bold 27px/1 Georgia, serif; letter-spacing: -.065em; }
-.signature img { display: block; }
 section { background: #fffdf8; }
 .mine .bubble, button[type=submit] { background: #56321b; color: #fff6e6; }
 button, select, summary { min-height: 44px; }
@@ -20,8 +18,7 @@ button, select, summary { min-height: 44px; }
 #view>a{color:inherit;text-decoration:underline}
 
 #recipient-page main{max-width:1152px;padding:0 16px 48px}
-#recipient-page nav{margin:0 auto clamp(20px,5vw,60px);padding:16px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;letter-spacing:normal}
-#recipient-page nav b{position:absolute;left:50%;transform:translateX(-50%)}
+#recipient-page nav.site-header{margin:0 auto clamp(20px,5vw,60px);padding:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;letter-spacing:normal}
 #recipient-page section{max-width:620px;margin:auto;padding:clamp(20px,5vw,48px);border-radius:24px;overflow-wrap:anywhere}
 #recipient-page h1{font-size:clamp(34px,6vw,48px);letter-spacing:-.06em;line-height:1.04}
 #recipient-page #sealed{padding:10px 0}
@@ -46,4 +43,3 @@ button, select, summary { min-height: 44px; }
 #recipient-page #respond:has(#compose[hidden] + #review[hidden]){margin:0}
 #recipient-page textarea{font-size:16px;margin-top:8px;min-height:150px;resize:vertical}
 #recipient-page [tabindex="-1"]:focus{outline:none}
-@media(max-width:680px){#recipient-page nav b{display:none}#recipient-page .signature{font-size:21px}}

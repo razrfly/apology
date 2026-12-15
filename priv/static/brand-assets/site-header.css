@@ -1,0 +1,56 @@
+/* Option A uses the homepage Postscript mask, in the current theme's ink. */
+.site-header,
+.entry nav[aria-label="Public pages"] {
+  box-sizing: border-box;
+  width: min(1168px, 92vw, 100vw - 32px);
+  margin-inline: auto;
+  flex-shrink: 0;
+  min-height: 77px;
+  padding-block: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.site-header > .word,
+.entry nav[aria-label="Public pages"] > .word {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 48px;
+  gap: .22em;
+  color: var(--ink);
+  font: 700 29px/1 Georgia, serif;
+  letter-spacing: -.07em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header .aj,
+.entry nav[aria-label="Public pages"] > .word .aj {
+  display: block;
+  width: 1.26em;
+  height: 1.26em;
+  background: currentColor;
+  mask: url("/brand-assets/postscript.svg") center/contain no-repeat;
+}
+
+.site-header > .private-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--quiet);
+  font: 500 14px/1.35 system-ui;
+  letter-spacing: normal;
+}
+
+@media (max-width: 700px) {
+  .site-header,
+  .entry nav[aria-label="Public pages"] { min-height: 68px; gap: 8px }
+  .site-header > .word,
+  .entry nav[aria-label="Public pages"] > .word { font-size: 22px }
+  .site-header > .private-label { display: none }
+}

@@ -43,6 +43,16 @@ The writer and the reader run from one Phoenix image behind the existing proxy. 
 
 The public Worker deployment check requires the `DB` and `CREATES` bindings while the D1 application is live.
 
+## Writer assets
+
+Phoenix reads `priv/writer-version` at compile time. The static fallback uses the same SHA-256 identifier. The identifier covers the minified writer JS and CSS, account JS and CSS, and header CSS. The Worker serves these from `/writer/releases/<digest>/` with a one-year immutable cache policy. Personalized writer and auth HTML remains private and uncached. The static fallback also uses no-store.
+
+After intentional asset changes, run `PIN_WRITER_ASSETS=1 MIX_ENV=test mix composer.export` in a clean checkout with the intended edits. Commit the new directory in `cloudflare/writer-archive/releases/` and `priv/writer-version` together. Run `MIX_ENV=test mix composer.export` again to verify. Normal builds reject different bundle bytes or a modified snapshot. Keep the original v2 files and all published versions indefinitely. Each clean Worker deployment includes the archive. Never reuse a published URL for different bytes.
+
+Publish the Worker before switching Phoenix. For a rollback restore the prior Phoenix release first. Keep the superset of published assets available to open tabs. If the Worker also needs reverting, rebuild the prior Worker with the retained archive and cache rules before publishing it. Do not select an older Worker version that lacks a referenced release.
+
+After Screen Lab setup, run `node scripts/screen_lab/writer_release.cjs --cutover` against production before switching. Wait until it prompts, then press Enter after the switch, within the 30-minute guest draft lifetime. It uses isolated signed-out contexts, both intents, phone and desktop sizes and cold and warm starts. It compares old and new asset bytes, checks fallback and sign-in references, and verifies each field after canceling. No sign-in or delivery is submitted. Run without the flag to check the current deployment alone. Diagnostic output identifies versions and failing fields without draft contents.
+
 ## Verify
 
 Use fictional letters and an authorized test account. Never use development test codes in production.

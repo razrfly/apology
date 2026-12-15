@@ -1,7 +1,5 @@
 *{box-sizing:border-box}
 #letters-page{--edge:color-mix(in srgb,var(--line) 65%,var(--bg));--soft:color-mix(in srgb,var(--ink) 6%,var(--bg));--active:color-mix(in srgb,var(--hi) 22%,var(--bg));font:500 15px/1.45 system-ui;-webkit-font-smoothing:antialiased}
-#letters-page nav a{font-size:27px}
-nav img{background:var(--hi);border-radius:8px;padding:3px}
 #letters-page #mailbox{margin:52px auto 110px;max-width:980px;line-height:1.45}
 #mailbox a{text-decoration:none}
 #mailbox h1{font-size:clamp(42px,5.6vw,72px);line-height:1.04;letter-spacing:-.075em;font-weight:780;word-spacing:.06em}
@@ -73,7 +71,7 @@ summary:hover,#respond button:hover{background:#bced25}
 @media(max-width:930px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){
  #letters-page #mailbox{margin-top:34px}
- #letters-page nav{gap:10px}#letters-page nav a{font-size:22px}
+ #letters-page nav{gap:10px}
  #new-letter summary{padding:0 12px;line-height:44px;font-size:14px}
  .tools{gap:16px;margin:17px 0 16px;font-size:14px}
  .switch button{padding:0 9px;font-size:13px}
@@ -91,7 +89,7 @@ summary:hover,#respond button:hover{background:#bced25}
  #reader{padding:20px}#reader .bubble{font-size:19px}
 }
 @media(max-width:390px){#mailbox .tools a{gap:4px}.tools{gap:11px}.tools b{padding:2px 4px}.switch button{padding-inline:7px}.heading h1{font-size:36px!important}.who small{font-size:12px}}
-@media(max-width:355px){.tools b{display:none}#letters-page nav img{width:28px;height:28px}.tools{font-size:13px}}
+@media(max-width:355px){.tools b{display:none}.tools{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.item{transition:none}.item[href]:hover{transform:none}}
 #reader #open-receipt{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 #reply-preference{border-top:1px solid var(--edge);margin-top:24px;padding-top:18px;color:var(--quiet)}
@@ -110,3 +108,7 @@ summary:hover,#respond button:hover{background:#bced25}
 #delete-dialog button:hover{filter:brightness(.9)}
 #delete-dialog button:disabled{opacity:.55;cursor:wait}
 @media(max-width:480px){#delete-dialog button{width:100%;margin-top:8px}}
+
+/* Keep the pre-cutover mailbox readable while its Phoenix release is active. */
+#letters-page nav:not(.site-header){display:flex;align-items:center;gap:10px;width:min(1120px,91vw);padding-block:16px;margin:auto}
+#letters-page nav:not(.site-header)>a{display:flex;align-items:center;gap:6px;color:inherit;font:700 22px Georgia;text-decoration:none}

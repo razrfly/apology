@@ -8,21 +8,31 @@
       {if @intent == "request", do: "Request an apology", else: "Make an apology"} · Apolojee
     </title>
     <link rel="icon" href="/brand-assets/postscript.svg" />
-    <link rel="stylesheet" href={assigns[:css_path] || ~p"/assets/css/app.css"} />
-    <script defer src={assigns[:js_path] || ~p"/assets/js/app.js"}>
+    <link
+      rel="stylesheet"
+      href={
+        if assigns[:writer_path], do: @writer_path <> "/app.css", else: ~p"/assets/css/app.css"
+      }
+    />
+    <script
+      defer
+      src={if assigns[:writer_path], do: @writer_path <> "/app.js", else: ~p"/assets/js/app.js"}
+    >
     </script>
     <%= if assigns[:auth_enabled] do %>
-      <link rel="stylesheet" href="/brand-assets/account.css" />
-      <script defer src="/brand-assets/account.js">
+      <link rel="stylesheet" href={(assigns[:writer_path] || "/brand-assets") <> "/account.css"} />
+      <script defer src={(assigns[:writer_path] || "/brand-assets") <> "/account.js"}>
       </script>
     <% end %>
+    <link
+      rel="stylesheet"
+      href={(assigns[:writer_path] || "/brand-assets") <> "/site-header.css"}
+    />
   </head>
   <body>
-    <header id="writer-bar">
-      <a href="/" aria-label="Apolojee home" class="writer-logo">
-        <img src="/brand-assets/postscript.svg" width="36" height="36" alt="" /> apolojee
-      </a>
-      <span class="flex items-center gap-2">
+    <header id="writer-bar" class="site-header">
+      <ApologyWeb.SiteHeader.logo />
+      <span class="private-label flex items-center gap-2">
         <.icon name="hero-lock-closed" class="size-4" /> Private letter
       </span>
       <.account :if={assigns[:auth_enabled]} from="writer" user={assigns[:account_user]} />

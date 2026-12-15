@@ -7,6 +7,19 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
   const browser = await chromium.launch()
   let blocked = false
   try {
+    async function checkLogo(page) {
+      for (const width of [320,390,1280]) {
+        await page.setViewportSize({width,height:844})
+        const actual = await page.locator(".site-header > a.word, nav[aria-label='Public pages'] > a.word").evaluate(logo=>{
+          const rect = logo.getBoundingClientRect()
+          return [logo.getAttribute("href"),Math.round(rect.left),Math.round(rect.top),
+            getComputedStyle(logo).fontSize,getComputedStyle(logo.querySelector(".aj")).maskImage.includes("postscript.svg"),
+            document.documentElement.scrollWidth <= innerWidth]
+        })
+        assert.deepEqual(actual,["/",Math.max(16,Math.round((width-1168)/2)),width<700?10:14,width<700?"22px":"29px",true,true])
+      }
+      await page.setViewportSize({width:390,height:844})
+    }
     async function login(name, draft = false) {
       stage = "sign-in page"
       const context = await browser.newContext({baseURL:base,serviceWorkers:"block",viewport:{width:390,height:844}})
@@ -47,7 +60,9 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
     assert.equal(await cindy.textContent("#account-toggle strong"),"Cindy")
     assert(await cindy.isVisible("#account-toggle strong"))
     assert(await cindy.evaluate(()=>document.documentElement.scrollWidth <= innerWidth))
+    await checkLogo(cindy)
     await cindy.goto("/write?intent=request")
+    await checkLogo(cindy)
     assert.equal(await cindy.inputValue("#letter_sender"),"Cindy")
     await cindy.fill("#letter_recipient","Jeff")
     await cindy.click("#continue")
@@ -86,12 +101,16 @@ async function check({oversized,photo,tokens,base,id,invite,guestId,guestKey}) {
     await jeff.waitForSelector("#account-toggle")
     assert.equal(await jeff.textContent("#account-toggle strong"),"Jeff")
     assert(await jeff.evaluate(()=>document.documentElement.scrollWidth <= innerWidth))
+    stage = "private reader logo"
+    await checkLogo(jeff)
     await jeff.click("#save-start")
     await jeff.click("#save-confirm")
     await jeff.click("#saved-letter")
     await jeff.waitForSelector("#reader #reply-start")
     await jeff.waitForSelector("#account-toggle")
     assert(await jeff.evaluate(()=>document.documentElement.scrollWidth <= innerWidth))
+    stage = "My letters logo"
+    await checkLogo(jeff)
     stage = "permissions"
     for(const box of ["sent","received"]){
       await other.goto(link(box))

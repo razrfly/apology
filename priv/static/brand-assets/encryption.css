@@ -1,9 +1,9 @@
 @import url("./edition-tokens.css");
 
 * { box-sizing: border-box }
-:root[data-mode="light"] { --bg: #fcf8f0; --ink: #11110e; --line: #bbb7ad }
+:root[data-mode="light"] { --bg: #fcf8f0; --ink: #181b16; --line: #bbb7ad }
+main, footer { width: min(91%, 1320px); margin: auto }
 body {
-  width: min(91%, 1320px);
   margin: auto;
   background: var(--bg);
   color: var(--ink);
@@ -13,13 +13,11 @@ body {
 a, button { color: inherit; text-underline-offset: .2em }
 a:hover { text-decoration-thickness: 2px }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
-header, footer, nav, .logo { display: flex; align-items: center; gap: clamp(16px, 3vw, 42px) }
+header, footer, nav { display:flex; align-items:center; gap:clamp(16px,3vw,42px) }
 header, footer { padding: 18px 0; justify-content: space-between; font-weight: 600 }
 header { border-bottom: 2px solid }
 header a { text-decoration: none }
 nav a:hover { text-decoration: underline }
-.logo { font-size: clamp(26px, 3vw, 42px); letter-spacing: -.048em; font-weight: 850; gap: 9px }
-.logo img { width: .88em; height: auto; border-radius: 20% }
 .write { background: var(--hi); color: var(--on); padding: 12px 21px; border-radius: 40px }
 .write:hover { background: var(--ink); color: var(--bg); text-decoration: none }
 h1, h2, p, figure { margin: 0 }
@@ -77,11 +75,11 @@ button { background: none; border: 0; padding: 12px 0; font: inherit; cursor: po
   nav { font-size: 1rem }
 }
 @media (max-width: 600px) {
-  header { flex-wrap: wrap; gap: 8px; padding: 14px 0 }
+  header.site-header { flex-wrap: wrap; gap: 8px; padding: 10px 0 }
   nav { display: contents }
   nav a:first-child, nav a:nth-child(2) { order: 2; width: 48%; padding: 6px 0 }
   nav a:nth-child(2) { text-align: right }
-  .write { padding: 12px 15px }
+  .write { padding: 10px 12px; font-size: 15px }
   table { font-size: 1rem; line-height: 1.25 }
   th, td { padding: 12px 4px }
   figcaption a { margin-top: 12px }

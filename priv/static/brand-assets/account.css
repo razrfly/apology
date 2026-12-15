@@ -16,17 +16,17 @@
 #account #account-panel :is(button,a){width:100%;box-sizing:border-box}
 #account :is(button,a):hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 #account [role=alert]{top:100%;padding:12px}
-#writer-bar:has(#account){display:flex;align-items:center;justify-content:space-between;width:min(1120px,91vw);margin:auto;min-height:60px}
-#writer-bar:has(#account) .writer-logo,#letters-page nav a{display:flex;align-items:center;gap:6px;font:700 22px Georgia;letter-spacing:-.06em;color:inherit;text-decoration:none}
-#letters-page{width:min(1120px,91vw);margin:auto}
-#letters-page nav{display:flex;align-items:center;gap:14px;padding-block:16px;border-bottom:1px solid var(--line)}
+#writer-bar:not(.site-header):has(#account){display:flex;align-items:center;justify-content:space-between;width:min(1120px,91vw);margin:auto;min-height:60px}
+#writer-bar:not(.site-header):has(#account) .writer-logo{display:flex;align-items:center;gap:6px;font:700 22px Georgia;letter-spacing:-.06em;color:inherit;text-decoration:none}
+#letters-page{margin:0}
+#letters-page #mailbox{width:min(1120px,91vw)}
 #letters-page main{max-width:500px;margin:12vh auto;line-height:1.55}
 #letters-page h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.07em;margin:0}
 #letters-page main a{color:inherit;font-weight:650}
 @media(max-width:480px){#account :is(#account-toggle,.account-preview) strong{max-width:60px}}
 @media(max-width:374px){#account :is(#account-toggle,.account-preview) strong{display:none}}
 @media(max-width:660px){
- #writer-bar:has(#account)>span,.direct-private nav:has(#account:not(:empty))>b{display:none}
+ #writer-bar:not(.site-header):has(#account)>span,.direct-private nav:has(#account:not(:empty))>b{display:none}
  #account #account-login{padding-inline:10px}
  .entry nav.learn-nav:has(#account:not(:empty))>appearance-switch{display:none}
  .entry nav.learn-nav:has(#account:not(:empty)) #public-links>appearance-switch{display:flex;position:static;margin:10px}
@@ -35,7 +35,7 @@
  [data-mode=dark] .direct-private nav:has(#account:not(:empty)) appearance-switch button::before{content:"☼"}
  .direct-private nav:has(#account:not(:empty)) .signature{font-size:20px}
  .entry nav.learn-nav #public-toggle{margin-left:auto}
- .direct-private #account{margin-left:auto}
+ .site-header #account-toggle strong,.site-header .account-preview strong{display:none}
 }
 .entry nav #account,.entry nav #account-panel,.entry nav #account-panel>div{display:block;width:auto;margin:0;font:550 14px/1.35 system-ui}
 .entry nav #account-panel{width:min(244px,82vw)}

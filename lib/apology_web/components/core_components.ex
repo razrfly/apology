@@ -555,14 +555,9 @@ defmodule ApologyWeb.CoreComponents do
     <header class="sticky top-0 z-10 bg-olive-100 dark:bg-olive-950">
       <style>:root { --scroll-padding-top: 5.25rem }</style>
       <nav>
-        <div class="mx-auto flex h-[5.25rem] max-w-7xl items-center gap-4 px-6 lg:px-10">
-          <%!-- Logo and Links --%>
+        <div class="site-header">
+          <ApologyWeb.SiteHeader.logo />
           <div class="flex flex-1 items-center gap-12">
-            <.link navigate={~p"/"} class="inline-flex items-center gap-2">
-              <span class="font-display text-xl tracking-tight text-olive-950 dark:text-white">
-                Apology.io
-              </span>
-            </.link>
             <div class="flex gap-8 max-lg:hidden">
               <.nav_link navigate={~p"/"} current={@current_path == "/"}>Home</.nav_link>
               <.nav_link navigate={~p"/about"} current={@current_path == "/about"}>About</.nav_link>
