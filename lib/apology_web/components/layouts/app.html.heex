@@ -1,9 +1,13 @@
-<.navbar current_path={assigns[:current_path] || "/"} />
+<%= if assigns[:campaign] do %>
+  {render_slot(@inner_block)}
+<% else %>
+  <.navbar current_path={assigns[:current_path] || "/"} />
 
-<main class="min-h-screen bg-olive-100 dark:bg-olive-950">
-  {@inner_content}
-</main>
+  <main class="min-h-screen bg-olive-100 dark:bg-olive-950">
+    {@inner_content}
+  </main>
 
-<.flash_group flash={@flash} />
+  <.flash_group flash={@flash} />
 
-<.site_footer />
+  <.site_footer />
+<% end %>

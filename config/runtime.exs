@@ -16,6 +16,11 @@ import Config
 #
 # Alternatively, you can use `mix phx.gen.release` to generate a `bin/server`
 # script that automatically sets the env var above.
+config :apology,
+       :campaigns_enabled,
+       config_env() == :test or (config_env() == :dev and System.get_env("CAMPAIGN_LAB") == "1") or
+         System.get_env("PUBLIC_CAMPAIGNS") == "1"
+
 if cutoff = System.get_env("INVITE_CUTOFF_UTC") do
   {:ok, instant, 0} = DateTime.from_iso8601(cutoff)
   config :apology, :invite_cutoff, instant
@@ -142,6 +147,12 @@ if config_env() == :prod and System.get_env("CLERK_ENABLED") == "true" do
 end
 
 if config_env() == :dev do
+  if System.get_env("CAMPAIGN_LAB") == "1" do
+    config :apology, ApologyWeb.Endpoint,
+      secret_key_base: Base.encode64(:crypto.strong_rand_bytes(64))
+  end
+
+  config :apology, :campaign_clerk, System.get_env("CAMPAIGN_CLERK") == "1"
   public = System.get_env("CLERK_PUBLISHABLE_KEY")
   secret = System.get_env("CLERK_SECRET_KEY")
 

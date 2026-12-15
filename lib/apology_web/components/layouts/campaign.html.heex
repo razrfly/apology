@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <meta name="robots" content="noindex" />
+    <title>{@page_title} · Apolojee</title>
+    <link rel="stylesheet" href="/brand-assets/edition-tokens.css" />
+    <link rel="stylesheet" href="/brand-assets/campaign/campaign.css" />
+    <meta :if={assigns[:initiative]} property="og:title" content={@initiative.title} />
+    <meta
+      :if={assigns[:initiative]}
+      property="og:description"
+      content={@initiative.tagline || "Read and support this open letter."}
+    />
+    <script
+      :if={assigns[:initiative]}
+      defer
+      src={
+        if Apology.Clerk.config()[:static_writer],
+          do: ApologyWeb.WriterAssets.path() <> "/app.js",
+          else: ~p"/assets/js/app.js"
+      }
+    >
+    </script>
+    <script defer src="/brand-assets/campaign/share.js">
+    </script>
+  </head>
+  <body>{@inner_content}</body>
+</html>

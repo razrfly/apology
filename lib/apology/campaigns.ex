@@ -9,28 +9,33 @@ defmodule Apology.Campaigns do
 
   # Initiatives
 
-  def list_initiatives(opts \\ []) do
-    Initiative
-    |> filter_by_visibility(opts[:visibility])
-    |> filter_by_status(opts[:status])
-    |> order_by([i], desc: i.inserted_at)
-    |> Repo.all()
-  end
-
   def list_public_initiatives do
-    list_initiatives(visibility: "public", status: "active")
+    public_query() |> order_by(desc: :inserted_at) |> Repo.all()
   end
 
-  def get_initiative!(id), do: Repo.get!(Initiative, id)
+  def enabled?, do: Application.get_env(:apology, :campaigns_enabled, false)
+
+  def public_query do
+    from i in Initiative,
+      where:
+        ^enabled?() and not like(i.slug, "draft-%") and i.status == "active" and
+          i.visibility == "public" and i.demand_type == "public_apology"
+  end
+
+  def published?(slug) do
+    Repo.exists?(from i in public_query(), where: i.slug == ^slug)
+  end
+
+  def get_initiative!(id), do: Repo.get!(public_query(), id)
 
   def get_initiative_by_slug!(slug) do
-    Initiative
+    public_query()
     |> Repo.get_by!(slug: slug)
     |> Repo.preload([:targets, :grievances])
   end
 
   def get_initiative_by_slug(slug) do
-    case Repo.get_by(Initiative, slug: slug) do
+    case Repo.get_by(public_query(), slug: slug) do
       nil -> {:error, :not_found}
       initiative -> {:ok, Repo.preload(initiative, [:targets, :grievances])}
     end
@@ -46,6 +51,13 @@ defmodule Apology.Campaigns do
     initiative
     |> Initiative.changeset(attrs)
     |> Repo.update()
+    |> tap(fn
+      {:ok, updated} ->
+        Phoenix.PubSub.broadcast(Apology.PubSub, "initiative:#{updated.id}", :campaign_changed)
+
+      _ ->
+        :ok
+    end)
   end
 
   def get_signature_count(initiative_id) do
@@ -98,15 +110,9 @@ defmodule Apology.Campaigns do
 
     Signature
     |> where([s], s.initiative_id == ^initiative_id)
-    |> order_by([s], desc: s.inserted_at)
+    |> order_by([s], desc: s.inserted_at, desc: s.id)
     |> limit(^limit)
     |> Repo.all()
-  end
-
-  def create_signature(attrs \\ %{}) do
-    %Signature{}
-    |> Signature.changeset(attrs)
-    |> Repo.insert()
   end
 
   def user_has_signed?(initiative_id, user_id) when is_integer(user_id) do
@@ -127,17 +133,5 @@ defmodule Apology.Campaigns do
       position: position
     })
     |> Repo.insert()
-  end
-
-  # Private helpers
-
-  defp filter_by_visibility(query, nil), do: query
-  defp filter_by_visibility(query, visibility) do
-    where(query, [i], i.visibility == ^visibility)
-  end
-
-  defp filter_by_status(query, nil), do: query
-  defp filter_by_status(query, status) do
-    where(query, [i], i.status == ^status)
   end
 end

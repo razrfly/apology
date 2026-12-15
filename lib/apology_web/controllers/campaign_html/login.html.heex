@@ -1,0 +1,12 @@
+<.masthead />
+<main class="desk">
+  <strong class="label">Local campaign lab</strong>
+  <h1>Try the beta</h1>
+  <.notice />
+  <p>Use fictional details. This browser gets a demo account in the local database.</p>
+  <.form for={@form} id="demo-login" action="/i/anthropic/login">
+    <input type="hidden" name="to" value={@to} />
+    <input :if={@slug} type="hidden" name="slug" value={@slug} />
+    <button id="join">Sign in with a demo account</button>
+  </.form>
+</main>

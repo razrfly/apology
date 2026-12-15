@@ -38,6 +38,7 @@ Before deploying or investigating hosting, read [docs/deployment.md](docs/deploy
 
 | Goal | Start here |
 | --- | --- |
+| Run the local public campaign lab | [Local public campaign](README.md#local-public-campaign) |
 | Find Mix tasks | [README command tables](README.md#mix-tasks) and `mix help playground` after compilation |
 | Simulate an apology or request, switch roles, capture screenshots | [Screen Lab quick start](docs/screen-lab.md#quick-start) and [agent tips](docs/screen-lab.md#tips-for-agents) |
 | Verify account login, saving or email | [Account and delivery tests](docs/account-tests.md). The Screen Lab launcher uses guest and sender links only |

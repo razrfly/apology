@@ -24,6 +24,31 @@ Write or request a private apology. The other person reads it and replies. A Pho
 
 Now you can visit [`localhost:4005`](http://localhost:4005) from your browser. The homepage’s two writing actions open the writer at `/write`.
 
+## Local public campaign
+
+The [design study](docs/mockups/anthropic/index.html) is also under Screens at `/brand/mockups/anthropic`. Its sample activity resets on reload. For the Phoenix version, use a development shell with local PostgreSQL and the project dependencies installed.
+
+```sh
+CAMPAIGN_LAB=1 mix ecto.create
+CAMPAIGN_LAB=1 mix ecto.migrate
+CAMPAIGN_LAB=1 mix run priv/repo/anthropic.exs
+CAMPAIGN_LAB=1 PORT=4017 mix phx.server
+```
+
+Open [the local campaign](http://127.0.0.1:4017/i/anthropic). The first three commands prepare the isolated `apology_campaign_lab` database. Rerunning the seed preserves signatures. On subsequent visits only the server command is needed.
+
+Use fictional details. Choose **Create a campaign** on the [campaigns page](http://127.0.0.1:4017/campaigns) or from Dario’s letter. Sign in with the demo button, save a draft, then reopen it under **My drafts**. A second browser profile gets its own account. Check that the second profile cannot read the first draft by URL. Demo access lasts until the lab restarts or the browser cookie is cleared. Delete test drafts before then. The local database retains rows across restarts. Only staff campaigns can be public. No draft is sent for review.
+
+Sign the Dario letter anonymously or opt into a display name. Both profiles see the wall update. Sign out and back in to remove the signature. Public comments are off. The sample link works on this machine only. For a real account test, follow the [Clerk Development setup](docs/account-tests.md) and start the same lab with `CAMPAIGN_CLERK=1 CAMPAIGN_LAB=1 PORT=4078 mix phx.server`. Use localhost for Clerk. This disables the demo login.
+
+### Campaign release controls
+
+The lab and tests enable the routes automatically. Elsewhere the beta is off until `PUBLIC_CAMPAIGNS=1`. Before enabling it, apply the migration and review existing active, public initiatives, including any older seeds, for eligibility and accurate content. Changing column defaults leaves old records untouched. Pause anything unapproved. Keep the beta disabled during rollback.
+
+Staff use a separately reviewed seed through the operator environment. Set `status: "active"`, `visibility: "public"` and `demand_type: "public_apology"` explicitly. Reserve the `draft-` slug prefix for user drafts. Never publish those records or import the lab fixtures. Pause a campaign through `Apology.Campaigns.update_initiative/2` to notify connected readers. No public publish endpoint exists.
+
+`Apology.Campaigns.Beta.totals()` reports authenticated new-editor page loads and successful draft creations on the current instance since startup. Reloads count as starts. These counters contain no draft content or account identifiers. The per-account write limit is 20 changes per minute per instance. See [the beta plan and acceptance checks](https://github.com/razrfly/apology/issues/82).
+
 ## Mix tasks
 
 ### Screen Lab
