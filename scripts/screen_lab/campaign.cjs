@@ -127,6 +127,13 @@ async function run() {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await fixture("restore")
     await page.waitForSelector(".poster img")
+    await page.goto(base + "/brand/mockups/anthropic")
+    for (const width of [390, 1240]) {
+      await page.setViewportSize({width, height: 900})
+      const logo = await page.locator("header .word img").boundingBox()
+      assert.equal(logo.width, 36)
+      assert.equal((await page.locator("header").boundingBox()).height, width === 390 ? 64 : 80)
+    }
     await page.goto(base + "/campaigns")
     assert(!/Private lab canary|draft-[a-f0-9-]{36}/.test(await page.content()))
     assert.equal((await page.goto(base + "/i/" + privateSlug)).status(),404)

@@ -105,3 +105,23 @@ input:not([type=checkbox]),textarea { display:block; margin:6px 0 16px; width:10
 .poster:not(:has(img:not([hidden]))) div { width:100% }
 .art-credit { display:block; text-align:right; margin-top:6px; overflow-wrap:anywhere }
 #sign :focus-visible, .campaign-head :focus-visible { outline:3px solid currentColor; outline-offset:3px }
+
+/* The archived brand study has its own header and original poster proportions. */
+body:has(> header:not(.campaign-head)) { width:min(1160px,92%) }
+header:not(.campaign-head) { height:80px; gap:20px }
+header:not(.campaign-head) span { border-left:1px solid var(--line); padding-left:20px; margin-right:auto }
+header:not(.campaign-head) .word { font:bold 30px Georgia,serif; letter-spacing:-.07em; gap:6px; margin-right:0 }
+header:not(.campaign-head) .word img { width:36px; border-radius:7px; background:var(--hi) }
+@media(min-width:851px) {
+  header:not(.campaign-head) + main .poster div { width:63% }
+  header:not(.campaign-head) + main .poster img { width:41% }
+}
+@media(min-width:621px) and (max-width:850px) {
+  header:not(.campaign-head) + main .poster div { width:67% }
+  header:not(.campaign-head) + main .poster img { width:37% }
+}
+@media(max-width:620px) {
+  header:not(.campaign-head) { gap:10px; height:64px }
+  header:not(.campaign-head) span { display:none }
+  header:not(.campaign-head) .word { margin-right:auto; font-size:25px }
+}
