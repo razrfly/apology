@@ -27,17 +27,16 @@
     <link rel="stylesheet" href="/brand-assets/account.css" />
     <script defer src="/brand-assets/account.js">
     </script>
+    <link rel="stylesheet" href="/brand-assets/site-header.css" />
   </head>
   <body class="direct-private" id="recipient-page">
+    <nav class="site-header" aria-label="Apolojee">
+      <ApologyWeb.SiteHeader.logo />
+      <b class="private-label">Private letter</b>
+      <appearance-switch></appearance-switch>
+      <div id="account" data-from="reader"></div>
+    </nav>
     <main>
-      <nav aria-label="Apolojee">
-        <span class="signature">
-          <img src="/brand-assets/postscript.svg" width="36" height="36" alt="" />apolojee
-        </span>
-        <b>Private letter</b>
-        <appearance-switch></appearance-switch>
-        <div id="account" data-from="reader"></div>
-      </nav>
       <section>
         <div id="view">
           <%= cond do %>

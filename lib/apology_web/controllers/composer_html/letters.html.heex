@@ -17,12 +17,11 @@
     <script type="module" src="/brand-assets/letters.js">
     </script>
     <link rel="stylesheet" href="/brand-assets/reply.css" />
+    <link rel="stylesheet" href="/brand-assets/site-header.css" />
   </head>
   <body id="letters-page" data-owner={@owner} data-box={@box}>
-    <nav>
-      <a href="/">
-        <img src="/brand-assets/postscript.svg" width="36" height="36" alt="" />apolojee
-      </a>
+    <nav class="site-header">
+      <ApologyWeb.SiteHeader.logo />
       <appearance-switch></appearance-switch>
       <.account from="letters" user={assigns[:account_user]} />
     </nav>

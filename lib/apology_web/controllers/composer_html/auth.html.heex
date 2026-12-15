@@ -5,11 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
     <title>Sign in · Apolojee</title>
-    <link rel="stylesheet" href={assigns[:css_path] || ~p"/assets/css/app.css"} />
-    <script defer src={assigns[:js_path] || ~p"/assets/js/app.js"}>
+    <link
+      rel="stylesheet"
+      href={
+        if assigns[:writer_path], do: @writer_path <> "/app.css", else: ~p"/assets/css/app.css"
+      }
+    />
+    <script
+      defer
+      src={if assigns[:writer_path], do: @writer_path <> "/app.js", else: ~p"/assets/js/app.js"}
+    >
     </script>
+    <link
+      rel="stylesheet"
+      href={(assigns[:writer_path] || "/brand-assets") <> "/site-header.css"}
+    />
   </head>
   <body>
+    <header class="site-header"><ApologyWeb.SiteHeader.logo /></header>
     <main
       id="writer-auth"
       data-destination={@destination}
@@ -21,7 +34,6 @@
         ← {if @intent in ["home", "letters"], do: "Back home", else: "Back to writing"}
       </a>
       <a :if={!@destination} href={~p"/write?intent=#{@intent}&cancel=1"}>← Back to delivery</a>
-      <img src="/brand-assets/postscript.svg" alt="Apolojee" width="44" height="44" />
       <h1 :if={@destination}>Sign in to Apolojee</h1>
       <h1 :if={!@destination}>
         Save your {if @intent == "request", do: "apology request", else: "apology"}

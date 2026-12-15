@@ -32,7 +32,7 @@ async function exercise(browser, intent, width) {
   await click("continue")
   await screen("write")
   assert.equal(await page.isVisible("#journey"), width >= 1024)
-  assert.equal(await page.isVisible("#writer-bar"), width >= 1024)
+  assert.equal(await page.isVisible("#writer-bar .word"), true)
   await fill("sender","Jeff")
   await fill("message","  ")
   await click("preview-letter")

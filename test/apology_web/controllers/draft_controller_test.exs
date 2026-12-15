@@ -399,8 +399,8 @@ defmodule ApologyWeb.DraftControllerTest do
         page = conn |> html_response(200) |> LazyHTML.from_document()
 
         for selector <- [
-              "script[src='/writer/v2/app.js']",
-              "link[href='/writer/v2/app.css']",
+              "script[src='#{ApologyWeb.WriterAssets.path()}/app.js']",
+              "link[href='#{ApologyWeb.WriterAssets.path()}/app.css']",
               "meta[name='csrf-token']"
             ] do
           assert [_] = page |> LazyHTML.query(selector) |> Enum.to_list()

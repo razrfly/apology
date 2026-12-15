@@ -115,6 +115,10 @@ Replace the scenario ID on any browser command. Default port 4198, valid range 1
 - **Interrupted session** — use quit normally. After a crash, inspect cleanup before applying it. Apply also affects any lab sessions left open over 24 hours.
 - **Capture failed** — inspect the terminal step, fix the dependency or screen and rerun. Check manifest status before using an older image.
 
+## Writer deployment check
+
+After installing the browser dependencies, follow [Writer assets](deployment.md#writer-assets) for the separate production cancellation check. It uses fictional guest drafts and does not create accounts or send invitations.
+
 ## Tips for agents
 
 Run list, then verify both scenarios and capture the screen you changed. Check the actual outcome, not only that Chromium started. Run `node --test scripts/screen_lab/regression.test.cjs` after setup to check the CLI, browser lifecycle and network guard. Use mix precommit for the full Elixir suite. For accounts run the [signed-in suite](#signed-in-replies-and-email). The real Clerk widget and live mail are outside the lab. See [account and delivery tests](account-tests.md). [The HTTP-based recipient check](../scripts/check_recipient.cjs) creates its fixtures through `PUT /api/thread/:id` and needs a server already running. Prefer verify.

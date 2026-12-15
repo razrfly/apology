@@ -63,7 +63,8 @@ Both IDs work with verify and capture. Type `sender`, `guest`, `reset` or `quit`
 | `mix ecto.reset` | **Destructive** — drop and recreate the configured database. Never needed for Screen Lab |
 | `mix test` | Prepare the test database and run ExUnit |
 | `mix assets.setup` / `mix assets.build` | Install build tools or compile local assets |
-| `mix composer.export` | Build and export the writer assets |
+| `MIX_ENV=test mix composer.export` | Verify the pinned writer bundles and export the static pages and retained releases |
+| `PIN_WRITER_ASSETS=1 MIX_ENV=test mix composer.export` | Prepare a new [writer asset version](docs/deployment.md#writer-assets) after intentionally changing a bundle |
 | `mix assets.deploy` | Minify and digest release assets |
 | `mix precommit` | Compile with warnings as errors, unlock unused dependencies, format and test |
 
@@ -71,7 +72,7 @@ Both IDs work with verify and capture. Type `sender`, `guest`, `reset` or `quit`
 
 Use [Screen Lab](docs/screen-lab.md) to open a local letter. Invitations use `/letter/<opaque-key>`. The sender return view and older participant links use `/thread#<uuid>.<participant-key>`. Invitations and return links grant access to their holder. Guest access ends at the original 90-day deadline or earlier revocation. Sent and explicitly saved Received entries survive expiry until deleted. The hourly sweep removes expired cards and unretained exchanges.
 
-The public Worker in `cloudflare/` serves the static pages and forwards the writer and reader to Phoenix. Its build runs `MIX_ENV=test mix composer.export` to render the writer templates and bundles into ignored static assets. The Worker also still owns the older D1 application at `/private.html`. See [compatibility routes](AGENTS.md#compatibility-routes) before changing any of these paths.
+The public Worker in `cloudflare/` serves the static pages and forwards the writer and reader to Phoenix. Its build runs `MIX_ENV=test mix composer.export` to verify the committed bundles and render the fallback writer into the ignored public directory. The Worker also still owns the older D1 application at `/private.html`. See [compatibility routes](AGENTS.md#compatibility-routes) before changing any of these paths.
 
 Earlier designs live in the [design archive](docs/design/README.md). Earlier rollout notes live in [docs/archive](docs/archive).
 

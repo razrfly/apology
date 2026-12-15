@@ -49,7 +49,7 @@ defmodule ApologyWeb.LetterControllerTest do
     doc = conn |> html_response(200) |> LazyHTML.from_document()
     assert [] == Enum.to_list(LazyHTML.query(doc, "#create"))
     assert [_] = Enum.to_list(LazyHTML.query(doc, "#view"))
-    assert html_response(conn, 200) =~ ~s(src="/brand-assets/postscript.svg")
+    assert [_] = Enum.to_list(LazyHTML.query(doc, ".site-header > a.word[href='/'] .aj"))
     assert get_resp_header(conn, "cache-control") == ["no-store"]
   end
 
