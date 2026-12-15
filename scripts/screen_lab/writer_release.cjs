@@ -95,19 +95,45 @@ async function main() {
       try { await input.question("After switching Phoenix, press Enter to cancel sign-in.\n") }
       finally { input.close() }
     }
-    const context = drafts[0].context
-    for (const prefix of new Set([target,...drafts.map(d => d.before)])) await verifyFiles(context,prefix)
-    for (const intent of ["offer","request"]) {
-      const p = await context.newPage()
-      stage = intent + " fallback " + target
-      await p.goto("/writer/"+intent+".html")
-      check(await assets(p) === target,"fallback version")
-      await p.waitForSelector("#composer[data-current=name]")
-      await p.goto("/write/auth?intent="+intent)
-      check(await assets(p) === target,"new auth version")
-      await p.close()
+    // A failed probe must not discard the only tabs carrying pre-release drafts.
+    async function attempt(label, run) {
+      stage = label
+      const started = Date.now()
+      try {
+        await run()
+      } catch (error) {
+        console.error("Writer check failed",stage,error.name,Date.now()-started,"ms")
+        process.exitCode = 1
+      }
     }
-    for (const draft of drafts) await finish(draft)
+
+    const context = drafts[0].context
+    for (const prefix of new Set([target,...drafts.map(d => d.before)]))
+      await attempt(prefix, () => verifyFiles(context,prefix))
+
+    for (const intent of ["offer","request"]) {
+      for (const auth of [false,true]) {
+        const label = intent + (auth ? " sign-in" : " fallback")
+        await attempt(label, async () => {
+          const p = await context.newPage()
+          try {
+            const path = auth ? "/write/auth?intent="+intent : "/writer/"+intent+".html"
+            stage = label + " navigation"
+            const response = await p.goto(path,{waitUntil:"domcontentloaded"})
+            check(response.ok(),"HTTP "+response.status())
+            stage = label + " assets"
+            check(await assets(p) === target,"version")
+            stage = label + (auth ? " back link" : " initial step")
+            await p.waitForSelector(auth ? "#writer-auth a" : "#composer[data-current=name]")
+            if (auth) {
+              stage = label + " Clerk input"
+              await p.waitForSelector("#clerk-signin input")
+            }
+          } finally { await p.close() }
+        })
+      }
+    }
+    for (const draft of drafts) await attempt(draft.label, () => finish(draft))
   } finally { await browser.close() }
 }
 main().catch(error => {
