@@ -44,6 +44,7 @@ defmodule ApologyWeb.PageController do
 
   def old_mockup(conn, _), do: send_resp(conn, 404, "Design not found")
   def brand_explorations(conn, _), do: brand_page(conn, "brand-explorations.html")
+  def mockup(conn, %{"study" => "anthropic"}), do: brand_page(conn, "brand-anthropic.html")
   def mockup(conn, %{"study" => "thread"}), do: brand_page(conn, "brand-thread.html")
   def mockup(conn, %{"study" => "storyboards"}), do: brand_page(conn, "apology-brand.html")
 

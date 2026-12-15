@@ -20,12 +20,22 @@ defmodule ApologyWeb.ComposerController do
     end
   end
 
+  def auth(conn, %{"intent" => "campaign"} = params) do
+    if Apology.Campaigns.enabled?(), do: auth_page(conn, params), else: send_resp(conn, 404, "")
+  end
+
   def auth(conn, %{"intent" => intent} = params)
-      when intent in ["offer", "request", "home", "letters"] do
+      when intent in ["offer", "request", "home", "letters"],
+      do: auth_page(conn, params)
+
+  def auth(conn, _), do: redirect(conn, to: ~p"/")
+
+  defp auth_page(conn, %{"intent" => intent} = params) do
     destination =
       case params["from"] do
         "thread" when intent in ["offer", "request"] -> "/write?intent=" <> intent
         "writer" when intent in ["offer", "request"] -> "/write?intent=" <> intent
+        _ when intent == "campaign" -> "/campaigns/return"
         _ when intent == "home" -> "/"
         _ when intent == "letters" -> "/write?view=letters" <> letter_query(params)
         _ -> nil
@@ -49,8 +59,6 @@ defmodule ApologyWeb.ComposerController do
       send_resp(conn, 404, "")
     end
   end
-
-  def auth(conn, _), do: redirect(conn, to: ~p"/")
 
   defp letter_query(%{"box" => box, "letter" => id})
        when box in ["sent", "received"] and is_binary(id) do

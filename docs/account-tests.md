@@ -47,6 +47,22 @@ NODE_PATH="$PWD/tmp/check/node_modules" node scripts/check_letters.cjs
 
 These create or reuse a synthetic Clerk Development user and write sample drafts on each run. `check_writer.cjs` exercises returning-user email verification, cancellation, refresh, editing and logout at phone and desktop widths. The email-only writer check opts into remembering a signature on an offer, signs out and signs back in for a request. It verifies a one-off signature leaves the saved preference intact. First registration and social consent need a manual walkthrough.
 
+### Campaign beta check
+
+Prepare the [isolated campaign database](../README.md#local-public-campaign) first. Load the Clerk Development keys as above. Start this server on localhost with the demo login disabled.
+
+```sh
+CAMPAIGN_LAB=1 CAMPAIGN_CLERK=1 PORT=4078 mix phx.server
+```
+
+With the same test keys and the browser packages above, run this in another shell.
+
+```sh
+NODE_PATH="$PWD/tmp/check/node_modules" node scripts/check_campaign.cjs
+```
+
+This uses the synthetic account from the writer checks. It expects that account has no existing signature on the example. It verifies sign-in return, anonymous support, reload, withdrawal, draft creation and deletion, then signs out. Use the local demo separately for cross-browser checks.
+
 ### Manual walkthrough
 
 Open [Make an apology](http://localhost:4077/write?intent=offer) or [Request an apology](http://localhost:4077/write?intent=request).

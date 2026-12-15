@@ -1,5 +1,6 @@
 import Config
 config :apology, :invitation_test_routes, true
+config :apology, :campaign_lab, true
 
 # Configure your database
 #

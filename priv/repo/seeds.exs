@@ -113,9 +113,9 @@ if Repo.aggregate(Initiative, :count) == 0 do
       American democracy.
       """,
       signature_goal: 100_000,
-      status: "active",
+      status: "draft",
       demand_type: "public_apology",
-      visibility: "public"
+      visibility: "private"
     })
     |> Repo.insert()
 
@@ -142,49 +142,56 @@ if Repo.aggregate(Initiative, :count) == 0 do
     %{
       target_name: "Tim Cook",
       summary: "Attended inauguration dinner despite company's stated values on diversity",
-      description: "Apple publicly champions diversity and inclusion, yet Tim Cook chose to attend events that signal support for an administration with opposing values.",
+      description:
+        "Apple publicly champions diversity and inclusion, yet Tim Cook chose to attend events that signal support for an administration with opposing values.",
       severity: "moderate"
     },
     # Jeff Bezos
     %{
       target_name: "Jeff Bezos",
       summary: "Donated $1 million to inauguration fund",
-      description: "Despite Amazon's stated commitments to progressive values, Bezos made a significant financial contribution to the inauguration.",
+      description:
+        "Despite Amazon's stated commitments to progressive values, Bezos made a significant financial contribution to the inauguration.",
       severity: "severe"
     },
     # Sundar Pichai
     %{
       target_name: "Sundar Pichai",
       summary: "Remained silent while Google employees faced policy changes",
-      description: "Failed to publicly advocate for workers affected by policy changes while maintaining close ties with the administration.",
+      description:
+        "Failed to publicly advocate for workers affected by policy changes while maintaining close ties with the administration.",
       severity: "moderate"
     },
     # Satya Nadella
     %{
       target_name: "Satya Nadella",
       summary: "Prioritized government contracts over stated company values",
-      description: "Microsoft pursued lucrative government contracts while avoiding public accountability for the policies those contracts support.",
+      description:
+        "Microsoft pursued lucrative government contracts while avoiding public accountability for the policies those contracts support.",
       severity: "moderate"
     },
     # Mark Zuckerberg
     %{
       target_name: "Mark Zuckerberg",
       summary: "Removed content moderation policies before inauguration",
-      description: "Preemptively changed Meta's content policies in what appeared to be an effort to curry favor with the incoming administration.",
+      description:
+        "Preemptively changed Meta's content policies in what appeared to be an effort to curry favor with the incoming administration.",
       severity: "critical"
     },
     # Elon Musk
     %{
       target_name: "Elon Musk",
       summary: "Actively campaigned and donated over $100 million",
-      description: "Unlike other tech leaders who merely attended events, Musk actively campaigned and became one of the largest donors.",
+      description:
+        "Unlike other tech leaders who merely attended events, Musk actively campaigned and became one of the largest donors.",
       severity: "critical"
     },
     # Jensen Huang
     %{
       target_name: "Jensen Huang",
       summary: "Attended inauguration while benefiting from chip policy",
-      description: "NVIDIA stands to benefit significantly from administration policies while Huang publicly aligns with the administration.",
+      description:
+        "NVIDIA stands to benefit significantly from administration policies while Huang publicly aligns with the administration.",
       severity: "moderate"
     }
   ]

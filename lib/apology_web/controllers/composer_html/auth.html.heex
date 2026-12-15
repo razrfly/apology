@@ -30,8 +30,11 @@
       data-issuer={@issuer}
       data-intent={@intent}
     >
-      <a :if={@destination} href={if @intent == "letters", do: "/", else: @destination}>
-        ← {if @intent in ["home", "letters"], do: "Back home", else: "Back to writing"}
+      <a
+        :if={@destination}
+        href={if @intent in ["letters", "campaign"], do: "/", else: @destination}
+      >
+        ← {if @intent in ["home", "letters", "campaign"], do: "Back home", else: "Back to writing"}
       </a>
       <a :if={!@destination} href={~p"/write?intent=#{@intent}&cancel=1"}>← Back to delivery</a>
       <h1 :if={@destination}>Sign in to Apolojee</h1>

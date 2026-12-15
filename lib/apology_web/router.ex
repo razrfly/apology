@@ -71,9 +71,56 @@ defmodule ApologyWeb.Router do
     get "/branding/:edition", PageController, :edition
     get "/about", PageController, :about
     get "/story", PageController, :story
+  end
 
-    # Initiative routes
-    live "/i/:slug", InitiativeLive.Show, :show
+  pipeline :campaigns do
+    plug :campaign_access
+    plug :put_root_layout, html: {ApologyWeb.Layouts, :campaign}
+  end
+
+  defp campaign_access(conn, _) do
+    conn =
+      conn
+      |> put_resp_header("cache-control", "private, no-store")
+      |> put_resp_header("referrer-policy", "no-referrer")
+      |> put_resp_header("x-robots-tag", "noindex")
+
+    allowed =
+      case conn.path_info do
+        ["i", "anthropic", action] when action in ["login", "logout"] ->
+          Apology.Campaigns.enabled?() and ApologyWeb.CampaignSession.lab?()
+
+        ["i", slug] ->
+          Apology.Campaigns.published?(slug)
+
+        _ ->
+          Apology.Campaigns.enabled?()
+      end
+
+    if allowed, do: conn, else: conn |> send_resp(404, "Not found") |> halt()
+  end
+
+  scope "/", ApologyWeb do
+    pipe_through [:browser, :campaigns]
+
+    if Application.compile_env(:apology, :campaign_lab, false) do
+      post "/i/anthropic/login", CampaignLabController, :login, log: false
+      post "/i/anthropic/logout", CampaignLabController, :logout, log: false
+    end
+
+    get "/campaigns", CampaignController, :index
+    get "/campaigns/sign-in", CampaignController, :login, log: false
+    get "/campaigns/return", CampaignController, :resume, log: false
+    get "/campaigns/drafts", CampaignController, :drafts, log: false
+    get "/campaigns/new", CampaignController, :new, log: false
+    post "/campaigns/drafts", CampaignController, :create, log: false
+    get "/campaigns/drafts/:slug", CampaignController, :edit, log: false
+    put "/campaigns/drafts/:slug", CampaignController, :update, log: false
+    delete "/campaigns/drafts/:slug", CampaignController, :delete, log: false
+
+    live_session :campaigns, root_layout: {ApologyWeb.Layouts, :campaign} do
+      live "/i/:slug", InitiativeLive.Campaign, :show
+    end
   end
 
   scope "/", ApologyWeb do

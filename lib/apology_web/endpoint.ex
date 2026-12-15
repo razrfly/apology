@@ -6,7 +6,11 @@ defmodule ApologyWeb.Endpoint do
   # Set :encryption_salt if you would also like to encrypt it.
   @session_options [
     store: :cookie,
-    key: "_apology_key",
+    key:
+      if(Application.compile_env(:apology, :campaign_lab, false) and Mix.env() == :dev,
+        do: "_apology_campaign_lab",
+        else: "_apology_key"
+      ),
     signing_salt: "VhwxxgvN",
     secure: Mix.env() == :prod,
     same_site: "Lax"

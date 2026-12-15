@@ -1,0 +1,24 @@
+<.masthead />
+<main class="desk">
+  <strong class="label">Only you · Beta</strong>
+  <h1>My campaign drafts</h1>
+  <p :if={@saved} id="saved" role="status">Saved privately. Nothing was sent.</p>
+  <.notice />
+  <p :if={@drafts == []}>You haven’t saved a campaign yet.</p>
+  <div id="drafts">
+    <a :for={draft <- @drafts} class="entry" href={"/campaigns/drafts/" <> draft.slug}>
+      <strong>{draft.title}</strong><span>Edit draft →</span>
+    </a>
+  </div>
+  <a class="action" href="/campaigns/new">Create a campaign</a>
+  <p>Drafts stay in your account until you delete them. Open a draft to edit or delete it.</p>
+  <.form
+    :if={ApologyWeb.CampaignSession.lab?()}
+    for={@account_form}
+    id="logout"
+    action="/i/anthropic/logout"
+  >
+    <button class="secondary" id="leave">Sign out of demo</button>
+  </.form>
+  <a :if={!ApologyWeb.CampaignSession.lab?()} href="/write?view=letters">Manage account</a>
+</main>

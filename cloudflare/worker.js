@@ -84,6 +84,7 @@ export default {
   "/brand/mockups/home": "brand-entry-home.html",
   "/brand/mockups/why": "brand-entry-why.html",
   "/brand/mockups/how": "brand-entry-how.html",
+  "/brand/mockups/anthropic": "brand-anthropic.html",
   "/brand/mockups/thread": "brand-thread.html",
   "/brand/mockups/signal": "signal.html",
   "/brand/mockups/airmail": "airmail.html",
@@ -105,6 +106,11 @@ export default {
     if (['offer', 'request'].includes(intent)) {
       return Response.redirect('https://apolojee.com/write?intent=' + intent, 302);
     }
+  }
+  // Public campaign reads and owner-only drafts always go through Phoenix.
+  if (/^\/(?:i\/[a-z0-9-]+|campaigns(?:\/(?:new|sign-in|return|drafts(?:\/draft-[a-f0-9-]{36})?))?|live\/(?:websocket|longpoll))$/.test(path)) {
+    if (u.hostname !== 'apolojee.com') return new Response(null, {status:404,headers});
+    return env.PHOENIX.fetch(req);
   }
   // The account session and CSRF token belong on the canonical origin only.
   if (/^\/write(?:\/(?:auth|session|resend|drafts\/[a-f0-9-]{36}))?$/.test(path)) {

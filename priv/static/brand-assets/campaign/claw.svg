@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 430">
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#181b16"/></pattern>
+    <path id="star" d="M0-28Q2-2 22 0Q2 2 0 28Q-2 2-22 0Q-2-2 0-28"/>
+    <g id="arm" stroke="#181b16" stroke-width="5" stroke-linejoin="round">
+      <path d="M214 65L101 142 122 236 150 264 143 163 226 91Z" fill="#181b16"/>
+      <path d="M214 65L101 142 122 236 132 154 226 91Z" fill="#fffef0"/>
+      <circle cx="117" cy="149" r="8" fill="#d3ff44"/>
+    </g>
+  </defs>
+  <g fill="#181b16">
+    <use href="#star" transform="translate(52 201)"/>
+    <use href="#star" transform="translate(363 83) scale(.7)"/>
+    <use href="#star" transform="translate(402 276) scale(1.3)"/>
+    <use href="#star" transform="translate(113 331) scale(.55)"/>
+    <ellipse cx="230" cy="392" rx="79" ry="7" fill="url(#dots)"/>
+    <path d="M223 0h14v60h-14z"/>
+  </g>
+  <use href="#arm"/><use href="#arm" transform="translate(460) scale(-1 1)"/>
+  <g stroke="#181b16" stroke-width="5" fill="#fffef0">
+    <rect x="197" y="37" width="66" height="65" rx="15"/>
+    <circle cx="230" cy="70" r="18" fill="#181b16"/>
+    <circle cx="230" cy="70" r="10" fill="#d3ff44"/>
+    <path d="M208 102h44v10h-44z"/>
+  </g>
+  <g transform="rotate(-17 230 239)" fill="#181b16">
+    <circle cx="230" cy="239" r="108" stroke="#181b16" stroke-width="5" fill="#fffef0"/>
+    <path d="M131 197l25-34 34-21 25-7 13 14-17 8-7 17-17-1-8 13 16 8-14 17-17 1-9 13 7 11 8-5 5 15 16 13 14-3 15 10 5 12 16 7-13 17-13 3-7 25-13-19-3-24-11-12 3-14-26-16-10-25-16-7zM240 136l28 6-7 16-21 10-10-17zM291 154l27 25 14 31-4 14-17-6-4 13-16-3-9-17-17 4-5-9 10-15-3-8 18-7zM262 221l24-2 9 14 22 7-13 14-1 28-23 23-5-16 3-22-21-5-9-22z"/>
+    <path d="M179 145a108 108 0 1 1-54 120Q270 389 305 219Q310 141 179 145" fill="url(#dots)"/>
+    <g stroke="#181b16" stroke-width="1.3" fill="none" opacity=".6">
+      <ellipse cx="230" cy="239" rx="46" ry="108"/>
+      <ellipse cx="230" cy="239" rx="87" ry="108"/>
+      <path d="M122 239h216M230 131v216M134 190q96-24 192 0M134 288q96 24 192 0M158 159q72-19 144 0M158 319q72 19 144 0"/>
+    </g>
+  </g>
+</svg>

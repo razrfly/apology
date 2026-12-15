@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dear Dario, please don’t end the world. · Apolojee</title>
+  <link rel="stylesheet" href="/brand-assets/edition-tokens.css">
+  <link rel="stylesheet" href="/brand-assets/campaign/campaign.css">
+  <script defer src="/brand-assets/campaign/campaign.js"></script>
+</head>
+<body>
+<header>
+  <a class="word" href="https://apolojee.com/"><img src="/brand-assets/postscript.svg" alt="">apolojee</a>
+  <span>Public requests</span>
+  <a href="#sources">Sources</a>
+  <small>Preview</small>
+</header>
+<main>
+  <section class="poster">
+    <div>
+      <strong class="label">An open letter to Anthropic</strong>
+      <h1>Dear Dario, please don’t end the world.</h1>
+      <p>And while we’re here, how about an apology for taking that risk on our behalf?</p>
+    </div>
+    <img src="/brand-assets/campaign/claw.svg" alt="An arcade claw suspends a tiny Earth in midair.">
+  </section>
+  <div class="columns">
+    <aside id="sign">
+      <div class="row"><strong><span id="count">7,842</span> signatures</strong><span>10,000 goal</span></div>
+      <progress aria-label="Signatures" id="meter" max="10000" value="7842"></progress>
+      <p id="remaining">2,158 more to reach the next milestone.</p>
+      <button id="join">Sign the open letter</button>
+      <button class="secondary" id="share">Share this request</button>
+      <small>Demo only. Supporters are fictional. Nothing is sent or saved when you leave.</small>
+    </aside>
+    <article>
+      <nav aria-label="Campaign"><a href="#letter">The letter</a><a href="#voices">Supporters</a><a href="#updates">Updates</a><a href="#reply">Response</a></nav>
+      <section id="letter">
+        <h2>Dear Dario Amodei and everyone at Anthropic,</h2>
+        <p>We read your prospectus. Most of us were never going to buy the stock. We were a little surprised to find ourselves in the risk factors.</p>
+        <p>You warn that without adequate safeguards, advanced AI could pose <mark>“catastrophic or existential risks to humanity”</mark>. <a href="#filing">[1]</a></p>
+        <p>That’s us. We’re humanity.</p>
+        <p>You describe systems acting without instructions and the possibility that AI could speed up research faster than people can keep up. Dario, in your own essay you worry about people losing jobs and economic power ending up in very few hands. <a href="#essay">[2]</a></p>
+        <p>We know you test your models and publish risk reports. We also know you think these outcomes are avoidable. Good. So do we.</p>
+        <h3>Here’s what we’re asking for</h3>
+        <ol>
+          <li><b>Apologize publicly</b> for asking people who never got a vote to bear these risks. Tell us which decisions you’d make differently.</li>
+          <li><b>Tell us what would stop a release.</b> Publish the test results that would trigger a pause and name who can call it.</li>
+          <li><b>Actually pause</b> when you can’t show the risks are under control, even if a competitor ships first.</li>
+        </ol>
+        <p>Investors can sell their shares. The rest of us are a little more attached to the planet.</p>
+        <p>Yours,<br><em>The undersigned</em></p>
+      </section>
+      <section id="sources">
+        <h2>Read it in their words</h2>
+        <p id="filing"><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">[1] Anthropic’s IPO prospectus ↗</a><br>Risk Factors, pp. 30–123, covers business and financial risks as well as AI safety. Search for “existential risks” for the passage quoted above.</p>
+        <p id="essay"><a href="https://darioamodei.com/essay/the-adolescence-of-technology">[2] The Adolescence of Technology ↗</a><br>In section four, Amodei discusses jobs, wealth and ways to reduce economic disruption.</p>
+      </section>
+      <section id="voices">
+        <h2>Why people signed</h2>
+        <blockquote id="mine" hidden><p></p><b></b></blockquote>
+        <blockquote><p>“I’m a teacher. My students keep asking who gets to decide when these tools are safe enough for school. I’d love a better answer.”</p><b>Sam R.</b></blockquote>
+        <blockquote><p>“I use Claude every day. I still want to know what would make them hold back the next version.”</p><b>Alex M.</b></blockquote>
+      </section>
+      <section id="updates">
+        <h2>Campaign updates</h2>
+        <strong class="label">Sample update · 12 Dec 2026</strong>
+        <p>We passed 5,000 signatures. At 10,000 we’ll send this letter to Anthropic and invite Dario to reply here.</p>
+      </section>
+      <section id="reply"><h2>Anthropic’s response</h2><p>No response in this preview. A verified reply would appear here in full, alongside the original request.</p><a href="#sign">Back to signatures ↑</a></section>
+    </article>
+  </div>
+</main>
+<dialog id="signature" aria-labelledby="heading">
+  <form id="form">
+    <h2 id="heading">Sign the open letter</h2>
+    <p>Try a fictional name. Only this page will change.</p>
+    <label>Display name<input id="name" maxlength="48" required pattern=".*\S.*" autocomplete="off"></label>
+    <label>Why are you signing? (optional)<textarea id="reason" maxlength="350" rows="3"></textarea></label>
+    <label><input id="anon" type="checkbox"> Show me as anonymous</label>
+    <button>Add my signature</button>
+    <button type="button" class="secondary" data-close>Cancel</button>
+  </form>
+</dialog>
+<dialog id="sharing" aria-labelledby="shareTitle">
+  <h2 id="shareTitle">Share this request</h2>
+  <p>This sample link won’t open a live campaign.</p>
+  <textarea readonly id="message" rows="5">Preview · Dear Dario, please don’t end the world. Join the open letter to Anthropic.
+https://apolojee.example/anthropic</textarea>
+  <button id="copy">Copy invitation</button>
+  <button class="secondary" data-close>Close</button>
+</dialog>
+</body>
+</html>

@@ -48,15 +48,28 @@ defmodule ApologyWeb.DraftController do
   end
 
   def logout(conn, _) do
+    writer = get_session(conn, :writer)
+
     result =
-      case get_session(conn, :writer) do
+      case writer do
         %{sid: sid} -> Clerk.revoke(sid)
         _ -> {:ok, nil}
       end
 
     case result do
-      {:ok, _} -> conn |> configure_session(drop: true) |> send_resp(204, "")
-      :error -> send_resp(conn, 502, "")
+      {:ok, _} ->
+        case writer do
+          %{sid: sid} ->
+            Phoenix.PubSub.broadcast(Apology.PubSub, "campaign-session:#{sid}", :signed_out)
+
+          _ ->
+            :ok
+        end
+
+        conn |> configure_session(drop: true) |> send_resp(204, "")
+
+      :error ->
+        send_resp(conn, 502, "")
     end
   end
 

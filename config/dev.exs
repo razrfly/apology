@@ -5,7 +5,8 @@ config :apology, Apology.Repo,
   username: "postgres",
   password: "postgres",
   hostname: "localhost",
-  database: "apology_dev",
+  database:
+    if(System.get_env("CAMPAIGN_LAB") == "1", do: "apology_campaign_lab", else: "apology_dev"),
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
   pool_size: 10
@@ -64,7 +65,7 @@ config :apology, ApologyWeb.Endpoint,
   ]
 
 # Enable dev routes for dashboard and mailbox
-config :apology, dev_routes: true
+config :apology, dev_routes: true, campaign_lab: System.get_env("CAMPAIGN_LAB") == "1"
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

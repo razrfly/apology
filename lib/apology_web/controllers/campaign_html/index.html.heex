@@ -1,0 +1,16 @@
+<.masthead />
+<main class="desk" data-demo-logout={Phoenix.Flash.get(@flash, :demo_logout)}>
+  <p :if={Phoenix.Flash.get(@flash, :demo_logout)} role="status">Signed out of the local demo.</p>
+  <strong class="label">Public requests · Beta</strong>
+  <h1>Public campaigns</h1>
+  <p>Read an open letter, add your name or support it anonymously.</p>
+  <a :for={campaign <- @campaigns} class="entry" href={"/i/" <> campaign.slug}>
+    <strong>{campaign.title}</strong><span>Read the letter →</span>
+  </a>
+  <p :if={@campaigns == []}>There are no open campaigns yet.</p>
+  <section class="start">
+    <h2>Who would you ask for an apology?</h2>
+    <.notice />
+    <a class="action" href="/campaigns/new">Create a campaign</a>
+  </section>
+</main>

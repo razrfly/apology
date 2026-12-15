@@ -1,0 +1,150 @@
+<Layouts.app flash={@flash} campaign={true}>
+  <header class="campaign-head">
+    <a class="word" href="/"><img src="/brand-assets/postscript.svg" alt="" />apolojee</a>
+    <a href="/campaigns">Campaigns</a>
+    <a href="/campaigns/drafts">My drafts</a>
+  </header>
+  <main>
+    <section class="poster">
+      <div>
+        <strong class="label">{if @lab, do: "Local demo · ", else: ""}An open letter</strong>
+        <h1>{@initiative.title}</h1>
+        <p>{@initiative.tagline}</p>
+      </div>
+      <img :if={@initiative.image_url} src={@initiative.image_url} alt="" />
+    </section>
+    <div class="columns">
+      <aside id="sign">
+        <div class="row" aria-live="polite">
+          <strong><span id="count">{@count}</span> signatures</strong>
+          <span>{@initiative.signature_goal} goal</span>
+        </div>
+        <progress aria-label="Signatures" max={@initiative.signature_goal} value={@count}>
+        </progress>
+        <p :if={@count < @initiative.signature_goal}>
+          {@initiative.signature_goal - @count} more to reach the next milestone.
+        </p>
+        <p :if={@count >= @initiative.signature_goal}>We reached our goal. You can still sign.</p>
+        <%= cond do %>
+          <% !@user and @lab -> %>
+            <.form for={@account_form} id="login" action="/i/anthropic/login">
+              <input type="hidden" name="slug" value={@initiative.slug} />
+              <button id="join" disabled={!connected?(@socket)}>
+                Sign in with a demo account
+              </button>
+            </.form>
+          <% !@user -> %>
+            <a
+              id="join"
+              class="action"
+              href={"/campaigns/sign-in?slug=" <> URI.encode_www_form(@initiative.slug)}
+            >
+              Sign in to support
+            </a>
+          <% @signed -> %>
+            <p role="status" id="signed">
+              You signed the letter. <a href="#voices">See supporters</a>
+            </p>
+            <button id="withdraw" phx-click="withdraw" phx-disable-with="Removing…">
+              Remove my signature
+            </button>
+          <% true -> %>
+            <.form for={@form} id="signature" phx-submit="sign" phx-change="validate">
+              <.input
+                field={@form[:is_anonymous]}
+                type="checkbox"
+                label="Show me as anonymous"
+                class="anonymous"
+              />
+              <.input
+                :if={@form[:is_anonymous].value not in [true, "true"]}
+                field={@form[:display_name]}
+                label="Public display name"
+                required
+                maxlength="48"
+              />
+              <p :if={@error} role="alert">{@error}</p>
+              <p>
+                Your account keeps your signature unique. Only your chosen name or “Anonymous” appears publicly.
+              </p>
+              <button
+                id="submit-signature"
+                disabled={!connected?(@socket)}
+                phx-disable-with="Signing…"
+              >
+                Sign the open letter
+              </button>
+            </.form>
+        <% end %>
+        <div id="sharing" phx-update="ignore">
+          <button class="secondary" id="share">Copy campaign link</button>
+          <input id="fallback" hidden readonly aria-label="Local link" />
+        </div>
+        <small :if={@lab}>
+          Local only. Use fictional details. Signatures stay in the lab database until removed. No email is sent.
+        </small>
+        <a class="create" href="/campaigns/new">Create a campaign</a>
+        <.form
+          :if={@lab and not is_nil(@user)}
+          for={@account_form}
+          id="logout"
+          action="/i/anthropic/logout"
+        >
+          <button id="leave" class="secondary">Sign out of demo</button>
+        </.form>
+      </aside>
+      <article>
+        <nav aria-label="Campaign">
+          <a href="#letter">The letter</a><a href="#voices">Supporters</a><a href="#updates">Updates</a><a href="#reply">Response</a>
+        </nav>
+        <section id="letter">
+          <h2 :if={@initiative.targets != []}>
+            Dear {Enum.map_join(@initiative.targets, " and ", & &1.name)},
+          </h2>
+          <p :for={paragraph <- String.split(@initiative.description || "", "\n\n")}>
+            <%= for part <- String.split(paragraph, ~r/(“[^”]+”)/u, include_captures: true) do %>
+              <%= if String.starts_with?(part, "“") do %>
+                <mark>{part}</mark>
+              <% else %>
+                {part}
+              <% end %>
+            <% end %>
+          </p>
+          <h3 :if={@initiative.demand_summary}>Here’s what we’re asking for</h3>
+          <ol>
+            <li :for={demand <- String.split(@initiative.demand_summary || "", "\n", trim: true)}>
+              {demand}
+            </li>
+          </ol>
+          <p>Yours,<br /><em>The undersigned</em></p>
+        </section>
+        <section :if={@initiative.grievances != []} id="sources">
+          <h2>Read it in their words</h2>
+          <p :for={source <- @initiative.grievances}>
+            <.link :if={source.evidence_url} href={source.evidence_url}>{source.summary} ↗</.link>
+            <br />{source.description}
+          </p>
+        </section>
+        <section id="voices">
+          <h2>Latest supporters</h2>
+          <p :if={@count == 0}>Be the first to sign.</p>
+          <div id="supporters" phx-update="stream">
+            <blockquote :for={{id, supporter} <- @streams.supporters} id={id}>
+              <b>{if supporter.is_anonymous, do: "Anonymous", else: supporter.display_name}</b>
+            </blockquote>
+          </div>
+        </section>
+        <section id="updates">
+          <h2>Campaign updates</h2>
+          <p>No organizer updates yet.</p>
+        </section>
+        <section id="reply">
+          <h2>Response</h2>
+          <p :if={@lab}>This is a local exercise. Nothing has been sent.</p>
+          <p :if={!@lab}>No verified response yet.</p>
+          <a href="#sign">Back to signatures ↑</a>
+        </section>
+      </article>
+    </div>
+  </main>
+</Layouts.app>

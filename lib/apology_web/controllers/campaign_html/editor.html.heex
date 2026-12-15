@@ -1,0 +1,64 @@
+<.masthead />
+<main class="desk">
+  <strong class="label">Private draft · Beta</strong>
+  <h1>{if @slug, do: "Edit your campaign", else: "Create a campaign"}</h1>
+  <.notice />
+  <.form
+    for={@form}
+    id="campaign-editor"
+    action={if @slug, do: "/campaigns/drafts/" <> @slug, else: "/campaigns/drafts"}
+    method={if @slug, do: "put", else: "post"}
+    autocomplete="off"
+  >
+    <input type="hidden" name="owner" value={@user.id} />
+    <.input
+      field={@form[:title]}
+      label="Campaign title"
+      required
+      maxlength="160"
+      placeholder="What are you asking for?"
+    />
+    <.input
+      field={@form[:tagline]}
+      label="Who is it addressed to? (optional)"
+      maxlength="160"
+      placeholder="Company or public figure"
+    />
+    <.input
+      field={@form[:description]}
+      type="textarea"
+      label="Your open letter (optional)"
+      maxlength="10000"
+      rows="7"
+      placeholder="What happened, and why does it matter?"
+    />
+    <.input
+      field={@form[:demand_summary]}
+      type="textarea"
+      label="What would put it right? (optional)"
+      maxlength="2000"
+      rows="3"
+      placeholder="Put each request on a new line."
+    />
+    <small>
+      Saved drafts stay in your account until you delete them. Leave out personal contact details.
+    </small>
+    <div class="controls">
+      <button id="save-draft">Save private draft</button>
+      <a href="/campaigns/drafts">Cancel</a>
+    </div>
+  </.form>
+  <details :if={@slug}>
+    <summary>Delete draft</summary>
+    <.form
+      for={@delete_form}
+      action={"/campaigns/drafts/" <> @slug}
+      method="delete"
+      id="remove-draft"
+    >
+      <input type="hidden" name="owner" value={@user.id} />
+      <p>This permanently removes your draft from your account.</p>
+      <button class="secondary" id="delete-draft">Delete permanently</button>
+    </.form>
+  </details>
+</main>
