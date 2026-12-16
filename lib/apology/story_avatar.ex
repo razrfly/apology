@@ -18,6 +18,8 @@ defmodule Apology.StoryAvatar do
   def accepted?(%{kind: "offer", response: %{"choice" => choice}}),
     do: choice in ["accept", "reciprocal"]
 
+  def accepted?(%{kind: "request", response: %{"choice" => "reply"}}), do: true
+
   def accepted?(%{
         kind: "request",
         response: %{"choice" => "conditional"},

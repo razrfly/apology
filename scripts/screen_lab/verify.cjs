@@ -56,7 +56,7 @@ async function verify(guest, sender, scenario, run, iteration) {
   await select()
   await guest.click("#review button[type=submit]")
   await guest.waitForSelector("#reader .message")
-  const accepted = ["accept","reciprocal"].includes(choice)
+  const accepted = ["accept","reciprocal","reply"].includes(choice)
   assert.equal(await guest.isVisible("#story-open"), accepted)
   if (choice === "accept") await require("./story.cjs").verifyStories(guest)
   if (choice === "accept") await require("./story.cjs").verifyAvatars(guest, cindy)

@@ -49,7 +49,7 @@ Run the setup below once. Launch `mix playground recipient.read`, choose **Reply
 
 In **Reunion**, choose **Change my avatar**. Jeff controls the right portrait. Choose one of four DiceBear faces or upload a fictional JPEG, PNG or WebP such as `priv/static/brand-assets/demo-2.webp`. Drag to position, adjust zoom, then confirm permission and save. Use `sender` to open Cindy’s view and repeat on the left with `demo-1.webp`. Return to Reunion to see both. **Restore default** followed by **Restore DiceBear avatar** removes just your choice. Use `mix playground setup` again if the lab database predates the avatar migration.
 
-Accepting and apologizing back also unlocks the picker. For `recipient.request`, send a conditional apology as Jeff, then type `sender` and accept the condition as Cindy. An ordinary written reply, pending condition or decline should have no Story action.
+Accepting and apologizing back also unlocks the picker. For `recipient.request`, send a direct apology as Jeff and check that both participants can make a Story. In a fresh request, send a conditional apology as Jeff, then type `sender` and accept the condition as Cindy to unlock the picker. Pending conditions and declined letters should have no Story action.
 
 Run `mix playground verify recipient.read` and `mix playground verify recipient.request` for both paths. The lab compares each simulated video share and fallback download against the personalized preview, checks dimensions, playback, duration, looping and reduced motion and tests cancellation, sharing errors and save-only fallback. Real Instagram availability and the OS share sheet require separate device testing with fictional letters.
 

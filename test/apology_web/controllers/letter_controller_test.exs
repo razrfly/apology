@@ -53,6 +53,48 @@ defmodule ApologyWeb.LetterControllerTest do
     assert get_resp_header(conn, "cache-control") == ["no-store"]
   end
 
+  test "both participants can make a Story for every successful outcome" do
+    for {kind, choice} <- [
+          {"offer", "accept"},
+          {"offer", "reciprocal"},
+          {"request", "reply"},
+          {"request", "conditional"}
+        ] do
+      {path, sender, guest} = open_exchange(kind)
+      result = send_reply(guest, path, choice, "I’m sorry.", "Let’s talk.") |> json_response(200)
+
+      if choice == "conditional" do
+        assert_story_access(path, sender, false)
+        assert json_response(send_reply(sender, path, "agree"), 200)
+      else
+        assert [_] =
+                 result["html"]
+                 |> LazyHTML.from_fragment()
+                 |> LazyHTML.query("#story-open")
+                 |> Enum.to_list()
+      end
+
+      for key <- [sender, guest], do: assert_story_access(path, key, true)
+    end
+  end
+
+  test "pending and declined letters cannot make a Story" do
+    for kind <- ~w(offer request) do
+      {path, sender, guest} = open_exchange(kind)
+      assert_story_access(path, sender, false)
+      assert json_response(send_reply(guest, path, "decline"), 200)
+      assert_story_access(path, sender, false)
+    end
+  end
+
+  defp assert_story_access(path, key, allowed) do
+    result = get(client(key), path) |> json_response(200)
+    doc = LazyHTML.from_fragment(result["html"])
+    assert Enum.any?(LazyHTML.query(doc, "#story-open")) == allowed
+    conn = post(client(key), path, %{action: "story_avatar", operation: "read"})
+    assert conn.status == if(allowed, do: 200, else: 404)
+  end
+
   test "Story names use only the first word in sender order for both participants" do
     {path, sender, guest} =
       open_exchange("offer", %{sender_name: "Ana-María López", recipient_name: "Renée O’Neil"})
