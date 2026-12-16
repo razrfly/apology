@@ -5,7 +5,10 @@ const assert = require("node:assert/strict")
 const page = '<html><head><title>Thread</title></head><body><form id="create"><select name="kind"><option value="request">Request</option></select></form></body></html>'
 const html = body => new Response(body, {headers: {"content-type": "text/html", "cache-control": "no-store"}})
 const options = { compatibilityDate:"2026-01-25",
-  modules: true, scriptPath: "cloudflare/worker.js",
+  modules: [
+    {type: "ESModule", path: "cloudflare/worker.js"},
+    {type: "ESModule", path: "cloudflare/production-ingress/campaign.mjs"}
+  ],
   serviceBindings: {
     PHOENIX: req => req.headers.has("x-apolojee-invitation")
       ? html([req.method,req.url,req.headers.get("x-apolojee-invitation")].join(" "))

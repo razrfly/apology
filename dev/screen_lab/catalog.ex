@@ -22,7 +22,13 @@ defmodule ScreenLab.Catalog do
   ]
   def all,
     do:
-      [%{id: "campaign.dario", title: "Dario campaign", viewer: "Supporter and spectator"}] ++
+      [
+        %{
+          id: "campaign.dario",
+          title: "Dario campaign",
+          viewer: "Supporter and spectator · verify races and reconnects"
+        }
+      ] ++
         Enum.map(
           @scenarios,
           &Map.merge(&1, %{

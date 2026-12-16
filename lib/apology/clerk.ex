@@ -41,7 +41,7 @@ defmodule Apology.Clerk do
   def lookup(%{id: id, sid: sid, sub: sub}) do
     case get("/sessions/" <> sid) do
       {:ok, %{"status" => "active", "user_id" => ^sub, "id" => ^sid}} ->
-        {:ok, Repo.get_by(User, id: id, clerk_id: sub)}
+        {:ok, Repo.get_by(User, [id: id, clerk_id: sub], log: false)}
 
       :error ->
         :error

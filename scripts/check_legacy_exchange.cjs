@@ -3,8 +3,10 @@ const { Miniflare, convertV4MiniflareOptions } = require("miniflare")
 const { readFileSync } = require("node:fs")
 const { createHash } = require("node:crypto")
 const assert = require("node:assert/strict")
-const options = { compatibilityDate: "2026-01-25", modules: true,
-  scriptPath: "cloudflare/worker.js", d1Databases: ["DB"] }
+const options = { compatibilityDate: "2026-01-25", modules: [
+    {type: "ESModule", path: "cloudflare/worker.js"},
+    {type: "ESModule", path: "cloudflare/production-ingress/campaign.mjs"}
+  ], d1Databases: ["DB"] }
 const hash = value => createHash("sha256").update(value).digest("hex")
 
 async function verify(worker) {

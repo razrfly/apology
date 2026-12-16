@@ -82,7 +82,7 @@ defmodule ApologyWeb.Router do
     conn =
       conn
       |> put_resp_header("cache-control", "private, no-store")
-      |> put_resp_header("referrer-policy", "no-referrer")
+      |> put_resp_header("referrer-policy", "strict-origin")
       |> put_resp_header("x-robots-tag", "noindex")
 
     allowed =
@@ -100,25 +100,25 @@ defmodule ApologyWeb.Router do
     if allowed, do: conn, else: conn |> send_resp(404, "Not found") |> halt()
   end
 
-  scope "/", ApologyWeb do
+  scope "/", ApologyWeb, log: false do
     pipe_through [:browser, :campaigns]
 
     if Application.compile_env(:apology, :dev_routes, false) or
          Application.compile_env(:apology, :invitation_test_routes, false) do
-      post "/i/anthropic/login", CampaignLabController, :login, log: false
-      post "/i/anthropic/logout", CampaignLabController, :logout, log: false
+      post "/i/anthropic/login", CampaignLabController, :login
+      post "/i/anthropic/logout", CampaignLabController, :logout
     end
 
     get "/i/:slug/art/:version/:size", CampaignController, :artwork
     get "/campaigns", CampaignController, :index
-    get "/campaigns/sign-in", CampaignController, :login, log: false
-    get "/campaigns/return", CampaignController, :resume, log: false
-    get "/campaigns/drafts", CampaignController, :drafts, log: false
-    get "/campaigns/new", CampaignController, :new, log: false
-    post "/campaigns/drafts", CampaignController, :create, log: false
-    get "/campaigns/drafts/:slug", CampaignController, :edit, log: false
-    put "/campaigns/drafts/:slug", CampaignController, :update, log: false
-    delete "/campaigns/drafts/:slug", CampaignController, :delete, log: false
+    get "/campaigns/sign-in", CampaignController, :login
+    get "/campaigns/return", CampaignController, :resume
+    get "/campaigns/drafts", CampaignController, :drafts
+    get "/campaigns/new", CampaignController, :new
+    post "/campaigns/drafts", CampaignController, :create
+    get "/campaigns/drafts/:slug", CampaignController, :edit
+    put "/campaigns/drafts/:slug", CampaignController, :update
+    delete "/campaigns/drafts/:slug", CampaignController, :delete
 
     live_session :campaigns, root_layout: {ApologyWeb.Layouts, :campaign} do
       live "/i/:slug", InitiativeLive.Campaign, :show

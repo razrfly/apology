@@ -1,3 +1,4 @@
+import {campaignRequest} from "./production-ingress/campaign.mjs"
 const headers = {'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'};
 const json = (v,status=200)=>Response.json(v,{status,headers});
 const error=(msg,status)=>json({error:msg},status);
@@ -107,11 +108,8 @@ export default {
       return Response.redirect('https://apolojee.com/write?intent=' + intent, 302);
     }
   }
-  // Public campaign reads and owner-only drafts always go through Phoenix.
-  if (/^\/(?:i\/[a-z0-9-]+(?:\/art\/[a-f0-9-]{36}\/(?:small|large))?|campaigns(?:\/(?:new|sign-in|return|drafts(?:\/draft-[a-f0-9-]{36})?))?|live\/(?:websocket|longpoll))$/.test(path)) {
-    if (u.hostname !== 'apolojee.com') return new Response(null, {status:404,headers});
-    return env.PHOENIX.fetch(req);
-  }
+  const campaign = campaignRequest(req, env, env.PHOENIX)
+  if (campaign) return campaign
   // The account session and CSRF token belong on the canonical origin only.
   if (/^\/write(?:\/(?:auth|session|resend|drafts\/[a-f0-9-]{36}))?$/.test(path)) {
     if (u.hostname !== 'apolojee.com') {

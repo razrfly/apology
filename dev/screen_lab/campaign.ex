@@ -10,41 +10,49 @@ defmodule ScreenLab.Campaign do
     unless Repo.config()[:database] == "apology_screen_lab" and ApologyWeb.CampaignSession.lab?(),
       do: raise("Expected isolated Screen Lab")
 
-    owner = Sandbox.start_owner!(Repo, shared: true, ownership_timeout: :infinity)
-
-    try do
-      unless Repo.query!("SELECT pg_try_advisory_xact_lock(840083)").rows == [[true]],
-        do: Mix.raise("Close the other Dario playground first.")
-
-      row = ScreenLab.Dario.seed()
-
-      child =
-        Port.open({:spawn_executable, node}, [
-          :binary,
-          :exit_status,
-          {:line, 4096},
-          env: env,
-          args: ["scripts/screen_lab/campaign.cjs"]
-        ])
+    if opts.mode == "verify" do
+      ScreenLab.CampaignRace.isolate(fn -> session(node, opts, env) end)
+    else
+      owner = Sandbox.start_owner!(Repo, shared: true, ownership_timeout: :infinity)
 
       try do
-        options =
-          if opts.mode == "launch" do
-            opts
-          else
-            {:ok, draft} =
-              Campaigns.Drafts.create(row.created_by_id, %{"title" => "Private lab canary"})
+        unless Repo.query!("SELECT pg_try_advisory_xact_lock(840083)").rows == [[true]],
+          do: Mix.raise("Close the other Dario playground first.")
 
-            Map.put(opts, :privateSlug, draft.slug)
-          end
-
-        send_line(child, Jason.encode!(options))
-        listen(child, row, opts.mode)
+        session(node, opts, env)
       after
-        if Port.info(child), do: Port.close(child)
+        Sandbox.stop_owner(owner)
       end
+    end
+  end
+
+  defp session(node, opts, env) do
+    row = ScreenLab.Dario.seed()
+
+    child =
+      Port.open({:spawn_executable, node}, [
+        :binary,
+        :exit_status,
+        {:line, 4096},
+        env: env,
+        args: ["scripts/screen_lab/campaign.cjs"]
+      ])
+
+    try do
+      options =
+        if opts.mode == "launch" do
+          opts
+        else
+          {:ok, draft} =
+            Campaigns.Drafts.create(row.created_by_id, %{"title" => "Private lab canary"})
+
+          Map.put(opts, :privateSlug, draft.slug)
+        end
+
+      send_line(child, Jason.encode!(options))
+      listen(child, row, opts.mode)
     after
-      Sandbox.stop_owner(owner)
+      if Port.info(child), do: Port.close(child)
     end
   end
 
@@ -71,6 +79,11 @@ defmodule ScreenLab.Campaign do
             Task.shutdown(task, :brutal_kill)
             finish(status)
         end
+
+      {^child, {:data, {:eol, "RACE " <> action}}} when mode == "verify" ->
+        ScreenLab.CampaignRace.hold(row, action, fn -> send_line(child, "LOCKED") end)
+        send_line(child, "RELEASED")
+        listen(child, Repo.reload!(row), mode)
 
       {^child, {:data, {:eol, "FIXTURE " <> command}}} ->
         updated = fixture(row, command)
