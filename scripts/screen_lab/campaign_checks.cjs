@@ -70,6 +70,10 @@ async function fallback({browser, base, visit, action, pages}) {
   await guard(context,base,()=>{ blocked = true })
   const page = await context.newPage()
   page.setDefaultTimeout(15000)
+  // Finish the demo login redirect before forcing a transport failure.
+  await visit(page)
+  await page.click("#join")
+  await page.waitForSelector(".phx-connected #signature")
   await page.routeWebSocket("**/live/websocket*", socket => {
     rejected++
     return socket.close()
@@ -77,8 +81,7 @@ async function fallback({browser, base, visit, action, pages}) {
   page.on("response",response => {
     if (new URL(response.url()).pathname === "/live/longpoll") polls++
   })
-  await visit(page)
-  await page.click("#join")
+  await page.reload()
   await page.waitForSelector(".phx-connected #signature")
   await page.click("#submit-signature")
   await page.waitForSelector("#withdraw")
