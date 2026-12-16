@@ -27,8 +27,8 @@ defmodule ApologyWeb.Endpoint do
   end
 
   socket "/live", Phoenix.LiveView.Socket,
-    websocket: [connect_info: [session: @socket_session]],
-    longpoll: [connect_info: [session: @socket_session]]
+    websocket: [log: false, connect_info: [session: @socket_session]],
+    longpoll: [log: false, connect_info: [session: @socket_session]]
 
   # Serve at "/" the static files from "priv/static" directory.
   #
@@ -54,8 +54,12 @@ defmodule ApologyWeb.Endpoint do
     param_key: "request_logger",
     cookie_key: "request_logger"
 
+  # A draft identifier or transport token must never appear in request traces.
+  def request_log(%{path_info: [root | _]}) when root in ["campaigns", "i", "live"], do: false
+  def request_log(_), do: :info
+
   plug Plug.RequestId
-  plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
+  plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint], log: {__MODULE__, :request_log, []}
 
   plug ApologyWeb.ResendHook
 

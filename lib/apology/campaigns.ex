@@ -22,6 +22,8 @@ defmodule Apology.Campaigns do
           i.visibility == "public" and i.demand_type == "public_apology"
   end
 
+  def published?("draft-" <> _), do: false
+
   def published?(slug) do
     Repo.exists?(from i in public_query(), where: i.slug == ^slug)
   end
@@ -35,7 +37,7 @@ defmodule Apology.Campaigns do
   end
 
   def get_initiative_by_slug(slug) do
-    case Repo.get_by(public_query(), slug: slug) do
+    case Repo.get_by(public_query(), [slug: slug], log: false) do
       nil -> {:error, :not_found}
       initiative -> {:ok, Repo.preload(initiative, [:targets, :grievances])}
     end

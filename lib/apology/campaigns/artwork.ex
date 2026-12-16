@@ -26,6 +26,8 @@ defmodule Apology.Campaigns.Artwork do
     end
   end
 
+  def read("draft-" <> _, _, _), do: nil
+
   def read(slug, version, size) when size in [:small, :large] do
     Repo.one(
       from i in Campaigns.public_query(),

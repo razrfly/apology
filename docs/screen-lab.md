@@ -18,7 +18,7 @@ Both are simulated provider checks. Neither loads the real Clerk widget or sends
 
 ## Dario campaign
 
-Follow the quick start below, including the Playwright install. On a fresh checkout run `mix assets.setup` and `mix assets.build` to provide the LiveView JavaScript bundle. Run `mix playground setup` again after migrations. Start `mix playground campaign.dario` in a clean development shell. The two Chromium profiles and any additional browser at the printed loopback address share a temporary campaign in `apology_screen_lab`. Use fictional details only. One Dario session runs at a time. The separate [persistent demo](../README.md#persistent-demo) keeps its two example signatures.
+Follow the quick start below, including the Playwright install. On a fresh checkout run `mix assets.setup` and `mix assets.build` to provide the LiveView JavaScript bundle. Run `mix playground setup` again after migrations. Start `mix playground campaign.dario` in a clean development shell. The two Chromium profiles and any additional browser at the printed loopback address share a temporary campaign in `apology_screen_lab`. Use fictional details only. One interactive Dario session runs at a time. The separate [persistent demo](../README.md#persistent-demo) keeps its two example signatures.
 
 Use the page directly or enter one command per line in the launch terminal. Scroll the second profile to **Supporters** to watch the wall change.
 
@@ -34,6 +34,21 @@ Use the page directly or enter one command per line in the launch terminal. Scro
 | `quit` | Close both profiles and roll back all changes for this run. |
 
 Batches accept 1 through 10,001. Up to 100 readers sign through the support context. Larger batches insert fixture rows in bulk and notify viewers once. Individual signatures always use the real browser controls. Use `mix playground verify campaign.dario` for the two-profile regression run or `mix playground capture campaign.dario` to also write a local gallery at `tmp/screen_lab/campaign.dario/index.html`. The latter covers the goal, the 50-person wall boundary, 10,001 signatures and seven layout widths.
+
+### Verify campaign races and routing
+
+Run `mix playground verify campaign.dario` with the same clean shell as the interactive lab. Verification creates a fresh randomly named schema inside the local Screen Lab database, migrates it and removes it on exit. The local role needs schema creation permission. Interactive and capture sessions still roll back a shared transaction. A forced process kill can leave an isolated schema behind.
+
+The verifier waits for two distinct PostgreSQL connections to request the signing lock for one account. It checks the resulting wall, withdrawal, re-signing, updates during disconnect, a pause while a write is waiting, and a forced WebSocket failure followed by signed-in long polling. No Clerk or email credentials are used.
+
+For the additional proxy rehearsal install Nginx locally and pass the executable path. The harness runs an isolated process with a temporary Unix socket. It does not modify the system configuration or start a service.
+
+```sh
+node scripts/check_campaign_routes.cjs
+CAMPAIGN_NGINX="$(command -v nginx)" mix playground verify campaign.dario
+```
+
+Look for the local Worker chain success message. The harness uses the actual Worker handlers with local bindings, substitutes the canonical origin for loopback traffic, and serves the pinned writer JS. It uses a synthetic lab session acquired before the proxy test. It checks WebSockets, long polling, valid and missing CSRF tokens, private draft CRUD, browser back after session removal, and shutting off each Worker and the Nginx location. The [release rehearsal](deployment.md#campaign-routing-rehearsal) covers real TLS, Clerk, VPC transport and restricted hosts.
 
 ### Preview staff artwork
 

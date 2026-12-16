@@ -8,7 +8,7 @@ const input = lines[Symbol.asyncIterator]()
 const read = async () => (await input.next()).value ?? "quit"
 
 async function run() {
-  const {base, mode, stageDir, privateSlug} = JSON.parse(await read())
+  const {base, mode, stageDir, privateSlug, nginx} = JSON.parse(await read())
   assert.match(base, /^http:\/\/127\.0\.0\.1:\d+$/)
   const interactive = mode === "launch"
   const browser = await chromium.launch({headless: !interactive})
@@ -160,6 +160,16 @@ async function run() {
         await action(command)
       }
     } else {
+      if (mode === "verify") {
+        const {concurrency, fallback} = require("./campaign_checks.cjs")
+        const run = {pages, browser, base, read, visit, check, action, fixture}
+        await concurrency(run)
+        if (nginx) await require("./campaign_proxy.cjs").rehearsal(nginx,{base,browser,first:pages[0]})
+        await fallback(run)
+        // The layout check starts signed out.
+        await pages[0].context().clearCookies()
+        await visit(pages[0])
+      }
       await layouts(pages[0])
       await capture(0)
       await action("name Alex River")

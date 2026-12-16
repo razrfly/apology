@@ -47,7 +47,7 @@ Sign the Dario letter anonymously or opt into a display name. Both profiles see 
 
 ### Campaign release controls
 
-The lab and tests enable the routes automatically. Elsewhere the beta is off until `PUBLIC_CAMPAIGNS=1`. Before enabling it, apply the migration and review existing active, public initiatives, including any older seeds, for eligibility and accurate content. Changing column defaults leaves old records untouched. Pause anything unapproved. Keep the beta disabled during rollback.
+The lab and tests enable the routes automatically. Elsewhere the beta defaults off. Both Workers and Phoenix independently require `PUBLIC_CAMPAIGNS=1`. Follow the [restricted routing rehearsal](docs/deployment.md#campaign-routing-rehearsal) before opening any routes. Before enabling it, apply the migration and review existing active, public initiatives, including any older seeds, for eligibility and accurate content. Changing column defaults leaves old records untouched. Pause anything unapproved. Keep the beta disabled during rollback.
 
 Staff use a separately reviewed seed through the operator environment. Set `status: "active"`, `visibility: "public"` and `demand_type: "public_apology"` explicitly. Reserve the `draft-` slug prefix for user drafts. Never publish those records or import the lab fixtures. Pause a campaign through `Apology.Campaigns.update_initiative/2` to notify connected readers. No public publish endpoint exists.
 
@@ -75,7 +75,9 @@ mix playground recipient.read
 | `mix playground list` | List scenarios and starting roles |
 | `mix playground setup` | Create and migrate only the isolated lab database |
 | `mix playground campaign.dario` | Open the Dario letter with two independent browser profiles |
-| `mix playground verify campaign.dario` | Exercise live signing, withdrawal, goal transitions, privacy and the recent wall |
+| `mix playground verify campaign.dario` | Check concurrent signatures, pause, reconnects, fallback, privacy and milestones |
+| `CAMPAIGN_NGINX=/absolute/path/to/nginx mix playground verify campaign.dario` | Also rehearse the Worker handlers, Nginx and rollback on loopback |
+| `node scripts/check_campaign_routes.cjs` | Check method, origin and gate handling on both Workers with in-memory bindings |
 | `mix playground capture campaign.dario` | Save the verified milestone and layout gallery under tmp/screen_lab/campaign.dario |
 | `mix playground recipient.read` | Open Cindy’s apology as Jeff |
 | `mix playground recipient.request` | Open Cindy’s apology request as Jeff |

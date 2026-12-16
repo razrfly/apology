@@ -21,6 +21,9 @@ defmodule Mix.Tasks.Playground do
 
   Campaigns open two separate profiles. Use sign, name Alex, withdraw, switch,
   batch 9, pause, resume, reset, art or quit. Campaign changes roll back on exit.
+  Verify uses a temporary PostgreSQL schema to race independent browser sessions.
+  Set CAMPAIGN_NGINX to an absolute Nginx executable path for the loopback proxy
+  rehearsal with the Worker handlers and pinned writer JavaScript.
   Type art for import syntax. See docs/screen-lab.md for rights and image limits.
 
   List shows scenario IDs offline. Setup creates and migrates only the local
@@ -105,11 +108,29 @@ defmodule Mix.Tasks.Playground do
     if scenario.id == "campaign.dario" and not File.regular?("priv/static/assets/js/app.js"),
       do: Mix.raise("Run mix assets.setup and mix assets.build for the campaign LiveView first.")
 
-    start(if(scenario.id == "campaign.dario", do: :campaign, else: :server), port)
+    server =
+      case {scenario.id, mode} do
+        {"campaign.dario", "verify"} -> :campaign_verify
+        {"campaign.dario", _} -> :campaign
+        _ -> :server
+      end
+
+    nginx = if server == :campaign_verify, do: System.get_env("CAMPAIGN_NGINX")
+
+    if nginx && (Path.type(nginx) != :absolute or not File.regular?(nginx)),
+      do: Mix.raise("Set CAMPAIGN_NGINX to an absolute Nginx executable path.")
+
+    start(server, port)
 
     session(
       node,
-      %{stageDir: stage, mode: mode, scenario: scenario, base: "http://127.0.0.1:#{port}"},
+      %{
+        nginx: nginx,
+        stageDir: stage,
+        mode: mode,
+        scenario: scenario,
+        base: "http://127.0.0.1:#{port}"
+      },
       0
     )
   end

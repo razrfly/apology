@@ -1,16 +1,10 @@
 // Run from the repository root. Route real request bodies through both Workers
 // with an in-memory origin and synthetic credentials only.
 const assert = require("node:assert/strict")
-const {readFileSync} = require("node:fs")
-
-async function load(path) {
-  const script = readFileSync(path).toString("base64")
-  return (await import("data:text/javascript;base64," + script)).default
-}
 
 async function verify() {
-  const edge = await load("cloudflare/worker.js")
-  const ingress = await load("cloudflare/production-ingress/worker.js")
+  const edge = (await import("../cloudflare/worker.js")).default
+  const ingress = (await import("../cloudflare/production-ingress/worker.js")).default
   const id = "11111111-2222-4333-8444-555555555555"
   const root = "https://apolojee.com"
   const photos = root + "/api/thread/" + id + "/photos/"

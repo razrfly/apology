@@ -109,6 +109,76 @@ defmodule ApologyWeb.CampaignAccountTest do
     assert response(get(conn, "/i/reviewed"), 404)
   end
 
+  test "draft access stays out of logs, caches and metadata across account switches", %{
+    conn: conn,
+    user: user,
+    writer: writer
+  } do
+    import ExUnit.CaptureLog
+    canary = "Private body " <> Ecto.UUID.generate()
+    {:ok, draft} = Drafts.create(user.id, %{"title" => canary})
+    path = "/campaigns/drafts/" <> draft.slug
+    owner = init_test_session(conn, writer: writer)
+    previous = Logger.level()
+    on_exit(fn -> Logger.configure(level: previous) end)
+    Logger.configure(level: :debug)
+
+    logs =
+      capture_log([level: :debug], fn ->
+        page = get(owner, path)
+        assert ["private, no-store"] == get_resp_header(page, "cache-control")
+        assert ["strict-origin"] == get_resp_header(page, "referrer-policy")
+        assert ["noindex"] == get_resp_header(page, "x-robots-tag")
+        doc = page |> html_response(200) |> LazyHTML.from_document()
+        assert LazyHTML.query(doc, "meta[property^='og:'], #share, #sign") |> Enum.empty?()
+        refute LazyHTML.query(doc, "title") |> LazyHTML.text() |> String.contains?(canary)
+
+        assert redirected_to(
+                 put(owner, path, %{owner: to_string(user.id), draft: %{title: canary}})
+               )
+
+        assert response(get(owner, "/i/" <> draft.slug), 404)
+      end)
+
+    Logger.configure(level: previous)
+    refute logs =~ writer.sid
+    refute logs =~ writer.sub
+    refute logs =~ canary
+    refute logs =~ draft.slug
+
+    {:ok, second} = Accounts.create_user(%{clerk_id: "second", email: "second@example.invalid"})
+
+    Req.Test.stub(__MODULE__, fn conn ->
+      Req.Test.json(conn, %{id: "other", user_id: "second", status: "active"})
+    end)
+
+    switched = init_test_session(conn, writer: %{sid: "other", sub: "second", id: second.id})
+    assert response(get(switched, path), 404)
+
+    assert response(
+             put(switched, path, %{owner: to_string(user.id), draft: %{title: "stale"}}),
+             403
+           )
+
+    assert response(delete(switched, path, %{owner: to_string(second.id)}), 404)
+    assert Drafts.get(user.id, draft.slug).title == canary
+  end
+
+  test "disabling the beta closes connected pages and prevents further writes", %{
+    conn: conn,
+    campaign: row,
+    user: user
+  } do
+    {:ok, view, _} = live(conn, "/i/reviewed")
+    Application.put_env(:apology, :campaigns_enabled, false)
+    send(view.pid, :check_publication)
+    assert_redirect(view, "/campaigns")
+    assert {:error, :closed} = Campaigns.Support.sign(row.id, user, %{})
+    assert {:error, :closed} = Campaigns.Support.withdraw(row.id, user)
+    assert Campaigns.get_signature_count(row.id) == 0
+    assert response(post(conn, "/campaigns/drafts", %{draft: %{title: "closed"}}), 404)
+  end
+
   test "disabled beta hides the list, editor and public entry", %{conn: conn} do
     Application.put_env(:apology, :campaigns_enabled, false)
 

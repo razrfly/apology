@@ -37,13 +37,22 @@ defmodule ScreenLab.Local do
 
     Logger.configure(level: :error)
 
-    if mode == :campaign do
+    if mode in [:campaign, :campaign_verify] do
       if System.get_env("CAMPAIGN_CLERK") == "1",
         do: raise("Disable CAMPAIGN_CLERK for Screen Lab.")
 
       Application.put_env(:apology, :campaign_lab, true)
       Application.put_env(:apology, :campaigns_enabled, true)
-      Application.put_env(:apology, Repo, Keyword.put(config(), :pool, Ecto.Adapters.SQL.Sandbox))
+
+      repo =
+        if mode == :campaign_verify do
+          schema = "screen_lab_" <> Base.encode16(:crypto.strong_rand_bytes(12), case: :lower)
+          Keyword.put(config(), :parameters, search_path: schema)
+        else
+          Keyword.put(config(), :pool, Ecto.Adapters.SQL.Sandbox)
+        end
+
+      Application.put_env(:apology, Repo, repo)
     else
       Application.put_env(:apology, Repo, config())
     end
@@ -87,12 +96,12 @@ defmodule ScreenLab.Local do
         "CREATE TABLE IF NOT EXISTS screen_lab_runs (id uuid PRIMARY KEY REFERENCES private_exchanges(id) ON DELETE CASCADE, created_at timestamptz NOT NULL DEFAULT now())"
       )
     else
-      if Repo.query!("SELECT to_regclass('screen_lab_runs')").rows == [[nil]],
+      if Repo.query!("SELECT to_regclass('public.screen_lab_runs')").rows == [[nil]],
         do: raise("Run mix playground setup first.")
 
       if mode != :cleanup do
         extra =
-          if mode == :campaign,
+          if mode in [:campaign, :campaign_verify],
             do: [ApologyWeb.CampaignLabSessions, Apology.Campaigns.Beta],
             else: []
 
