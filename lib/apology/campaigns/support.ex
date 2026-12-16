@@ -55,7 +55,10 @@ defmodule Apology.Campaigns.Support do
       changeset
       |> cast(params, [:display_name])
       |> validate_required([:display_name])
-      |> validate_format(:display_name, ~r/\A[^@:\/\\\p{C}\p{Zl}\p{Zp}]+\z/u)
+      |> validate_format(
+        :display_name,
+        ~r/\A[^@:\/\\\p{C}\p{Zl}\p{Zp}\x{115F}\x{1160}\x{3164}\x{FFA0}]+\z/u
+      )
       |> validate_change(:display_name, fn field, value ->
         if Regex.match?(~r/[.。．]\p{L}{2,}\b|(?:\d[\s()+.-]*){7}/u, value),
           do: [{field, "cannot include a link or phone number"}],

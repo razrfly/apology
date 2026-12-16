@@ -123,12 +123,15 @@ defmodule ApologyWeb.CampaignTest do
     for _ <- 1..50, do: Repo.insert!(%Signature{initiative_id: row.id})
     {:ok, other} = Accounts.create_user(%{clerk_id: "legacy", email: "legacy@example.invalid"})
 
-    Repo.insert!(%Signature{
-      initiative_id: row.id,
-      user_id: other.id,
-      is_anonymous: nil,
-      display_name: "Never shown"
-    })
+    legacy =
+      Repo.insert!(%Signature{
+        initiative_id: row.id,
+        user_id: other.id,
+        display_name: "Never shown"
+      })
+
+    Repo.update!(Ecto.Changeset.change(legacy, is_anonymous: nil))
+    assert is_nil(Repo.reload!(legacy).is_anonymous)
 
     assert [%{display_name: "Older"}] = Campaigns.list_signatures_for_initiative(row.id)
     assert {52, 51} == Campaigns.supporter_counts(row.id)
@@ -160,6 +163,10 @@ defmodule ApologyWeb.CampaignTest do
     user: user
   } do
     for name <- [
+          "\u3164",
+          "\u115F",
+          "\u1160",
+          "\uFFA0",
           "Pat\u202E",
           "Pat\u200B",
           "Pat\n",
