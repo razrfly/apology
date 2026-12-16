@@ -124,8 +124,9 @@ async function proxy(bin, base) {
 
 async function rehearsal(bin, {base,browser,first}) {
   const {address,gates,metrics,close,rollback} = await proxy(bin,base)
-  const context = await browser.newContext({storageState:await first.context().storageState(),serviceWorkers:"block"})
+  let context
   try {
+    context = await browser.newContext({storageState:await first.context().storageState(),serviceWorkers:"block"})
     let blocked = false
     await guard(context,address,()=>{blocked=true})
     const page = await context.newPage()
@@ -182,8 +183,11 @@ async function rehearsal(bin, {base,browser,first}) {
     assert(!blocked)
     console.log("Local Worker chain, Nginx, pinned JS, both transports, draft CRUD and gate rollback passed")
   } finally {
-    await close()
-    await context.close()
+    try {
+      await context?.close()
+    } finally {
+      await close()
+    }
   }
 }
 module.exports = {rehearsal}
