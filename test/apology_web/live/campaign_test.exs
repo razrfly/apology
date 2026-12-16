@@ -34,6 +34,7 @@ defmodule ApologyWeb.CampaignTest do
     |> form("#signature", signature: %{display_name: "Pat", is_anonymous: false})
     |> render_submit()
 
+    assert has_element?(signer, "#signed", "You signed publicly as Pat")
     assert has_element?(signer, "#withdraw")
     assert has_element?(guest, "#supporters blockquote b", "Pat")
 
@@ -65,7 +66,10 @@ defmodule ApologyWeb.CampaignTest do
     assert signature.user_id == user.id
     refute signature.display_name
     refute signature.verified
-    assert {:error, %Ecto.Changeset{}} = Support.sign(campaign.id, user, params)
+
+    assert {:ok, ^signature} =
+             Support.sign(campaign.id, user, %{is_anonymous: false, display_name: "Retry"})
+
     assert Campaigns.get_signature_count(campaign.id) == 1
   end
 
@@ -77,9 +81,98 @@ defmodule ApologyWeb.CampaignTest do
       end)
       |> Enum.to_list()
 
-    assert Enum.count(results, &match?({:ok, {:ok, _}}, &1)) == 1
-    assert Enum.count(results, &match?({:ok, {:error, %Ecto.Changeset{}}}, &1)) == 1
+    assert [{:ok, {:ok, first}}, {:ok, {:ok, second}}] = results
+    assert first.id == second.id
+    assert first.display_name == second.display_name
     assert Campaigns.get_signature_count(row.id) == 1
+  end
+
+  test "public preview, staff hide, private aggregate and withdrawal update both views", %{
+    conn: conn,
+    campaign: row
+  } do
+    {:ok, guest, _} = live(conn, "/i/anthropic")
+    {:ok, signer, _} = live(recycle(post(conn, "/i/anthropic/login")), "/i/anthropic")
+    refute has_element?(signer, "#signature_is_anonymous[checked]")
+    assert has_element?(signer, "#signature_display_name")
+    fields = %{"signature" => %{"display_name" => "Taylor", "is_anonymous" => "false"}}
+    render_change(signer, "validate", fields)
+    assert has_element?(signer, "#submit-signature", "Sign publicly as Taylor")
+    render_submit(signer, "sign", fields)
+    [%{report_ref: ref}] = Campaigns.list_signatures_for_initiative(row.id)
+    assert has_element?(guest, "#supporter-#{ref} a[href^='mailto:info@apolojee.com']")
+    assert :ok = Support.hide_name(ref)
+    assert has_element?(signer, "#signed", "Staff hid")
+    refute has_element?(guest, "#supporters b")
+    assert has_element?(guest, "#private-count[data-count='1']")
+    assert {1, 1} == Campaigns.supporter_counts(row.id)
+    render_click(signer, "withdraw")
+    assert {0, 0} == Campaigns.supporter_counts(row.id)
+    render_submit(signer, "sign", %{"signature" => %{"is_anonymous" => "true"}})
+    assert has_element?(signer, "#signature_is_anonymous[checked]")
+    assert has_element?(signer, "#signature [role=alert]", "30 seconds")
+    refute has_element?(signer, "#signature_display_name")
+  end
+
+  test "private signatures and legacy null visibility cannot displace a public name", %{
+    campaign: row,
+    user: user
+  } do
+    alias Apology.Campaigns.Signature
+    {:ok, _} = Support.sign(row.id, user, %{is_anonymous: false, display_name: "Older"})
+    for _ <- 1..50, do: Repo.insert!(%Signature{initiative_id: row.id})
+    {:ok, other} = Accounts.create_user(%{clerk_id: "legacy", email: "legacy@example.invalid"})
+
+    Repo.insert!(%Signature{
+      initiative_id: row.id,
+      user_id: other.id,
+      is_anonymous: nil,
+      display_name: "Never shown"
+    })
+
+    assert [%{display_name: "Older"}] = Campaigns.list_signatures_for_initiative(row.id)
+    assert {52, 51} == Campaigns.supporter_counts(row.id)
+  end
+
+  test "successful signing limits re-signing, never withdrawal, and deletion removes the vote", %{
+    campaign: row,
+    user: user
+  } do
+    {:ok, _} = Support.sign(row.id, user, %{})
+    assert {:ok, :removed} = Support.withdraw(row.id, user)
+    assert {:ok, :removed} = Support.withdraw(row.id, user)
+    assert {:error, :cooldown} = Support.sign(row.id, user, %{})
+
+    Repo.update!(
+      Ecto.Changeset.change(user,
+        last_campaign_signature_at: DateTime.add(DateTime.utc_now(), -31)
+      )
+    )
+
+    assert {:ok, _} = Support.sign(row.id, user, %{is_anonymous: false, display_name: "Public"})
+    Repo.delete!(user)
+    assert {0, 0} == Campaigns.supporter_counts(row.id)
+    assert [] == Campaigns.list_signatures_for_initiative(row.id)
+  end
+
+  test "names block links, controls, phone numbers and invisible formatting", %{
+    campaign: row,
+    user: user
+  } do
+    for name <- [
+          "Pat\u202E",
+          "Pat\u200B",
+          "Pat\n",
+          "a.example",
+          "https://example",
+          "Call +1 234 567 8901"
+        ] do
+      assert {:error, %Ecto.Changeset{}} =
+               Support.sign(row.id, user, %{is_anonymous: false, display_name: name})
+    end
+
+    assert {:ok, _} =
+             Support.sign(row.id, user, %{is_anonymous: false, display_name: "Zoë O’Neill"})
   end
 
   test "invalid goals hide progress without hiding signatures", %{conn: conn, campaign: row} do

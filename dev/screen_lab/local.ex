@@ -42,6 +42,7 @@ defmodule ScreenLab.Local do
         do: raise("Disable CAMPAIGN_CLERK for Screen Lab.")
 
       Application.put_env(:apology, :campaign_lab, true)
+      Application.put_env(:apology, :screen_lab_rapid_signing, true)
       Application.put_env(:apology, :campaigns_enabled, true)
 
       repo =

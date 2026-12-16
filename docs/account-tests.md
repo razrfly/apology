@@ -61,7 +61,7 @@ With the same test keys and the browser packages above, run this in another shel
 NODE_PATH="$PWD/tmp/check/node_modules" node scripts/check_campaign.cjs
 ```
 
-This uses the synthetic account from the writer checks. It expects that account has no existing signature on the example. It verifies sign-in return, anonymous support, reload, withdrawal, draft creation and deletion, then signs out. Use the local demo separately for cross-browser checks.
+This uses the synthetic account from the writer checks. It expects that account has no existing signature on the example. It verifies sign-in return, the unchecked public default, private support, reload, withdrawal, draft creation and deletion, then signs out. Use the local demo separately for cross-browser checks.
 
 ### Manual walkthrough
 

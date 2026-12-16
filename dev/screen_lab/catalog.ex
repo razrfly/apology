@@ -26,7 +26,7 @@ defmodule ScreenLab.Catalog do
         %{
           id: "campaign.dario",
           title: "Dario campaign",
-          viewer: "Supporter and spectator · verify races and reconnects"
+          viewer: "Supporter and spectator · public names, private counts, races and reconnects"
         }
       ] ++
         Enum.map(

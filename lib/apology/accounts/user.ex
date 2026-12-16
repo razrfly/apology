@@ -10,6 +10,7 @@ defmodule Apology.Accounts.User do
     field :email, :string
     field :display_name, :string
     field :preferred_signature, :string, redact: true
+    field :last_campaign_signature_at, :utc_datetime_usec
     field :avatar_url, :string
     field :reply_emails, :boolean, default: true
 

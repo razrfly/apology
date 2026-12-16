@@ -30,6 +30,7 @@ defmodule ApologyWeb.InitiativeLive.Campaign do
            error: nil,
            form: blank_form()
          )
+         |> stream_configure(:supporters, dom_id: &("supporter-" <> &1.report_ref))
          |> refresh(), layout: false}
 
       _ ->
@@ -40,16 +41,19 @@ defmodule ApologyWeb.InitiativeLive.Campaign do
   defp goal(n) when is_integer(n) and n > 0, do: n
   defp goal(_), do: nil
 
-  defp blank_form, do: to_form(%{"is_anonymous" => "true"}, as: :signature)
+  defp blank_form, do: to_form(%{"is_anonymous" => "false"}, as: :signature)
 
   defp refresh(socket) do
     id = socket.assigns.initiative.id
     user = socket.assigns.user
 
+    {total, private} = Campaigns.supporter_counts(id)
+
     socket
     |> assign(
-      count: Campaigns.get_signature_count(id),
-      signed: Campaigns.user_has_signed?(id, user && user.id)
+      count: total,
+      private_count: private,
+      signed: Campaigns.signature_for(id, user && user.id)
     )
     |> stream(:supporters, Campaigns.list_signatures_for_initiative(id), reset: true)
   end
@@ -57,7 +61,7 @@ defmodule ApologyWeb.InitiativeLive.Campaign do
   @impl true
   def handle_info(:signed_out, socket) do
     {:noreply,
-     assign(socket, identity: nil, user: nil, signed: false, error: nil, form: blank_form())}
+     assign(socket, identity: nil, user: nil, signed: nil, error: nil, form: blank_form())}
   end
 
   def handle_info(:campaign_changed, socket) do
@@ -84,7 +88,7 @@ defmodule ApologyWeb.InitiativeLive.Campaign do
     if not Campaigns.published?(socket.assigns.initiative.slug) do
       {:noreply, redirect(socket, to: "/campaigns")}
     else
-      {:noreply, if(event == :support_changed, do: refresh(socket), else: socket)}
+      {:noreply, refresh(socket)}
     end
   end
 
@@ -94,7 +98,7 @@ defmodule ApologyWeb.InitiativeLive.Campaign do
   def handle_event("validate", %{"signature" => params}, socket) when is_map(params) do
     {:noreply,
      assign(socket,
-       form: to_form(Map.take(params, ~w(is_anonymous display_name)), as: :signature),
+       form: signing_form(params),
        error: nil
      )}
   end
@@ -107,7 +111,7 @@ defmodule ApologyWeb.InitiativeLive.Campaign do
       %{id: current} when current == user.id ->
         case {action, params} do
           {"sign", %{"signature" => attrs}} when is_map(attrs) ->
-            finish(socket, Support.sign(id, user, attrs))
+            finish(assign(socket, form: signing_form(attrs)), Support.sign(id, user, attrs))
 
           {"withdraw", _} ->
             finish(socket, Support.withdraw(id, user))
@@ -127,13 +131,31 @@ defmodule ApologyWeb.InitiativeLive.Campaign do
 
   defp finish(socket, {:error, :closed}), do: {:noreply, redirect(socket, to: "/campaigns")}
 
-  defp finish(socket, {:error, changeset}) do
+  defp finish(socket, {:error, :cooldown}) do
     {:noreply,
-     socket
-     |> assign(
-       error: "Use a public name without an email address or stay anonymous.",
-       form: to_form(changeset)
-     )
-     |> refresh()}
+     assign(socket, error: "Please wait 30 seconds between signatures, then try again.")}
+  end
+
+  defp finish(socket, {:error, _changeset}) do
+    {:noreply,
+     assign(socket,
+       error:
+         "Use a name with letters and up to 48 characters, without links or contact details. Or keep your name private."
+     )}
+  end
+
+  defp signing_form(%{"is_anonymous" => flag, "display_name" => name})
+       when flag in [false, "false"] and is_binary(name) do
+    to_form(%{"is_anonymous" => "false", "display_name" => name}, as: :signature)
+  end
+
+  defp signing_form(%{"is_anonymous" => flag}) when flag in [false, "false"], do: blank_form()
+  defp signing_form(_), do: to_form(%{"is_anonymous" => "true"}, as: :signature)
+
+  defp account_hint(email) do
+    case String.split(email || "", "@", parts: 2) do
+      [local, domain] -> String.first(local) <> "•••@" <> domain
+      _ -> "Verified account"
+    end
   end
 end

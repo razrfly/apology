@@ -20,6 +20,8 @@ Both are simulated provider checks. Neither loads the real Clerk widget or sends
 
 Follow the quick start below, including the Playwright install. On a fresh checkout run `mix assets.setup` and `mix assets.build` to provide the LiveView JavaScript bundle. Run `mix playground setup` again after migrations. Start `mix playground campaign.dario` in a clean development shell. The two Chromium profiles and any additional browser at the printed loopback address share a temporary campaign in `apology_screen_lab`. Use fictional details only. One interactive Dario session runs at a time. The separate [persistent demo](../README.md#persistent-demo) keeps its two example signatures.
 
+The public name starts blank. Check **Keep my name private** to count without joining the wall. The disposable lab skips the 30-second signing cooldown so that you can repeat scenarios. The persistent demo and Clerk checks retain it. See [supporter privacy](campaign-support.md).
+
 Use the page directly or enter one command per line in the launch terminal. Scroll the second profile to **Supporters** to watch the wall change.
 
 | Command | Result |
@@ -27,7 +29,7 @@ Use the page directly or enter one command per line in the launch terminal. Scro
 | `batch 9` | Add nine fictional readers. The goal is ten. |
 | `name Alex River` | Sign with a public name as the selected profile. |
 | `withdraw` | Remove that profile’s signature and go below the goal. |
-| `sign` | Sign anonymously. Each account contributes at most one signature. |
+| `sign` | Sign privately. Only the aggregate changes. Each account contributes at most one signature. |
 | `switch` | Bring the other profile forward and control it. |
 | `pause`, `resume` | Unpublish the example and reopen it with support intact. |
 | `reset` | Reopen the example with zero signatures. |

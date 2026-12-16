@@ -30,7 +30,7 @@ async function run() {
     await Promise.all(pages.map(async page => {
       await page.waitForFunction(count =>
         document.querySelector("#count")?.textContent === String(count) &&
-        document.querySelectorAll("#supporters b").length === Math.min(count, 50), n)
+        document.querySelectorAll("#supporters b").length === Math.min(count - Number(document.querySelector("#private-count")?.dataset.count || 0), 50), n)
       const progress = await page.locator("progress").evaluate(p => [p.max,p.value])
       assert.deepEqual(progress, [10, Math.min(n,10)])
       assert.match(await page.locator("#sign .row").innerText(), n === 1 ? /signature\b/ : /signatures\b/)
@@ -77,6 +77,7 @@ async function run() {
         const anonymous = command === "sign"
         await page.locator("#signature [type=checkbox]").setChecked(anonymous)
         if (!anonymous) await page.locator("#signature input[name*=display_name]").fill(command.slice(5))
+        await page.getByRole("button",{name:anonymous ? "Sign privately" : "Sign publicly as "+command.slice(5).trim(),exact:true}).waitFor()
         await page.locator("#submit-signature").click()
         await page.waitForSelector("#withdraw")
       }
@@ -151,7 +152,7 @@ async function run() {
     await check(0)
     if (interactive) {
       for (const page of pages) page.once("close", () => lines.close())
-      console.log(url + " · profile 1 · sign is anonymous")
+      console.log(url + " · profile 1 · sign is private")
       await pages[0].bringToFront()
       for (;;) {
         console.log("READY")
@@ -179,7 +180,8 @@ async function run() {
       await capture(9)
       await action("switch")
       await action("sign")
-      assert.equal(await pages[0].locator("#supporters b").first().innerText(),"Anonymous")
+      assert.equal(await pages[0].locator("#private-count").getAttribute("data-count"),"1")
+      assert.equal(await pages[0].locator("#supporters b").count(),9)
       await capture(10)
       await action("withdraw")
       await capture(9,"below-goal")

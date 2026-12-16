@@ -32,6 +32,7 @@
           {@goal - @count} more to reach the next milestone.
         </p>
         <p :if={@goal && @count >= @goal}>We reached our goal. You can still sign.</p>
+        <p :if={@user} id="signing-account">Signed in as {account_hint(@user.email)}</p>
         <%= cond do %>
           <% !@user and @lab -> %>
             <.form for={@account_form} id="login" action="/i/anthropic/login">
@@ -50,7 +51,15 @@
             </a>
           <% @signed -> %>
             <p role="status" id="signed">
-              You signed the letter. <a href="#voices">See supporters</a>
+              <%= cond do %>
+                <% @signed.name_hidden_at -> %>
+                  Your signature counts. Staff hid your public name.
+                <% @signed.is_anonymous == false and is_binary(@signed.display_name) -> %>
+                  You signed publicly as {@signed.display_name}.
+                <% true -> %>
+                  You signed privately.
+              <% end %>
+              <a href="#voices">See supporters</a>
             </p>
             <button id="withdraw" phx-click="withdraw" phx-disable-with="Removing…">
               Remove my signature
@@ -60,29 +69,44 @@
               <.input
                 field={@form[:is_anonymous]}
                 type="checkbox"
-                label="Show me as anonymous"
+                label="Keep my name private"
                 class="anonymous"
               />
               <.input
                 :if={@form[:is_anonymous].value not in [true, "true"]}
                 field={@form[:display_name]}
                 label="Public display name"
+                autocomplete="off"
                 required
                 maxlength="48"
               />
               <p :if={@error} role="alert">{@error}</p>
               <p>
-                Your account keeps your signature unique. Only your chosen name or “Anonymous” appears publicly.
+                <%= if @form[:is_anonymous].value == "true" do %>
+                  Your signature counts without showing your name. Live totals update immediately.
+                <% else %>
+                  Your chosen name will appear publicly. Your email stays private.
+                <% end %>
               </p>
               <button
                 id="submit-signature"
                 disabled={!connected?(@socket)}
                 phx-disable-with="Signing…"
               >
-                Sign the open letter
+                <%= cond do %>
+                  <% @form[:is_anonymous].value == "true" -> %>
+                    Sign privately
+                  <% String.trim(@form[:display_name].value || "") != "" -> %>
+                    Sign publicly as {String.trim(@form[:display_name].value)}
+                  <% true -> %>
+                    Sign publicly
+                <% end %>
               </button>
             </.form>
         <% end %>
+        <small :if={@user}>
+          One signature per account. Withdrawal or account deletion removes your signature from the total and the wall.
+        </small>
         <div id="sharing" phx-update="ignore">
           <button class="secondary" id="share">Copy campaign link</button>
           <input id="fallback" hidden readonly aria-label="Local link" />
@@ -135,9 +159,18 @@
         <section id="voices">
           <h2>Latest supporters</h2>
           <p :if={@count == 0}>Be the first to sign.</p>
+          <p :if={@private_count > 0} id="private-count" data-count={@private_count}>
+            {@private_count} {if @private_count == 1, do: "signature", else: "signatures"} without a public name
+          </p>
           <div id="supporters" phx-update="stream">
             <blockquote :for={{id, supporter} <- @streams.supporters} id={id}>
-              <b>{if supporter.is_anonymous, do: "Anonymous", else: supporter.display_name}</b>
+              <b>{supporter.display_name}</b>
+              <a
+                href={"mailto:info@apolojee.com?subject=Campaign%20name%20report%20#{supporter.report_ref}"}
+                aria-label={"Report name #{supporter.display_name}"}
+              >
+                Report name
+              </a>
             </blockquote>
           </div>
         </section>
