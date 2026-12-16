@@ -125,3 +125,7 @@ header:not(.campaign-head) .word img { width:36px; border-radius:7px; background
   header:not(.campaign-head) span { display:none }
   header:not(.campaign-head) .word { margin-right:auto; font-size:25px }
 }
+#supporters blockquote { display:flex; align-items:baseline; gap:8px 16px; flex-wrap:wrap }
+#supporters a { margin-left:auto; font-size:.875rem; padding-block:5px }
+#signing-account, #submit-signature, #signed { overflow-wrap:anywhere; white-space:normal }
+#signing-account { font-size:.875rem }

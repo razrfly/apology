@@ -19,7 +19,7 @@ defmodule Mix.Tasks.Playground do
       mix playground cleanup
       mix playground cleanup --apply
 
-  Campaigns open two separate profiles. Use sign, name Alex, withdraw, switch,
+  Campaigns open two separate profiles. Use sign (private), name Alex (public), withdraw, switch,
   batch 9, pause, resume, reset, art or quit. Campaign changes roll back on exit.
   Verify uses a temporary PostgreSQL schema to race independent browser sessions.
   Set CAMPAIGN_NGINX to an absolute Nginx executable path for the loopback proxy

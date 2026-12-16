@@ -23,9 +23,10 @@ async function check() {
     step = "campaign return"
     await page.waitForSelector(".phx-connected #signature")
     assert.equal(new URL(page.url()).pathname, "/i/anthropic")
-    assert.ok(await page.isChecked("#signature_is_anonymous"))
-    step = "anonymous signing and withdrawal"
-    await page.click("#submit-signature")
+    assert.equal(await page.isChecked("#signature_is_anonymous"),false)
+    step = "private signing and withdrawal"
+    await page.check("#signature_is_anonymous")
+    await page.getByRole("button",{name:"Sign privately"}).click()
     await page.waitForSelector("#signed")
     await page.reload()
     await page.click(".phx-connected #withdraw")

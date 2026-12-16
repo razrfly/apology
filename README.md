@@ -43,7 +43,7 @@ Open [the local campaign](http://127.0.0.1:4017/i/anthropic). The first three co
 
 Use fictional details. Choose **Create a campaign** on the [campaigns page](http://127.0.0.1:4017/campaigns) or from Dario’s letter. Sign in with the demo button, save a draft, then reopen it under **My drafts**. A second browser profile gets its own account. Check that the second profile cannot read the first draft by URL. Demo access lasts until the lab restarts or the browser cookie is cleared. Delete test drafts before then. The local database retains rows across restarts. Only staff campaigns can be public. No draft is sent for review.
 
-Sign the Dario letter anonymously or opt into a display name. Both profiles see the wall update. Sign out and back in to remove the signature. Public comments are off. The sample link works on this machine only. For a real account test, follow the [Clerk Development setup](docs/account-tests.md) and start the same lab with `CAMPAIGN_CLERK=1 CAMPAIGN_LAB=1 PORT=4078 mix phx.server`. Use localhost for Clerk. This disables the demo login.
+Enter a public name or check “Keep my name private” to count without appearing on the wall. See [supporter privacy and moderation](docs/campaign-support.md). Both profiles see the wall update. Sign out and back in to remove the signature. Public comments are off. The sample link works on this machine only. For a real account test, follow the [Clerk Development setup](docs/account-tests.md) and start the same lab with `CAMPAIGN_CLERK=1 CAMPAIGN_LAB=1 PORT=4078 mix phx.server`. Use localhost for Clerk. This disables the demo login.
 
 ### Campaign release controls
 

@@ -110,20 +110,35 @@ defmodule Apology.Campaigns do
   def list_signatures_for_initiative(initiative_id, opts \\ []) do
     limit = Keyword.get(opts, :limit, 50)
 
-    Signature
-    |> where([s], s.initiative_id == ^initiative_id)
+    public_signatures(initiative_id)
     |> order_by([s], desc: s.inserted_at, desc: s.id)
     |> limit(^limit)
-    |> Repo.all()
+    |> select([s], %{display_name: s.display_name, report_ref: s.report_ref})
+    |> Repo.all(log: false)
   end
 
-  def user_has_signed?(initiative_id, user_id) when is_integer(user_id) do
-    Signature
-    |> where([s], s.initiative_id == ^initiative_id and s.user_id == ^user_id)
-    |> Repo.exists?()
+  defp public_signatures(id) do
+    from s in Signature,
+      where:
+        s.initiative_id == ^id and s.is_anonymous == false and
+          is_nil(s.name_hidden_at) and not is_nil(s.display_name) and not is_nil(s.user_id)
   end
 
-  def user_has_signed?(_initiative_id, nil), do: false
+  def supporter_counts(id) do
+    visible = public_signatures(id) |> select([s], s.id)
+
+    Repo.one(
+      from s in Signature,
+        where: s.initiative_id == ^id,
+        select: {count(s.id), count(s.id) - filter(count(s.id), s.id in subquery(visible))}
+    )
+  end
+
+  def signature_for(_id, nil), do: nil
+
+  def signature_for(id, user_id) do
+    Repo.get_by(Signature, [initiative_id: id, user_id: user_id], log: false)
+  end
 
   # Initiative Targets
 

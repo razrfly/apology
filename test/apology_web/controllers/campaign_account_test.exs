@@ -57,14 +57,17 @@ defmodule ApologyWeb.CampaignAccountTest do
     signed = recycle(page) |> init_test_session(writer: writer)
     assert redirected_to(get(signed, "/campaigns/return")) == "/i/reviewed#sign"
     {:ok, view, _} = live(signed, "/i/reviewed")
-    assert has_element?(view, "#signature_is_anonymous[checked]")
+    refute has_element?(view, "#signature_is_anonymous[checked]")
+    assert has_element?(view, "#signature_display_name")
 
     render_submit(view, "sign", %{
       "signature" => %{"comment" => "ignore me", "display_name" => "secret"}
     })
 
-    assert [%{is_anonymous: true, display_name: nil, comment: nil}] =
-             Campaigns.list_signatures_for_initiative(row.id)
+    assert %{is_anonymous: true, display_name: nil, comment: nil} =
+             Campaigns.signature_for(row.id, user.id)
+
+    assert [] == Campaigns.list_signatures_for_initiative(row.id)
 
     assert has_element?(view, "#withdraw")
     starts = Beta.totals()
