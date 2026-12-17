@@ -43,7 +43,7 @@ export async function renderStory(style, names, signal, pair = 0, photos = []) {
         process(sample) {
           sample.draw(ctx, 0, 0)
           if (style === "reunion") drawReunion(ctx, sheet, pair, sample.timestamp, photos)
-          ctx.drawImage(label, 0, 1440)
+          ctx.drawImage(label, 0, 1420)
           return canvas
         }
       }
