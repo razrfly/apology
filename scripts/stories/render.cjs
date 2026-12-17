@@ -1,5 +1,6 @@
 // Offline only. See docs/story-video.md. Coordinates are in a 540 × 960 artboard.
-const {createCanvas} = require("@napi-rs/canvas")
+const {readFileSync} = require("node:fs")
+const {createCanvas, loadImage} = require("@napi-rs/canvas")
 const {spawn} = require("node:child_process")
 const {once} = require("node:events")
 const path = require("node:path")
@@ -110,7 +111,7 @@ function starlight(t) {
   for (let i=0;i<52;i++) {
     const x = (137*i+30)%540
     const y = 40+i*313%875
-    if (y>370 && y<590 || y>765 && Math.abs(x-270)<90) continue
+    if (y>370 && y<590 || y>765 && Math.abs(x-270)<155) continue
     star(x,y+7*sin(tau*t+i),1+(i%7)*pulse(t*(i%3+1)+i*.23),"#ebd7fe")
   }
   const u = (t+.1)%1
@@ -159,11 +160,42 @@ function fresh(t) {
     c.stroke()
   })
   const beat = smooth((t-.42)/.10)*(1-smooth((t-.87)/.09))
-  if (beat) heart(270,677,beat*(43+7*pulse(t*5)),.19+.08*sin(tau*t*3))
+  if (beat) heart(270,653,beat*(43+7*pulse(t*5)),.19+.08*sin(tau*t*3))
   return "#233b93"
 }
 
-async function render(name,scene) {
+// Draw the same tilted website sticker once for all four loops.
+async function storySticker() {
+  const svg = readFileSync(path.resolve(__dirname, "../../priv/static/brand-assets/postscript.svg"), "utf8")
+  const color = "#202518"
+  const mark = await loadImage(Buffer.from(svg.replaceAll("#56321b", color)))
+  const layer = createCanvas(640, 200)
+  const ctx = layer.getContext("2d")
+  ctx.translate(320, 100)
+  ctx.scale(2, 2)
+  ctx.rotate(-.048)
+  ctx.beginPath()
+  ctx.roundRect(-142, -35, 284, 70, 35)
+  ctx.fillStyle = "#fffef6"
+  ctx.fill()
+  ctx.strokeStyle = color
+  ctx.lineWidth = 2
+  ctx.stroke()
+
+  const domain = "Apolojee.com"
+  const size = 34
+  const icon = size * 1.26
+  const gap = size * .22
+  ctx.font = "bold 34px Georgia"
+  ctx.letterSpacing = "-2.38px"
+  ctx.fillStyle = color
+  const x = -(icon + gap + ctx.measureText(domain).width) / 2
+  ctx.drawImage(mark, x, -icon / 2, icon, icon)
+  ctx.fillText(domain, x + icon + gap, size * .3)
+  return layer
+}
+
+async function render(name,scene,sticker) {
   const output = path.resolve(__dirname,"../../priv/static/brand-assets/stories",name+".mp4")
   const ff = spawn("ffmpeg",["-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgba",
     "-s","1080x1920","-framerate","30","-i","pipe:0","-an","-c:v","libx264",
@@ -173,8 +205,8 @@ async function render(name,scene) {
   for (let frame=0;frame<180;frame++) {
     c.save()
     c.scale(2,2)
-    const color = scene(frame/180)
-    label("apolojee",820,26,color,"bold","Helvetica Neue")
+    scene(frame/180)
+    c.drawImage(sticker, 110, 750, 320, 100)
     c.restore()
     if (!ff.stdin.write(Buffer.from(canvas.data()))) await once(ff.stdin,"drain")
   }
@@ -184,8 +216,9 @@ async function render(name,scene) {
 }
 
 async function main() {
+  const sticker = await storySticker()
   for (const [name,scene] of Object.entries({halfway,reunion,starlight,"fresh-start":fresh})) {
-    if (process.argv.length===2 || process.argv.slice(2).includes(name)) await render(name,scene)
+    if (process.argv.length===2 || process.argv.slice(2).includes(name)) await render(name,scene,sticker)
   }
 }
 main().catch(error => { console.error(error); process.exitCode = 1 })

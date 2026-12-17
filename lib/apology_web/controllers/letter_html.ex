@@ -198,6 +198,7 @@ defmodule ApologyWeb.LetterHTML do
     >
       <div class="story-heading">
         <h2 id="story-title">Make a Story</h2>
+        <button type="button" id="story-playback" aria-controls="story-video" hidden>Play</button>
         <button type="button" id="story-close" autofocus>Close</button>
       </div>
       <p>

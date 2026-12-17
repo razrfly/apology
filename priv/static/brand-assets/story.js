@@ -17,6 +17,18 @@ function openStory(request) {
   const picker = document.getElementById("story-picker")
   const cards = picker.querySelectorAll("[data-card]")
   const video = picker.querySelector("#story-video")
+  // Native controls cover the sticker on small previews. Keep playback in the heading.
+  const playback = picker.querySelector("#story-playback")
+  if (playback) {
+    video.controls = false
+    playback.hidden = false
+    video.onplay = () => { playback.textContent = "Pause" }
+    video.onpause = () => { playback.textContent = "Play" }
+    playback.onclick = video.onclick = () => {
+      if (video.paused) video.play().catch(() => { playback.textContent = "Play" })
+      else video.pause()
+    }
+  }
   const share = picker.querySelector("#story-share")
   const status = picker.querySelector("#story-status")
   const save = picker.querySelector("#story-save")
@@ -46,6 +58,7 @@ function openStory(request) {
     if (previewUrl) URL.revokeObjectURL(previewUrl)
     previewUrl = null
     share.onclick = save.onclick = null
+    if (playback) playback.disabled = true
   }
 
   async function select(card) {
@@ -85,10 +98,11 @@ function openStory(request) {
     previewUrl = URL.createObjectURL(file)
     video.removeAttribute("poster")
     video.src = previewUrl
+    if (playback) playback.disabled = false
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       video.currentTime = 3.5
     } else {
-      video.play().catch(() => {}) // Native controls remain available.
+      video.play().catch(() => {}) // The Play button remains available.
     }
 
     const payload = {files: [file]}

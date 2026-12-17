@@ -59,6 +59,10 @@ async function verifyStories(page) {
   await page.waitForSelector("#story-save:enabled")
   assert(await page.isHidden("#story-share"))
   assert(await page.locator("#story-video").evaluate(v => v.paused))
+  await page.tap("#story-playback")
+  await page.waitForFunction(() => !document.querySelector("#story-video").paused)
+  await page.tap("#story-playback")
+  assert(await page.locator("#story-video").evaluate(v => v.paused && !v.controls))
   assert.match(await status.innerText(), /Save the video/)
   await verifyDownload(page, "halfway.mp4")
   await page.click("#story-close")
@@ -117,18 +121,21 @@ async function verifyVideos(page, picker) {
     const template = readFileSync("priv/static/brand-assets/stories/" + file)
     assert.notDeepEqual(expected, [...createHash("sha256").update(template).digest()])
     assert(await page.locator("#story-video").evaluate(video => {
-      // All templates reserve this strip above the wordmark for the signature.
+      // Check the signature and sticker lettering separately in the exported video.
       const canvas = document.createElement("canvas")
       canvas.width = 1080
       canvas.height = 120
       const ctx = canvas.getContext("2d")
-      ctx.drawImage(video, 0, -1440)
-      const pixels = ctx.getImageData(0,0,1080,120).data
-      let edges = 0
-      for (let i=4; i<pixels.length; i+=4) {
-        if (Math.abs(pixels[i]-pixels[i-4]) > 75) edges++
+      function edgesIn(y, height) {
+        ctx.drawImage(video, 0, -y)
+        const pixels = ctx.getImageData(0,0,1080,height).data
+        let edges = 0
+        for (let i=4; i<pixels.length; i+=4) {
+          if (Math.abs(pixels[i]-pixels[i-4]) > 75) edges++
+        }
+        return edges
       }
-      return edges > 350
+      return edgesIn(1420, 100) > 350 && edgesIn(1560, 84) > 500
     }))
     const name = "apolojee-" + file
     await page.evaluate(() => { window.storyShare = null })
